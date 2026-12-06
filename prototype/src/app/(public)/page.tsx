@@ -13,6 +13,7 @@ import { LandingHero } from "@/components/landing/hero";
 import { LandingBento } from "@/components/landing/bento";
 import { LandingAudiences } from "@/components/landing/audiences";
 import { LandingSteps } from "@/components/landing/steps";
+import { LandingJourney } from "@/components/landing/journey";
 import { LandingStories } from "@/components/landing/stories";
 import { LandingProduct } from "@/components/landing/product";
 import { LandingTrust, LandingPhotoBand, LandingCtaBanner } from "@/components/landing/extras";
@@ -65,6 +66,7 @@ export default function Home() {
     <div className="bg-canvas">
       <div className="bg-[#eaf2ee]">
         <LandingHero />
+        <LandingJourney />
       </div>
       <LandingBento />
       <LandingStories />
