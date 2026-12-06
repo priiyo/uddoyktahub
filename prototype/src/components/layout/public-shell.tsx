@@ -27,18 +27,19 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
     { href: "/help", label: tx("Help", "সহায়তা") },
   ];
   const signedIn = hydrated && user;
+  const dark = pathname === "/";
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="sticky top-0 z-30 border-b border-line/70 bg-canvas/85 backdrop-blur-md">
+      <header className={cn("sticky top-0 z-30 border-b backdrop-blur-md", dark ? "border-white/10 bg-night-900/85 text-white" : "border-line/70 bg-canvas/85")}>
         <div className="mx-auto flex h-16 max-w-[1240px] items-center gap-6 px-4 sm:px-6">
           <Link href="/" aria-label="UddoyktaHub home">
-            <Logo sub={tx("Bangladesh", "বাংলাদেশ")} />
+            <Logo light={dark} sub={tx("Bangladesh", "বাংলাদেশ")} />
           </Link>
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
             {links.map((l) => {
               const on = pathname === l.href || pathname.startsWith(l.href + "/");
               return (
-                <Link key={l.href} href={l.href} className={cn("relative rounded-md px-3 py-2 text-[14px] font-medium transition-colors", on ? "text-ink-900" : "text-ink-600 hover:text-ink-900")}>
+                <Link key={l.href} href={l.href} className={cn("relative rounded-md px-3 py-2 text-[14px] font-medium transition-colors", dark ? (on ? "text-white" : "text-white/65 hover:text-white") : on ? "text-ink-900" : "text-ink-600 hover:text-ink-900")}>
                   {on && <motion.span layoutId="pub-nav" className="absolute inset-x-3 -bottom-[13px] h-0.5 rounded-full bg-brand-600" />}
                   {l.label}
                 </Link>
@@ -57,16 +58,16 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
             ) : (
               <>
                 <Link href="/login" className="hidden sm:block">
-                  <Button variant="ghost" size="sm">
+                  <Button variant="ghost" size="sm" className={dark ? "text-white/80 hover:bg-white/10 hover:text-white" : undefined}>
                     {tx("Sign in", "সাইন ইন")}
                   </Button>
                 </Link>
                 <Link href="/register" className="hidden sm:block">
-                  <Button size="sm">{tx("Get started", "শুরু করুন")}</Button>
+                  <Button size="sm" variant={dark ? "lime" : "primary"}>{tx("Get started", "শুরু করুন")}</Button>
                 </Link>
               </>
             )}
-            <button onClick={() => setOpen(true)} className="flex h-9 w-9 items-center justify-center rounded-md text-ink-600 hover:bg-ink-100 lg:hidden" aria-label={tx("Open menu", "মেনু খুলুন")}>
+            <button onClick={() => setOpen(true)} className={cn("flex h-9 w-9 items-center justify-center rounded-md lg:hidden", dark ? "text-white/80 hover:bg-white/10" : "text-ink-600 hover:bg-ink-100")} aria-label={tx("Open menu", "মেনু খুলুন")}>
               <MenuIcon className="h-5 w-5" />
             </button>
           </div>

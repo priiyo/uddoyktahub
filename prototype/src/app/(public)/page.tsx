@@ -9,6 +9,8 @@ import { ListingCard, CourseCard, Cover } from "@/components/shared/cards";
 import { DemoBadge } from "@/components/ui/demo";
 import { PHOTOS, type Photo } from "@/data/photos";
 import { cn } from "@/lib/utils";
+import { LandingHero } from "@/components/landing/hero";
+import { LandingBento } from "@/components/landing/bento";
 import { MODULE_ACCENT } from "@/lib/modules";
 import { HeroLight, Reveal, StitchField } from "@/components/shared/texture";
 
@@ -56,58 +58,8 @@ export default function Home() {
 
   return (
     <div className="paper-grain bg-ivory">
-      {/* Hero */}
-      <section className="paper-grain paper-grain-dark relative overflow-hidden bg-brand-800 text-white">
-        <HeroLight dark />
-        <StitchField gold />
-        <div className="absolute inset-x-0 bottom-0 h-px bg-gold-400/40" aria-hidden />
-        <div className="mx-auto max-w-[1240px] px-4 pt-10 pb-16 sm:px-6 lg:pt-16 lg:pb-24">
-        <div className="grid items-end gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
-          <div>
-            <motion.p {...rise(0)} className="flex items-center gap-3 text-[13px] text-gold-200"><span className="h-px w-8 bg-gold-300/70" aria-hidden />
-              {tx("Rajshahi · Rangpur · Bogura · Dhaka, and online", "রাজশাহী · রংপুর · বগুড়া · ঢাকা, এবং অনলাইনে")}
-            </motion.p>
-            <motion.h1 {...rise(0.05)} className="font-display mt-4 text-[40px] leading-[1.04] font-medium text-white sm:text-[60px] lg:text-[68px]">
-              {tx("Training that ends with a", "প্রশিক্ষণের শেষে শুধু সনদ নয়,")}{" "}
-              <em className="text-gold-300 italic">{tx("paying customer,", "একজন সত্যিকারের ক্রেতা।")}</em>
-              {tx(" not a certificate.", "")}
-            </motion.h1>
-            <motion.p {...rise(0.12)} className="mt-6 max-w-[34rem] text-[17px] leading-relaxed text-white/80">
-              {tx(
-                "UddoyktaHub runs funded cohorts for new entrepreneurs, helps each one turn their final project into something they can sell, and lists it where local buyers already look. Sponsors see who actually got paid.",
-                "উদ্যোক্তাহাব নতুন উদ্যোক্তাদের জন্য অর্থায়িত ব্যাচ চালায়, প্রত্যেকের শেষ প্রজেক্টকে বিক্রিযোগ্য কিছুতে রূপ দিতে সাহায্য করে, আর সেটি তুলে ধরে যেখানে স্থানীয় ক্রেতারা আগে থেকেই খোঁজেন। কে সত্যিই টাকা পেলেন, স্পনসর তা দেখতে পান।",
-              )}
-            </motion.p>
-            <motion.div {...rise(0.18)} className="mt-8 flex flex-wrap items-center gap-3">
-              <Link href="/register">
-                <Button size="lg" variant="gold">
-                  {tx("Join a cohort", "ব্যাচে যোগ দিন")}
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-              </Link>
-              <Link href="/login" className="group inline-flex items-center gap-1 px-2 py-2 text-[15px] font-medium text-white underline decoration-gold-300/60 underline-offset-4 hover:decoration-gold-300">
-                {tx("or look around as a demo user", "অথবা ডেমো ব্যবহারকারী হিসেবে ঘুরে দেখুন")}
-              </Link>
-            </motion.div>
-          </div>
-
-          {/* Photo collage */}
-          <motion.figure {...(reduce ? {} : { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { delay: 0.1, duration: 0.8 } })} className="relative">
-            <div className="grid grid-cols-[1.25fr_1fr] gap-3">
-              <Shot p={PHOTOS.bdOffice} w={560} eager className="row-span-2 aspect-[4/5] rounded-[6px] sm:aspect-auto sm:h-full" />
-              <Shot p={PHOTOS.onlineSeller} w={420} eager className="aspect-square rounded-[6px]" />
-              <Shot p={PHOTOS.laptopGirl} w={420} eager className="aspect-square rounded-[6px]" />
-            </div>
-            <div className="absolute -bottom-5 left-4 max-w-[15rem] rounded-[6px] border border-gold-300/60 bg-surface text-ink-900 px-4 py-3 shadow-raised sm:left-[-1.5rem]">
-              <p className="text-[11px] tracking-wide text-ink-500 uppercase">{tx("Sample order", "নমুনা অর্ডার")} · DEMO</p>
-              <p className="mt-1 text-[14px] leading-snug text-ink-800">{tx("Embroidered cushion covers for a Dhaka gift shop", "ঢাকার একটি গিফট শপের জন্য নকশি কুশন কভার")}</p>
-              <p className="mt-1 text-[13px] font-semibold text-ink-900 tabular">{bdt(7050)} <span className="font-normal text-success-600">· {tx("paid, confirmed by bKash", "পরিশোধিত, বিকাশ নিশ্চিত করেছে")}</span></p>
-            </div>
-            <figcaption className="mt-9 text-right text-[11px] text-white/55">{tx("Photos: Unsplash, free licence. Scenes only, not the demo personas.", "ছবি: আনস্প্ল্যাশ, ফ্রি লাইসেন্স। শুধু দৃশ্য, ডেমো চরিত্র নন।")}</figcaption>
-          </motion.figure>
-        </div>
-      </div>
-      </section>
+      <LandingHero />
+      <LandingBento />
 
       {/* How it works: numbered, rule-separated */}
       <section className="bg-ivory">
@@ -163,32 +115,6 @@ export default function Home() {
           ))}
         </div>
       </div>
-      </section>
-
-      {/* Inside the platform: one photo per module */}
-      <section className="bg-ivory">
-        <div className="mx-auto max-w-[1240px] px-4 py-16 sm:px-6 lg:py-20">
-          <h2 className="font-display max-w-2xl text-[28px] leading-tight font-medium text-ink-900 sm:text-[34px]">{tx("What's inside", "ভেতরে যা আছে")}</h2>
-          <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4">
-            {[
-              { p: PHOTOS.studentsLaptop, a: MODULE_ACCENT.academy, t: tx("Academy", "একাডেমি"), b: tx("Cohort classes, lessons and certificates.", "ব্যাচের ক্লাস, পাঠ ও সনদ।"), href: "/programmes" },
-              { p: PHOTOS.freelancer, a: MODULE_ACCENT.studio, t: tx("Business Studio", "বিজনেস স্টুডিও"), b: tx("Turn a project into a priced offer.", "প্রজেক্টকে দামসহ অফারে রূপ দিন।"), href: "/register" },
-              { p: PHOTOS.marketing, a: MODULE_ACCENT.market, t: tx("Selling online", "অনলাইনে বিক্রি"), b: tx("Listings, orders and buyer messages.", "লিস্টিং, অর্ডার ও ক্রেতার বার্তা।"), href: "/marketplace" },
-              { p: PHOTOS.taxPapers, a: MODULE_ACCENT.market, t: tx("Requests for quotes", "কোটেশনের অনুরোধ"), b: tx("SMEs post a need and compare quotes.", "এসএমই চাহিদা দেয়, কোটেশন তুলনা করে।"), href: "/marketplace" },
-              { p: PHOTOS.phoneOnDesk, a: null, t: tx("Payments & plans", "পেমেন্ট ও প্ল্যান"), b: tx("bKash, Nagad or card. No wallet.", "বিকাশ, নগদ বা কার্ড। কোনো ওয়ালেট নেই।"), href: "/plans" },
-              { p: PHOTOS.reportCharts, a: MODULE_ACCENT.inst, t: tx("Sponsor reports", "স্পনসর রিপোর্ট"), b: tx("Orders and income per cohort.", "প্রতি ব্যাচের অর্ডার ও আয়।"), href: "/institutions" },
-              { p: PHOTOS.workshop, a: MODULE_ACCENT.academy, t: tx("Mentoring", "মেন্টরিং"), b: tx("Trainers and mentors give feedback.", "প্রশিক্ষক ও মেন্টর মতামত দেন।"), href: "/programmes" },
-              { p: PHOTOS.analytics, a: null, t: tx("Admin & ops", "অ্যাডমিন ও অপস"), b: tx("Moderation, support and dashboards.", "মডারেশন, সহায়তা ও ড্যাশবোর্ড।"), href: "/login" },
-            ].map((m) => (
-              <Reveal key={m.t}><Link href={m.href} className="group block min-w-0">
-                <Shot p={m.p} w={480} className="aspect-[4/3] rounded-[6px] transition-[filter] duration-300 group-hover:brightness-95" />
-                <span className={cn("mt-3 block h-0.5 w-8 rounded-full", m.a ? m.a.bar : "bg-brand-600")} aria-hidden />
-                <h3 className={cn("mt-2 text-[16px] font-semibold", m.a ? m.a.text : "text-brand-700")}>{m.t}</h3>
-                <p className="mt-1 text-[13.5px] leading-relaxed text-ink-600">{m.b}</p>
-              </Link></Reveal>
-            ))}
-          </div>
-        </div>
       </section>
 
       {/* Marketplace */}
@@ -251,8 +177,9 @@ export default function Home() {
 
       {/* Closing */}
       <section className="mx-auto max-w-[1240px] px-4 sm:px-6">
-        <div className="relative overflow-hidden rounded-[8px] bg-brand-800 text-white">
-          <Shot p={PHOTOS.meetingRoom} w={1400} className="absolute inset-0 opacity-35" />
+        <div className="relative overflow-hidden rounded-2xl bg-night-900 text-white">
+          <Shot p={PHOTOS.meetingRoom} w={1400} className="absolute inset-0 opacity-25" />
+          <div className="glow-pulse pointer-events-none absolute -top-24 right-0 h-72 w-96 rounded-full bg-[radial-gradient(closest-side,rgba(200,241,105,0.25),transparent)]" aria-hidden />
           <div className="relative grid gap-8 px-6 py-14 sm:px-12 md:grid-cols-[1.4fr_1fr] md:items-end">
             <div>
               <DemoBadge />
@@ -266,7 +193,7 @@ export default function Home() {
             </div>
             <div className="md:text-right">
               <Link href="/login" className="inline-block">
-                <Button variant="gold" size="lg">
+                <Button variant="lime" size="lg">
                   {tx("Pick a demo user", "ডেমো ব্যবহারকারী বেছে নিন")}
                   <ArrowRight className="h-4 w-4" />
                 </Button>

@@ -1,0 +1,198 @@
+"use client";
+import Link from "next/link";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { ArrowRight, BadgeCheck, CheckCircle2, Circle, GraduationCap, Lightbulb, Store } from "lucide-react";
+import { useI18n } from "@/i18n";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+/** Headline that rises in word by word with a soft blur, like a curtain lifting. */
+function SplitHeadline({ parts }: { parts: { text: string; accent?: boolean }[] }) {
+  const reduce = useReducedMotion();
+  let n = 0;
+  return (
+    <h1 className="text-[40px] leading-[1.02] font-semibold tracking-[-0.035em] text-white sm:text-[64px] lg:text-[76px]">
+      {parts.map((p, pi) => (
+        <span key={pi} className={cn(p.accent && "font-display font-normal text-lime-300 italic")}>
+          {p.text.split(" ").map((w, wi) => {
+            const i = n++;
+            return (
+              <span key={wi} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+                <motion.span
+                  className="inline-block"
+                  initial={reduce ? false : { y: "105%", opacity: 0, filter: "blur(8px)" }}
+                  animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
+                  transition={{ duration: 0.9, delay: 0.08 + i * 0.055, ease: EASE }}
+                >
+                  {w}
+                </motion.span>
+                {" "}
+              </span>
+            );
+          })}
+        </span>
+      ))}
+    </h1>
+  );
+}
+
+function Float({ children, className, y, delay, rotate = 0 }: { children: React.ReactNode; className?: string; y: MotionValue<number>; delay: number; rotate?: number }) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.div style={reduce ? undefined : { y }} className={cn("absolute", className)}>
+      <motion.div
+        initial={reduce ? false : { opacity: 0, y: 40, scale: 0.94, rotate: rotate * 2 }}
+        animate={{ opacity: 1, y: 0, scale: 1, rotate }}
+        transition={{ duration: 1, delay, ease: EASE }}
+        className="rounded-2xl border border-white/10 bg-night-800/80 p-4 text-white shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)] backdrop-blur-xl"
+      >
+        {children}
+      </motion.div>
+    </motion.div>
+  );
+}
+
+/** Dark hero with grid, glow, split headline and floating product cards that drift at different speeds on scroll. */
+export function LandingHero() {
+  const { tx, bdt, num } = useI18n();
+  const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const y1 = useTransform(scrollYProgress, [0, 1], [0, -90]);
+  const y2 = useTransform(scrollYProgress, [0, 1], [0, -160]);
+  const y3 = useTransform(scrollYProgress, [0, 1], [0, -50]);
+  const y4 = useTransform(scrollYProgress, [0, 1], [0, -120]);
+  const bars = [28, 41, 36, 58, 72, 66];
+
+  return (
+    <section ref={ref} className="relative overflow-hidden bg-night-900 text-white">
+      <div className="grid-fade pointer-events-none absolute inset-0" aria-hidden />
+      <div className="glow-pulse pointer-events-none absolute top-[-18%] left-1/2 h-[620px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(63,209,161,0.28),rgba(63,209,161,0.06)_60%,transparent)]" aria-hidden />
+      <div className="pointer-events-none absolute right-[-10%] bottom-[-30%] h-[420px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(200,241,105,0.14),transparent)]" aria-hidden />
+
+      <div className="relative mx-auto grid max-w-[1240px] gap-12 px-4 pt-14 pb-20 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:pt-24 lg:pb-28">
+        <div>
+          <motion.div initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE }} className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] py-1 pr-3 pl-1 text-[12.5px] text-white/75">
+            <span className="rounded-full bg-lime-300 px-2 py-0.5 text-[11px] font-semibold text-night-900">DEMO</span>
+            {tx("Learn → Build → Launch → Earn → Scale", "শিখুন → গড়ুন → চালু → আয় → বড় হোন")}
+          </motion.div>
+          <div className="mt-6">
+            <SplitHeadline
+              parts={[
+                { text: tx("Training that ends with a", "প্রশিক্ষণের শেষে শুধু সনদ নয়,") },
+                { text: tx("paying customer.", "সত্যিকারের ক্রেতা।"), accent: true },
+              ]}
+            />
+          </div>
+          <motion.p initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.55, ease: EASE }} className="mt-6 max-w-[33rem] text-[17px] leading-relaxed text-white/70">
+            {tx(
+              "Funded cohorts for new entrepreneurs in Bangladesh. Learn with a batch, turn your project into a priced offer, sell to verified buyers, and let sponsors see who actually got paid.",
+              "বাংলাদেশের নতুন উদ্যোক্তাদের জন্য অর্থায়িত ব্যাচ। ব্যাচের সঙ্গে শিখুন, প্রজেক্টকে দামসহ অফারে রূপ দিন, যাচাইকৃত ক্রেতার কাছে বিক্রি করুন, আর স্পনসর দেখুক কে সত্যিই টাকা পেলেন।",
+            )}
+          </motion.p>
+          <motion.div initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.7, ease: EASE }} className="mt-8 flex flex-wrap items-center gap-3">
+            <Link href="/register">
+              <Button size="lg" variant="lime">
+                {tx("Join a cohort", "ব্যাচে যোগ দিন")}
+                <ArrowRight className="h-4 w-4" />
+              </Button>
+            </Link>
+            <Link href="/login">
+              <Button size="lg" variant="ghost" className="border border-white/15 text-white hover:bg-white/10 hover:text-white">
+                {tx("Try the demo", "ডেমো দেখুন")}
+              </Button>
+            </Link>
+          </motion.div>
+          <motion.dl initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.9 }} className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-white/10 pt-6">
+            {[
+              [num(12), tx("user roles", "ব্যবহারকারী ভূমিকা")],
+              [num(20), tx("dashboards", "ড্যাশবোর্ড")],
+              ["0", tx("wallets. Paid via PSP", "ওয়ালেট। PSP-তে পেমেন্ট")],
+            ].map(([v, l]) => (
+              <div key={String(l)}>
+                <dt className="text-[26px] font-semibold tracking-tight text-white tabular">{v}</dt>
+                <dd className="mt-0.5 text-[12px] leading-snug text-white/55">{l}</dd>
+              </div>
+            ))}
+          </motion.dl>
+        </div>
+
+        {/* Floating product cards (sample data) */}
+        <div className="relative h-[420px] sm:h-[480px]" aria-label={tx("Sample screens from the platform", "প্ল্যাটফর্মের নমুনা স্ক্রিন")} role="img">
+          <Float y={y1} delay={0.35} rotate={-2} className="top-0 left-0 w-[78%] sm:w-[64%]">
+            <div className="flex items-center gap-2 text-[11.5px] text-white/60">
+              <GraduationCap className="h-3.5 w-3.5 text-[#9aa6ff]" /> {tx("Academy · Rajshahi Cohort 1", "একাডেমি · রাজশাহী ব্যাচ ১")}
+            </div>
+            <p className="mt-2 text-[15px] font-semibold">{tx("Business Foundations", "ব্যবসার ভিত্তি")}</p>
+            <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10">
+              <motion.div className="h-full rounded-full bg-[#9aa6ff]" initial={{ width: reduce ? "56%" : 0 }} animate={{ width: "56%" }} transition={{ duration: 1.4, delay: 1, ease: EASE }} />
+            </div>
+            <div className="mt-2 flex justify-between text-[11.5px] text-white/55"><span>{tx("56% done", "৫৬% সম্পন্ন")}</span><span>{tx("38 learners", "৩৮ জন")}</span></div>
+          </Float>
+
+          <Float y={y2} delay={0.55} rotate={2} className="top-[118px] right-0 w-[70%] sm:top-[110px] sm:w-[56%]">
+            <div className="flex items-center gap-2 text-[11.5px] text-white/60">
+              <Lightbulb className="h-3.5 w-3.5 text-[#ffab7a]" /> {tx("Business Studio · offer", "বিজনেস স্টুডিও · অফার")}
+            </div>
+            <ul className="mt-2.5 space-y-1.5 text-[12.5px]">
+              {[
+                [true, tx("Price set: ৳2,200 per set", "দাম: সেটপ্রতি ৳২,২০০")],
+                [true, tx("Delivery in 5 days", "৫ দিনে ডেলিভারি")],
+                [false, tx("Add 3 sample photos", "৩টি নমুনা ছবি দিন")],
+              ].map(([ok, t]) => (
+                <li key={String(t)} className="flex items-center gap-2">
+                  {ok ? <CheckCircle2 className="h-3.5 w-3.5 text-lime-300" /> : <Circle className="h-3.5 w-3.5 text-white/35" />}
+                  <span className={ok ? "text-white/85" : "text-white/55"}>{t}</span>
+                </li>
+              ))}
+            </ul>
+          </Float>
+
+          <Float y={y3} delay={0.75} rotate={-1} className="top-[262px] left-[4%] w-[72%] sm:top-[268px] sm:w-[58%]">
+            <div className="flex items-center gap-2 text-[11.5px] text-white/60">
+              <Store className="h-3.5 w-3.5 text-mint-400" /> ORD-2026-1175
+            </div>
+            <div className="mt-2 flex items-end justify-between">
+              <p className="text-[13px] text-white/75">{tx("Cushion covers ×4", "কুশন কভার ×৪")}</p>
+              <p className="text-[20px] font-semibold tabular">{bdt(7050)}</p>
+            </div>
+            <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-lime-300/15 px-2 py-0.5 text-[11.5px] font-medium text-lime-200">
+              <BadgeCheck className="h-3.5 w-3.5" /> {tx("Paid · confirmed by bKash", "পরিশোধিত · বিকাশ নিশ্চিত")}
+            </p>
+          </Float>
+
+          <Float y={y4} delay={0.95} rotate={1.5} className="right-[2%] bottom-0 hidden w-[42%] sm:block">
+            <p className="text-[11.5px] text-white/60">{tx("Sponsor report · first sales", "স্পনসর রিপোর্ট · প্রথম বিক্রি")}</p>
+            <div className="mt-3 flex h-16 items-end gap-1.5">
+              {bars.map((h, i) => (
+                <motion.span key={i} className="flex-1 rounded-t-sm bg-[#d79ccd]" initial={{ height: reduce ? `${h}%` : 0 }} animate={{ height: `${h}%` }} transition={{ duration: 0.9, delay: 1.2 + i * 0.08, ease: EASE }} />
+              ))}
+            </div>
+          </Float>
+        </div>
+      </div>
+
+      {/* Marquee of what's on the platform (not partner logos) */}
+      <div className="relative border-y border-white/8 bg-night-950/60 py-4" aria-hidden>
+        <div className="marquee gap-10 text-[14px] text-white/45">
+          {[0, 1].map((k) => (
+            <div key={k} className="flex shrink-0 gap-10 pr-10">
+              {[
+                tx("Bangla and English", "বাংলা ও ইংরেজি"), "bKash", tx("Nagad", "নগদ"), tx("Cards", "কার্ড"), tx("Cohort learning", "ব্যাচে শেখা"), tx("Business Studio", "বিজনেস স্টুডিও"),
+                tx("Moderated listings", "মডারেটেড লিস্টিং"), tx("Requests for quotes", "কোটেশনের অনুরোধ"), tx("Sponsor reports", "স্পনসর রিপোর্ট"), tx("Mentoring", "মেন্টরিং"), tx("64 districts", "৬৪ জেলা"),
+              ].map((t) => (
+                <span key={t} className="flex shrink-0 items-center gap-10 whitespace-nowrap">
+                  {t}
+                  <span className="h-1 w-1 rounded-full bg-lime-300/60" />
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

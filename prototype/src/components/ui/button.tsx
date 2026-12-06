@@ -13,6 +13,7 @@ const variants = {
   danger: "bg-danger-600 text-white hover:bg-[#9a1d14]",
   "danger-ghost": "text-danger-600 hover:bg-danger-50",
   dark: "bg-ink-900 text-white hover:bg-ink-800",
+  lime: "bg-lime-300 text-night-900 shadow-[0_0_0_1px_rgba(200,241,105,0.4),0_8px_30px_-8px_rgba(200,241,105,0.55)] hover:bg-lime-200",
 } as const;
 const sizes = {
   xs: "h-7 px-2.5 text-xs gap-1 rounded-sm",

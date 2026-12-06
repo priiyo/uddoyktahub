@@ -79,6 +79,14 @@
   --color-inst-50: #f6edf4;
   --color-inst-600: #7a3670;
   --color-stone: #efebe2;
+  /* Landing night palette (dark green-black, mint glow, lime highlight) */
+  --color-night-950: #050d0b;
+  --color-night-900: #08130f;
+  --color-night-800: #0e1d18;
+  --color-night-700: #163028;
+  --color-mint-400: #3fd1a1;
+  --color-lime-200: #dcf79c;
+  --color-lime-300: #c8f169;
   --color-ivory: #faf8f2;
 
   --color-stage-learn: #2563a8;
@@ -227,3 +235,16 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-light, .stitch-run { animation: none !important; }
 }
+
+/* Landing: infinite marquee */
+.marquee { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.glow-pulse { animation: glow-pulse 7s ease-in-out infinite; }
+@keyframes glow-pulse { 0%,100% { opacity: .55; transform: scale(1); } 50% { opacity: .85; transform: scale(1.06); } }
+.grid-fade {
+  background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 40%, transparent 100%);
+}
+@media (prefers-reduced-motion: reduce) { .marquee, .glow-pulse { animation: none !important; } }
