@@ -1,11 +1,26 @@
 "use client";
 import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { BadgeCheck, BookOpenCheck, ClipboardCheck, FileText, MessageSquareText, ShieldCheck, Users } from "lucide-react";
 import { useI18n } from "@/i18n";
 import { cn } from "@/lib/utils";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+/** A counter that ticks while the element is on screen; frozen at 0 under reduced motion. */
+function useTick(ms: number) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { margin: "0px 0px -40px 0px" });
+  const reduce = useReducedMotion();
+  const [t, setT] = useState(0);
+  useEffect(() => {
+    if (!inView || reduce) return;
+    const id = setInterval(() => setT((x) => x + 1), ms);
+    return () => clearInterval(id);
+  }, [inView, reduce, ms]);
+  return [ref, t] as const;
+}
 const VIOLET = "#7c5cff";
 const CORAL = "#ff6a3d";
 
@@ -29,22 +44,25 @@ function Card({ children, title, body, href, className, i }: { children: React.R
   );
 }
 
-/** Stacked bars that grow when scrolled into view, with a small tooltip tag on the tallest. */
-function Bars({ data, labels, title, tag, peak }: { data: [number, number][]; labels: string[]; title: string; tag: string; peak: number }) {
-  const reduce = useReducedMotion();
+/** Stacked bars that keep rising and falling between sample weeks; the tag follows the tallest bar. */
+function Bars({ sets, labels, title, tags }: { sets: [number, number][][]; labels: string[]; title: string; tags: string[] }) {
+  const [ref, t] = useTick(2600);
+  const data = sets[t % sets.length];
+  const tag = tags[t % tags.length];
+  const peak = data.reduce((m, d, i, arr) => (d[0] + d[1] > arr[m][0] + arr[m][1] ? i : m), 0);
   return (
-    <div className="w-full max-w-[260px] rounded-2xl border border-black/[0.06] bg-white p-3.5 shadow-[0_12px_32px_-16px_rgba(16,24,40,0.25)]">
+    <div ref={ref} className="w-full max-w-[260px] rounded-2xl border border-black/[0.06] bg-white p-3.5 shadow-[0_12px_32px_-16px_rgba(16,24,40,0.25)]">
       <p className="text-[11.5px] font-medium text-ink-700">{title}</p>
       <div className="mt-3 flex h-28 items-end gap-2.5">
         {data.map(([a, b], i) => (
           <div key={i} className="relative flex h-full flex-1 flex-col justify-end">
             {i === peak && (
-              <motion.span initial={reduce ? false : { opacity: 0, y: 6 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.9, duration: 0.4 }} className="absolute -top-1 left-1/2 -translate-x-1/2 rounded bg-ink-900 px-1.5 py-0.5 text-[9.5px] font-semibold whitespace-nowrap text-white">
+              <motion.span layoutId="bars-tag" transition={{ type: "spring", stiffness: 300, damping: 26 }} className="absolute -top-1 left-1/2 z-10 -translate-x-1/2 rounded bg-ink-900 px-1.5 py-0.5 text-[9.5px] font-semibold whitespace-nowrap text-white">
                 {tag}
               </motion.span>
             )}
-            <motion.span className="block rounded-t-[3px]" style={{ background: CORAL }} initial={{ height: reduce ? `${b}%` : 0 }} whileInView={{ height: `${b}%` }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.15 + i * 0.07, ease: EASE }} />
-            <motion.span className="block" style={{ background: VIOLET }} initial={{ height: reduce ? `${a}%` : 0 }} whileInView={{ height: `${a}%` }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.25 + i * 0.07, ease: EASE }} />
+            <motion.span className="block rounded-t-[3px]" style={{ background: CORAL }} initial={{ height: 0 }} animate={{ height: `${b}%` }} transition={{ duration: 1, delay: i * 0.06, ease: EASE }} />
+            <motion.span className="block" style={{ background: VIOLET }} initial={{ height: 0 }} animate={{ height: `${a}%` }} transition={{ duration: 1, delay: 0.05 + i * 0.06, ease: EASE }} />
             <span className="mt-1 text-center text-[9.5px] text-ink-400">{labels[i]}</span>
           </div>
         ))}
@@ -53,29 +71,33 @@ function Bars({ data, labels, title, tag, peak }: { data: [number, number][]; la
   );
 }
 
-/** Notification chips that slide in and settle into a stack, over faint concentric rings. */
+/** Notifications that keep arriving: the newest slides onto the top of the stack, the oldest fades away. */
 function ChipStack({ chips }: { chips: { icon: React.ReactNode; text: string; color: string }[] }) {
-  const reduce = useReducedMotion();
+  const [ref, t] = useTick(2200);
+  const visible = [0, 1, 2].map((k) => chips[(t + chips.length - k) % chips.length]);
   return (
-    <div className="relative flex h-full w-full items-center justify-center">
-      {[220, 160, 100].map((d) => (
-        <span key={d} className="absolute rounded-full border border-black/[0.05]" style={{ width: d, height: d }} aria-hidden />
+    <div ref={ref} className="relative flex h-full w-full items-center justify-center">
+      {[220, 160, 100].map((d, i) => (
+        <span key={d} className="ring-pulse absolute rounded-full border border-black/[0.06]" style={{ width: d, height: d, animationDelay: `${i * 0.6}s` }} aria-hidden />
       ))}
       <div className="relative w-full max-w-[250px]">
-        {chips.map((c, i) => (
-          <motion.div
-            key={c.text}
-            initial={reduce ? false : { opacity: 0, x: i % 2 ? 40 : -40 }}
-            whileInView={{ opacity: i === 0 ? 1 : 1 - i * 0.28, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.2 + i * 0.15, ease: EASE }}
-            className="absolute inset-x-0 flex items-center gap-2.5 rounded-xl border border-black/[0.06] bg-white px-3 py-2.5 shadow-[0_10px_24px_-14px_rgba(16,24,40,0.3)]"
-            style={{ top: i * 14, zIndex: 10 - i, scale: 1 - i * 0.06 }}
-          >
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-white" style={{ background: c.color }}>{c.icon}</span>
-            <span className="truncate text-[12.5px] font-medium text-ink-800">{c.text}</span>
-          </motion.div>
-        ))}
+        <AnimatePresence initial={false}>
+          {visible.map((c, i) => (
+            <motion.div
+              key={c.text + (t - i)}
+              layout
+              initial={{ opacity: 0, y: -26, scale: 1.04 }}
+              animate={{ opacity: 1 - i * 0.3, y: i * 14, scale: 1 - i * 0.06 }}
+              exit={{ opacity: 0, y: 40, scale: 0.85, transition: { duration: 0.3 } }}
+              transition={{ duration: 0.6, ease: EASE }}
+              className="absolute inset-x-0 top-0 flex items-center gap-2.5 rounded-xl border border-black/[0.06] bg-white px-3 py-2.5 shadow-[0_10px_24px_-14px_rgba(16,24,40,0.3)]"
+              style={{ zIndex: 10 - i }}
+            >
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-white" style={{ background: c.color }}>{c.icon}</span>
+              <span className="truncate text-[12.5px] font-medium text-ink-800">{c.text}</span>
+            </motion.div>
+          ))}
+        </AnimatePresence>
         <div className="h-[72px]" />
       </div>
     </div>
@@ -87,7 +109,7 @@ function Docs({ a, b, badge }: { a: string; b: string; badge: string }) {
   return (
     <div className="relative h-[170px] w-full max-w-[260px]">
       {[a, b].map((t, i) => (
-        <div key={t} className={cn("absolute top-3 w-[56%] rounded-xl border border-black/[0.06] bg-white p-3 shadow-[0_12px_28px_-16px_rgba(16,24,40,0.3)] transition-transform duration-500", i === 0 ? "left-0 -rotate-6 group-hover:-translate-x-2 group-hover:-rotate-[10deg]" : "right-0 rotate-6 group-hover:translate-x-2 group-hover:rotate-[10deg]")}>
+        <div key={t} className={cn("absolute top-3 w-[56%] rounded-xl border border-black/[0.06] bg-white p-3 shadow-[0_12px_28px_-16px_rgba(16,24,40,0.3)] transition-transform duration-500", i === 0 ? "doc-fan-l left-0" : "doc-fan-r right-0")}>
           <FileText className="h-4 w-4 text-ink-300" />
           <p className="mt-2 text-[11.5px] font-semibold text-ink-800">{t}</p>
           <div className="mt-2 space-y-1.5">
@@ -97,9 +119,9 @@ function Docs({ a, b, badge }: { a: string; b: string; badge: string }) {
           </div>
         </div>
       ))}
-      <motion.span initial={{ scale: 0.6, opacity: 0 }} whileInView={{ scale: 1, opacity: 1 }} viewport={{ once: true }} transition={{ type: "spring", stiffness: 260, damping: 16, delay: 0.4 }} className="absolute top-[62px] left-1/2 flex h-12 w-12 -translate-x-1/2 items-center justify-center rounded-2xl text-white shadow-[0_12px_28px_-8px_rgba(124,92,255,0.7)]" style={{ background: VIOLET }} title={badge}>
+      <span className="badge-pulse absolute top-[62px] left-[calc(50%-24px)] flex h-12 w-12 items-center justify-center rounded-2xl text-white shadow-[0_12px_28px_-8px_rgba(124,92,255,0.7)]" style={{ background: VIOLET }} title={badge}>
         <ShieldCheck className="h-6 w-6" />
-      </motion.span>
+      </span>
     </div>
   );
 }
@@ -138,7 +160,11 @@ export function LandingAudiences() {
     { n: { en: "Shapla Das", bn: "শাপলা দাস" }, d: { en: "Barishal · Bookkeeping", bn: "বরিশাল · হিসাব" }, hue: 20 },
   ];
   const reduce = useReducedMotion();
-  const cohortBars = [32, 44, 38, 52, 46, 71];
+  const [instRef, it] = useTick(2600);
+  const barSets = [[32, 44, 38, 52, 46, 71], [28, 36, 48, 42, 58, 64], [40, 34, 46, 56, 50, 78]];
+  const pctSet = [46, 41, 52];
+  const cohortBars = barSets[it % barSets.length];
+  const paidCount = (it % 4) as number;
 
   return (
     <section className="bg-[#f2f3f0]">
@@ -150,7 +176,16 @@ export function LandingAudiences() {
 
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           <Card i={0} href="/programmes" title={tx("For learners", "শিক্ষার্থীদের জন্য")} body={tx("Lessons, attendance and your capstone in one place, in Bangla or English.", "পাঠ, উপস্থিতি ও ক্যাপস্টোন এক জায়গায়, বাংলা বা ইংরেজিতে।")}>
-            <Bars title={tx("This week's learning", "এই সপ্তাহের শেখা")} tag={tx("+18%", "+১৮%")} peak={2} labels={days} data={[[30, 18], [42, 22], [58, 26], [36, 20], [44, 16]]} />
+            <Bars
+              title={tx("This week's learning", "এই সপ্তাহের শেখা")}
+              tags={[tx("+18%", "+১৮%"), tx("+9%", "+৯%"), tx("+24%", "+২৪%")]}
+              labels={days}
+              sets={[
+                [[30, 18], [42, 22], [58, 26], [36, 20], [44, 16]],
+                [[46, 20], [34, 16], [40, 18], [60, 24], [38, 14]],
+                [[26, 14], [50, 24], [44, 20], [38, 16], [62, 26]],
+              ]}
+            />
           </Card>
 
           <Card i={1} href="/login" title={tx("For trainers & mentors", "প্রশিক্ষক ও মেন্টরদের জন্য")} body={tx("See who submitted, who is falling behind and whose offer needs a second look.", "কে জমা দিলেন, কে পিছিয়ে, কার অফার আবার দেখা দরকার, তা দেখুন।")}>
@@ -184,7 +219,7 @@ export function LandingAudiences() {
                 <h3 className="mt-auto pt-10 text-[21px] font-semibold tracking-[-0.01em] text-ink-900">{tx("For institutions & sponsors", "প্রতিষ্ঠান ও স্পনসরদের জন্য")}</h3>
                 <p className="mt-1.5 text-[14px] leading-relaxed text-ink-500">{tx("Every learner you fund, their offer, and whether they got a first paid order. Ready to export for your board.", "আপনার অর্থায়িত প্রতিজন শিক্ষার্থী, তাঁর অফার, আর প্রথম পরিশোধিত অর্ডার পেলেন কি না। বোর্ডের জন্য এক্সপোর্ট-প্রস্তুত।")}</p>
               </div>
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div ref={instRef} className="grid gap-3 sm:grid-cols-2">
                 <div className="rounded-2xl border border-black/[0.06] p-3.5">
                   <p className="text-[12px] font-semibold text-ink-800">{tx("Your learners", "আপনার শিক্ষার্থী")}</p>
                   <ul className="mt-2.5 divide-y divide-black/[0.05]">
@@ -195,7 +230,13 @@ export function LandingAudiences() {
                           <span className="block truncate text-[12.5px] font-medium text-ink-800">{L(p.n)}</span>
                           <span className="block truncate text-[11px] text-ink-400">{L(p.d)}</span>
                         </span>
-                        {k < 2 && <span className="rounded-full bg-success-50 px-1.5 py-0.5 text-[10px] font-semibold text-success-600">{tx("Paid order", "পরিশোধিত")}</span>}
+                        <AnimatePresence>
+                          {(reduce ? k < 2 : k < paidCount) && (
+                            <motion.span key="paid" initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.6 }} transition={{ type: "spring", stiffness: 380, damping: 20 }} className="shrink-0 rounded-full bg-success-50 px-1.5 py-0.5 text-[10px] font-semibold text-success-600">
+                              {tx("Paid order", "পরিশোধিত")}
+                            </motion.span>
+                          )}
+                        </AnimatePresence>
                       </motion.li>
                     ))}
                   </ul>
@@ -205,8 +246,8 @@ export function LandingAudiences() {
                   <div className="relative mt-3 flex h-28 items-end gap-2">
                     {cohortBars.map((h, k) => (
                       <div key={k} className="relative flex h-full flex-1 flex-col justify-end">
-                        {k === cohortBars.length - 1 && <span className="absolute -top-1 left-1/2 -translate-x-1/2 rounded bg-ink-900 px-1.5 py-0.5 text-[9.5px] font-semibold text-white">{num(46)}%</span>}
-                        <motion.span className="block rounded-t-[4px]" style={{ background: k === cohortBars.length - 1 ? `linear-gradient(180deg, ${VIOLET}, #b9a8ff)` : "#ebe8f5" }} initial={{ height: reduce ? `${h}%` : 0 }} whileInView={{ height: `${h}%` }} viewport={{ once: true }} transition={{ duration: 0.9, delay: 0.2 + k * 0.08, ease: EASE }} />
+                        {k === cohortBars.length - 1 && <span className="absolute -top-1 left-1/2 -translate-x-1/2 rounded bg-ink-900 px-1.5 py-0.5 text-[9.5px] font-semibold text-white">{num(pctSet[it % pctSet.length])}%</span>}
+                        <motion.span className="block rounded-t-[4px]" style={{ background: k === cohortBars.length - 1 ? `linear-gradient(180deg, ${VIOLET}, #b9a8ff)` : "#ebe8f5" }} initial={{ height: 0 }} animate={{ height: `${h}%` }} transition={{ duration: 1, delay: k * 0.07, ease: EASE }} />
                       </div>
                     ))}
                   </div>
