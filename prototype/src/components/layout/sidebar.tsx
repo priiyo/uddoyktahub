@@ -8,6 +8,7 @@ import { useSession } from "@/hooks/use-session";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { cn } from "@/lib/utils";
+import { MODULE_ACCENT, moduleOf } from "@/lib/modules";
 import { Logo, LogoMark } from "@/components/shared/logo";
 import { Tooltip } from "@/components/ui/tooltip";
 import { WorkspaceSwitcher } from "./workspace-switcher";
@@ -33,6 +34,8 @@ export function NavList({ collapsed, onNavigate }: { collapsed?: boolean; onNavi
   const renderItem = (it: NavItem) => {
     const on = active?.href === it.href;
     const Icon = it.icon;
+    const mod = moduleOf(it.href);
+    const acc = mod ? MODULE_ACCENT[mod] : null;
     const badge = it.href === "/app/notifications" && unread > 0 ? unread : null;
     const link = (
       <Link
@@ -46,7 +49,8 @@ export function NavList({ collapsed, onNavigate }: { collapsed?: boolean; onNavi
         )}
       >
         {on && <motion.span layoutId="nav-active" className="absolute inset-0 rounded-md border border-line bg-surface shadow-xs" transition={{ type: "spring", stiffness: 500, damping: 40 }} />}
-        <Icon className={cn("relative h-4 w-4 shrink-0", on ? "text-brand-600" : "text-ink-400 group-hover:text-ink-600")} aria-hidden />
+        {on && <span className={cn("absolute top-1.5 bottom-1.5 left-0 w-0.5 rounded-full", acc ? acc.bar : "bg-brand-600")} aria-hidden />}
+        <Icon className={cn("relative h-4 w-4 shrink-0", acc ? cn(acc.text, !on && "opacity-80 group-hover:opacity-100") : on ? "text-brand-600" : "text-ink-400 group-hover:text-ink-600")} aria-hidden />
         {!collapsed && <span className="relative min-w-0 flex-1 truncate">{L(it.label)}</span>}
         {!collapsed && it.dash && <span className="relative rounded bg-ink-100 px-1 text-[10px] font-semibold text-ink-500 tabular">{it.dash}</span>}
         {badge && (

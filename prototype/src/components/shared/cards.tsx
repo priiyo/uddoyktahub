@@ -83,20 +83,20 @@ export function ListingCard({ l, compact }: { l: Listing; compact?: boolean }) {
   const from = Math.min(...l.packages.map((p) => p.price));
   return (
     <motion.div whileHover={{ y: -3 }} transition={{ type: "spring", stiffness: 400, damping: 28 }} className="group h-full">
-      <Link href={`/marketplace/${l.slug}`} className="flex h-full flex-col overflow-hidden rounded-lg border border-line bg-surface shadow-card transition-shadow duration-200 group-hover:shadow-raised">
+      <Link href={`/marketplace/${l.slug}`} className="flex h-full flex-col overflow-hidden rounded-lg border border-line border-t-2 border-t-market-600 bg-surface shadow-card transition-shadow duration-200 group-hover:shadow-raised">
         <Cover hue={l.hue} seed={l.id.length + l.hue} photoId={l.id} width={600} className={compact ? "h-32" : "h-44"}>
           <div className="absolute top-2.5 right-2.5">
             <WishButton listingId={l.id} />
           </div>
           <div className="absolute bottom-2.5 left-2.5 flex gap-1.5">
             {l.featured && <span className="rounded-full bg-ink-900/80 px-2 py-0.5 text-[10.5px] font-semibold text-white backdrop-blur">{tx("Featured", "ফিচার্ড")}</span>}
-            <span className="rounded-full bg-white/85 px-2 py-0.5 text-[10.5px] font-semibold text-ink-700 backdrop-blur">{l.kind === "service" ? tx("Service", "সেবা") : l.kind === "product" ? tx("Product", "পণ্য") : tx("Digital", "ডিজিটাল")}</span>
+            <span className="rounded-full bg-market-50/95 px-2 py-0.5 text-[10.5px] font-semibold text-market-600 backdrop-blur">{l.kind === "service" ? tx("Service", "সেবা") : l.kind === "product" ? tx("Product", "পণ্য") : tx("Digital", "ডিজিটাল")}</span>
           </div>
         </Cover>
         <div className="flex flex-1 flex-col p-3.5">
           <div className="flex items-center gap-1.5 text-[12px] text-ink-500">
             <span className="truncate font-medium text-ink-700">{seller ? (lang === "bn" ? seller.nameBn : seller.name) : ""}</span>
-            <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-brand-600" aria-label={tx("Verified", "যাচাইকৃত")} />
+            <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-market-600" aria-label={tx("Verified", "যাচাইকৃত")} />
           </div>
           <h3 className="mt-1 line-clamp-2 text-[14px] leading-snug font-semibold text-ink-900">{L(l.title)}</h3>
           <div className="mt-2 flex items-center gap-3 text-[12px] text-ink-500">
@@ -124,10 +124,10 @@ export function CourseCard({ c, href, progress }: { c: Course; href?: string; pr
   const lessons = c.modules.reduce((a, m) => a + m.lessons.length, 0);
   return (
     <motion.div whileHover={{ y: -3 }} transition={{ type: "spring", stiffness: 400, damping: 28 }} className="group h-full">
-      <Link href={href ?? `/programmes/${c.slug}`} className="flex h-full flex-col overflow-hidden rounded-lg border border-line bg-surface shadow-card transition-shadow group-hover:shadow-raised">
+      <Link href={href ?? `/programmes/${c.slug}`} className="flex h-full flex-col overflow-hidden rounded-lg border border-line border-t-2 border-t-academy-600 bg-surface shadow-card transition-shadow group-hover:shadow-raised">
         <Cover hue={c.hue} seed={c.id.length * 3} photoId={c.id} width={600} className="h-40">
           <div className="absolute top-2.5 left-2.5 flex gap-1.5">
-            <span className="rounded-full bg-white/85 px-2 py-0.5 text-[10.5px] font-semibold text-ink-700 backdrop-blur">
+            <span className="rounded-full bg-academy-50/95 px-2 py-0.5 text-[10.5px] font-semibold text-academy-600 backdrop-blur">
               {c.level === "beginner" ? tx("Beginner", "প্রাথমিক") : c.level === "intermediate" ? tx("Intermediate", "মধ্যম") : tx("Advanced", "উচ্চতর")}
             </span>
             <span className="rounded-full bg-white/85 px-2 py-0.5 text-[10.5px] font-semibold text-ink-700 backdrop-blur">{c.language === "both" ? "বাংলা · EN" : c.language === "bn" ? "বাংলা" : "English"}</span>
@@ -159,7 +159,7 @@ export function CourseCard({ c, href, progress }: { c: Course; href?: string; pr
                 <span className="font-semibold text-ink-900 tabular">{num(progress)}%</span>
               </div>
               <div className="h-1.5 overflow-hidden rounded-full bg-ink-100">
-                <motion.div className="h-full rounded-full bg-brand-500" initial={{ width: 0 }} animate={{ width: `${progress}%` }} transition={{ duration: 0.9 }} />
+                <motion.div className="h-full rounded-full bg-academy-600" initial={{ width: 0 }} animate={{ width: `${progress}%` }} transition={{ duration: 0.9 }} />
               </div>
             </div>
           ) : (

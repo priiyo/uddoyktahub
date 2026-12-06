@@ -69,6 +69,18 @@
   --color-danger-100: #fad4cf;
   --color-info-100: #d6e4f8;
 
+  /* Module accents (AA on white for text at 600) */
+  --color-academy-50: #eef0fb;
+  --color-academy-600: #3c4aa8;
+  --color-studio-50: #fbefe8;
+  --color-studio-600: #b04a1e;
+  --color-market-50: #eaf6ee;
+  --color-market-600: #1d7340;
+  --color-inst-50: #f6edf4;
+  --color-inst-600: #7a3670;
+  --color-stone: #efebe2;
+  --color-ivory: #faf8f2;
+
   --color-stage-learn: #2563a8;
   --color-stage-build: #0f5c4d;
   --color-stage-launch: #9a5b00;
@@ -191,6 +203,12 @@
     radial-gradient(30% 35% at 85% 70%, rgba(232, 163, 61, 0.10), transparent 70%);
   animation: hero-drift 28s ease-in-out infinite alternate;
 }
+.hero-light-dark {
+  background:
+    radial-gradient(40% 45% at 75% 25%, rgba(119, 185, 166, 0.18), transparent 70%),
+    radial-gradient(30% 35% at 20% 85%, rgba(232, 163, 61, 0.12), transparent 70%);
+}
+.paper-grain-dark::before { opacity: 0.08; mix-blend-mode: overlay; }
 @keyframes hero-drift {
   0% { transform: translate3d(0, 0, 0); }
   50% { transform: translate3d(-4%, 3%, 0); }

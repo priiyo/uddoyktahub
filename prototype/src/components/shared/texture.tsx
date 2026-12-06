@@ -15,16 +15,16 @@ export function Reveal({ children, className, delay = 0, as = "div" }: { childre
 }
 
 /** Soft teal and gold light that drifts slowly behind a hero. Decorative. */
-export function HeroLight() {
-  return <div className="hero-light" aria-hidden />;
+export function HeroLight({ dark }: { dark?: boolean }) {
+  return <div className={cn("hero-light", dark && "hero-light-dark")} aria-hidden />;
 }
 
 /** Fine kantha running-stitch curves for the hero background. */
-export function StitchField({ className }: { className?: string }) {
+export function StitchField({ className, gold }: { className?: string; gold?: boolean }) {
   return (
     <svg className={cn("pointer-events-none absolute inset-0 -z-10 h-full w-full", className)} viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden>
-      <path className="stitch-run" d="M-20 470 C 220 400, 380 560, 640 480 S 1020 360, 1230 430" fill="none" stroke="var(--color-brand-600)" strokeWidth="1.2" strokeDasharray="7 11" strokeLinecap="round" opacity="0.22" />
-      <path className="stitch-run" d="M-20 520 C 260 460, 420 610, 700 530 S 1060 420, 1230 490" fill="none" stroke="var(--color-gold-400)" strokeWidth="1.2" strokeDasharray="4 12" strokeLinecap="round" opacity="0.35" />
+      <path className="stitch-run" d="M-20 470 C 220 400, 380 560, 640 480 S 1020 360, 1230 430" fill="none" stroke={gold ? "var(--color-gold-300)" : "var(--color-brand-600)"} strokeWidth="1.2" strokeDasharray="7 11" strokeLinecap="round" opacity={gold ? 0.28 : 0.22} />
+      <path className="stitch-run" d="M-20 520 C 260 460, 420 610, 700 530 S 1060 420, 1230 490" fill="none" stroke={gold ? "var(--color-gold-200)" : "var(--color-gold-400)"} strokeWidth="1.2" strokeDasharray="4 12" strokeLinecap="round" opacity={gold ? 0.22 : 0.35} />
     </svg>
   );
 }
