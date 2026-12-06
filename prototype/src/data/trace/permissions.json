@@ -1,0 +1,326 @@
+[
+ {
+  "capability": "View public pages",
+  "values": {
+   "VIS": "Y",
+   "ENT": "Y",
+   "TRN": "Y",
+   "INS": "Y",
+   "SME": "Y",
+   "SEL": "Y",
+   "BUY": "Y",
+   "OPS": "Y",
+   "FIN": "Y",
+   "SUP": "Y",
+   "ADM": "Y",
+   "AUD": "Y"
+  },
+  "basis": "App A row 1"
+ },
+ {
+  "capability": "Manage own profile",
+  "values": {
+   "VIS": "—",
+   "ENT": "Y",
+   "TRN": "Y",
+   "INS": "Y",
+   "SME": "Y",
+   "SEL": "Y",
+   "BUY": "Y",
+   "OPS": "Y",
+   "FIN": "Y",
+   "SUP": "Y",
+   "ADM": "Y",
+   "AUD": "Y"
+  },
+  "basis": "App A row 2"
+ },
+ {
+  "capability": "Manage course content",
+  "values": {
+   "VIS": "—",
+   "ENT": "—",
+   "TRN": "Assigned",
+   "INS": "—",
+   "SME": "—",
+   "SEL": "—",
+   "BUY": "—",
+   "OPS": "—",
+   "FIN": "—",
+   "SUP": "—",
+   "ADM": "Y",
+   "AUD": "R"
+  },
+  "basis": "App A row 3; FR-LMS-001"
+ },
+ {
+  "capability": "Manage cohort",
+  "values": {
+   "VIS": "—",
+   "ENT": "—",
+   "TRN": "Assigned",
+   "INS": "Y (own org)",
+   "SME": "—",
+   "SEL": "—",
+   "BUY": "—",
+   "OPS": "R",
+   "FIN": "—",
+   "SUP": "—",
+   "ADM": "Y",
+   "AUD": "R"
+  },
+  "basis": "App A row 4; FR-LMS-004/005"
+ },
+ {
+  "capability": "Create business offer",
+  "values": {
+   "VIS": "—",
+   "ENT": "Y",
+   "TRN": "—",
+   "INS": "—",
+   "SME": "Y",
+   "SEL": "Y",
+   "BUY": "—",
+   "OPS": "—",
+   "FIN": "—",
+   "SUP": "—",
+   "ADM": "R",
+   "AUD": "R"
+  },
+  "basis": "App A row 5; FR-BIZ-004"
+ },
+ {
+  "capability": "Moderate listings",
+  "values": {
+   "VIS": "—",
+   "ENT": "—",
+   "TRN": "—",
+   "INS": "—",
+   "SME": "—",
+   "SEL": "Own only (edit/withdraw)",
+   "BUY": "—",
+   "OPS": "Y",
+   "FIN": "—",
+   "SUP": "—",
+   "ADM": "Y",
+   "AUD": "R"
+  },
+  "basis": "App A row 6; FR-MKT-005"
+ },
+ {
+  "capability": "Create RFQ / order",
+  "values": {
+   "VIS": "—",
+   "ENT": "Y",
+   "TRN": "—",
+   "INS": "Y (org purchasing)",
+   "SME": "Y",
+   "SEL": "Y",
+   "BUY": "Y",
+   "OPS": "R",
+   "FIN": "R",
+   "SUP": "Limited",
+   "ADM": "R",
+   "AUD": "R"
+  },
+  "basis": "App A row 7; FR-ORD-001/005"
+ },
+ {
+  "capability": "View payment details",
+  "values": {
+   "VIS": "—",
+   "ENT": "Own summary",
+   "TRN": "—",
+   "INS": "Own summary (org)",
+   "SME": "Own summary",
+   "SEL": "Own summary",
+   "BUY": "Own summary",
+   "OPS": "R",
+   "FIN": "Y",
+   "SUP": "Masked",
+   "ADM": "R",
+   "AUD": "R"
+  },
+  "basis": "App A row 8; FR-PAY-010"
+ },
+ {
+  "capability": "Reconcile financial records",
+  "values": {
+   "VIS": "—",
+   "ENT": "—",
+   "TRN": "—",
+   "INS": "—",
+   "SME": "—",
+   "SEL": "—",
+   "BUY": "—",
+   "OPS": "—",
+   "FIN": "Y",
+   "SUP": "—",
+   "ADM": "Controlled",
+   "AUD": "R"
+  },
+  "basis": "App A row 9; FR-PAY-005/011"
+ },
+ {
+  "capability": "Manage user roles",
+  "values": {
+   "VIS": "—",
+   "ENT": "—",
+   "TRN": "—",
+   "INS": "Org scoped",
+   "SME": "Org scoped",
+   "SEL": "Org scoped",
+   "BUY": "Org scoped",
+   "OPS": "—",
+   "FIN": "—",
+   "SUP": "—",
+   "ADM": "Y",
+   "AUD": "R"
+  },
+  "basis": "App A row 10; FR-ORG-003, FR-IAM-007"
+ },
+ {
+  "capability": "View audit records",
+  "values": {
+   "VIS": "—",
+   "ENT": "Own events",
+   "TRN": "—",
+   "INS": "Org scoped",
+   "SME": "Own org",
+   "SEL": "Own org",
+   "BUY": "Own org",
+   "OPS": "Ops scope",
+   "FIN": "Finance scope",
+   "SUP": "Support scope",
+   "ADM": "Y",
+   "AUD": "R"
+  },
+  "basis": "App A row 11; FR-ADM-005"
+ },
+ {
+  "capability": "Verify users / organizations",
+  "values": {
+   "VIS": "—",
+   "ENT": "—",
+   "TRN": "—",
+   "INS": "—",
+   "SME": "—",
+   "SEL": "—",
+   "BUY": "—",
+   "OPS": "Y",
+   "FIN": "—",
+   "SUP": "—",
+   "ADM": "Y",
+   "AUD": "R"
+  },
+  "basis": "Added from FR-ORG-004/005, FR-ADM-003 (not in App A)"
+ },
+ {
+  "capability": "Manage disputes",
+  "values": {
+   "VIS": "—",
+   "ENT": "Own (raise)",
+   "TRN": "—",
+   "INS": "—",
+   "SME": "Own (raise/respond)",
+   "SEL": "Own (respond)",
+   "BUY": "Own (raise)",
+   "OPS": "Y",
+   "FIN": "Refund decision",
+   "SUP": "Intake",
+   "ADM": "Y",
+   "AUD": "R"
+  },
+  "basis": "Added from FR-ORD-012, BR-011"
+ },
+ {
+  "capability": "Issue refunds",
+  "values": {
+   "VIS": "—",
+   "ENT": "—",
+   "TRN": "—",
+   "INS": "—",
+   "SME": "—",
+   "SEL": "—",
+   "BUY": "—",
+   "OPS": "Request",
+   "FIN": "Y (maker-checker)",
+   "SUP": "—",
+   "ADM": "Controlled",
+   "AUD": "R"
+  },
+  "basis": "Added from FR-PAY-008/011"
+ },
+ {
+  "capability": "Mark attendance / grade",
+  "values": {
+   "VIS": "—",
+   "ENT": "—",
+   "TRN": "Assigned",
+   "INS": "R",
+   "SME": "—",
+   "SEL": "—",
+   "BUY": "—",
+   "OPS": "—",
+   "FIN": "—",
+   "SUP": "—",
+   "ADM": "Y",
+   "AUD": "R"
+  },
+  "basis": "Added from FR-LMS-008/011"
+ },
+ {
+  "capability": "Export reports",
+  "values": {
+   "VIS": "—",
+   "ENT": "Own data",
+   "TRN": "Assigned cohorts",
+   "INS": "Own org (logged)",
+   "SME": "Own org",
+   "SEL": "Own",
+   "BUY": "Own",
+   "OPS": "Ops scope",
+   "FIN": "Finance scope",
+   "SUP": "—",
+   "ADM": "Y",
+   "AUD": "Y (logged)"
+  },
+  "basis": "Added from FR-LMS-015, FR-ANL-005"
+ },
+ {
+  "capability": "Configure platform (categories, plans, fees, flags)",
+  "values": {
+   "VIS": "—",
+   "ENT": "—",
+   "TRN": "—",
+   "INS": "—",
+   "SME": "—",
+   "SEL": "—",
+   "BUY": "—",
+   "OPS": "Categories (propose)",
+   "FIN": "Fee schedule (propose)",
+   "SUP": "—",
+   "ADM": "Y (maker-checker for fees/roles)",
+   "AUD": "R"
+  },
+  "basis": "Added from FR-ADM-002/004/007, FR-PAY-006"
+ },
+ {
+  "capability": "Use AI assistant",
+  "values": {
+   "VIS": "—",
+   "ENT": "Y (quota)",
+   "TRN": "Y",
+   "INS": "—",
+   "SME": "Y (quota)",
+   "SEL": "Y (quota)",
+   "BUY": "—",
+   "OPS": "—",
+   "FIN": "—",
+   "SUP": "—",
+   "ADM": "Configure",
+   "AUD": "R (usage log)"
+  },
+  "basis": "Added from FR-AI-001/005"
+ }
+]

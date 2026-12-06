@@ -1,0 +1,189 @@
+"use client";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { AnimatePresence, motion } from "motion/react";
+import { ShieldAlert, ShieldCheck } from "lucide-react";
+import { useHydrated, useSession } from "@/hooks/use-session";
+import { useApp } from "@/store";
+import { useI18n } from "@/i18n";
+import { allowedRoles, canAccess, ROLES } from "@/lib/rbac";
+import { Sidebar } from "./sidebar";
+import { Topbar } from "./topbar";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { EmptyState } from "@/components/ui/empty";
+import { Input } from "@/components/ui/form";
+import { SimNotice } from "@/components/ui/demo";
+import { Skeleton } from "@/components/ui/skeleton";
+import { toast } from "@/components/ui/toast";
+import { audit } from "@/services/core";
+import { DEMO_OTP } from "@/data/seed/people";
+import type { RoleCode } from "@/data/types";
+
+const PRIVILEGED: RoleCode[] = ["ADM", "FIN", "AUD"];
+
+function ShellSkeleton() {
+  return (
+    <div className="flex min-h-dvh">
+      <div className="hidden w-64 border-r border-line bg-[#f3f3ef] p-4 lg:block">
+        <Skeleton className="h-8 w-32" />
+        <Skeleton className="mt-6 h-10 w-full" />
+        <div className="mt-6 space-y-2">
+          {Array.from({ length: 8 }).map((_, i) => (
+            <Skeleton key={i} className="h-7 w-full" />
+          ))}
+        </div>
+      </div>
+      <div className="flex-1 p-6">
+        <Skeleton className="h-8 w-60" />
+        <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <Skeleton key={i} className="h-28" />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function MfaGate() {
+  const { tx } = useI18n();
+  const setMfa = useApp((s) => s.setMfaVerified);
+  const [code, setCode] = useState("");
+  const [err, setErr] = useState("");
+  const [busy, setBusy] = useState(false);
+  return (
+    <div className="mx-auto max-w-md py-10">
+      <Card className="p-6">
+        <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
+          <ShieldCheck className="h-5.5 w-5.5" />
+        </div>
+        <h1 className="mt-4 text-lg font-semibold">{tx("Verify it's you", "আপনার পরিচয় যাচাই করুন")}</h1>
+        <p className="mt-1 text-[13.5px] text-ink-500">
+          {tx("This workspace is privileged. Enter the 6-digit code from your authenticator app (NFR-SEC: MFA for privileged roles).", "এই ওয়ার্কস্পেসটি বিশেষ অধিকারসম্পন্ন। অথেন্টিকেটর অ্যাপের ৬-সংখ্যার কোড দিন (বিশেষ ভূমিকার জন্য MFA)।")}
+        </p>
+        <form
+          className="mt-5 space-y-3"
+          onSubmit={async (e) => {
+            e.preventDefault();
+            setBusy(true);
+            await new Promise((r) => setTimeout(r, 500));
+            setBusy(false);
+            if (code.trim() !== DEMO_OTP) {
+              setErr(tx("That code is not correct. Try again.", "কোডটি সঠিক নয়। আবার চেষ্টা করুন।"));
+              audit("auth.mfa.failed", "session", "", { severity: "warning" });
+              return;
+            }
+            setMfa(true);
+            audit("auth.mfa.verified", "session", "", { severity: "notice" });
+            toast.success(tx("Verified", "যাচাই সম্পন্ন"), undefined, true);
+          }}
+        >
+          <Input
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            maxLength={6}
+            value={code}
+            onChange={(e) => {
+              setCode(e.target.value.replace(/\D/g, ""));
+              setErr("");
+            }}
+            aria-invalid={!!err}
+            aria-label={tx("Authenticator code", "অথেন্টিকেটর কোড")}
+            className="h-12 text-center text-xl tracking-[0.5em] tabular"
+            placeholder="••••••"
+          />
+          {err && <p className="text-[12.5px] text-danger-600" role="alert">{err}</p>}
+          <Button type="submit" className="w-full" loading={busy} disabled={code.length !== 6}>
+            {tx("Verify", "যাচাই করুন")}
+          </Button>
+        </form>
+        <SimNotice className="mt-4">
+          {tx("DEMO code: ", "ডেমো কোড: ")}
+          <b className="tabular">{DEMO_OTP}</b>
+        </SimNotice>
+      </Card>
+    </div>
+  );
+}
+
+function Restricted({ path }: { path: string }) {
+  const { tx, L } = useI18n();
+  const { contexts } = useSession();
+  const switchContext = useApp((s) => s.switchContext);
+  const allowed = allowedRoles(path);
+  const options = allowed === "any" ? [] : contexts.filter((c) => allowed.includes(c.role));
+  useEffect(() => {
+    audit("access.denied", "route", path, { severity: "notice" });
+  }, [path]);
+  return (
+    <Card className="mx-auto max-w-xl">
+      <EmptyState
+        kind="lock"
+        title={tx("This area isn't part of your current workspace", "এই অংশটি আপনার বর্তমান ওয়ার্কস্পেসের অন্তর্ভুক্ত নয়")}
+        body={
+          allowed === "any"
+            ? ""
+            : tx("Available to: ", "যাদের জন্য: ") + allowed.map((r) => L(ROLES[r].short)).join(", ") + tx(". Access rules follow the PROPOSED permission matrix (pending AP-08).", "। প্রবেশাধিকার প্রস্তাবিত অনুমতি ম্যাট্রিক্স অনুযায়ী (AP-08 অপেক্ষমাণ)।")
+        }
+        action={
+          <div className="flex flex-wrap justify-center gap-2">
+            {options.map((o) => (
+              <Button key={o.orgId + o.role} variant="secondary" onClick={() => switchContext(o.orgId, o.role)}>
+                {tx("Switch to ", "পরিবর্তন: ")}
+                {L(ROLES[o.role].short)} · {L(o.org.name)}
+              </Button>
+            ))}
+            <Link href="/app">
+              <Button variant="ghost">{tx("Go to my workspace", "আমার ওয়ার্কস্পেসে যান")}</Button>
+            </Link>
+          </div>
+        }
+      />
+      <div className="border-t border-line px-5 py-3 text-center text-[12px] text-ink-400">
+        <ShieldAlert className="mr-1 inline h-3.5 w-3.5" />
+        {tx("Front-end check for the DEMO only. Production enforces access on the server.", "শুধু ডেমোর জন্য ফ্রন্ট-এন্ড যাচাই। প্রোডাকশনে সার্ভারে প্রবেশাধিকার নিয়ন্ত্রিত হবে।")}
+      </div>
+    </Card>
+  );
+}
+
+export function AppShell({ children }: { children: React.ReactNode }) {
+  const hydrated = useHydrated();
+  const { session, user, role } = useSession();
+  const pathname = usePathname();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (hydrated && !session.userId) router.replace(`/login?next=${encodeURIComponent(pathname)}`);
+  }, [hydrated, session.userId, pathname, router]);
+
+  if (!hydrated || !user) return <ShellSkeleton />;
+
+  const needsMfa = role && PRIVILEGED.includes(role) && !session.mfaVerified;
+  const allowed = canAccess(pathname, role);
+
+  return (
+    <div className="flex min-h-dvh">
+      <Sidebar />
+      <div className="flex min-w-0 flex-1 flex-col">
+        <Topbar />
+        <main id="main" className="flex-1 px-4 pt-6 pb-16 sm:px-6 lg:px-8">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={pathname + (role ?? "")}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="mx-auto w-full max-w-[1240px]"
+            >
+              {needsMfa ? <MfaGate /> : allowed ? children : <Restricted path={pathname} />}
+            </motion.div>
+          </AnimatePresence>
+        </main>
+      </div>
+    </div>
+  );
+}

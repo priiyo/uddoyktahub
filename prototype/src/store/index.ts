@@ -1,0 +1,162 @@
+"use client";
+import { create } from "zustand";
+import { persist, createJSONStorage } from "zustand/middleware";
+import type * as T from "@/data/types";
+import type { Lang } from "@/lib/utils";
+import { users, orgs, memberships } from "@/data/seed/people";
+import { courses, programmes, cohorts, enrollments, submissions, certificates } from "@/data/seed/academy";
+import {
+  categories, listings, offers, wishlistSeed, rfqs, quotes, orders, payments, invoices, refunds, settlements, subscriptions, reviews, disputes,
+} from "@/data/seed/commerce";
+import {
+  studios, mentors, mentorRequests, incubation, notificationsSeed, outboxSeed, threadsSeed, tickets, verifications, moderation, auditSeed,
+  announcements, flags, configSeed, campaigns, apiServices, aiLogs,
+} from "@/data/seed/platform";
+
+/** Every collection in the DEMO in-browser database. */
+export type Db = {
+  users: T.User[];
+  orgs: T.Org[];
+  memberships: T.Membership[];
+  courses: T.Course[];
+  programmes: T.Programme[];
+  cohorts: T.Cohort[];
+  enrollments: T.Enrollment[];
+  submissions: T.Submission[];
+  certificates: T.Certificate[];
+  studios: T.StudioWorkspace[];
+  offers: T.Offer[];
+  categories: T.Category[];
+  listings: T.Listing[];
+  wishlist: Record<string, string[]>;
+  rfqs: T.RFQ[];
+  quotes: T.Quote[];
+  orders: T.Order[];
+  payments: T.Payment[];
+  invoices: T.Invoice[];
+  refunds: T.Refund[];
+  settlements: T.Settlement[];
+  subscriptions: T.Subscription[];
+  reviews: T.Review[];
+  disputes: T.Dispute[];
+  tickets: T.Ticket[];
+  notifications: T.Notification[];
+  outbox: T.OutboxMsg[];
+  threads: T.Thread[];
+  mentors: T.Mentor[];
+  mentorRequests: T.MentorRequest[];
+  incubation: T.IncubationApp[];
+  verifications: T.Verification[];
+  moderation: T.ModerationItem[];
+  audit: T.AuditEvent[];
+  announcements: T.Announcement[];
+  flags: T.FeatureFlag[];
+  config: T.PlatformConfig;
+  campaigns: T.Campaign[];
+  apiServices: T.ApiService[];
+  aiLogs: T.AiLog[];
+  notificationPrefs: Record<string, Record<string, { inApp: boolean; email: boolean; sms: boolean }>>;
+};
+
+export type Session = {
+  userId: string | null;
+  role: T.RoleCode | null;
+  orgId: string | null;
+  mfaVerified: boolean;
+  signedInAt?: string;
+};
+
+type CollectionKey = { [K in keyof Db]: Db[K] extends { id: string }[] ? K : never }[keyof Db];
+type Item<K extends CollectionKey> = Db[K][number];
+
+export type AppState = Db & {
+  lang: Lang;
+  session: Session;
+  sidebarCollapsed: boolean;
+  seededAt: string;
+  setLang: (l: Lang) => void;
+  toggleSidebar: () => void;
+  signIn: (userId: string, opts?: { mfa?: boolean }) => void;
+  signOut: () => void;
+  switchContext: (orgId: string, role: T.RoleCode) => void;
+  setMfaVerified: (v: boolean) => void;
+  add: <K extends CollectionKey>(key: K, item: Item<K>) => void;
+  patch: <K extends CollectionKey>(key: K, id: string, p: Partial<Item<K>> | ((x: Item<K>) => Partial<Item<K>>)) => void;
+  remove: <K extends CollectionKey>(key: K, id: string) => void;
+  setDb: (p: Partial<Db>) => void;
+  resetDemo: () => void;
+};
+
+export function seedDb(): Db {
+  // Deep-copy so the seed modules are never mutated.
+  return JSON.parse(
+    JSON.stringify({
+      users, orgs, memberships, courses, programmes, cohorts, enrollments, submissions, certificates, studios, offers, categories, listings,
+      wishlist: wishlistSeed, rfqs, quotes, orders, payments, invoices, refunds, settlements, subscriptions, reviews, disputes, tickets,
+      notifications: notificationsSeed, outbox: outboxSeed, threads: threadsSeed, mentors, mentorRequests, incubation, verifications, moderation,
+      audit: auditSeed, announcements, flags, config: configSeed, campaigns, apiServices, aiLogs, notificationPrefs: {},
+    } satisfies Db),
+  );
+}
+
+const emptySession: Session = { userId: null, role: null, orgId: null, mfaVerified: false };
+
+export const useApp = create<AppState>()(
+  persist(
+    (set) => ({
+      ...seedDb(),
+      lang: "en",
+      session: emptySession,
+      sidebarCollapsed: false,
+      seededAt: new Date().toISOString(),
+      setLang: (lang) => set({ lang }),
+      toggleSidebar: () => set((s) => ({ sidebarCollapsed: !s.sidebarCollapsed })),
+      signIn: (userId, opts) =>
+        set((s) => {
+          const ms = s.memberships.filter((m) => m.userId === userId);
+          const first = ms[0];
+          return {
+            session: {
+              userId,
+              orgId: first?.orgId ?? null,
+              role: first?.roles[0] ?? null,
+              mfaVerified: !!opts?.mfa,
+              signedInAt: new Date().toISOString(),
+            },
+          };
+        }),
+      signOut: () => set({ session: emptySession }),
+      switchContext: (orgId, role) => set((s) => ({ session: { ...s.session, orgId, role } })),
+      setMfaVerified: (v) => set((s) => ({ session: { ...s.session, mfaVerified: v } })),
+      add: (key, item) => set((s) => ({ [key]: [item, ...(s[key] as unknown[])] }) as Partial<AppState>),
+      patch: (key, id, p) =>
+        set(
+          (s) =>
+            ({
+              [key]: (s[key] as { id: string }[]).map((x) =>
+                x.id === id ? { ...x, ...(typeof p === "function" ? (p as (y: typeof x) => object)(x) : p) } : x,
+              ),
+            }) as Partial<AppState>,
+        ),
+      remove: (key, id) => set((s) => ({ [key]: (s[key] as { id: string }[]).filter((x) => x.id !== id) }) as Partial<AppState>),
+      setDb: (p) => set(p),
+      resetDemo: () => set((s) => ({ ...seedDb(), seededAt: new Date().toISOString(), session: s.session })),
+    }),
+    {
+      name: "uddoyktahub-demo-v1",
+      version: 1,
+      storage: createJSONStorage(() => localStorage),
+      partialize: (s) => {
+        // Persist data + session + preferences, not functions.
+        const { setLang, toggleSidebar, signIn, signOut, switchContext, setMfaVerified, add, patch, remove, setDb, resetDemo, ...rest } = s;
+        void setLang; void toggleSidebar; void signIn; void signOut; void switchContext; void setMfaVerified; void add; void patch; void remove; void setDb; void resetDemo;
+        return rest;
+      },
+    },
+  ),
+);
+
+/** True once the persisted store has been rehydrated on the client. */
+export function useHydrated() {
+  return useApp.persist?.hasHydrated?.() ?? false;
+}

@@ -1,0 +1,824 @@
+{
+ "dashboards": [
+  {
+   "id": "D01",
+   "name": "Super Admin",
+   "users": "Platform owner",
+   "route": "/app/admin",
+   "functions": [
+    {
+     "name": "Global configuration",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-ADM-002, FR-ADM-007",
+     "status": "A",
+     "note": ""
+    },
+    {
+     "name": "users",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-IAM-011, FR-ADM-003",
+     "status": "A",
+     "note": ""
+    },
+    {
+     "name": "roles",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-IAM-007, FR-IAM-008, BR-014",
+     "status": "A",
+     "note": ""
+    },
+    {
+     "name": "permissions",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-IAM-007, FR-ADM-004",
+     "status": "A",
+     "note": "Matrix pending AP-08"
+    },
+    {
+     "name": "system governance",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-ADM-005, FR-GOV-001…005",
+     "status": "A",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "D02",
+   "name": "Operations & Governance",
+   "users": "Operations team",
+   "route": "/app/ops",
+   "functions": [
+    {
+     "name": "Approvals",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-ORG-005, FR-MKT-005, FR-ADM-004",
+     "status": "A",
+     "note": ""
+    },
+    {
+     "name": "moderation",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-MKT-005, FR-MKT-009",
+     "status": "A",
+     "note": ""
+    },
+    {
+     "name": "complaints",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-ORD-012, FR-COM-006",
+     "status": "A",
+     "note": ""
+    },
+    {
+     "name": "service monitoring",
+     "support": "Inferred (SRS body text, no FR)",
+     "refs": "§13.1 p.31, §13.2 p.31 (operations text, no FR)",
+     "status": "C",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "D03",
+   "name": "Institution / Programme",
+   "users": "Government, universities, NGOs, banks",
+   "route": "/app/institution",
+   "functions": [
+    {
+     "name": "Programme setup",
+     "support": "Partially supported (FR)",
+     "refs": "FR-LMS-004 (cohort against approved programme), FR-SUB-006",
+     "status": "A",
+     "note": "Programme entity only in ERD p.44"
+    },
+    {
+     "name": "cohorts",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-LMS-004…008, FR-LMS-014",
+     "status": "A",
+     "note": ""
+    },
+    {
+     "name": "beneficiaries",
+     "support": "Partially supported (FR)",
+     "refs": "FR-LMS-006/007 (learners); 'beneficiary' not defined in SRS",
+     "status": "A",
+     "note": "Shown as learner list"
+    },
+    {
+     "name": "budgets",
+     "support": "Inferred (SRS appendix only, no FR)",
+     "refs": "ERD p.44 Programme.budget; FR-SUB-006 covers invoices only",
+     "status": "C",
+     "note": ""
+    },
+    {
+     "name": "performance",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-LMS-014, FR-LMS-015, FR-ANL-003",
+     "status": "A",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "D04",
+   "name": "Trainer / Mentor",
+   "users": "Trainers, mentors, experts",
+   "route": "/app/train",
+   "functions": [
+    {
+     "name": "Courses",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-LMS-001…003 (assigned)",
+     "status": "A",
+     "note": ""
+    },
+    {
+     "name": "sessions",
+     "support": "Inferred (SRS appendix only, no FR)",
+     "refs": "ERD p.44 Mentorship_Session; App E §3D p.42; FR-LMS-002 live link only",
+     "status": "C",
+     "note": "CF-07, AP-05"
+    },
+    {
+     "name": "attendance",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-LMS-008",
+     "status": "A",
+     "note": ""
+    },
+    {
+     "name": "assignments",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-LMS-011, FR-LMS-012",
+     "status": "A",
+     "note": ""
+    },
+    {
+     "name": "mentees",
+     "support": "Partially supported (FR)",
+     "refs": "FR-LMS-005 (assign mentors), FR-BIZ-010 (mentor feedback); §2.3 Trainer \"assigned mentees\"",
+     "status": "A",
+     "note": "Feedback only; mentee management UI-only"
+    }
+   ]
+  },
+  {
+   "id": "D05",
+   "name": "Learner / Student",
+   "users": "Students, trainees",
+   "route": "/app/learn/dashboard",
+   "functions": [
+    {
+     "name": "Enrolment",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-LMS-006, FR-LMS-009",
+     "status": "A",
+     "note": ""
+    },
+    {
+     "name": "learning",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-LMS-002, FR-LMS-003",
+     "status": "A",
+     "note": ""
+    },
+    {
+     "name": "assessments",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-LMS-010…012",
+     "status": "A",
+     "note": ""
+    },
+    {
+     "name": "certificates",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-LMS-013",
+     "status": "A",
+     "note": "Rules TBD-07"
+    },
+    {
+     "name": "progress",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-LMS-009, FR-LMS-014",
+     "status": "A",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "D06",
+   "name": "Entrepreneur",
+   "users": "Aspiring entrepreneurs",
+   "route": "/app/start",
+   "functions": [
+    {
+     "name": "Business profile",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-BIZ-001, FR-BIZ-011",
+     "status": "A",
+     "note": ""
+    },
+    {
+     "name": "business plan",
+     "support": "Partially supported (FR)",
+     "refs": "FR-BIZ-002…005 (canvas, persona, offer, pricing); full plan only in ERD p.44 Business_Plan",
+     "status": "A",
+     "note": "Full plan document UI-only"
+    },
+    {
+     "name": "tasks",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-BIZ-008, FR-ENT-004",
+     "status": "A",
+     "note": ""
+    },
+    {
+     "name": "mentor access",
+     "support": "Partially supported (FR)",
+     "refs": "FR-BIZ-010 (mentor feedback); booking only in App E §3D p.42",
+     "status": "A",
+     "note": "Booking UI-only"
+    }
+   ]
+  },
+  {
+   "id": "D07",
+   "name": "Freelancer",
+   "users": "Freelancers",
+   "route": "/app/sell/freelancer",
+   "functions": [
+    {
+     "name": "Skills",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-ENT-006",
+     "status": "A",
+     "note": "Freelancer is not an SRS class (CF-20)"
+    },
+    {
+     "name": "portfolio",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-ENT-006",
+     "status": "A",
+     "note": ""
+    },
+    {
+     "name": "service packages",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-MKT-002, FR-MKT-003",
+     "status": "A",
+     "note": ""
+    },
+    {
+     "name": "client opportunities",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-ORD-002 (P1; pilot inclusion TBD-10)",
+     "status": "E",
+     "note": "Pending AP-15"
+    }
+   ]
+  },
+  {
+   "id": "D08",
+   "name": "SME / Business Owner",
+   "users": "SMEs",
+   "route": "/app/sme",
+   "functions": [
+    {
+     "name": "Business operations",
+     "support": "Proposed (no SRS basis beyond App F)",
+     "refs": "No FR or SRS text",
+     "status": "C",
+     "note": ""
+    },
+    {
+     "name": "products",
+     "support": "Partially supported (FR)",
+     "refs": "FR-MKT-002 product listings; A-04 gates physical goods to later releases",
+     "status": "D",
+     "note": ""
+    },
+    {
+     "name": "sales",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-ORD-005…007",
+     "status": "A",
+     "note": ""
+    },
+    {
+     "name": "orders",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-ORD-005…009",
+     "status": "A",
+     "note": ""
+    },
+    {
+     "name": "growth",
+     "support": "Partially supported (FR)",
+     "refs": "FR-BIZ-009, FR-ANL-001",
+     "status": "A",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "D09",
+   "name": "Business Studio",
+   "users": "Entrepreneurs, SMEs",
+   "route": "/app/studio/dashboard",
+   "functions": [
+    {
+     "name": "Business model",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-BIZ-002",
+     "status": "A",
+     "note": ""
+    },
+    {
+     "name": "AI assistant",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-AI-001…004 (provider TBD-11)",
+     "status": "B",
+     "note": "DEMO"
+    },
+    {
+     "name": "branding",
+     "support": "Inferred (SRS appendix only, no FR)",
+     "refs": "App D p.38 'Branding'; App E §3B p.42 'branding'; no FR",
+     "status": "C",
+     "note": ""
+    },
+    {
+     "name": "financial planning",
+     "support": "Partially supported (FR)",
+     "refs": "FR-BIZ-005 (pricing & cost worksheet); App E §3B 'financial planning'",
+     "status": "A",
+     "note": "Worksheet only"
+    }
+   ]
+  },
+  {
+   "id": "D10",
+   "name": "Marketplace / Seller",
+   "users": "Product and service sellers",
+   "route": "/app/sell",
+   "functions": [
+    {
+     "name": "Listings",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-MKT-002…004",
+     "status": "A",
+     "note": ""
+    },
+    {
+     "name": "pricing",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-MKT-003 (price model)",
+     "status": "A",
+     "note": ""
+    },
+    {
+     "name": "inventory",
+     "support": "Inferred (SRS appendix only, no FR)",
+     "refs": "ERD p.44 Product_Service.stock_qty; physical goods gated by A-04",
+     "status": "D",
+     "note": ""
+    },
+    {
+     "name": "enquiries",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-ORD-002, FR-ORD-003 (P1, TBD-10)",
+     "status": "E",
+     "note": "Pending AP-15"
+    },
+    {
+     "name": "orders",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-ORD-005…009",
+     "status": "A",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "D11",
+   "name": "Buyer / Corporate",
+   "users": "Buyers, procurement teams",
+   "route": "/app/buy",
+   "functions": [
+    {
+     "name": "Supplier discovery",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-MKT-006, FR-MKT-007",
+     "status": "A",
+     "note": ""
+    },
+    {
+     "name": "RFQs",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-ORD-001 (P1, TBD-10)",
+     "status": "E",
+     "note": "Pending AP-15"
+    },
+    {
+     "name": "quotations",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-ORD-003, FR-ORD-004 (P1, TBD-10)",
+     "status": "E",
+     "note": "Pending AP-15"
+    },
+    {
+     "name": "order tracking",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-ORD-006…009",
+     "status": "A",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "D12",
+   "name": "Incubation & Accelerator",
+   "users": "Programme managers, startups",
+   "route": "/app/incubation/dashboard",
+   "functions": [
+    {
+     "name": "Applications",
+     "support": "Inferred (SRS appendix only, no FR)",
+     "refs": "ERD p.44 Incubation; App E §3D p.42; no FR (CF-07)",
+     "status": "C",
+     "note": "AP-05"
+    },
+    {
+     "name": "milestones",
+     "support": "Inferred (SRS appendix only, no FR)",
+     "refs": "ERD p.44 Incubation.incubation_stage; FR-ENT-007 is entrepreneur milestones only",
+     "status": "C",
+     "note": "AP-05"
+    },
+    {
+     "name": "mentoring",
+     "support": "Inferred (SRS appendix only, no FR)",
+     "refs": "ERD p.44 Mentorship_Session; no FR (CF-07)",
+     "status": "C",
+     "note": "AP-05"
+    },
+    {
+     "name": "funding readiness",
+     "support": "Inferred (SRS appendix only, no FR)",
+     "refs": "App D p.38 Finance Link 'Funding Readiness'; no FR",
+     "status": "C",
+     "note": "AP-05"
+    }
+   ]
+  },
+  {
+   "id": "D13",
+   "name": "Payment & Finance",
+   "users": "Finance team, users",
+   "route": "/app/finance",
+   "functions": [
+    {
+     "name": "Payments",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-PAY-002…005",
+     "status": "B",
+     "note": "Simulated PSP (DEMO)"
+    },
+    {
+     "name": "commissions",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-PAY-006, FR-PAY-007, BR-010",
+     "status": "A",
+     "note": "Sample 10% (TBD-06, AP-11)"
+    },
+    {
+     "name": "settlements",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-PAY-007 (records only, no wallet)",
+     "status": "A",
+     "note": "AP-02"
+    },
+    {
+     "name": "refunds",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-PAY-008",
+     "status": "B",
+     "note": "PSP refund simulated (DEMO)"
+    },
+    {
+     "name": "payouts",
+     "support": "Inferred (SRS appendix only, no FR)",
+     "refs": "App E p.43 Payment & Finance \"Payout\"; conflicts with BR-012/C-02 (CF-04)",
+     "status": "E",
+     "note": "Pending AP-02; external payout evidence reference only"
+    }
+   ]
+  },
+  {
+   "id": "D14",
+   "name": "Customer Support",
+   "users": "Support team",
+   "route": "/app/support/dashboard",
+   "functions": [
+    {
+     "name": "Tickets",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-COM-006",
+     "status": "A",
+     "note": ""
+    },
+    {
+     "name": "disputes",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-ORD-012",
+     "status": "A",
+     "note": ""
+    },
+    {
+     "name": "complaints",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-MKT-009, FR-COM-006",
+     "status": "A",
+     "note": ""
+    },
+    {
+     "name": "SLA",
+     "support": "Inferred (SRS body text, no FR)",
+     "refs": "§13.1 p.31, §13.3 p.31; values TBD-08",
+     "status": "C",
+     "note": "Placeholder SLA values"
+    },
+    {
+     "name": "resolution",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-COM-006 (resolution notes), FR-ORD-012 (resolution outcome)",
+     "status": "A",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "D15",
+   "name": "Analytics & Impact",
+   "users": "Management, institutions, sponsors",
+   "route": "/app/analytics/impact",
+   "functions": [
+    {
+     "name": "Revenue",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-PAY-010, FR-ANL-002, FR-ANL-004",
+     "status": "A",
+     "note": "Sample data; GMV ≠ revenue"
+    },
+    {
+     "name": "employment",
+     "support": "Inferred (SRS appendix only, no FR)",
+     "refs": "ERD p.44 Impact_Metric.jobs_created; App D p.38 jobs impact; no FR or BO measure",
+     "status": "C",
+     "note": "Sample tile"
+    },
+    {
+     "name": "participation",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-ANL-002, FR-ANL-003",
+     "status": "A",
+     "note": ""
+    },
+    {
+     "name": "outcomes",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-ANL-003, FR-ANL-006, BO-01…06",
+     "status": "A",
+     "note": ""
+    },
+    {
+     "name": "KPIs",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-ANL-007",
+     "status": "A",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "D16",
+   "name": "Content & Knowledge",
+   "users": "Content administrators",
+   "route": "/app/content",
+   "functions": [
+    {
+     "name": "Courses",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-LMS-001…003, FR-LMS-016",
+     "status": "A",
+     "note": ""
+    },
+    {
+     "name": "resources",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-LMS-002",
+     "status": "A",
+     "note": ""
+    },
+    {
+     "name": "knowledge base",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-ADM-006 (P2)",
+     "status": "A",
+     "note": ""
+    },
+    {
+     "name": "publishing",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-LMS-016",
+     "status": "A",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "D17",
+   "name": "Marketing & Engagement",
+   "users": "Marketing team",
+   "route": "/app/admin/marketing/dashboard",
+   "functions": [
+    {
+     "name": "Campaigns",
+     "support": "Proposed (no SRS basis beyond App F)",
+     "refs": "No FR or SRS text",
+     "status": "C",
+     "note": ""
+    },
+    {
+     "name": "leads",
+     "support": "Proposed (no SRS basis beyond App F)",
+     "refs": "No FR; §2.3 Visitor \"enquiry\" only",
+     "status": "C",
+     "note": ""
+    },
+    {
+     "name": "events",
+     "support": "Proposed (no SRS basis beyond App F)",
+     "refs": "No FR or SRS text",
+     "status": "C",
+     "note": ""
+    },
+    {
+     "name": "notifications",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-COM-001…004",
+     "status": "A",
+     "note": "Templates; campaigns UI-only"
+    },
+    {
+     "name": "conversion",
+     "support": "Partially supported (FR)",
+     "refs": "FR-ANL-002 (funnel metrics)",
+     "status": "A",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "D18",
+   "name": "API & Integration Monitoring",
+   "users": "Technical administrators",
+   "route": "/app/admin/integrations/dashboard",
+   "functions": [
+    {
+     "name": "API health",
+     "support": "Inferred (SRS body text, no FR)",
+     "refs": "§9.5 p.24 adapter dashboards (no FR)",
+     "status": "C",
+     "note": ""
+    },
+    {
+     "name": "payment callbacks",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-PAY-003, FR-PAY-004",
+     "status": "B",
+     "note": "DEMO; replay button is a demo device"
+    },
+    {
+     "name": "external integrations",
+     "support": "Partially supported (FR)",
+     "refs": "FR-COM-005 (P2) delivery status; §5.x, §9.5 non-FR",
+     "status": "B",
+     "note": "DEMO"
+    },
+    {
+     "name": "failures",
+     "support": "Partially supported (FR)",
+     "refs": "FR-PAY-005 exceptions; §5.7 p.17 error handling (non-FR)",
+     "status": "B",
+     "note": "DEMO"
+    }
+   ]
+  },
+  {
+   "id": "D19",
+   "name": "Security & Audit",
+   "users": "Security/compliance team",
+   "route": "/app/audit",
+   "functions": [
+    {
+     "name": "Access logs",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-GOV-001",
+     "status": "A",
+     "note": "Sample data"
+    },
+    {
+     "name": "audit trails",
+     "support": "SRS-supported (FR)",
+     "refs": "FR-ADM-005, FR-GOV-001",
+     "status": "A",
+     "note": "Sample data"
+    },
+    {
+     "name": "suspicious activity",
+     "support": "Partially supported (FR)",
+     "refs": "FR-GOV-005 (bulk-export alerts only)",
+     "status": "B",
+     "note": "DEMO alert"
+    },
+    {
+     "name": "compliance",
+     "support": "Inferred (SRS body text, no FR)",
+     "refs": "§8.5 p.22 (no FR)",
+     "status": "C",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "D20",
+   "name": "System & DevOps",
+   "users": "Engineering team",
+   "route": "/app/admin/devops/dashboard",
+   "functions": [
+    {
+     "name": "Infrastructure",
+     "support": "Inferred (SRS body text, no FR)",
+     "refs": "§9.3 p.23, §9.4 p.24 (no FR)",
+     "status": "C",
+     "note": ""
+    },
+    {
+     "name": "deployment",
+     "support": "Inferred (SRS body text, no FR)",
+     "refs": "§9.4 p.24 (no FR)",
+     "status": "C",
+     "note": ""
+    },
+    {
+     "name": "monitoring",
+     "support": "Inferred (SRS body text, no FR)",
+     "refs": "§13.2 p.31, NFR (no FR)",
+     "status": "C",
+     "note": ""
+    },
+    {
+     "name": "backups",
+     "support": "Inferred (SRS body text, no FR)",
+     "refs": "NFR-DR-001…003 p.20 (non-functional)",
+     "status": "C",
+     "note": ""
+    },
+    {
+     "name": "incidents",
+     "support": "Inferred (SRS body text, no FR)",
+     "refs": "§13.2 p.31 (no FR)",
+     "status": "C",
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "additions": [
+  {
+   "dashboard": "D01",
+   "name": "System-health tile",
+   "support": "Proposed (blueprint)",
+   "refs": "§13.2, NFR-AVL-001",
+   "status": "C"
+  },
+  {
+   "dashboard": "D18",
+   "name": "'Replay duplicate callback' button",
+   "support": "Prototype demo device (proposed)",
+   "refs": "FR-PAY-004",
+   "status": "B"
+  },
+  {
+   "dashboard": "D13",
+   "name": "Simulated PSP status changes",
+   "support": "Prototype demo device (proposed)",
+   "refs": "FR-PAY-002…004",
+   "status": "B"
+  }
+ ]
+}

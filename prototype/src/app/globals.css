@@ -1,0 +1,153 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource/hind-siliguri/400.css";
+@import "@fontsource/hind-siliguri/500.css";
+@import "@fontsource/hind-siliguri/600.css";
+@import "@fontsource/hind-siliguri/700.css";
+
+/*
+ * UddoyktaHub design tokens – "Grounded growth" (see docs/blueprint/11-ui-design-system.md)
+ * Brand: deep teal-green (growth, trust) + turmeric gold (warmth, Bangladesh) on warm off-white.
+ */
+@theme {
+  --font-sans: "Inter Variable", "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
+  --font-bangla: "Hind Siliguri", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-50: #eef7f4;
+  --color-brand-100: #d5ebe4;
+  --color-brand-200: #aad6c8;
+  --color-brand-300: #77b9a6;
+  --color-brand-400: #3f9580;
+  --color-brand-500: #1d7a65;
+  --color-brand-600: #0f5c4d;
+  --color-brand-700: #0c4b3f;
+  --color-brand-800: #0a3b32;
+  --color-brand-900: #072b25;
+
+  --color-gold-50: #fdf6ea;
+  --color-gold-100: #fae9c9;
+  --color-gold-200: #f4d394;
+  --color-gold-300: #eebc63;
+  --color-gold-400: #e8a33d;
+  --color-gold-500: #cc8622;
+  --color-gold-600: #9a5b00;
+  --color-gold-700: #7a4800;
+
+  --color-ink-50: #f4f5f8;
+  --color-ink-100: #e7e9ef;
+  --color-ink-200: #cdd1dc;
+  --color-ink-300: #a5abbd;
+  --color-ink-400: #7a8199;
+  --color-ink-500: #5a6178;
+  --color-ink-600: #434a60;
+  --color-ink-700: #2e3449;
+  --color-ink-800: #1e2438;
+  --color-ink-900: #14213d;
+
+  --color-canvas: #f7f7f4;
+  --color-surface: #ffffff;
+  --color-line: #e6e5df;
+  --color-line-strong: #d6d4cb;
+
+  --color-success-50: #ecf7f0;
+  --color-success-600: #16794a;
+  --color-warning-50: #fdf4e6;
+  --color-warning-600: #9a5b00;
+  --color-danger-50: #fdeeec;
+  --color-danger-600: #b42318;
+  --color-info-50: #edf3fc;
+  --color-info-600: #1f5fbf;
+
+  --color-stage-learn: #2563a8;
+  --color-stage-build: #0f5c4d;
+  --color-stage-launch: #9a5b00;
+  --color-stage-earn: #16794a;
+  --color-stage-scale: #6b4ab0;
+
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+
+  --shadow-xs: 0 1px 2px rgba(20, 33, 61, 0.05);
+  --shadow-card: 0 1px 2px rgba(20, 33, 61, 0.04), 0 1px 3px rgba(20, 33, 61, 0.06);
+  --shadow-raised: 0 4px 12px -2px rgba(20, 33, 61, 0.08), 0 2px 4px -2px rgba(20, 33, 61, 0.05);
+  --shadow-overlay: 0 24px 48px -12px rgba(20, 33, 61, 0.22), 0 8px 16px -8px rgba(20, 33, 61, 0.12);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --breakpoint-xs: 360px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  html[lang="bn"] body {
+    font-family: var(--font-bangla);
+    line-height: 1.6;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink-900);
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-brand-100);
+    color: var(--color-brand-900);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .demo-stripes {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(232, 163, 61, 0.1) 0 8px,
+      transparent 8px 16px
+    );
+  }
+  .grain {
+    background-image: radial-gradient(rgba(20, 33, 61, 0.035) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}

@@ -1,0 +1,200 @@
+"use client";
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowLeft, Building2, Check, GraduationCap, ShoppingBag, Store } from "lucide-react";
+import { z } from "zod";
+import { useApp } from "@/store";
+import { useI18n } from "@/i18n";
+import { Button } from "@/components/ui/button";
+import { Checkbox, Field, Input, RadioCards, Select } from "@/components/ui/form";
+import { SimNotice } from "@/components/ui/demo";
+import { OtpInput } from "@/components/shared/otp-input";
+import { toast } from "@/components/ui/toast";
+import { completeLogin, registerAccount, sendOtp, verifyOtp } from "@/services/auth";
+import { DISTRICTS, DISTRICTS_BN } from "@/data/seed/people";
+import { BD_PHONE, cn } from "@/lib/utils";
+import { DEMO_OTP } from "@/data/seed/people";
+
+type Intent = "learn" | "sell" | "buy" | "institution";
+
+function strength(pw: string) {
+  let s = 0;
+  if (pw.length >= 8) s++;
+  if (/[A-Z]/.test(pw) && /[a-z]/.test(pw)) s++;
+  if (/\d/.test(pw)) s++;
+  if (/[^A-Za-z0-9]/.test(pw)) s++;
+  return s;
+}
+
+export default function RegisterPage() {
+  const { tx, lang } = useI18n();
+  const router = useRouter();
+  const setLang = useApp((s) => s.setLang);
+  const [step, setStep] = useState<0 | 1 | 2>(0);
+  const [intent, setIntent] = useState<Intent>("learn");
+  const [f, setF] = useState({ name: "", identifier: "", password: "", district: "Dhaka", terms: false, privacy: false, seller: false });
+  const [touched, setTouched] = useState(false);
+  const [code, setCode] = useState("");
+  const [codeErr, setCodeErr] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [sentTo, setSentTo] = useState("");
+
+  const schema = useMemo(
+    () =>
+      z.object({
+        name: z.string().trim().min(2, tx("Enter your full name", "পুরো নাম লিখুন")),
+        identifier: z.string().trim().refine((v) => BD_PHONE.test(v.replace(/[\s-]/g, "")) || z.email().safeParse(v).success, tx("Enter a valid email or Bangladeshi mobile (01XXXXXXXXX)", "সঠিক ইমেইল বা বাংলাদেশি মোবাইল (০১XXXXXXXXX) দিন")),
+        password: z.string().refine((v) => strength(v) >= 3, tx("Use 8+ characters with upper and lower case and a number", "বড় ও ছোট হাতের অক্ষর এবং সংখ্যাসহ ৮+ অক্ষর ব্যবহার করুন")),
+        terms: z.literal(true, tx("You must accept the Terms", "শর্তাবলি গ্রহণ করতে হবে")),
+        privacy: z.literal(true, tx("You must accept the Privacy Notice", "গোপনীয়তা নীতি গ্রহণ করতে হবে")),
+      }),
+    [tx],
+  );
+  const parsed = schema.safeParse(f);
+  const errors: Record<string, string> = {};
+  if (!parsed.success) for (const i of parsed.error.issues) errors[String(i.path[0])] ??= i.message;
+  if (intent === "sell" && !f.seller) errors.seller = tx("Sellers must accept the seller terms", "বিক্রেতাদের বিক্রেতা শর্তাবলি গ্রহণ করতে হবে");
+  const err = (k: string) => (touched ? errors[k] : undefined);
+  const pwS = strength(f.password);
+
+  async function next(e: React.FormEvent) {
+    e.preventDefault();
+    setTouched(true);
+    if (Object.keys(errors).length) return;
+    setBusy(true);
+    const r = await sendOtp(f.identifier, "register");
+    setBusy(false);
+    setSentTo(r.to);
+    setStep(2);
+  }
+  async function verify(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    const ok = await verifyOtp(code);
+    if (!ok) {
+      setBusy(false);
+      setCodeErr(tx("That code is not correct.", "কোডটি সঠিক নয়।"));
+      return;
+    }
+    const r = await registerAccount({ name: f.name.trim(), identifier: f.identifier.trim(), password: f.password, intent, district: f.district, lang });
+    setBusy(false);
+    if (!r.ok) {
+      setStep(1);
+      toast.error(tx("An account already uses this email or phone", "এই ইমেইল বা ফোনে আগেই অ্যাকাউন্ট আছে"), tx("Sign in instead, or reset your password.", "সাইন ইন করুন বা পাসওয়ার্ড রিসেট করুন।"));
+      return;
+    }
+    completeLogin(r.user.id, intent === "institution");
+    setLang(lang);
+    toast.success(tx("Account created", "অ্যাকাউন্ট তৈরি হয়েছে"), tx("Let's set up your profile.", "চলুন প্রোফাইল সাজাই।"), true);
+    router.push(intent === "learn" ? "/app/start/onboarding" : intent === "sell" ? "/app/sell/onboarding" : intent === "buy" ? "/app/buy" : "/app/institution");
+  }
+
+  const intents = [
+    { value: "learn" as const, label: tx("Learn & start a business", "শিখুন ও ব্যবসা শুরু করুন"), description: tx("Courses, Business Studio, mentors", "কোর্স, বিজনেস স্টুডিও, মেন্টর"), icon: <GraduationCap className="h-5 w-5" /> },
+    { value: "sell" as const, label: tx("Sell services or products", "সেবা বা পণ্য বিক্রি"), description: tx("List offers, answer RFQs", "অফার তালিকাভুক্ত করুন, আরএফকিউর উত্তর দিন"), icon: <Store className="h-5 w-5" /> },
+    { value: "buy" as const, label: tx("Buy for my business", "ব্যবসার জন্য কিনুন"), description: tx("Find providers, post RFQs", "সেবাদাতা খুঁজুন, আরএফকিউ দিন"), icon: <ShoppingBag className="h-5 w-5" /> },
+    { value: "institution" as const, label: tx("Run programmes", "কর্মসূচি পরিচালনা"), description: tx("Institutions, NGOs, sponsors", "প্রতিষ্ঠান, এনজিও, স্পনসর"), icon: <Building2 className="h-5 w-5" /> },
+  ];
+
+  return (
+    <div>
+      <div className="mb-6 flex items-center gap-2">
+        {[0, 1, 2].map((i) => (
+          <div key={i} className="h-1 flex-1 overflow-hidden rounded-full bg-ink-100">
+            <motion.div className="h-full bg-brand-500" initial={false} animate={{ width: step >= i ? "100%" : "0%" }} transition={{ duration: 0.4 }} />
+          </div>
+        ))}
+      </div>
+      <AnimatePresence mode="wait">
+        {step === 0 && (
+          <motion.div key="s0" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.22 }}>
+            <h1 className="text-[26px] font-semibold tracking-[-0.02em]">{tx("What brings you to UddoyktaHub?", "উদ্যোক্তাহাবে কেন এসেছেন?")}</h1>
+            <p className="mt-1 text-[14px] text-ink-500">{tx("You can add more roles later. One account can hold several.", "পরে আরও ভূমিকা যোগ করা যাবে। একটি অ্যাকাউন্টে একাধিক ভূমিকা থাকতে পারে।")}</p>
+            <div className="mt-6">
+              <RadioCards name="intent" value={intent} onChange={setIntent} options={intents} columns={1} />
+            </div>
+            <Button size="lg" className="mt-6 w-full" onClick={() => setStep(1)}>
+              {tx("Continue", "এগিয়ে যান")}
+            </Button>
+            <p className="mt-4 text-center text-[13.5px] text-ink-500">
+              {tx("Already have an account? ", "অ্যাকাউন্ট আছে? ")}
+              <Link href="/login" className="font-medium text-brand-600 hover:underline">
+                {tx("Sign in", "সাইন ইন")}
+              </Link>
+            </p>
+          </motion.div>
+        )}
+        {step === 1 && (
+          <motion.div key="s1" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.22 }}>
+            <button onClick={() => setStep(0)} className="mb-4 inline-flex items-center gap-1 text-[13px] font-medium text-ink-500 hover:text-ink-900">
+              <ArrowLeft className="h-4 w-4" />
+              {tx("Back", "পিছনে")}
+            </button>
+            <h1 className="text-[26px] font-semibold tracking-[-0.02em]">{tx("Create your account", "অ্যাকাউন্ট তৈরি করুন")}</h1>
+            <form onSubmit={next} className="mt-6 space-y-4" noValidate>
+              <Field label={tx("Full name", "পুরো নাম")} htmlFor="name" required error={err("name")}>
+                <Input id="name" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} autoComplete="name" aria-invalid={!!err("name")} />
+              </Field>
+              <Field label={tx("Mobile number or email", "মোবাইল নম্বর বা ইমেইল")} htmlFor="ident" required error={err("identifier")} hint={tx("We'll send a code to verify it.", "যাচাইয়ের জন্য কোড পাঠানো হবে।")}>
+                <Input id="ident" value={f.identifier} onChange={(e) => setF({ ...f, identifier: e.target.value })} placeholder="01XXX XXXXXX / name@example.com" autoComplete="username" aria-invalid={!!err("identifier")} />
+              </Field>
+              <Field label={tx("Password", "পাসওয়ার্ড")} htmlFor="pw" required error={err("password")}>
+                <Input id="pw" type="password" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} autoComplete="new-password" aria-invalid={!!err("password")} />
+                <div className="mt-2 flex gap-1" aria-hidden>
+                  {[1, 2, 3, 4].map((i) => (
+                    <motion.div key={i} className="h-1 flex-1 rounded-full" animate={{ backgroundColor: pwS >= i ? (pwS <= 1 ? "#b42318" : pwS === 2 ? "#cc8622" : "#16794a") : "#e7e9ef" }} />
+                  ))}
+                </div>
+              </Field>
+              <Field label={tx("District", "জেলা")} htmlFor="district">
+                <Select id="district" value={f.district} onChange={(e) => setF({ ...f, district: e.target.value })}>
+                  {DISTRICTS.map((d) => (
+                    <option key={d} value={d}>
+                      {lang === "bn" ? DISTRICTS_BN[d] : d}
+                    </option>
+                  ))}
+                </Select>
+              </Field>
+              <div className="space-y-2.5 rounded-lg border border-line bg-surface p-3.5">
+                <Checkbox checked={f.terms} onChange={(v) => setF({ ...f, terms: v })} label={<>{tx("I accept the ", "আমি ")}<Link href="/legal/terms" target="_blank" className="font-medium text-brand-600 underline">{tx("Terms of Use", "ব্যবহারের শর্তাবলি")}</Link>{tx(" (v0.9 DEMO)", " (v0.9 ডেমো) গ্রহণ করছি")}</>} />
+                <Checkbox checked={f.privacy} onChange={(v) => setF({ ...f, privacy: v })} label={<>{tx("I accept the ", "আমি ")}<Link href="/legal/privacy" target="_blank" className="font-medium text-brand-600 underline">{tx("Privacy Notice", "গোপনীয়তা নীতি")}</Link>{tx(" (v0.9 DEMO)", " (v0.9 ডেমো) গ্রহণ করছি")}</>} />
+                {intent === "sell" && <Checkbox checked={f.seller} onChange={(v) => setF({ ...f, seller: v })} label={tx("I accept the Seller Terms, including moderation and fee rules", "মডারেশন ও ফি নিয়মসহ বিক্রেতা শর্তাবলি গ্রহণ করছি")} />}
+                {touched && (errors.terms || errors.privacy || errors.seller) && <p className="text-[12.5px] text-danger-600" role="alert">{errors.terms || errors.privacy || errors.seller}</p>}
+                <p className="text-[11.5px] text-ink-400">{tx("We record the version, time and source of each acceptance (FR-IAM-009).", "প্রতিটি সম্মতির সংস্করণ, সময় ও উৎস সংরক্ষণ করা হয় (FR-IAM-009)।")}</p>
+              </div>
+              <Button type="submit" size="lg" className="w-full" loading={busy}>
+                {tx("Send verification code", "যাচাই কোড পাঠান")}
+              </Button>
+            </form>
+          </motion.div>
+        )}
+        {step === 2 && (
+          <motion.div key="s2" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.22 }}>
+            <button onClick={() => setStep(1)} className="mb-4 inline-flex items-center gap-1 text-[13px] font-medium text-ink-500 hover:text-ink-900">
+              <ArrowLeft className="h-4 w-4" />
+              {tx("Back", "পিছনে")}
+            </button>
+            <h1 className="text-[26px] font-semibold tracking-[-0.02em]">{tx("Verify your contact", "যোগাযোগ যাচাই করুন")}</h1>
+            <p className="mt-1.5 text-[14px] text-ink-500">{tx(`Enter the 6-digit code sent to ${sentTo}.`, `${sentTo}-এ পাঠানো ৬-সংখ্যার কোড দিন।`)}</p>
+            <form onSubmit={verify} className="mt-6 space-y-4">
+              <OtpInput value={code} onChange={(v) => { setCode(v); setCodeErr(""); }} invalid={!!codeErr} label={tx("Verification code", "যাচাই কোড")} />
+              {codeErr && <p className="text-[13px] text-danger-600" role="alert">{codeErr}</p>}
+              <Button type="submit" size="lg" className="w-full" loading={busy} disabled={code.length !== 6}>
+                <Check className="h-4 w-4" />
+                {tx("Verify & create account", "যাচাই করে অ্যাকাউন্ট তৈরি")}
+              </Button>
+            </form>
+            <SimNotice className="mt-5">
+              {tx("DEMO code: ", "ডেমো কোড: ")}
+              <b className="tabular">{DEMO_OTP}</b>
+              {tx(". The account is stored only in this browser.", "। অ্যাকাউন্টটি শুধু এই ব্রাউজারে সংরক্ষিত থাকে।")}
+            </SimNotice>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      <span className={cn("hidden")} />
+    </div>
+  );
+}

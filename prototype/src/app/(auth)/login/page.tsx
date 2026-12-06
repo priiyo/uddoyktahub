@@ -1,0 +1,290 @@
+"use client";
+import { Suspense, useState } from "react";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowLeft, Eye, EyeOff, KeyRound, Smartphone } from "lucide-react";
+import { useApp } from "@/store";
+import { useI18n } from "@/i18n";
+import { Button } from "@/components/ui/button";
+import { Field, Input, Segmented } from "@/components/ui/form";
+import { Avatar } from "@/components/ui/avatar";
+import { SimNotice } from "@/components/ui/demo";
+import { toast } from "@/components/ui/toast";
+import { DEMO_OTP, DEMO_PASSWORD } from "@/data/seed/people";
+import { completeLogin, findUser, passwordLogin, sendOtp, verifyOtp } from "@/services/auth";
+import { ROLES, ROLE_ORDER } from "@/lib/rbac";
+import { OtpInput } from "@/components/shared/otp-input";
+import { BD_PHONE, cn } from "@/lib/utils";
+import type { User } from "@/data/types";
+
+const PERSONAS = ["u_rahima", "u_tanvir", "u_nusrat", "u_karim", "u_farhan", "u_sadia", "u_arif", "u_shirin", "u_mahmud", "u_ayesha", "u_jamal"];
+
+function LoginInner() {
+  const { tx, L, lang } = useI18n();
+  const router = useRouter();
+  const params = useSearchParams();
+  const users = useApp((s) => s.users);
+  const memberships = useApp((s) => s.memberships);
+  const [mode, setMode] = useState<"password" | "phone">("password");
+  const [step, setStep] = useState<"form" | "otp" | "mfa">("form");
+  const [identifier, setIdentifier] = useState("");
+  const [password, setPassword] = useState("");
+  const [show, setShow] = useState(false);
+  const [code, setCode] = useState("");
+  const [err, setErr] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [pending, setPending] = useState<User | null>(null);
+  const [sentTo, setSentTo] = useState("");
+
+  function finish(u: User, mfa: boolean) {
+    completeLogin(u.id, mfa);
+    const role = memberships.find((m) => m.userId === u.id)?.roles[0];
+    toast.success(tx(`Welcome, ${u.name.split(" ")[0]}`, `স্বাগতম, ${u.nameBn.split(" ")[0]}`));
+    router.push(params.get("next") || (role ? ROLES[role].home : "/app"));
+  }
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setErr("");
+    if (mode === "phone") {
+      if (!BD_PHONE.test(identifier.replace(/[\s-]/g, ""))) return setErr(tx("Enter a Bangladeshi mobile number like 01712 345678.", "০১৭১২ ৩৪৫৬৭৮-এর মতো বাংলাদেশি মোবাইল নম্বর দিন।"));
+      setBusy(true);
+      const u = findUser(identifier);
+      const r = await sendOtp(identifier, "login");
+      setBusy(false);
+      setPending(u ?? null);
+      setSentTo(r.to);
+      setStep("otp");
+      return;
+    }
+    if (!identifier || !password) return setErr(tx("Enter your email or phone and password.", "ইমেইল বা ফোন এবং পাসওয়ার্ড দিন।"));
+    setBusy(true);
+    const r = await passwordLogin(identifier, password);
+    setBusy(false);
+    if (!r.ok) {
+      setErr(
+        r.error === "locked"
+          ? tx("Too many attempts. This account is locked for 5 minutes.", "অনেকবার চেষ্টা হয়েছে। অ্যাকাউন্টটি ৫ মিনিটের জন্য লক।")
+          : r.error === "suspended"
+            ? tx("This account is suspended. Contact support.", "অ্যাকাউন্টটি স্থগিত। সাপোর্টে যোগাযোগ করুন।")
+            : tx("Email/phone or password is incorrect.", "ইমেইল/ফোন বা পাসওয়ার্ড সঠিক নয়।"),
+      );
+      return;
+    }
+    if (r.next === "mfa") {
+      setPending(r.user);
+      setStep("mfa");
+      return;
+    }
+    finish(r.user, false);
+  }
+
+  async function submitCode(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    const ok = await verifyOtp(code);
+    setBusy(false);
+    if (!ok) {
+      setErr(tx("That code is not correct.", "কোডটি সঠিক নয়।"));
+      return;
+    }
+    if (step === "otp" && !pending) {
+      setErr(tx("No account uses this number. Create one instead.", "এই নম্বরে কোনো অ্যাকাউন্ট নেই। নতুন অ্যাকাউন্ট খুলুন।"));
+      return;
+    }
+    if (step === "otp" && pending?.mfaEnabled) {
+      setCode("");
+      setStep("mfa");
+      return;
+    }
+    finish(pending!, step === "mfa");
+  }
+
+  return (
+    <div>
+      <AnimatePresence mode="wait">
+        {step === "form" ? (
+          <motion.div key="form" initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -12 }} transition={{ duration: 0.22 }}>
+            <h1 className="text-[26px] font-semibold tracking-[-0.02em]">{tx("Sign in", "সাইন ইন")}</h1>
+            <p className="mt-1 text-[14px] text-ink-500">
+              {tx("New here? ", "নতুন? ")}
+              <Link href="/register" className="font-medium text-brand-600 hover:underline">
+                {tx("Create an account", "অ্যাকাউন্ট খুলুন")}
+              </Link>
+            </p>
+
+            <div className="mt-6">
+              <p className="mb-2 text-[12.5px] font-medium text-ink-500">{tx("Quick start: pick a demo persona (one per SRS user class)", "দ্রুত শুরু: একটি ডেমো পারসোনা বাছুন (প্রতিটি SRS ব্যবহারকারী শ্রেণির জন্য একটি)")}</p>
+              <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                {PERSONAS.map((id) => {
+                  const u = users.find((x) => x.id === id);
+                  if (!u) return null;
+                  const roles = [...new Set(memberships.filter((m) => m.userId === id).flatMap((m) => m.roles))];
+                  const main = ROLE_ORDER.find((r) => roles.includes(r))!;
+                  const on = identifier === u.email;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => {
+                        setMode("password");
+                        setIdentifier(u.email);
+                        setPassword(DEMO_PASSWORD);
+                        setErr("");
+                      }}
+                      className={cn("flex items-center gap-2.5 rounded-md border p-2 text-left transition-all duration-150", on ? "border-brand-500 bg-brand-50/70 shadow-[0_0_0_3px_rgba(29,122,101,0.12)]" : "border-line bg-surface hover:border-line-strong")}
+                    >
+                      <Avatar name={u.name} hue={u.avatarHue} size={30} />
+                      <span className="min-w-0">
+                        <span className="block truncate text-[13px] font-medium">{lang === "bn" ? u.nameBn : u.name}</span>
+                        <span className="block truncate text-[11.5px] text-ink-500">
+                          {L(ROLES[main].name)}
+                          {roles.length > 1 && ` +${roles.length - 1}`}
+                          {u.mfaEnabled && " · MFA"}
+                        </span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+              <Link href="/" className="mt-2 inline-block text-[12.5px] font-medium text-ink-500 hover:text-ink-900">
+                {tx("or continue as a Visitor (no sign-in) →", "অথবা দর্শনার্থী হিসেবে চালিয়ে যান (সাইন ইন ছাড়া) →")}
+              </Link>
+            </div>
+
+            <div className="my-6 flex items-center gap-3 text-[12px] text-ink-400">
+              <span className="h-px flex-1 bg-line" />
+              {tx("or sign in with", "অথবা সাইন ইন করুন")}
+              <span className="h-px flex-1 bg-line" />
+            </div>
+
+            <Segmented
+              id="login-mode"
+              value={mode}
+              onChange={(v) => {
+                setMode(v);
+                setErr("");
+              }}
+              options={[
+                { value: "password", label: tx("Password", "পাসওয়ার্ড") },
+                { value: "phone", label: tx("Mobile OTP", "মোবাইল ওটিপি") },
+              ]}
+            />
+            <form onSubmit={submit} className="mt-4 space-y-4" noValidate>
+              <Field label={mode === "phone" ? tx("Mobile number", "মোবাইল নম্বর") : tx("Email or mobile", "ইমেইল বা মোবাইল")} htmlFor="id">
+                <Input
+                  id="id"
+                  value={identifier}
+                  onChange={(e) => setIdentifier(e.target.value)}
+                  placeholder={mode === "phone" ? "01XXX XXXXXX" : "name@example.com"}
+                  autoComplete="username"
+                  inputMode={mode === "phone" ? "tel" : "email"}
+                  leading={mode === "phone" ? <Smartphone className="h-4 w-4" /> : undefined}
+                  aria-invalid={!!err}
+                />
+              </Field>
+              {mode === "password" && (
+                <Field
+                  label={
+                    <span className="flex w-full justify-between">
+                      {tx("Password", "পাসওয়ার্ড")}
+                      <Link href="/reset-password" className="text-[12.5px] font-medium text-brand-600 hover:underline">
+                        {tx("Forgot?", "ভুলে গেছেন?")}
+                      </Link>
+                    </span>
+                  }
+                  htmlFor="pw"
+                >
+                  <Input
+                    id="pw"
+                    type={show ? "text" : "password"}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    autoComplete="current-password"
+                    leading={<KeyRound className="h-4 w-4" />}
+                    aria-invalid={!!err}
+                    trailing={
+                      <button type="button" onClick={() => setShow(!show)} className="rounded p-1 text-ink-400 hover:text-ink-700" aria-label={show ? tx("Hide password", "পাসওয়ার্ড লুকান") : tx("Show password", "পাসওয়ার্ড দেখান")}>
+                        {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                      </button>
+                    }
+                  />
+                </Field>
+              )}
+              <AnimatePresence>
+                {err && (
+                  <motion.p initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="rounded-md bg-danger-50 px-3 py-2 text-[13px] text-danger-600" role="alert">
+                    {err}
+                  </motion.p>
+                )}
+              </AnimatePresence>
+              <Button type="submit" size="lg" className="w-full" loading={busy}>
+                {mode === "phone" ? tx("Send code", "কোড পাঠান") : tx("Sign in", "সাইন ইন")}
+              </Button>
+            </form>
+            <SimNotice className="mt-5">
+              {tx("Demo password for every persona: ", "সব পারসোনার ডেমো পাসওয়ার্ড: ")}
+              <b>{DEMO_PASSWORD}</b>
+              {tx(" · OTP/MFA code: ", " · ওটিপি/MFA কোড: ")}
+              <b className="tabular">{DEMO_OTP}</b>
+              {tx(". Five wrong passwords lock the account for 5 minutes.", "। পাঁচবার ভুল পাসওয়ার্ডে অ্যাকাউন্ট ৫ মিনিট লক হয়।")}
+            </SimNotice>
+          </motion.div>
+        ) : (
+          <motion.div key={step} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 12 }} transition={{ duration: 0.22 }}>
+            <button
+              onClick={() => {
+                setStep("form");
+                setCode("");
+                setErr("");
+              }}
+              className="mb-6 inline-flex items-center gap-1 text-[13px] font-medium text-ink-500 hover:text-ink-900"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              {tx("Back", "পিছনে")}
+            </button>
+            <h1 className="text-[26px] font-semibold tracking-[-0.02em]">{step === "mfa" ? tx("Two-step verification", "দুই-ধাপ যাচাই") : tx("Enter the code", "কোডটি দিন")}</h1>
+            <p className="mt-1.5 text-[14px] text-ink-500">
+              {step === "mfa"
+                ? tx("Your role is privileged. Enter the 6-digit code from your authenticator app.", "আপনার ভূমিকা বিশেষ অধিকারসম্পন্ন। অথেন্টিকেটর অ্যাপের ৬-সংখ্যার কোড দিন।")
+                : tx(`We sent a 6-digit code to ${sentTo}. It expires in 5 minutes.`, `${sentTo}-এ ৬-সংখ্যার কোড পাঠানো হয়েছে। ৫ মিনিটে মেয়াদ শেষ হবে।`)}
+            </p>
+            <form onSubmit={submitCode} className="mt-6 space-y-4">
+              <OtpInput
+                value={code}
+                onChange={(v) => {
+                  setCode(v);
+                  setErr("");
+                }}
+                invalid={!!err}
+                label={tx("Verification code", "যাচাই কোড")}
+              />
+              {err && <p className="text-[13px] text-danger-600" role="alert">{err}</p>}
+              <Button type="submit" size="lg" className="w-full" loading={busy} disabled={code.length !== 6}>
+                {tx("Verify and continue", "যাচাই করে এগিয়ে যান")}
+              </Button>
+              {step === "otp" && (
+                <button type="button" onClick={async () => { await sendOtp(identifier, "login"); toast.info(tx("New code sent", "নতুন কোড পাঠানো হয়েছে"), sentTo, true); }} className="w-full text-center text-[13px] font-medium text-brand-600 hover:underline">
+                  {tx("Resend code", "আবার কোড পাঠান")}
+                </button>
+              )}
+            </form>
+            <SimNotice className="mt-5">
+              {tx("No SMS or email is sent. The message is written to the simulated outbox. Code: ", "কোনো এসএমএস বা ইমেইল পাঠানো হয় না। বার্তাটি অনুকরণকৃত আউটবক্সে লেখা হয়। কোড: ")}
+              <b className="tabular">{DEMO_OTP}</b>
+            </SimNotice>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense>
+      <LoginInner />
+    </Suspense>
+  );
+}
