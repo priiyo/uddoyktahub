@@ -276,15 +276,15 @@ export function Funnel({ steps, format = (n) => String(n) }: { steps: { label: s
     <div className="space-y-2">
       {steps.map((s, i) => {
         const pct = (s.value / max) * 100;
-        const conv = i ? Math.round((s.value / (steps[i - 1].value || 1)) * 100) : 100;
+        const conv = i ? Math.round((s.value / max) * 100) : 100;
         return (
           <div key={i} className="flex items-center gap-3">
             <div className="w-28 shrink-0 truncate text-[12.5px] text-ink-600 sm:w-36">{s.label}</div>
             <div className="relative h-7 flex-1 overflow-hidden rounded-md bg-ink-50">
               <motion.div className="h-full rounded-md" style={{ background: `linear-gradient(90deg, #0f5c4d, #3f9580)`, opacity: 1 - i * 0.12 }} initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ duration: reduce ? 0 : 0.8, delay: reduce ? 0 : i * 0.1 }} />
-              <span className="absolute inset-y-0 left-2.5 flex items-center text-xs font-semibold text-white mix-blend-normal tabular drop-shadow-sm">{format(s.value)}</span>
+              <span className={`absolute inset-y-0 left-2.5 flex items-center text-xs font-semibold tabular ${pct < 12 ? "text-ink-700" : "text-white drop-shadow-sm"}`}>{format(s.value)}</span>
             </div>
-            <div className="w-10 shrink-0 text-right text-xs text-ink-500 tabular">{i ? `${conv}%` : ""}</div>
+            <div className="w-10 shrink-0 text-right text-xs text-ink-500 tabular" title="% of first step">{i ? `${conv}%` : ""}</div>
           </div>
         );
       })}

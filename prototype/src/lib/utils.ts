@@ -40,10 +40,12 @@ export function fmtPct(n: number, lang: Lang, digits = 0) {
 }
 
 const TZ = "Asia/Dhaka";
-export function fmtDate(iso: string | number | Date, lang: Lang, style: "short" | "medium" | "long" = "medium") {
+export function fmtDate(iso: string | number | Date, lang: Lang, style: "short" | "medium" | "long" | "month" = "medium") {
   const d = new Date(iso);
   const opts: Intl.DateTimeFormatOptions =
-    style === "short"
+    style === "month"
+      ? { month: "short", timeZone: TZ }
+      : style === "short"
       ? { day: "numeric", month: "short", timeZone: TZ }
       : style === "long"
         ? { day: "numeric", month: "long", year: "numeric", timeZone: TZ }

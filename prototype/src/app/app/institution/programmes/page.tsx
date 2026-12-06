@@ -1,0 +1,138 @@
+"use client";
+import { Suspense, useEffect, useState } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { AnimatePresence, motion } from "motion/react";
+import { CalendarDays, ChevronRight, Plus, Users } from "lucide-react";
+import { useApp } from "@/store";
+import { useI18n } from "@/i18n";
+import { useSession } from "@/hooks/use-session";
+import { PageHeader, KeyValue } from "@/components/shared/page-header";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Dialog, Sheet } from "@/components/ui/dialog";
+import { Field, Input, Select } from "@/components/ui/form";
+import { StatusBadge } from "@/components/shared/status";
+import { ProgressBar } from "@/components/ui/progress";
+import { EmptyState } from "@/components/ui/empty";
+import { toast } from "@/components/ui/toast";
+import { audit } from "@/services/core";
+import { programmeMetrics } from "@/services/outcomes";
+import { DISTRICTS } from "@/data/seed/people";
+import { uid, daysFromNow } from "@/lib/utils";
+import type { Programme } from "@/data/types";
+
+function Programmes() {
+  const { tx, L, num, bdt, date } = useI18n();
+  const { org, role } = useSession();
+  const st = useApp();
+  const sp = useSearchParams();
+  const progs = st.programmes.filter((p) => p.orgId === org?.id);
+  const [openId, setOpenId] = useState<string | null>(sp.get("open"));
+  const [creating, setCreating] = useState(sp.get("new") === "1");
+  const [cohortFor, setCohortFor] = useState<string | null>(null);
+  const [f, setF] = useState({ name: "", nameBn: "", sponsor: "", budget: "500000", target: "50", district: "Dhaka" });
+  const [cf, setCf] = useState({ name: "", courseId: st.courses[0]?.id ?? "", trainerId: "u_tanvir", capacity: "40", start: "14" });
+  const [err, setErr] = useState<Record<string, string>>({});
+  const open = progs.find((p) => p.id === openId);
+  useEffect(() => { if (sp.get("new") === "1") setCreating(true); }, [sp]);
+  function create() {
+    const e: Record<string, string> = {};
+    if (f.name.trim().length < 3) e.name = tx("Enter a programme name", "কর্মসূচির নাম লিখুন");
+    if (!Number(f.budget)) e.budget = tx("Enter a budget in BDT", "টাকায় বাজেট লিখুন");
+    if (!Number(f.target)) e.target = tx("Enter a beneficiary target", "উপকারভোগীর লক্ষ্য লিখুন");
+    setErr(e);
+    if (Object.keys(e).length) return;
+    const p: Programme = { id: uid("p"), orgId: org!.id, name: { en: f.name.trim(), bn: f.nameBn.trim() || f.name.trim() }, sponsor: { en: f.sponsor || L(org!.name), bn: f.sponsor || L(org!.name) }, budget: Number(f.budget), spent: 0, target: Number(f.target), startDate: daysFromNow(14), endDate: daysFromNow(180), status: "draft", districts: [f.district] };
+    st.add("programmes", p);
+    audit("programme.create", "programme", p.id);
+    toast.success(tx("Programme created as draft", "কর্মসূচি খসড়া হিসেবে তৈরি"));
+    setCreating(false); setOpenId(p.id);
+  }
+  function addCohort() {
+    if (cf.name.trim().length < 3) return setErr({ cname: tx("Enter a cohort name", "ব্যাচের নাম লিখুন") });
+    const p = progs.find((x) => x.id === cohortFor)!;
+    const id = uid("ch");
+    st.add("cohorts", { id, programmeId: p.id, orgId: p.orgId, courseId: cf.courseId, name: { en: cf.name, bn: cf.name }, trainerId: cf.trainerId, startDate: daysFromNow(Number(cf.start)), endDate: daysFromNow(Number(cf.start) + 60), capacity: Number(cf.capacity) || 40, status: "planned", schedule: { en: "To be scheduled", bn: "সময়সূচি নির্ধারিত হবে" }, venue: { en: "To be confirmed", bn: "নিশ্চিত করা হবে" } });
+    audit("cohort.create", "cohort", id);
+    toast.success(tx("Cohort added", "ব্যাচ যোগ হয়েছে"));
+    setCohortFor(null); setErr({});
+  }
+  const trainers = st.users.filter((u) => st.memberships.some((m) => m.userId === u.id && m.roles.includes("TRN")));
+  return (
+    <div>
+      <PageHeader title={tx("Programmes & cohorts", "কর্মসূচি ও ব্যাচ")} subtitle={tx("Set up sponsored programmes, add cohorts and follow progress.", "স্পনসরড কর্মসূচি তৈরি, ব্যাচ যোগ ও অগ্রগতি অনুসরণ।")} actions={role === "INS" && <Button onClick={() => setCreating(true)}><Plus className="h-4 w-4" />{tx("New programme", "নতুন কর্মসূচি")}</Button>} />
+      <div className="space-y-3">
+        {progs.map((p) => {
+          const m = programmeMetrics(st, [p.id]);
+          return (
+            <motion.button key={p.id} layout whileHover={{ y: -2 }} onClick={() => setOpenId(p.id)} className="block w-full text-left">
+              <Card className="grid gap-3 p-4 transition-shadow hover:shadow-raised md:grid-cols-[1.5fr_1fr_1fr_auto] md:items-center">
+                <div><div className="flex items-center gap-2"><p className="font-semibold text-ink-900">{L(p.name)}</p><StatusBadge status={p.status} /></div><p className="text-[12.5px] text-ink-500">{L(p.sponsor)}</p></div>
+                <div className="text-[12.5px]"><p className="text-ink-500">{tx("Cohorts / learners", "ব্যাচ / শিক্ষার্থী")}</p><p className="font-medium tabular">{num(m.cohorts.length)} / {num(m.enrolled)}</p></div>
+                <div><ProgressBar value={(m.enrolled / p.target) * 100} size="sm" label={tx("Target", "লক্ষ্য")} /><p className="mt-1 text-[11.5px] text-ink-500 tabular">{tx(`${m.enrolled} of ${p.target} target`, `লক্ষ্য ${num(p.target)}-এর ${num(m.enrolled)}`)}</p></div>
+                <ChevronRight className="hidden h-5 w-5 text-ink-300 md:block" />
+              </Card>
+            </motion.button>
+          );
+        })}
+        {progs.length === 0 && <Card><EmptyState kind="growth" title={tx("No programmes in this organization", "এই প্রতিষ্ঠানে কোনো কর্মসূচি নেই")} /></Card>}
+      </div>
+
+      <Sheet open={!!open} onOpenChange={(v) => !v && setOpenId(null)} side="right" title={open ? L(open.name) : ""} widthClass="w-[560px]">
+        {open && (() => {
+          const m = programmeMetrics(st, [open.id]);
+          return (
+            <div className="space-y-5 p-5">
+              <div><div className="flex items-center gap-2"><h2 className="text-[18px] font-semibold text-ink-900">{L(open.name)}</h2><StatusBadge status={open.status} /></div><p className="text-[13px] text-ink-500">{L(open.sponsor)}</p></div>
+              <KeyValue items={[{ k: tx("Dates", "তারিখ"), v: `${date(open.startDate)} – ${date(open.endDate)}` }, { k: tx("Districts", "জেলা"), v: open.districts.join(", ") }, { k: tx("Budget (sample)", "বাজেট (নমুনা)"), v: bdt(open.budget) }, { k: tx("Target", "লক্ষ্য"), v: num(open.target) }]} />
+              {open.status === "draft" && role === "INS" && <Button onClick={() => { st.patch("programmes", open.id, { status: "active" }); audit("programme.activate", "programme", open.id); toast.success(tx("Programme activated", "কর্মসূচি সক্রিয়")); }}>{tx("Activate programme", "কর্মসূচি সক্রিয় করুন")}</Button>}
+              <div>
+                <div className="mb-2 flex items-center justify-between"><p className="text-[14px] font-semibold text-ink-900">{tx("Cohorts", "ব্যাচ")}</p>{role === "INS" && <Button size="sm" variant="secondary" onClick={() => { setCohortFor(open.id); setCf({ ...cf, name: "" }); }}><Plus className="h-3.5 w-3.5" />{tx("Add cohort", "ব্যাচ যোগ")}</Button>}</div>
+                <ul className="space-y-2">
+                  <AnimatePresence initial={false}>
+                    {m.cohorts.map((c) => {
+                      const n = st.enrollments.filter((e) => e.cohortId === c.id && e.status !== "withdrawn").length;
+                      return (
+                        <motion.li key={c.id} layout initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
+                          <Link href={`/app/institution/cohorts/${c.id}`} className="flex items-center gap-3 rounded-lg border border-line p-3 hover:bg-ink-50">
+                            <div className="flex-1"><p className="text-[13.5px] font-medium text-ink-900">{L(c.name)}</p><p className="flex items-center gap-3 text-[12px] text-ink-500"><span className="flex items-center gap-1"><CalendarDays className="h-3 w-3" />{date(c.startDate)}</span><span className="flex items-center gap-1"><Users className="h-3 w-3" />{num(n)}/{num(c.capacity)}</span></p></div>
+                            <StatusBadge status={c.status} /><ChevronRight className="h-4 w-4 text-ink-300" />
+                          </Link>
+                        </motion.li>
+                      );
+                    })}
+                  </AnimatePresence>
+                  {m.cohorts.length === 0 && <p className="text-[13px] text-ink-500">{tx("No cohorts yet.", "এখনো কোনো ব্যাচ নেই।")}</p>}
+                </ul>
+              </div>
+            </div>
+          );
+        })()}
+      </Sheet>
+
+      <Dialog open={creating} onOpenChange={setCreating} title={tx("New programme", "নতুন কর্মসূচি")} footer={<Button onClick={create}>{tx("Create draft", "খসড়া তৈরি")}</Button>}>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label={tx("Name (English)", "নাম (ইংরেজি)")} required error={err.name} className="sm:col-span-2"><Input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></Field>
+          <Field label={tx("Name (Bangla)", "নাম (বাংলা)")} className="sm:col-span-2"><Input lang="bn" value={f.nameBn} onChange={(e) => setF({ ...f, nameBn: e.target.value })} /></Field>
+          <Field label={tx("Sponsor", "স্পনসর")}><Input value={f.sponsor} onChange={(e) => setF({ ...f, sponsor: e.target.value })} placeholder={org ? L(org.name) : ""} /></Field>
+          <Field label={tx("District", "জেলা")}><Select value={f.district} onChange={(e) => setF({ ...f, district: e.target.value })}>{DISTRICTS.map((d) => <option key={d}>{d}</option>)}</Select></Field>
+          <Field label={tx("Budget (BDT)", "বাজেট (টাকা)")} error={err.budget} hint={tx("FS cohort range ৳3–15 lakh (sample)", "FS ব্যাচ সীমা ৳৩–১৫ লাখ (নমুনা)")}><Input inputMode="numeric" value={f.budget} onChange={(e) => setF({ ...f, budget: e.target.value })} /></Field>
+          <Field label={tx("Beneficiary target", "উপকারভোগী লক্ষ্য")} error={err.target}><Input inputMode="numeric" value={f.target} onChange={(e) => setF({ ...f, target: e.target.value })} /></Field>
+        </div>
+      </Dialog>
+      <Dialog open={!!cohortFor} onOpenChange={(v) => !v && setCohortFor(null)} title={tx("Add cohort", "ব্যাচ যোগ")} footer={<Button onClick={addCohort}>{tx("Add cohort", "ব্যাচ যোগ")}</Button>}>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label={tx("Cohort name", "ব্যাচের নাম")} required error={err.cname} className="sm:col-span-2"><Input value={cf.name} onChange={(e) => setCf({ ...cf, name: e.target.value })} /></Field>
+          <Field label={tx("Course", "কোর্স")}><Select value={cf.courseId} onChange={(e) => setCf({ ...cf, courseId: e.target.value })}>{st.courses.filter((c) => c.status === "published").map((c) => <option key={c.id} value={c.id}>{L(c.title)}</option>)}</Select></Field>
+          <Field label={tx("Trainer", "প্রশিক্ষক")}><Select value={cf.trainerId} onChange={(e) => setCf({ ...cf, trainerId: e.target.value })}>{trainers.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}</Select></Field>
+          <Field label={tx("Capacity", "আসন")}><Input inputMode="numeric" value={cf.capacity} onChange={(e) => setCf({ ...cf, capacity: e.target.value })} /></Field>
+          <Field label={tx("Starts in (days)", "শুরু (দিন পর)")}><Input inputMode="numeric" value={cf.start} onChange={(e) => setCf({ ...cf, start: e.target.value })} /></Field>
+        </div>
+      </Dialog>
+    </div>
+  );
+}
+
+/** L-30 Programmes (FR-ORG-004, FR-LMS-004). */
+export default function ProgrammesPage() { return <Suspense><Programmes /></Suspense>; }

@@ -96,3 +96,13 @@ export async function recordCoursePayment(userId: string, courseId: string, meth
   audit(`payment.${outcome}`, "invoice", invCode, { detail: `course ${courseId} via ${method}` });
   if (outcome === "succeeded") await enrol(userId, courseId);
 }
+
+export function attendanceRate(att: Record<string, string>) {
+  const v = Object.values(att);
+  return v.length ? Math.round((v.filter((x) => x !== "absent").length / v.length) * 100) : 0;
+}
+
+export function markAttendance(enrollmentId: string, session: string, value: "present" | "absent" | "late") {
+  const st = useApp.getState();
+  st.patch("enrollments", enrollmentId, (e) => ({ attendance: { ...e.attendance, [session]: value } }));
+}

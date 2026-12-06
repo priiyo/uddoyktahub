@@ -523,3 +523,6 @@ export type PlanTask = { id: string; userId: string; title: Bi; due: string; don
 export type PortfolioItem = { id: string; userId: string; kind: "skill" | "credential" | "project" | "sample"; title: string; detail: string; file?: string; scan?: "clean" | "pending"; createdAt: string };
 export type LearningLog = { id: string; userId: string; day: string; minutes: number; lessons: number };
 export type CourseFeedback = { id: string; userId: string; courseId: string; rating: number; text: string; at: string };
+export type CourseVersion = { id: string; courseId: string; version: number; note: string; by: string; at: string; status: "published" | "draft" | "review"; lessons: number };
+export type Article = { id: string; slug: string; title: Bi; body: Bi; category: "getting-started" | "learning" | "selling" | "buying" | "payments" | "account" | "resources"; audience: "public" | "members"; status: "draft" | "review" | "published"; updatedAt: string; views: number; helpful: number };
+export type Contract = { id: string; code: string; orgId: string; title: Bi; counterparty: string; value: number; startDate: string; endDate: string; status: "draft" | "active" | "expired"; file?: string; programmeId?: string };

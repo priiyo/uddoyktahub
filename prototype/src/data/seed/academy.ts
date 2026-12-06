@@ -302,7 +302,7 @@ export const enrollments: Enrollment[] = [
     cohortId: "ch_raj1",
     status: i === 3 ? "withdrawn" : "active",
     enrolledAt: daysFromNow(-70),
-    completedLessons: L("c_found").slice(0, [9, 6, 7, 2, 4, 8][i]),
+    completedLessons: L("c_found").slice(0, [8, 6, 7, 2, 4, 8][i]),
     score: [88, 74, 79, 40, 66, 85][i],
     attendance: att(8, ["pppppppp", "ppappplp", "pplppppp", "paaapaaa", "ppapplpp", "pppppppl"][i]),
   })),
@@ -314,7 +314,7 @@ export const submissions: Submission[] = [
   { id: "sb1", userId: "u_rahima", courseId: "c_found", lessonId: "c_found-m1-l3", kind: "assignment", submittedAt: daysFromNow(-40), status: "graded", score: 85, feedback: "Clear persona. Add price sensitivity next time.", text: "My customer: urban women 25–40 who buy gifts for weddings and Eid…" },
   { id: "sb2", userId: "u_sohel", courseId: "c_found", lessonId: "c_found-m1-l3", kind: "assignment", submittedAt: daysFromNow(-3), status: "submitted", text: "Customers are students needing quick phone repair near campus…" },
   { id: "sb3", userId: "u_lima", courseId: "c_found", lessonId: "c_found-m1-l3", kind: "assignment", submittedAt: daysFromNow(-2), status: "submitted", text: "Working women who want authentic handloom sarees delivered…" },
-  { id: "sb4", userId: "u_mitu", courseId: "c_found", lessonId: "c_found-m3-l3", kind: "capstone", submittedAt: daysFromNow(-1), status: "submitted", text: "Offer: weekly tea-garden snack box for offices in Sylhet. Basic ৳650 …", fileName: "mitu-capstone-offer.pdf" },
+  { id: "sb4", userId: "u_mitu", courseId: "c_found", lessonId: "capstone", kind: "capstone", submittedAt: daysFromNow(-1), status: "submitted", text: "Offer: weekly tea-garden snack box for offices in Sylhet. Basic ৳650 …", fileName: "mitu-capstone-offer.pdf" },
   { id: "sb5", userId: "u_ruma", courseId: "c_digital", lessonId: "c_digital-m2-l3", kind: "assignment", submittedAt: daysFromNow(-1), status: "submitted", text: "30-day calendar for a Bangla content-writing service…" },
 ];
 

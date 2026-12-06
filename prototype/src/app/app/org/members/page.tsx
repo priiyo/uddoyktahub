@@ -1,0 +1,85 @@
+"use client";
+import { useState } from "react";
+import { UserPlus } from "lucide-react";
+import { useApp } from "@/store";
+import { useI18n } from "@/i18n";
+import { useSession } from "@/hooks/use-session";
+import { PageHeader } from "@/components/shared/page-header";
+import { DataTable } from "@/components/shared/data-table";
+import { Avatar } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Dialog } from "@/components/ui/dialog";
+import { Checkbox, Field, Input, Select } from "@/components/ui/form";
+import { SimNotice } from "@/components/ui/demo";
+import { toast } from "@/components/ui/toast";
+import { audit, outbox } from "@/services/core";
+import { ROLES } from "@/lib/rbac";
+import { maskEmail } from "@/lib/utils";
+import type { Membership, RoleCode } from "@/data/types";
+
+const ORG_ROLES: RoleCode[] = ["INS", "TRN", "ENT", "BUY", "SME", "SEL"];
+
+/** O-02 Members & roles in an organization (FR-ORG-003, FR-IAM-005). Role assignment rules are PROPOSED pending AP-08. */
+export default function OrgMembers() {
+  const { tx, L } = useI18n();
+  const { org, user, role } = useSession();
+  const st = useApp();
+  const [inv, setInv] = useState(false);
+  const [edit, setEdit] = useState<Membership | null>(null);
+  const [email, setEmail] = useState("");
+  const [roles, setRoles] = useState<RoleCode[]>(["ENT"]);
+  const [unit, setUnit] = useState("");
+  const [err, setErr] = useState<string | false>(false);
+  if (!org) return null;
+  const rows = st.memberships.filter((m) => m.orgId === org.id).map((m) => ({ ...m, id: `${m.userId}|${m.orgId}` }));
+  const admin = role === "INS" || role === "SME" || role === "BUY" || role === "ADM";
+  function invite() {
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) && !/^01[3-9]\d{8}$/.test(email)) return setErr(tx("Enter an email address or BD mobile number", "ইমেইল বা বাংলাদেশি মোবাইল নম্বর দিন"));
+    if (!roles.length) return setErr(tx("Pick at least one role", "অন্তত একটি ভূমিকা বাছুন"));
+    outbox(email.includes("@") ? "email" : "sms", email, "org_invite", `Invitation to ${org!.name.en}`, `You've been invited as ${roles.join(", ")}. (DEMO, not sent)`);
+    audit("org.member_invite", "org", org!.id, { detail: roles.join(",") });
+    toast.success(tx("Invitation queued", "আমন্ত্রণ সারিতে"), tx("Simulated, not sent.", "সিমুলেটেড, পাঠানো হয়নি।"), true);
+    setInv(false); setEmail(""); setErr(false);
+  }
+  function saveRoles() {
+    if (!edit) return;
+    st.setDb({ memberships: st.memberships.map((m) => (m.userId === edit.userId && m.orgId === edit.orgId ? { ...m, roles, unit: unit || undefined } : m)) });
+    audit("org.member_roles", "membership", `${edit.userId}@${edit.orgId}`, { detail: roles.join(","), severity: "notice" });
+    toast.success(tx("Roles updated", "ভূমিকা হালনাগাদ"));
+    setEdit(null);
+  }
+  function removeMember(m: Membership) {
+    if (m.userId === user?.id) return toast.error(tx("You can't remove yourself", "নিজেকে সরানো যাবে না"));
+    st.setDb({ memberships: st.memberships.filter((x) => !(x.userId === m.userId && x.orgId === m.orgId)) });
+    audit("org.member_remove", "membership", `${m.userId}@${m.orgId}`, { severity: "notice" });
+    toast.info(tx("Member removed", "সদস্য সরানো হয়েছে"));
+    setEdit(null);
+  }
+  return (
+    <div>
+      <PageHeader title={tx("Members & roles", "সদস্য ও ভূমিকা")} subtitle={L(org.name)} actions={admin && <Button onClick={() => { setRoles(["ENT"]); setInv(true); }}><UserPlus className="h-4 w-4" />{tx("Invite member", "সদস্য আমন্ত্রণ")}</Button>} />
+      <SimNotice tone="info" className="mb-4">{tx("Which roles an organization admin may assign is a PROPOSED rule (pending AP-08), not an approved permission.", "প্রতিষ্ঠান অ্যাডমিন কোন ভূমিকা দিতে পারবেন তা প্রস্তাবিত নিয়ম (AP-08 বাকি), অনুমোদিত অনুমতি নয়।")}</SimNotice>
+      <DataTable rows={rows} search={(m) => st.users.find((u) => u.id === m.userId)?.name ?? ""} onRowClick={admin ? (m) => { setEdit(m); setRoles(m.roles); setUnit(m.unit ?? ""); } : undefined}
+        filters={[{ key: "r", label: tx("Role", "ভূমিকা"), options: ORG_ROLES.map((r) => ({ value: r, label: L(ROLES[r].name) })), test: (m, v) => m.roles.includes(v as RoleCode) }]}
+        columns={[
+          { key: "n", header: tx("Member", "সদস্য"), cell: (m) => { const u = st.users.find((x) => x.id === m.userId)!; return <span className="flex items-center gap-2"><Avatar name={u.name} hue={u.avatarHue} size={28} /><span>{L({ en: u.name, bn: u.nameBn })}<span className="block text-[11.5px] text-ink-400">{maskEmail(u.email)}</span></span></span>; } },
+          { key: "r", header: tx("Roles", "ভূমিকা"), cell: (m) => <span className="flex flex-wrap gap-1">{m.roles.map((r) => <Badge key={r} tone="neutral">{L(ROLES[r].name)}</Badge>)}</span> },
+          { key: "u", header: tx("Unit", "ইউনিট"), cell: (m) => m.unit ?? "—", hideOnMobile: true },
+          { key: "s", header: tx("Status", "অবস্থা"), cell: (m) => st.users.find((u) => u.id === m.userId)?.status, hideOnMobile: true },
+        ]} />
+      <Dialog open={inv} onOpenChange={setInv} title={tx("Invite member", "সদস্য আমন্ত্রণ")} footer={<Button onClick={invite}>{tx("Send invitation", "আমন্ত্রণ পাঠান")}</Button>}>
+        <div className="space-y-4">
+          <Field label={tx("Email or mobile", "ইমেইল বা মোবাইল")} error={err}><Input value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
+          <Field label={tx("Roles", "ভূমিকা")}><div className="grid grid-cols-2 gap-2">{ORG_ROLES.map((r) => <Checkbox key={r} checked={roles.includes(r)} onChange={(v) => setRoles(v ? [...roles, r] : roles.filter((x) => x !== r))} label={L(ROLES[r].name)} />)}</div></Field>
+        </div>
+      </Dialog>
+      <Dialog open={!!edit} onOpenChange={(v) => !v && setEdit(null)} title={tx("Edit member", "সদস্য সম্পাদনা")} footer={<><Button variant="danger-ghost" onClick={() => edit && removeMember(edit)}>{tx("Remove from organization", "প্রতিষ্ঠান থেকে সরান")}</Button><Button onClick={saveRoles}>{tx("Save", "সংরক্ষণ")}</Button></>}>
+        <div className="space-y-4">
+          <Field label={tx("Roles", "ভূমিকা")}><div className="grid grid-cols-2 gap-2">{ORG_ROLES.map((r) => <Checkbox key={r} checked={roles.includes(r)} onChange={(v) => setRoles(v ? [...roles, r] : roles.filter((x) => x !== r))} label={L(ROLES[r].name)} />)}</div></Field>
+          <Field label={tx("Unit", "ইউনিট")}><Select value={unit} onChange={(e) => setUnit(e.target.value)}><option value="">—</option>{(org.units ?? []).map((u) => <option key={u}>{u}</option>)}</Select></Field>
+        </div>
+      </Dialog>
+    </div>
+  );
+}

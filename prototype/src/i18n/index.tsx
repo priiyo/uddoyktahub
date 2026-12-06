@@ -14,7 +14,7 @@ type I18n = {
   dec: (n: number, digits?: number) => string;
   bdt: (n: number, compact?: boolean) => string;
   pct: (n: number, digits?: number) => string;
-  date: (d: string | number | Date, style?: "short" | "medium" | "long") => string;
+  date: (d: string | number | Date, style?: "short" | "medium" | "long" | "month") => string;
   dateTime: (d: string | number | Date) => string;
   rel: (d: string | number | Date) => string;
 };
