@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { animate, AnimatePresence, motion, useInView, useMotionValue, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { ArrowRight, BadgeCheck, CheckCircle2, Circle, GraduationCap, Lightbulb, Store } from "lucide-react";
 import { useI18n } from "@/i18n";
 import { Button } from "@/components/ui/button";
@@ -39,10 +39,11 @@ function SplitHeadline({ parts }: { parts: { text: string; accent?: boolean }[] 
   );
 }
 
-function Float({ children, className, y, delay, rotate = 0 }: { children: React.ReactNode; className?: string; y: MotionValue<number>; delay: number; rotate?: number }) {
+function Float({ children, className, y, delay, rotate = 0, bob = 0 }: { children: React.ReactNode; className?: string; y: MotionValue<number>; delay: number; rotate?: number; bob?: number }) {
   const reduce = useReducedMotion();
   return (
     <motion.div style={reduce ? undefined : { y }} className={cn("absolute", className)}>
+      <div className="card-bob" style={{ animationDelay: `${-bob * 1.7}s`, animationDuration: `${6 + bob * 1.3}s` }}>
       <motion.div
         initial={reduce ? false : { opacity: 0, y: 40, scale: 0.94, rotate: rotate * 2 }}
         animate={{ opacity: 1, y: 0, scale: 1, rotate }}
@@ -51,8 +52,23 @@ function Float({ children, className, y, delay, rotate = 0 }: { children: React.
       >
         {children}
       </motion.div>
+      </div>
     </motion.div>
   );
+}
+
+/** Counts up to `to` each time `run` changes. */
+function CountUp({ to, run, fmt }: { to: number; run: number; fmt: (n: number) => string }) {
+  const reduce = useReducedMotion();
+  const mv = useMotionValue(reduce ? to : 0);
+  const [v, setV] = useState(reduce ? to : 0);
+  useEffect(() => {
+    if (reduce) return;
+    mv.set(0);
+    const c = animate(mv, to, { duration: 1.2, ease: [0.22, 1, 0.36, 1], onUpdate: (x) => setV(Math.round(x)) });
+    return () => c.stop();
+  }, [run, to, mv, reduce]);
+  return <>{fmt(v)}</>;
 }
 
 /** Dark hero with grid, glow, split headline and floating product cards that drift at different speeds on scroll. */
@@ -65,7 +81,19 @@ export function LandingHero() {
   const y2 = useTransform(scrollYProgress, [0, 1], [0, -160]);
   const y3 = useTransform(scrollYProgress, [0, 1], [0, -50]);
   const y4 = useTransform(scrollYProgress, [0, 1], [0, -120]);
-  const bars = [28, 41, 36, 58, 72, 66];
+  const barSets = [[28, 41, 36, 58, 72, 66], [22, 35, 48, 44, 63, 80], [34, 30, 52, 61, 58, 74], [26, 44, 40, 66, 70, 88]];
+  const pcts = [56, 64, 73, 81];
+  const inView = useInView(ref, { margin: "-80px 0px" });
+  const [phase, setPhase] = useState(0);
+  const [loop, setLoop] = useState(0);
+  useEffect(() => {
+    if (reduce || !inView) return;
+    const id = setInterval(() => setPhase((p) => { const n = (p + 1) % 4; if (n === 0) setLoop((l) => l + 1); return n; }), 1900);
+    return () => clearInterval(id);
+  }, [reduce, inView]);
+  const ph = reduce ? 3 : phase;
+  const bars = barSets[ph];
+  const pct = reduce ? 56 : pcts[ph];
 
   return (
     <section ref={ref} className="relative overflow-hidden rounded-b-[28px] bg-night-900 text-white sm:rounded-b-[48px]">
@@ -122,18 +150,20 @@ export function LandingHero() {
 
         {/* Floating product cards (sample data) */}
         <div className="relative h-[420px] sm:h-[480px]" aria-label={tx("Sample screens from the platform", "প্ল্যাটফর্মের নমুনা স্ক্রিন")} role="img">
-          <Float y={y1} delay={0.35} rotate={-2} className="top-0 left-0 w-[78%] sm:w-[64%]">
+          <Float y={y1} delay={0.35} rotate={-2} bob={0} className="top-0 left-0 w-[78%] sm:w-[64%]">
             <div className="flex items-center gap-2 text-[11.5px] text-white/60">
               <GraduationCap className="h-3.5 w-3.5 text-[#9aa6ff]" /> {tx("Academy · Rajshahi Cohort 1", "একাডেমি · রাজশাহী ব্যাচ ১")}
             </div>
             <p className="mt-2 text-[15px] font-semibold">{tx("Business Foundations", "ব্যবসার ভিত্তি")}</p>
             <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10">
-              <motion.div className="h-full rounded-full bg-[#9aa6ff]" initial={{ width: reduce ? "56%" : 0 }} animate={{ width: "56%" }} transition={{ duration: 1.4, delay: 1, ease: EASE }} />
+              <motion.div className="relative h-full overflow-hidden rounded-full bg-[#9aa6ff]" initial={{ width: reduce ? "56%" : 0 }} animate={{ width: `${pct}%` }} transition={{ duration: ph === 0 ? 0.6 : 1.2, ease: EASE }}>
+                {!reduce && <span className="bar-shine absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/60 to-transparent" />}
+              </motion.div>
             </div>
-            <div className="mt-2 flex justify-between text-[11.5px] text-white/55"><span>{tx("56% done", "৫৬% সম্পন্ন")}</span><span>{tx("38 learners", "৩৮ জন")}</span></div>
+            <div className="mt-2 flex justify-between text-[11.5px] text-white/55"><span className="tabular">{num(pct)}% {tx("done", "সম্পন্ন")}</span><span>{tx("38 learners", "৩৮ জন")}</span></div>
           </Float>
 
-          <Float y={y2} delay={0.55} rotate={2} className="top-[118px] right-0 w-[70%] sm:top-[110px] sm:w-[56%]">
+          <Float y={y2} delay={0.55} rotate={2} bob={1} className="top-[118px] right-0 w-[70%] sm:top-[110px] sm:w-[56%]">
             <div className="flex items-center gap-2 text-[11.5px] text-white/60">
               <Lightbulb className="h-3.5 w-3.5 text-[#ffab7a]" /> {tx("Business Studio · offer", "বিজনেস স্টুডিও · অফার")}
             </div>
@@ -141,34 +171,52 @@ export function LandingHero() {
               {[
                 [true, tx("Price set: ৳2,200 per set", "দাম: সেটপ্রতি ৳২,২০০")],
                 [true, tx("Delivery in 5 days", "৫ দিনে ডেলিভারি")],
-                [false, tx("Add 3 sample photos", "৩টি নমুনা ছবি দিন")],
+                [ph >= 2, tx("Add 3 sample photos", "৩টি নমুনা ছবি দিন")],
               ].map(([ok, t]) => (
                 <li key={String(t)} className="flex items-center gap-2">
-                  {ok ? <CheckCircle2 className="h-3.5 w-3.5 text-lime-300" /> : <Circle className="h-3.5 w-3.5 text-white/35" />}
-                  <span className={ok ? "text-white/85" : "text-white/55"}>{t}</span>
+                  <span className="relative flex h-3.5 w-3.5 items-center justify-center">
+                    <AnimatePresence initial={false} mode="popLayout">
+                      {ok ? (
+                        <motion.span key="y" initial={reduce ? false : { scale: 0, rotate: -90 }} animate={{ scale: [0, 1.35, 1], rotate: 0 }} exit={{ scale: 0, opacity: 0 }} transition={{ duration: 0.5, ease: EASE }} className="absolute inset-0"><CheckCircle2 className="h-3.5 w-3.5 text-lime-300" /></motion.span>
+                      ) : (
+                        <motion.span key="n" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0"><Circle className="h-3.5 w-3.5 text-white/35" /></motion.span>
+                      )}
+                    </AnimatePresence>
+                  </span>
+                  <span className={cn("transition-colors duration-500", ok ? "text-white/85" : "text-white/55")}>{t}</span>
                 </li>
               ))}
             </ul>
           </Float>
 
-          <Float y={y3} delay={0.75} rotate={-1} className="top-[262px] left-[4%] w-[72%] sm:top-[268px] sm:w-[58%]">
+          <Float y={y3} delay={0.75} rotate={-1} bob={2} className="top-[262px] left-[4%] w-[72%] sm:top-[268px] sm:w-[58%]">
             <div className="flex items-center gap-2 text-[11.5px] text-white/60">
               <Store className="h-3.5 w-3.5 text-mint-400" /> ORD-2026-1175
             </div>
             <div className="mt-2 flex items-end justify-between">
               <p className="text-[13px] text-white/75">{tx("Cushion covers ×4", "কুশন কভার ×৪")}</p>
-              <p className="text-[20px] font-semibold tabular">{bdt(7050)}</p>
+              <p className="text-[20px] font-semibold tabular"><CountUp to={7050} run={loop} fmt={(n) => bdt(n)} /></p>
             </div>
-            <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-lime-300/15 px-2 py-0.5 text-[11.5px] font-medium text-lime-200">
-              <BadgeCheck className="h-3.5 w-3.5" /> {tx("Paid · confirmed by bKash", "পরিশোধিত · বিকাশ নিশ্চিত")}
-            </p>
+            <div className="mt-2 h-[22px]">
+              <AnimatePresence mode="wait" initial={false}>
+                {ph >= 1 ? (
+                  <motion.p key="paid" initial={reduce ? false : { scale: 0.6, opacity: 0, y: 4 }} animate={{ scale: [0.6, 1.12, 1], opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.9 }} transition={{ duration: 0.5, ease: EASE }} className="inline-flex origin-left items-center gap-1.5 rounded-full bg-lime-300/15 px-2 py-0.5 text-[11.5px] font-medium text-lime-200 shadow-[0_0_18px_rgba(200,241,105,0.25)]">
+                    <BadgeCheck className="h-3.5 w-3.5" /> {tx("Paid · confirmed by bKash", "পরিশোধিত · বিকাশ নিশ্চিত")}
+                  </motion.p>
+                ) : (
+                  <motion.p key="wait" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2 py-0.5 text-[11.5px] font-medium text-white/70">
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-gold-400" /> {tx("Waiting for bKash…", "বিকাশের অপেক্ষায়…")}
+                  </motion.p>
+                )}
+              </AnimatePresence>
+            </div>
           </Float>
 
-          <Float y={y4} delay={0.95} rotate={1.5} className="right-[2%] bottom-0 hidden w-[42%] sm:block">
+          <Float y={y4} delay={0.95} rotate={1.5} bob={3} className="right-[2%] bottom-0 hidden w-[42%] sm:block">
             <p className="text-[11.5px] text-white/60">{tx("Sponsor report · first sales", "স্পনসর রিপোর্ট · প্রথম বিক্রি")}</p>
             <div className="mt-3 flex h-16 items-end gap-1.5">
               {bars.map((h, i) => (
-                <motion.span key={i} className="flex-1 rounded-t-sm bg-[#d79ccd]" initial={{ height: reduce ? `${h}%` : 0 }} animate={{ height: `${h}%` }} transition={{ duration: 0.9, delay: 1.2 + i * 0.08, ease: EASE }} />
+                <motion.span key={i} className="flex-1 rounded-t-sm bg-[#d79ccd]" initial={{ height: reduce ? `${h}%` : 0 }} animate={{ height: `${h}%` }} transition={{ duration: 0.9, delay: i * 0.06, ease: EASE }} />
               ))}
             </div>
           </Float>

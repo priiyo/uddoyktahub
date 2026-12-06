@@ -55,7 +55,7 @@ const STORIES: Story[] = [
     stats: [{ v: "4.9", l: ["rating", "রেটিং"] }, { v: "86", l: ["reviews", "রিভিউ"] }],
   },
   {
-    key: "shapla", initials: "SB", name: ["Shapla Begum", "শাপলা বেগম"], role: ["Bookkeeping for small shops", "ছোট দোকানের হিসাবরক্ষণ"], place: ["Barishal", "বরিশাল"],
+    key: "shapla", initials: "SD", name: ["Shapla Das", "শাপলা দাস"], role: ["Bookkeeping for small shops", "ছোট দোকানের হিসাবরক্ষণ"], place: ["Barishal", "বরিশাল"],
     photo: PHOTOS.calculator, accent: MODULE_ACCENT.market.hex,
     quote: ["Three shops on my road now send me their books every month, and they pay through Nagad.", "আমার রাস্তার তিনটা দোকান এখন প্রতি মাসে হিসাব পাঠায়, নগদে পরিশোধ করে।"],
     steps: [
