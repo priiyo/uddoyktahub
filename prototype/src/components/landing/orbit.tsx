@@ -8,7 +8,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 type Planet = { icon: typeof Rocket; c: string; label: string; angle: number };
 
-function Ring({ r, dur, reverse, planets, delay0, dark }: { r: number; dur: number; reverse?: boolean; planets: Planet[]; delay0: number; dark?: boolean }) {
+function Ring({ r, dur, reverse, planets, delay0, dark, compact }: { r: number; dur: number; reverse?: boolean; planets: Planet[]; delay0: number; dark?: boolean; compact?: boolean }) {
   const reduce = useReducedMotion();
   const size = `${r * 2}%`;
   return (
@@ -37,10 +37,10 @@ function Ring({ r, dur, reverse, planets, delay0, dark }: { r: number; dur: numb
                 >
                   {!reduce && <span className="planet-ping absolute inset-0 rounded-full" style={{ background: p.c, animationDelay: `${delay0 + k * 1.1}s` }} aria-hidden />}
                   <span
-                    className={cn("relative flex h-11 w-11 items-center justify-center rounded-full text-white ring-[3px] sm:h-14 sm:w-14", dark ? "ring-night-900/80" : "ring-white")}
-                    style={{ background: `linear-gradient(145deg, ${p.c}, ${p.c}cc)`, boxShadow: `0 10px 24px -8px ${p.c}aa, 0 0 0 8px ${p.c}14` }}
+                    className={cn("relative flex items-center justify-center rounded-full text-white", compact ? "h-9 w-9 ring-2" : "h-11 w-11 ring-[3px] sm:h-14 sm:w-14", dark ? "ring-night-900/80" : "ring-white")}
+                    style={{ background: `linear-gradient(145deg, ${p.c}, ${p.c}cc)`, boxShadow: compact ? `0 6px 16px -6px ${p.c}aa, 0 0 0 5px ${p.c}14` : `0 10px 24px -8px ${p.c}aa, 0 0 0 8px ${p.c}14` }}
                   >
-                    <p.icon className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={1.8} />
+                    <p.icon className={compact ? "h-4 w-4" : "h-5 w-5 sm:h-6 sm:w-6"} strokeWidth={1.8} />
                   </span>
                   <span className="pointer-events-none absolute top-full left-1/2 z-10 mt-2 -translate-x-1/2 rounded-md bg-night-900 px-2 py-1 text-[11px] whitespace-nowrap text-white opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus:opacity-100">
                     {p.label}
@@ -56,7 +56,7 @@ function Ring({ r, dur, reverse, planets, delay0, dark }: { r: number; dur: numb
 }
 
 /** Module orbit: a lime rocket core with the modules circling it. Icons only; labels on hover or focus. */
-export function OrbitSystem({ dark, className }: { dark?: boolean; className?: string }) {
+export function OrbitSystem({ dark, compact, className }: { dark?: boolean; compact?: boolean; className?: string }) {
   const { tx } = useI18n();
   const reduce = useReducedMotion();
   const inner: Planet[] = [
@@ -71,8 +71,8 @@ export function OrbitSystem({ dark, className }: { dark?: boolean; className?: s
   return (
     <div className={cn("relative aspect-square", className)}>
       <div className={cn("pointer-events-none absolute inset-[12%] rounded-full blur-xl", dark ? "bg-[radial-gradient(closest-side,rgba(200,241,105,0.22),rgba(63,209,161,0.08)_60%,transparent)]" : "bg-[radial-gradient(closest-side,rgba(200,241,105,0.45),rgba(63,209,161,0.12)_60%,transparent)]")} aria-hidden />
-      <Ring r={27} dur={26} planets={inner} delay0={0.6} dark={dark} />
-      <Ring r={46} dur={44} reverse planets={outer} delay0={0.9} dark={dark} />
+      <Ring r={27} dur={26} planets={inner} delay0={0.6} dark={dark} compact={compact} />
+      <Ring r={46} dur={44} reverse planets={outer} delay0={0.9} dark={dark} compact={compact} />
       <div className="absolute top-1/2 left-1/2 h-[22%] w-[22%] -translate-x-1/2 -translate-y-1/2">
         {!reduce && <span className="core-ring absolute inset-0 rounded-full border-2 border-lime-300" aria-hidden />}
         {!reduce && <span className="core-ring absolute inset-0 rounded-full border-2 border-mint-400 [animation-delay:1.5s]" aria-hidden />}

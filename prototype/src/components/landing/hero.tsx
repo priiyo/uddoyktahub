@@ -58,6 +58,40 @@ function Float({ children, className, y, delay, rotate = 0, bob = 0 }: { childre
   );
 }
 
+/** Thin lime/mint lines flowing behind the cards, each with a glow that travels along it. */
+function DataLines() {
+  const reduce = useReducedMotion();
+  const paths = [
+    "M -50 520 C 300 480, 520 300, 820 330 S 1250 220, 1550 120",
+    "M -50 640 C 360 600, 620 460, 900 470 S 1300 380, 1550 300",
+    "M 400 900 C 620 700, 760 560, 1000 540 S 1360 520, 1550 460",
+    "M -50 300 C 260 340, 560 180, 860 200 S 1260 80, 1550 40",
+  ];
+  return (
+    <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-70 max-sm:opacity-40" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice" aria-hidden>
+      <defs>
+        <linearGradient id="dl-grad" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0%" stopColor="#3fd1a1" stopOpacity="0" />
+          <stop offset="50%" stopColor="#c8f169" stopOpacity="1" />
+          <stop offset="100%" stopColor="#3fd1a1" stopOpacity="0" />
+        </linearGradient>
+        <filter id="dl-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" /></filter>
+      </defs>
+      {paths.map((d, i) => (
+        <g key={i}>
+          <path d={d} fill="none" stroke="rgba(200,241,105,0.07)" strokeWidth="1" />
+          {!reduce && (
+            <>
+              <path d={d} fill="none" stroke="url(#dl-grad)" strokeWidth="4" strokeLinecap="round" pathLength={1000} strokeDasharray="90 910" className="data-flow" style={{ animationDuration: `${7 + i * 1.7}s`, animationDelay: `${-i * 2.3}s` }} filter="url(#dl-glow)" opacity="0.55" />
+              <path d={d} fill="none" stroke="#dcf79c" strokeWidth="1.2" strokeLinecap="round" pathLength={1000} strokeDasharray="60 940" className="data-flow" style={{ animationDuration: `${7 + i * 1.7}s`, animationDelay: `${-i * 2.3}s` }} opacity="0.8" />
+            </>
+          )}
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 /** Counts up to `to` each time `run` changes. */
 function CountUp({ to, run, fmt }: { to: number; run: number; fmt: (n: number) => string }) {
   const reduce = useReducedMotion();
@@ -98,7 +132,8 @@ export function LandingHero() {
 
   return (
     <section ref={ref} className="relative overflow-hidden rounded-b-[28px] bg-night-900 text-white sm:rounded-b-[48px]">
-      <div className="grid-fade pointer-events-none absolute inset-0" aria-hidden />
+      <div className="spot-dots pointer-events-none absolute inset-0" aria-hidden />
+      <DataLines />
       <div className="glow-pulse pointer-events-none absolute top-[-18%] left-1/2 h-[620px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(63,209,161,0.28),rgba(63,209,161,0.06)_60%,transparent)]" aria-hidden />
       <div className="pointer-events-none absolute right-[-10%] bottom-[-30%] h-[420px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(200,241,105,0.14),transparent)]" aria-hidden />
 
@@ -150,10 +185,10 @@ export function LandingHero() {
         </div>
 
         {/* Floating product cards (sample data) */}
-        <div className="relative h-[420px] sm:h-[480px]" aria-label={tx("Sample screens from the platform", "প্ল্যাটফর্মের নমুনা স্ক্রিন")} role="img">
+        <div className="relative h-[610px] sm:h-[660px] lg:h-[680px]" aria-label={tx("Sample screens from the platform", "প্ল্যাটফর্মের নমুনা স্ক্রিন")} role="img">
           {/* module orbit behind the cards */}
-          <div className="pointer-events-auto absolute top-1/2 left-1/2 z-0 w-[440px] -translate-x-1/2 -translate-y-1/2 opacity-60 sm:w-[600px] sm:opacity-90 lg:w-[640px]">
-            <OrbitSystem dark />
+          <div className="absolute top-[405px] left-1/2 w-[190px] -translate-x-1/2 opacity-75 sm:top-[448px] sm:left-[3%] sm:w-[200px] sm:translate-x-0 sm:opacity-85 lg:w-[220px]">
+            <OrbitSystem dark compact />
           </div>
           <Float y={y1} delay={0.35} rotate={-2} bob={0} className="top-0 left-0 w-[78%] sm:w-[64%]">
             <div className="flex items-center gap-2 text-[11.5px] text-white/60">
@@ -217,7 +252,7 @@ export function LandingHero() {
             </div>
           </Float>
 
-          <Float y={y4} delay={0.95} rotate={1.5} bob={3} className="right-[2%] bottom-0 hidden w-[42%] sm:block">
+          <Float y={y4} delay={0.95} rotate={1.5} bob={3} className="top-[360px] right-[2%] hidden w-[42%] sm:block">
             <p className="text-[11.5px] text-white/60">{tx("Sponsor report · first sales", "স্পনসর রিপোর্ট · প্রথম বিক্রি")}</p>
             <div className="mt-3 flex h-16 items-end gap-1.5">
               {bars.map((h, i) => (

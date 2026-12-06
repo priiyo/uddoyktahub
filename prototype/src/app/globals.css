@@ -283,3 +283,18 @@
 .bar-shine { animation: bar-shine 2.4s ease-in-out infinite; }
 @keyframes bar-shine { from { left: -40%; } to { left: 110%; } }
 @media (prefers-reduced-motion: reduce) { .bar-shine { animation: none !important; display: none; } }
+.data-flow { animation: data-flow 8s linear infinite; }
+@keyframes data-flow { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
+.spot-dots {
+  background-image: radial-gradient(rgba(220,247,156,0.55) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(circle 320px at var(--sx, 70%) var(--sy, 35%), #000 0%, rgba(0,0,0,0.25) 45%, transparent 75%);
+  -webkit-mask-image: radial-gradient(circle 320px at var(--sx, 70%) var(--sy, 35%), #000 0%, rgba(0,0,0,0.25) 45%, transparent 75%);
+  opacity: .5;
+  animation: spot-move 18s ease-in-out infinite alternate;
+}
+@property --sx { syntax: "<percentage>"; inherits: false; initial-value: 70%; }
+@property --sy { syntax: "<percentage>"; inherits: false; initial-value: 35%; }
+@keyframes spot-move { 0% { --sx: 18%; --sy: 30%; } 33% { --sx: 55%; --sy: 70%; } 66% { --sx: 82%; --sy: 25%; } 100% { --sx: 65%; --sy: 80%; } }
+@media (max-width: 639px) { .spot-dots { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .data-flow, .spot-dots { animation: none !important; } }
