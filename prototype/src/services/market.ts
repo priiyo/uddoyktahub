@@ -65,6 +65,16 @@ export async function recordOrderPayment(orderId: string, method: Method, outcom
     notify(o.buyerId, { en: outcome === "failed" ? "Payment failed" : "Payment cancelled", bn: outcome === "failed" ? "পেমেন্ট ব্যর্থ" : "পেমেন্ট বাতিল" }, { en: `${o.code}: you can try again.`, bn: `${o.code}: আবার চেষ্টা করতে পারেন।` }, "payment", `/app/orders/${o.id}`);
     return pay;
   }
+  applyOrderPaid(pay);
+  return pay;
+}
+
+/** Shared by checkout and the finance PSP simulator: a verified succeeded callback marks the order paid and issues the receipt. */
+export function applyOrderPaid(pay: Payment) {
+  const s = st();
+  const o = s.orders.find((x) => x.id === pay.orderId);
+  if (!o || o.status !== "pending_payment") return;
+  const orderId = o.id;
   s.patch("orders", orderId, { status: "paid", timeline: pushTimeline(o, "paid", "Verified PSP callback (DEMO)") });
   const inv = { id: uid("inv"), code: nextCode("INV-2026", s.invoices), orgId: o.buyerOrgId, userId: o.buyerId, kind: "order" as const, description: o.title, amount: o.amount, vat: 0, status: "paid" as const, issuedAt: now(), dueAt: now() };
   s.add("invoices", inv);
@@ -73,7 +83,6 @@ export async function recordOrderPayment(orderId: string, method: Method, outcom
   notify(o.buyerId, { en: "Payment confirmed", bn: "পেমেন্ট নিশ্চিত" }, { en: `${o.code} receipt ${inv.code}`, bn: `${o.code} রসিদ ${inv.code}` }, "payment", `/app/orders/${o.id}`);
   const buyer = s.users.find((u) => u.id === o.buyerId);
   if (buyer) outbox("email", buyer.email, "payment_receipt", `Receipt ${inv.code}`, `Payment for ${o.code} confirmed. (DEMO, not sent)`);
-  return pay;
 }
 
 export function orderAction(orderId: string, action: string, note?: string, files?: string[]) {

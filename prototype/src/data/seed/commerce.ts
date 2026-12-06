@@ -143,13 +143,14 @@ export const payments: Payment[] = orders
   }));
 payments.push(
   { id: "pay_fail1", code: `PAY-2026-${pc++}`, orderId: "ord5", payerId: "u_karim", amount: 2500, fee: 250, method: "nagad", status: "failed", createdAt: daysFromNow(0, 8), callbacks: [{ at: daysFromNow(0, 8), event: "payment.failed", verified: true }], pspRef: "DEMO-PSP-731999", reconciled: false },
+  { id: "pay_pend1", code: `PAY-2026-${pc++}`, orderId: "ord5", payerId: "u_karim", amount: 2500, fee: 250, method: "bkash", status: "pending", createdAt: daysFromNow(0, 9), callbacks: [], pspRef: "DEMO-PSP-732044", reconciled: false },
   { id: "pay_inv1", code: `PAY-2026-${pc++}`, invoiceId: "inv1", payerId: "u_nusrat", amount: 690000, fee: 0, method: "bank", status: "succeeded", createdAt: daysFromNow(-70), callbacks: [{ at: daysFromNow(-70), event: "payment.succeeded", verified: true }], pspRef: "DEMO-BANK-55120", reconciled: true },
 );
 
 export const invoices: Invoice[] = [
   { id: "inv1", code: "INV-2026-0201", orgId: "o_sonar", userId: "u_nusrat", kind: "cohort", description: { en: "Youth Enterprise Programme · 3 cohorts (sample)", bn: "যুব উদ্যোক্তা কর্মসূচি · ৩টি ব্যাচ (নমুনা)" }, amount: 600000, vat: 90000, status: "paid", issuedAt: daysFromNow(-75), dueAt: daysFromNow(-60) },
   { id: "inv2", code: "INV-2026-0233", orgId: "o_jamuna", userId: "u_nusrat", kind: "cohort", description: { en: "Campus Startup Launchpad · Freelance Track", bn: "ক্যাম্পাস স্টার্টআপ লঞ্চপ্যাড · ফ্রিল্যান্স ট্র্যাক" }, amount: 250000, vat: 37500, status: "issued", issuedAt: daysFromNow(-10), dueAt: daysFromNow(20) },
-  { id: "inv3", code: "INV-2026-0240", orgId: "o_karim", userId: "u_karim", kind: "subscription", description: { en: "Growth plan · monthly", bn: "গ্রোথ প্ল্যান · মাসিক" }, amount: 1999, vat: 300, status: "overdue", issuedAt: daysFromNow(-20), dueAt: daysFromNow(-5) },
+  { id: "inv3", code: "INV-2026-0240", orgId: "o_karim", userId: "u_karim", kind: "subscription", description: { en: "Growth plan · monthly", bn: "গ্রোথ প্ল্যান · মাসিক" }, amount: 999, vat: 150, meta: { plan: "growth", cycle: "monthly" }, status: "overdue", issuedAt: daysFromNow(-20), dueAt: daysFromNow(-5) },
   { id: "inv4", code: "INV-2026-0215", orgId: "o_rahima", userId: "u_rahima", kind: "subscription", description: { en: "Starter plan · monthly", bn: "স্টার্টার প্ল্যান · মাসিক" }, amount: 499, vat: 75, status: "paid", issuedAt: daysFromNow(-33), dueAt: daysFromNow(-26) },
   { id: "inv5", code: "INV-2026-0244", orgId: "o_karim", userId: "u_karim", kind: "package", description: { en: "SME readiness package (sample)", bn: "এসএমই প্রস্তুতি প্যাকেজ (নমুনা)" }, amount: 15000, vat: 2250, status: "draft", issuedAt: daysFromNow(-1), dueAt: daysFromNow(14) },
 ];

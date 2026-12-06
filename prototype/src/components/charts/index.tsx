@@ -27,6 +27,16 @@ function niceMax(v: number) {
 export type Series = { name: string; values: number[]; color?: string };
 
 /** Area/line chart with hover crosshair. */
+/** Axis ticks: keep the caller's format when short, else abbreviate (k = thousand, L = lakh) so labels fit the gutter. */
+function axisLabel(format: (n: number) => string, n: number) {
+  const full = format(n);
+  if (full.length <= 6) return full;
+  const prefix = /^[^\d০-৯]+/.exec(full)?.[0] ?? "";
+  const bn = /[০-৯]/.test(full);
+  const v = n >= 1e5 ? `${+(n / 1e5).toFixed(1)}L` : n >= 1e3 ? `${+(n / 1e3).toFixed(1)}k` : String(Math.round(n));
+  return prefix + (bn ? v.replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[+d]).replace("L", " লা").replace("k", "হা") : v);
+}
+
 export function AreaChart({ labels, series, height = 220, format = (n) => String(n), className }: { labels: string[]; series: Series[]; height?: number; format?: (n: number) => string; className?: string }) {
   const [ref, w] = useWidth<HTMLDivElement>();
   const reduce = useReducedMotion();
@@ -55,7 +65,7 @@ export function AreaChart({ labels, series, height = 220, format = (n) => String
             <g key={i}>
               <line x1={pad.l} x2={w - pad.r} y1={y(t)} y2={y(t)} stroke="#eceae4" strokeDasharray={i === 0 ? undefined : "3 4"} />
               <text x={pad.l - 8} y={y(t) + 4} textAnchor="end" className="fill-ink-400 text-[10.5px] tabular">
-                {format(t)}
+                {axisLabel(format, t)}
               </text>
             </g>
           ))}
@@ -126,7 +136,7 @@ export function BarChart({ labels, series, height = 220, format = (n) => String(
             <g key={i}>
               <line x1={pad.l} x2={w - pad.r} y1={y(t)} y2={y(t)} stroke="#eceae4" strokeDasharray={i === 0 ? undefined : "3 4"} />
               <text x={pad.l - 8} y={y(t) + 4} textAnchor="end" className="fill-ink-400 text-[10.5px] tabular">
-                {format(t)}
+                {axisLabel(format, t)}
               </text>
             </g>
           ))}

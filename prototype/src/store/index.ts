@@ -171,3 +171,6 @@ export const useApp = create<AppState>()(
 export function useHydrated() {
   return useApp.persist?.hasHydrated?.() ?? false;
 }
+
+/** DEMO test hook: lets the e2e suite and QA scripts read state and switch persona. Prototype only; no real data exists. */
+if (typeof window !== "undefined") (window as unknown as { __demo?: typeof useApp }).__demo = useApp;

@@ -51,6 +51,7 @@ const S: Record<string, [Tone, string, string]> = {
   scheduled: ["info", "Scheduled", "নির্ধারিত"],
   processing: ["brand", "Processing", "প্রক্রিয়াধীন"],
   settled: ["success", "Settled", "নিষ্পত্তি"],
+  matched: ["success", "Matched", "মিলেছে"],
   on_hold: ["danger", "On hold", "আটকে আছে"],
   trial: ["info", "Trial", "ট্রায়াল"],
   past_due: ["danger", "Past due", "বকেয়া"],

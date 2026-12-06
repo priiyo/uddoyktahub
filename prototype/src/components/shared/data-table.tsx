@@ -142,11 +142,11 @@ export function DataTable<T extends { id: string }>({
         <>
           {/* Desktop/tablet table */}
           <div className={cn("scrollbar-thin overflow-x-auto", mobileCard && "hidden md:block")}>
-            <table className="w-full min-w-[640px] text-left text-[13.5px]">
+            <table className="w-full text-left text-[13.5px] md:min-w-[640px]">
               <thead>
                 <tr className="border-b border-line bg-ink-50/60 text-[12px] text-ink-500">
                   {columns.map((c) => (
-                    <th key={c.key} scope="col" className={cn("px-4 py-2.5 font-medium whitespace-nowrap", c.align === "right" && "text-right", c.className)}>
+                    <th key={c.key} scope="col" className={cn("px-4 py-2.5 font-medium whitespace-nowrap", c.align === "right" && "text-right", c.hideOnMobile && "hidden md:table-cell", c.className)}>
                       {c.sort ? (
                         <button
                           className="inline-flex items-center gap-1 hover:text-ink-900"
@@ -177,7 +177,7 @@ export function DataTable<T extends { id: string }>({
                       className={cn("border-b border-line last:border-0 transition-colors", onRowClick && "cursor-pointer hover:bg-ink-50/70 focus-visible:bg-ink-50", rowClassName?.(r))}
                     >
                       {columns.map((c) => (
-                        <td key={c.key} className={cn("px-4 py-3 align-middle text-ink-800", c.align === "right" && "text-right", c.className)}>
+                        <td key={c.key} className={cn("px-3 py-3 align-middle text-ink-800 md:px-4", c.align === "right" && "text-right", c.hideOnMobile && "hidden md:table-cell", c.className)}>
                           {c.cell(r)}
                         </td>
                       ))}

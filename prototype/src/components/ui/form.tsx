@@ -1,5 +1,5 @@
 "use client";
-import { forwardRef, useId } from "react";
+import { Children, cloneElement, forwardRef, isValidElement, useId } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { AlertCircle, Check, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -38,6 +38,12 @@ export const Select = forwardRef<HTMLSelectElement, React.SelectHTMLAttributes<H
 export function Field({
   label, hint, error, children, required, className, htmlFor, optional,
 }: { label?: React.ReactNode; hint?: React.ReactNode; error?: string | false; children: React.ReactNode; required?: boolean; className?: string; htmlFor?: string; optional?: string }) {
+  // Link the label to a single form control automatically so screen readers (and tests) find it by its label.
+  const auto = useId();
+  const only = Children.count(children) === 1 && isValidElement(children) && children.type !== "div" ? (children as React.ReactElement<{ id?: string }>) : null;
+  const ctrlId = htmlFor ?? only?.props.id ?? (only ? auto : undefined);
+  if (only && !only.props.id && !htmlFor) children = cloneElement(only, { id: ctrlId });
+  htmlFor = ctrlId;
   return (
     <div className={cn("space-y-1.5", className)}>
       {label && (

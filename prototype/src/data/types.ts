@@ -291,6 +291,8 @@ export type Invoice = {
   status: "draft" | "issued" | "paid" | "overdue" | "void";
   issuedAt: string;
   dueAt: string;
+  /** Plan change carried by a subscription invoice; applied only after verified payment. */
+  meta?: { plan: Subscription["plan"]; cycle: Subscription["cycle"] };
 };
 
 export type Refund = {
