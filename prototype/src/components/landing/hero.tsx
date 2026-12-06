@@ -185,12 +185,12 @@ export function LandingHero() {
         </div>
 
         {/* Floating product cards (sample data) */}
-        <div className="relative h-[610px] sm:h-[660px] lg:h-[680px]" aria-label={tx("Sample screens from the platform", "প্ল্যাটফর্মের নমুনা স্ক্রিন")} role="img">
+        <div className="relative h-[610px] sm:h-[640px] min-[1600px]:h-[420px]" aria-label={tx("Sample screens from the platform", "প্ল্যাটফর্মের নমুনা স্ক্রিন")} role="img">
           {/* module orbit behind the cards */}
-          <div className="absolute top-[405px] left-1/2 w-[190px] -translate-x-1/2 opacity-75 sm:top-[448px] sm:left-[3%] sm:w-[200px] sm:translate-x-0 sm:opacity-85 lg:w-[220px]">
+          <div className="absolute top-[405px] left-1/2 w-[190px] -translate-x-1/2 opacity-75 sm:top-[405px] sm:w-[220px] sm:opacity-85 min-[1600px]:hidden">
             <OrbitSystem dark compact />
           </div>
-          <Float y={y1} delay={0.35} rotate={-2} bob={0} className="top-0 left-0 w-[78%] sm:w-[64%]">
+          <Float y={y1} delay={0.35} rotate={-2} bob={0} className="top-0 left-0 w-[78%] sm:w-[55%]">
             <div className="flex items-center gap-2 text-[11.5px] text-white/60">
               <GraduationCap className="h-3.5 w-3.5 text-[#9aa6ff]" /> {tx("Academy · Rajshahi Cohort 1", "একাডেমি · রাজশাহী ব্যাচ ১")}
             </div>
@@ -203,7 +203,7 @@ export function LandingHero() {
             <div className="mt-2 flex justify-between text-[11.5px] text-white/55"><span className="tabular">{num(pct)}% {tx("done", "সম্পন্ন")}</span><span>{tx("38 learners", "৩৮ জন")}</span></div>
           </Float>
 
-          <Float y={y2} delay={0.55} rotate={2} bob={1} className="top-[118px] right-0 w-[70%] sm:top-[110px] sm:w-[56%]">
+          <Float y={y2} delay={0.55} rotate={2} bob={1} className="top-[118px] right-0 w-[70%] sm:top-[64px] sm:w-[44%]">
             <div className="flex items-center gap-2 text-[11.5px] text-white/60">
               <Lightbulb className="h-3.5 w-3.5 text-[#ffab7a]" /> {tx("Business Studio · offer", "বিজনেস স্টুডিও · অফার")}
             </div>
@@ -229,7 +229,7 @@ export function LandingHero() {
             </ul>
           </Float>
 
-          <Float y={y3} delay={0.75} rotate={-1} bob={2} className="top-[262px] left-[4%] w-[72%] sm:top-[268px] sm:w-[58%]">
+          <Float y={y3} delay={0.75} rotate={-1} bob={2} className="top-[262px] left-[4%] w-[72%] sm:top-[200px] sm:left-[1%] sm:w-[53%]">
             <div className="flex items-center gap-2 text-[11.5px] text-white/60">
               <Store className="h-3.5 w-3.5 text-mint-400" /> ORD-2026-1175
             </div>
@@ -252,7 +252,7 @@ export function LandingHero() {
             </div>
           </Float>
 
-          <Float y={y4} delay={0.95} rotate={1.5} bob={3} className="top-[360px] right-[2%] hidden w-[42%] sm:block">
+          <Float y={y4} delay={0.95} rotate={1.5} bob={3} className="top-[252px] right-[1%] hidden w-[43%] sm:block">
             <p className="text-[11.5px] text-white/60">{tx("Sponsor report · first sales", "স্পনসর রিপোর্ট · প্রথম বিক্রি")}</p>
             <div className="mt-3 flex h-16 items-end gap-1.5">
               {bars.map((h, i) => (
@@ -261,6 +261,11 @@ export function LandingHero() {
             </div>
           </Float>
         </div>
+      </div>
+
+      {/* wide screens: orbit gets its own zone in the right margin, peeking from the edge */}
+      <div className="absolute top-[45%] hidden -translate-y-1/2 opacity-60 min-[1600px]:block" style={{ width: "min(460px, calc((100vw - 1240px) * 0.55))", right: "calc((100vw - 1240px) * -0.15)" }}>
+        <OrbitSystem dark />
       </div>
 
       {/* Marquee of what's on the platform (not partner logos) */}

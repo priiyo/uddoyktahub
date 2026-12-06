@@ -3,6 +3,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, BadgeCheck, MessageSquareText } from "lucide-react";
 import { useI18n } from "@/i18n";
+import { ModuleChain } from "@/components/landing/chain";
 import { Cover } from "@/components/shared/cards";
 import { PHOTOS } from "@/data/photos";
 import { cn } from "@/lib/utils";
@@ -41,10 +42,11 @@ export function LandingBento() {
     <section className="relative overflow-hidden bg-[#eaf2ee] pt-6 pb-24">
       <div className="pointer-events-none absolute top-1/3 left-[-10%] h-[500px] w-[600px] rounded-full bg-[radial-gradient(closest-side,rgba(63,209,161,0.16),transparent)]" aria-hidden />
       <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="grid gap-6 xl:grid-cols-[520px_1fr_280px] xl:items-end xl:gap-8">
           <h2 className="max-w-xl text-[32px] leading-[1.08] font-semibold tracking-[-0.03em] sm:text-[46px]">
             {tx("Everything a new business needs,", "নতুন ব্যবসার যা যা লাগে,")} <span className="font-display font-normal text-brand-600 italic">{tx("in one place.", "এক জায়গায়।")}</span>
           </h2>
+          <ModuleChain className="mb-6 w-full max-w-[380px] xl:mx-auto xl:mb-3" />
           <p className="max-w-sm text-[15px] text-ink-600">{tx("Seven connected modules. The same account moves a learner from class to first order.", "সাতটি যুক্ত মডিউল। একই অ্যাকাউন্টে ক্লাস থেকে প্রথম অর্ডার।")}</p>
         </div>
 

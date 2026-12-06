@@ -298,3 +298,6 @@
 @keyframes spot-move { 0% { --sx: 18%; --sy: 30%; } 33% { --sx: 55%; --sy: 70%; } 66% { --sx: 82%; --sy: 25%; } 100% { --sx: 65%; --sy: 80%; } }
 @media (max-width: 639px) { .spot-dots { opacity: .3; } }
 @media (prefers-reduced-motion: reduce) { .data-flow, .spot-dots { animation: none !important; } }
+.chain-glow { animation: chain-glow 3.2s ease-in-out infinite; }
+@keyframes chain-glow { 0% { left: 0; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { left: calc(100% - 3.5rem); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .chain-glow { animation: none !important; display: none; } }
