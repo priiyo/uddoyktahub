@@ -13,6 +13,9 @@ import { LandingHero } from "@/components/landing/hero";
 import { LandingBento } from "@/components/landing/bento";
 import { LandingAudiences } from "@/components/landing/audiences";
 import { LandingSteps } from "@/components/landing/steps";
+import { LandingStories } from "@/components/landing/stories";
+import { LandingProduct } from "@/components/landing/product";
+import { LandingTrust, LandingPhotoBand, LandingCtaBanner } from "@/components/landing/extras";
 import { MODULE_ACCENT } from "@/lib/modules";
 import { HeroLight, Reveal, StitchField } from "@/components/shared/texture";
 
@@ -64,9 +67,12 @@ export default function Home() {
         <LandingHero />
       </div>
       <LandingBento />
-
+      <LandingStories />
       <LandingSteps />
+      <LandingProduct />
+      <LandingPhotoBand />
       <LandingAudiences />
+      <LandingTrust />
 
       {/* Light sheet: marketplace + courses */}
       <div>
@@ -111,6 +117,8 @@ export default function Home() {
       </section>
 
       </div>
+
+      <LandingCtaBanner />
 
       {/* Plain answers */}
       <section className="bg-canvas">

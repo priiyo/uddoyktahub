@@ -265,3 +265,11 @@
 .step-ping { animation: step-ping 1.6s cubic-bezier(0,0,.2,1) infinite; }
 @keyframes step-ping { 0% { transform: scale(1); opacity: .55; } 80%,100% { transform: scale(1.7); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .step-ping { animation: none !important; display: none; } }
+.kenburns { animation: kenburns 24s ease-in-out infinite alternate; transform-origin: 60% 40%; }
+@keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.14) translate(-1.5%, 1%); } }
+.cta-ring { animation: cta-drift 14s ease-in-out infinite alternate; }
+.cta-ring-slow { animation: cta-drift 20s ease-in-out infinite alternate-reverse; }
+@keyframes cta-drift { from { transform: translate(0,0) rotate(0); } to { transform: translate(-30px, 24px) rotate(20deg); } }
+.cta-shine { animation: cta-shine 6s ease-in-out infinite; }
+@keyframes cta-shine { 0%, 55% { transform: translateX(0) skewX(-20deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: translateX(480%) skewX(-20deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .kenburns, .cta-ring, .cta-ring-slow, .cta-shine { animation: none !important; } .cta-shine { display: none; } }
