@@ -30,7 +30,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
   const dark = true;
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className={cn("sticky top-0 z-30 border-b backdrop-blur-md", dark ? "border-white/10 bg-night-900/85 text-white" : "border-line/70 bg-canvas/85")}>
+      <header className={cn("sticky top-0 z-30 border-b backdrop-blur-md", dark ? "border-white/10 bg-night-900/95 text-white shadow-[0_1px_0_rgba(16,48,42,0.08),0_6px_16px_-10px_rgba(16,48,42,0.35)]" : "border-line/70 bg-canvas/85")}>
         <div className="mx-auto flex h-16 max-w-[1240px] items-center gap-6 px-4 sm:px-6">
           <Link href="/" aria-label="UddoyktaHub home">
             <Logo light={dark} sub={tx("Bangladesh", "বাংলাদেশ")} />
@@ -98,7 +98,6 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
         </div>
       </Sheet>
       <main id="main" className="relative isolate flex-1 bg-canvas">
-        {pathname !== "/" && <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-64 bg-gradient-to-b from-[#dcebe4] to-transparent" aria-hidden />}
         {children}
       </main>
       <Footer />

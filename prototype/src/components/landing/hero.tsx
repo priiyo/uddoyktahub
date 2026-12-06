@@ -68,7 +68,7 @@ export function LandingHero() {
   const bars = [28, 41, 36, 58, 72, 66];
 
   return (
-    <section ref={ref} className="relative overflow-hidden bg-night-900 text-white">
+    <section ref={ref} className="relative overflow-hidden rounded-b-[28px] bg-night-900 text-white sm:rounded-b-[48px]">
       <div className="grid-fade pointer-events-none absolute inset-0" aria-hidden />
       <div className="glow-pulse pointer-events-none absolute top-[-18%] left-1/2 h-[620px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(63,209,161,0.28),rgba(63,209,161,0.06)_60%,transparent)]" aria-hidden />
       <div className="pointer-events-none absolute right-[-10%] bottom-[-30%] h-[420px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(200,241,105,0.14),transparent)]" aria-hidden />

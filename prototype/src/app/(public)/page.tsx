@@ -60,8 +60,9 @@ export default function Home() {
 
   return (
     <div className="bg-canvas">
-      <LandingHero />
-      <div className="h-24 bg-gradient-to-b from-night-900 to-[#eaf2ee]" aria-hidden />
+      <div className="bg-[#eaf2ee]">
+        <LandingHero />
+      </div>
       <LandingBento />
 
       <LandingSteps />
