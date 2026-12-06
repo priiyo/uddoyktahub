@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Banknote, GraduationCap, LineChart, Lightbulb, Rocket } from "lucide-react";
 import { useI18n } from "@/i18n";
 
@@ -10,6 +11,15 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 export function LandingSteps() {
   const { tx, num } = useI18n();
   const reduce = useReducedMotion();
+  const listRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(listRef, { margin: "-80px 0px" });
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (reduce || !inView || paused) return;
+    const id = setInterval(() => setActive((a) => (a + 1) % 5), 2400);
+    return () => clearInterval(id);
+  }, [reduce, inView, paused]);
   const steps = [
     { icon: GraduationCap, c: "#7c5cff", t: tx("Learn", "শিখুন"), b: tx("Join a cohort of 30 to 50, with a trainer from your district. Classes in Bangla.", "৩০–৫০ জনের ব্যাচে যোগ দিন, নিজের জেলার প্রশিক্ষকের সঙ্গে। ক্লাস বাংলায়।"), href: "/programmes" },
     { icon: Lightbulb, c: "#ff6a3d", t: tx("Build", "গড়ুন"), b: tx("Business Studio turns your capstone into an offer: who buys, at what price, how fast.", "বিজনেস স্টুডিও ক্যাপস্টোনকে অফারে রূপ দেয়: কে কিনবে, কত দামে, কত দিনে।"), href: "/register" },
@@ -30,37 +40,76 @@ export function LandingSteps() {
           </div>
         </div>
 
-        <div className="relative mt-12">
-          {/* connecting line (desktop) */}
-          <div className="absolute top-6 right-[10%] left-[10%] hidden h-px bg-ink-100 lg:block" aria-hidden>
-            <motion.div className="h-full origin-left bg-gradient-to-r from-[#7c5cff] via-[#1fa57a] to-[#b04aa0]" initial={{ scaleX: reduce ? 1 : 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 1.6, ease: EASE }} />
+        <div ref={listRef} className="relative mt-12" onMouseLeave={() => setPaused(false)}>
+          {/* connecting line (desktop): fills up to the active step */}
+          <div className="absolute top-6 right-[10%] left-[10%] hidden h-[3px] -translate-y-1/2 rounded-full bg-ink-100 lg:block" aria-hidden>
+            <motion.div
+              className="h-full origin-left rounded-full bg-gradient-to-r from-[#7c5cff] via-[#1fa57a] to-[#b04aa0]"
+              initial={false}
+              animate={{ scaleX: reduce ? 1 : inView ? Math.max(active / 4, 0.02) : 0 }}
+              transition={{ duration: 0.9, ease: EASE }}
+            />
           </div>
           <ol className="grid gap-4 lg:grid-cols-5">
-            {steps.map((s, i) => (
-              <motion.li
-                key={s.href + i}
-                initial={reduce ? false : { opacity: 0, y: 28 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "0px 0px -60px 0px" }}
-                transition={{ duration: 0.7, delay: i * 0.12, ease: EASE }}
-                className="group relative min-w-0"
-              >
-                <div className="flex justify-start lg:justify-center">
-                  <motion.span whileHover={reduce ? undefined : { scale: 1.08, rotate: -4 }} className="relative z-10 flex h-12 w-12 items-center justify-center rounded-2xl text-white shadow-[0_12px_24px_-10px_rgba(16,24,40,0.45)]" style={{ background: s.c }}>
-                    <s.icon className="h-5 w-5" />
-                  </motion.span>
-                </div>
-                <Link href={s.href} className="mt-4 block h-[calc(100%-4rem)] rounded-[20px] border border-black/[0.06] bg-[#f7f8f5] p-5 transition-all duration-300 group-hover:-translate-y-1 group-hover:bg-white group-hover:shadow-[0_24px_48px_-24px_rgba(16,24,40,0.25)]">
-                  <p className="text-[12px] font-semibold tabular" style={{ color: s.c }}>{tx("Step", "ধাপ")} {num(i + 1)}</p>
-                  <h3 className="mt-1 text-[19px] font-semibold tracking-[-0.01em] text-ink-900">{s.t}</h3>
-                  <p className="mt-2 text-[14px] leading-relaxed text-ink-600">{s.b}</p>
-                  <span className="mt-4 inline-flex items-center gap-1 text-[13px] font-medium text-ink-800">
-                    {tx("See it", "দেখুন")}
-                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </span>
-                </Link>
-              </motion.li>
-            ))}
+            {steps.map((s, i) => {
+              const on = !reduce && i === active;
+              const done = !reduce && i < active;
+              return (
+                <motion.li
+                  key={s.href + i}
+                  initial={reduce ? false : { opacity: 0, y: 36, scale: 0.96 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, margin: "0px 0px -60px 0px" }}
+                  transition={{ duration: 0.7, delay: i * 0.12, ease: EASE }}
+                  onMouseEnter={() => { setPaused(true); setActive(i); }}
+                  onFocus={() => { setPaused(true); setActive(i); }}
+                  className="group relative min-w-0"
+                >
+                  <div className="flex justify-start lg:justify-center">
+                    <motion.span
+                      animate={on ? { scale: [1, 1.14, 1], rotate: [0, -6, 0] } : { scale: 1, rotate: 0 }}
+                      transition={{ duration: 0.8, ease: EASE }}
+                      className="relative z-10 flex h-12 w-12 items-center justify-center rounded-2xl text-white shadow-[0_12px_24px_-10px_rgba(16,24,40,0.45)]"
+                      style={{ background: s.c }}
+                    >
+                      {on && <span className="step-ping absolute inset-0 rounded-2xl" style={{ background: s.c }} aria-hidden />}
+                      <span className="absolute -inset-1 rounded-[20px] transition-opacity duration-500" style={{ boxShadow: `0 0 0 3px ${s.c}33`, opacity: on || done ? 1 : 0 }} aria-hidden />
+                      <s.icon className="relative h-5 w-5" />
+                    </motion.span>
+                  </div>
+                  <motion.div
+                    animate={{ y: on ? -8 : 0 }}
+                    transition={{ duration: 0.5, ease: EASE }}
+                    className="mt-4 h-[calc(100%-4rem)]"
+                  >
+                    <Link
+                      href={s.href}
+                      className="relative block h-full overflow-hidden rounded-[20px] border bg-white p-5 transition-[box-shadow,border-color] duration-500"
+                      style={{
+                        borderColor: on ? `${s.c}55` : "rgba(16,48,42,0.08)",
+                        boxShadow: on ? `0 26px 50px -22px ${s.c}66, 0 2px 6px rgba(16,24,40,0.06)` : "0 10px 28px -18px rgba(16,48,42,0.28), 0 1px 2px rgba(16,24,40,0.04)",
+                      }}
+                    >
+                      <span className="absolute inset-x-0 top-0 h-[3px]" style={{ background: s.c }} aria-hidden />
+                      <motion.span
+                        className="absolute inset-x-0 top-0 h-full origin-top"
+                        style={{ background: `linear-gradient(180deg, ${s.c}14, transparent 60%)` }}
+                        animate={{ opacity: on ? 1 : 0 }}
+                        transition={{ duration: 0.5 }}
+                        aria-hidden
+                      />
+                      <p className="relative text-[12px] font-semibold tabular" style={{ color: s.c }}>{tx("Step", "ধাপ")} {num(i + 1)}</p>
+                      <h3 className="relative mt-1 text-[19px] font-semibold tracking-[-0.01em] text-ink-900">{s.t}</h3>
+                      <p className="relative mt-2 text-[14px] leading-relaxed text-ink-600">{s.b}</p>
+                      <span className="relative mt-4 inline-flex items-center gap-1 text-[13px] font-medium" style={{ color: on ? s.c : undefined }}>
+                        {tx("See it", "দেখুন")}
+                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </span>
+                    </Link>
+                  </motion.div>
+                </motion.li>
+              );
+            })}
           </ol>
         </div>
       </div>
