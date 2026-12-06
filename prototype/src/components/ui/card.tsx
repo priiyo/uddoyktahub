@@ -2,14 +2,14 @@ import { cn } from "@/lib/utils";
 
 export function Card({ className, children, as = "div", ...rest }: React.HTMLAttributes<HTMLElement> & { as?: "div" | "section" | "article" }) {
   return (
-    <CardEl as={as} className={cn("rounded-lg border border-line bg-surface shadow-card", className)} {...rest}>
+    <CardEl as={as} className={cn("min-w-0 rounded-lg border border-line bg-surface shadow-card", className)} {...rest}>
       {children}
     </CardEl>
   );
 }
 export function CardHeader({ title, subtitle, action, className, icon }: { title: React.ReactNode; subtitle?: React.ReactNode; action?: React.ReactNode; className?: string; icon?: React.ReactNode }) {
   return (
-    <div className={cn("flex items-start justify-between gap-3 px-5 pt-4.5 pb-3", className)}>
+    <div className={cn("flex flex-wrap items-start justify-between gap-x-3 gap-y-2 px-5 pt-4.5 pb-3", className)}>
       <div className="flex min-w-0 items-start gap-2.5">
         {icon && <div className="mt-0.5 text-ink-400">{icon}</div>}
         <div className="min-w-0">
@@ -17,7 +17,7 @@ export function CardHeader({ title, subtitle, action, className, icon }: { title
           {subtitle && <p className="mt-0.5 text-[12.5px] text-ink-500">{subtitle}</p>}
         </div>
       </div>
-      {action && <div className="flex shrink-0 items-center gap-2">{action}</div>}
+      {action && <div className="flex shrink-0 flex-wrap items-center gap-2">{action}</div>}
     </div>
   );
 }

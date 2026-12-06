@@ -48,12 +48,12 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
               );
             })}
           </nav>
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex items-center gap-1 sm:gap-2">
             <LangToggle />
             {signedIn ? (
               <Link href={role ? ROLES[role].home : "/app"}>
-                <Button size="sm">
-                  {tx("Open workspace", "ওয়ার্কস্পেস খুলুন")}
+                <Button size="sm" aria-label={tx("Open workspace", "ওয়ার্কস্পেস খুলুন")}>
+                  <span className="hidden min-[400px]:inline">{tx("Open workspace", "ওয়ার্কস্পেস খুলুন")}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Button>
               </Link>

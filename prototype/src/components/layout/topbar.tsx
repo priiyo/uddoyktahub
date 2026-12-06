@@ -301,7 +301,7 @@ export function Topbar() {
         <MenuIcon className="h-5 w-5" />
       </button>
       <Link href="/" className="lg:hidden" aria-label="UddoyktaHub">
-        <Logo className="[&_svg]:h-7 [&_svg]:w-7" />
+        <Logo className="[&_svg]:h-7 [&_svg]:w-7 max-[420px]:[&>span:last-child]:hidden" />
       </Link>
       <div className="hidden lg:block">
         <CommandPalette />

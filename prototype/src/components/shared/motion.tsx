@@ -16,7 +16,7 @@ export function Stagger({ children, className, as = "div" }: { children: React.R
 export function StaggerItem({ children, className, as = "div" }: { children: React.ReactNode; className?: string; as?: "div" | "li" }) {
   const C = as === "li" ? motion.li : motion.div;
   return (
-    <C variants={item} className={cn(className)}>
+    <C variants={item} className={cn("min-w-0", className)}>
       {children}
     </C>
   );
