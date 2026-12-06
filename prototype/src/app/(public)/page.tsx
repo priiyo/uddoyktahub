@@ -88,13 +88,13 @@ export default function Home() {
           {/* Photo collage */}
           <motion.figure {...(reduce ? {} : { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { delay: 0.1, duration: 0.8 } })} className="relative">
             <div className="grid grid-cols-[1.25fr_1fr] gap-3">
-              <Shot p={PHOTOS.sariPlant} w={560} eager className="row-span-2 aspect-[4/5] rounded-[6px] sm:aspect-auto sm:h-full" />
-              <Shot p={PHOTOS.basket} w={420} eager className="aspect-square rounded-[6px]" />
-              <Shot p={PHOTOS.rice} w={420} eager className="aspect-square rounded-[6px]" />
+              <Shot p={PHOTOS.fabricSeller} w={560} eager className="row-span-2 aspect-[4/5] rounded-[6px] sm:aspect-auto sm:h-full" />
+              <Shot p={PHOTOS.shopkeeper} w={420} eager className="aspect-square rounded-[6px]" />
+              <Shot p={PHOTOS.phoneLaptop} w={420} eager className="aspect-square rounded-[6px]" />
             </div>
             <div className="absolute -bottom-5 left-4 max-w-[15rem] rounded-[6px] border border-line bg-surface px-4 py-3 shadow-raised sm:left-[-1.5rem]">
               <p className="text-[11px] tracking-wide text-ink-500 uppercase">{tx("Sample order", "নমুনা অর্ডার")} · DEMO</p>
-              <p className="mt-1 text-[14px] leading-snug text-ink-800">{tx("Cane baskets for a Dhaka gift shop", "ঢাকার একটি গিফট শপের জন্য বেতের ঝুড়ি")}</p>
+              <p className="mt-1 text-[14px] leading-snug text-ink-800">{tx("Embroidered cushion covers for a Dhaka gift shop", "ঢাকার একটি গিফট শপের জন্য নকশি কুশন কভার")}</p>
               <p className="mt-1 text-[13px] font-semibold text-ink-900 tabular">{bdt(7050)} <span className="font-normal text-success-600">· {tx("paid, confirmed by bKash", "পরিশোধিত, বিকাশ নিশ্চিত করেছে")}</span></p>
             </div>
             <figcaption className="mt-9 text-right text-[11px] text-ink-400">{tx("Photos: Unsplash, free licence. Scenes only, not the demo personas.", "ছবি: আনস্প্ল্যাশ, ফ্রি লাইসেন্স। শুধু দৃশ্য, ডেমো চরিত্র নন।")}</figcaption>
@@ -113,7 +113,7 @@ export default function Home() {
                 "বেশিরভাগ প্রোগ্রাম সনদেই থেমে যায়। এখানে একই অ্যাকাউন্ট একজন শিক্ষার্থীকে প্রথম ক্লাস থেকে প্রথম অর্ডার পর্যন্ত নিয়ে যায়, তাই কিছু আবার লিখতে হয় না, মাঝপথে কিছু হারায়ও না।",
               )}
             </p>
-            <Shot p={PHOTOS.teacher} w={640} className="mt-8 hidden aspect-[4/3] rounded-[6px] lg:block" />
+            <Shot p={PHOTOS.tailor} w={640} className="mt-8 hidden aspect-[4/3] rounded-[6px] lg:block" />
           </div>
           <ol className="divide-y divide-line border-y border-line">
             {STEPS.map((s, i) => (
@@ -138,9 +138,9 @@ export default function Home() {
         <h2 className="font-display max-w-2xl text-[32px] leading-[1.1] font-medium text-ink-900 sm:text-[42px]">{tx("Three kinds of people use it.", "তিন ধরনের মানুষ এটি ব্যবহার করেন।")}</h2>
         <div className="mt-10 grid gap-x-6 gap-y-12 md:grid-cols-3">
           {[
-            { p: PHOTOS.twoWomen, t: tx("People starting something", "যাঁরা কিছু শুরু করছেন"), b: tx("Home cooks, tailors, designers, farmers with a surplus. You learn with your batch, then sell what you already know how to make.", "ঘরে রান্না করেন, দর্জি, ডিজাইনার, বাড়তি ফসলের কৃষক। ব্যাচের সঙ্গে শিখুন, তারপর যা বানাতে জানেন তা-ই বিক্রি করুন।"), href: "/programmes", cta: tx("Browse courses", "কোর্স দেখুন") },
+            { p: PHOTOS.sewingClass, t: tx("People starting something", "যাঁরা কিছু শুরু করছেন"), b: tx("Home cooks, tailors, designers, farmers with a surplus. You learn with your batch, then sell what you already know how to make.", "ঘরে রান্না করেন, দর্জি, ডিজাইনার, বাড়তি ফসলের কৃষক। ব্যাচের সঙ্গে শিখুন, তারপর যা বানাতে জানেন তা-ই বিক্রি করুন।"), href: "/programmes", cta: tx("Browse courses", "কোর্স দেখুন") },
             { p: PHOTOS.classroom, t: tx("Whoever pays for the training", "যাঁরা প্রশিক্ষণের খরচ দেন"), b: tx("Banks' CSR teams, NGOs, universities. Fund a cohort and get a report that counts orders and income, not attendance.", "ব্যাংকের সিএসআর টিম, এনজিও, বিশ্ববিদ্যালয়। একটি ব্যাচে অর্থায়ন করুন, আর এমন রিপোর্ট পান যা উপস্থিতি নয়, অর্ডার ও আয় গোনে।"), href: "/institutions", cta: tx("For institutions", "প্রতিষ্ঠানের জন্য") },
-            { p: PHOTOS.shop, t: tx("Small businesses that need help", "সাহায্য দরকার এমন ছোট ব্যবসা"), b: tx("Need a logo, a VAT return or two hundred gift boxes? Pick a fixed-price package or post a request and compare quotes.", "লোগো, ভ্যাট রিটার্ন বা দুশো গিফট বক্স দরকার? নির্দিষ্ট দামের প্যাকেজ বেছে নিন, অথবা অনুরোধ দিয়ে কোটেশন তুলনা করুন।"), href: "/marketplace", cta: tx("Open the marketplace", "মার্কেটপ্লেস খুলুন") },
+            { p: PHOTOS.teaStall, t: tx("Small businesses that need help", "সাহায্য দরকার এমন ছোট ব্যবসা"), b: tx("Need a logo, a VAT return or two hundred gift boxes? Pick a fixed-price package or post a request and compare quotes.", "লোগো, ভ্যাট রিটার্ন বা দুশো গিফট বক্স দরকার? নির্দিষ্ট দামের প্যাকেজ বেছে নিন, অথবা অনুরোধ দিয়ে কোটেশন তুলনা করুন।"), href: "/marketplace", cta: tx("Open the marketplace", "মার্কেটপ্লেস খুলুন") },
           ].map((a) => (
             <Link key={a.href} href={a.href} className="group block min-w-0">
               <Shot p={a.p} w={520} className="aspect-[4/3] rounded-[6px] transition-[filter] duration-300 group-hover:brightness-95" />
@@ -216,7 +216,7 @@ export default function Home() {
       {/* Closing */}
       <section className="mx-auto max-w-[1240px] px-4 sm:px-6">
         <div className="relative overflow-hidden rounded-[8px] bg-brand-800 text-white">
-          <Shot p={PHOTOS.sunset} w={1400} className="absolute inset-0 opacity-35" />
+          <Shot p={PHOTOS.market} w={1400} className="absolute inset-0 opacity-35" />
           <div className="relative grid gap-8 px-6 py-14 sm:px-12 md:grid-cols-[1.4fr_1fr] md:items-end">
             <div>
               <DemoBadge />
