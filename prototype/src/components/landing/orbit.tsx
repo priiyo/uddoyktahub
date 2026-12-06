@@ -8,15 +8,15 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 type Planet = { icon: typeof Rocket; c: string; label: string; angle: number };
 
-function Ring({ r, dur, reverse, planets, delay0 }: { r: number; dur: number; reverse?: boolean; planets: Planet[]; delay0: number }) {
+function Ring({ r, dur, reverse, planets, delay0, dark }: { r: number; dur: number; reverse?: boolean; planets: Planet[]; delay0: number; dark?: boolean }) {
   const reduce = useReducedMotion();
   const size = `${r * 2}%`;
   return (
     <>
       {/* faint ring + a travelling spark */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-ink-900/[0.08]" style={{ width: size, height: size }} aria-hidden />
+      <div className={cn("absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border", dark ? "border-white/[0.09]" : "border-ink-900/[0.08]")} style={{ width: size, height: size }} aria-hidden />
       <div className={cn("absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full", !reduce && "orbit")} style={{ width: size, height: size, animationDuration: `${dur / 2.5}s`, animationDirection: reverse ? "normal" : "reverse" }} aria-hidden>
-        <span className="absolute top-0 left-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-600/50 shadow-[0_0_10px_rgba(15,92,77,0.6)]" />
+        <span className="absolute top-0 left-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full " style={{ background: dark ? "#c8f169" : "rgba(15,92,77,0.5)", boxShadow: dark ? "0 0 10px #c8f169" : "0 0 10px rgba(15,92,77,0.6)" }} />
       </div>
       <div className={cn("absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2", !reduce && "orbit")} style={{ width: size, height: size, animationDuration: `${dur}s`, animationDirection: reverse ? "reverse" : "normal" }}>
         {planets.map((p, k) => {
@@ -37,7 +37,7 @@ function Ring({ r, dur, reverse, planets, delay0 }: { r: number; dur: number; re
                 >
                   {!reduce && <span className="planet-ping absolute inset-0 rounded-full" style={{ background: p.c, animationDelay: `${delay0 + k * 1.1}s` }} aria-hidden />}
                   <span
-                    className="relative flex h-11 w-11 items-center justify-center rounded-full text-white ring-[3px] ring-white sm:h-14 sm:w-14"
+                    className={cn("relative flex h-11 w-11 items-center justify-center rounded-full text-white ring-[3px] sm:h-14 sm:w-14", dark ? "ring-night-900/80" : "ring-white")}
                     style={{ background: `linear-gradient(145deg, ${p.c}, ${p.c}cc)`, boxShadow: `0 10px 24px -8px ${p.c}aa, 0 0 0 8px ${p.c}14` }}
                   >
                     <p.icon className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={1.8} />
@@ -55,51 +55,36 @@ function Ring({ r, dur, reverse, planets, delay0 }: { r: number; dur: number; re
   );
 }
 
-/** "Everything connects": modules orbit a lime core. Icons only; labels appear on hover or focus. */
-export function LandingOrbit() {
+/** Module orbit: a lime rocket core with the modules circling it. Icons only; labels on hover or focus. */
+export function OrbitSystem({ dark, className }: { dark?: boolean; className?: string }) {
   const { tx } = useI18n();
   const reduce = useReducedMotion();
   const inner: Planet[] = [
-    { icon: GraduationCap, c: "#3c4aa8", label: tx("Academy", "একাডেমি"), angle: -60 },
-    { icon: Lightbulb, c: "#c2364a", label: tx("Business Studio", "বিজনেস স্টুডিও"), angle: 120 },
+    { icon: GraduationCap, c: "#5865d6", label: tx("Academy", "একাডেমি"), angle: -60 },
+    { icon: Lightbulb, c: "#d6455a", label: tx("Business Studio", "বিজনেস স্টুডিও"), angle: 120 },
   ];
   const outer: Planet[] = [
-    { icon: Store, c: "#1d7340", label: tx("Marketplace", "মার্কেটপ্লেস"), angle: -150 },
-    { icon: Banknote, c: "#d98a1c", label: tx("Payments by bKash, Nagad, card", "বিকাশ, নগদ, কার্ডে পেমেন্ট"), angle: -30 },
-    { icon: LineChart, c: "#7a3670", label: tx("Sponsor report", "স্পনসর রিপোর্ট"), angle: 90 },
+    { icon: Store, c: "#23955a", label: tx("Marketplace", "মার্কেটপ্লেস"), angle: -150 },
+    { icon: Banknote, c: "#e39a2c", label: tx("Payments by bKash, Nagad, card", "বিকাশ, নগদ, কার্ডে পেমেন্ট"), angle: -30 },
+    { icon: LineChart, c: "#9c4a90", label: tx("Sponsor report", "স্পনসর রিপোর্ট"), angle: 90 },
   ];
   return (
-    <section className="overflow-x-clip bg-[#eaf2ee]">
-      <div className="mx-auto grid max-w-[1240px] items-center gap-10 px-4 pt-16 pb-4 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:pt-24">
-        <motion.div initial={reduce ? false : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, ease: EASE }}>
-          <h2 className="text-[36px] leading-[1.05] font-semibold tracking-[-0.03em] text-ink-900 sm:text-[52px]">
-            {tx("Everything", "সবকিছু")} <span className="font-display font-normal text-brand-600 italic">{tx("connects.", "জুড়ে আছে।")}</span>
-          </h2>
-          <p className="mt-4 max-w-md text-[16px] leading-relaxed text-ink-600">
-            {tx("Classes feed the Studio, the Studio feeds the marketplace, and every confirmed payment lands in the sponsor's report.", "ক্লাস থেকে স্টুডিও, স্টুডিও থেকে মার্কেটপ্লেস, আর প্রতিটি নিশ্চিত পেমেন্ট পৌঁছায় স্পনসরের রিপোর্টে।")}
-          </p>
-          <p className="mt-2 max-w-md text-[14px] text-ink-500">{tx("Hover or tap a planet to see which part it is.", "কোন অংশ তা দেখতে গ্রহে মাউস রাখুন বা ট্যাপ করুন।")}</p>
-        </motion.div>
-
-        <div className="relative mx-auto aspect-square w-full max-w-[300px] sm:max-w-[460px]">
-          <div className="pointer-events-none absolute inset-[12%] rounded-full bg-[radial-gradient(closest-side,rgba(200,241,105,0.45),rgba(63,209,161,0.12)_60%,transparent)] blur-xl" aria-hidden />
-          <Ring r={27} dur={26} planets={inner} delay0={0.2} />
-          <Ring r={46} dur={44} reverse planets={outer} delay0={0.5} />
-          {/* core */}
-          <div className="absolute top-1/2 left-1/2 h-[22%] w-[22%] -translate-x-1/2 -translate-y-1/2">
-            {!reduce && <span className="core-ring absolute inset-0 rounded-full border-2 border-lime-300" aria-hidden />}
-            {!reduce && <span className="core-ring absolute inset-0 rounded-full border-2 border-mint-400 [animation-delay:1.5s]" aria-hidden />}
-            <motion.span
-              animate={reduce ? undefined : { scale: [1, 1.06, 1] }}
-              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute inset-0 flex items-center justify-center rounded-full bg-gradient-to-br from-lime-300 to-[#a8e85a] text-night-900 shadow-[0_0_0_8px_rgba(255,255,255,0.7),0_20px_50px_-12px_rgba(120,180,40,0.7)]"
-              title="UddoyktaHub"
-            >
-              <Rocket className="h-[44%] w-[44%]" strokeWidth={1.8} />
-            </motion.span>
-          </div>
-        </div>
+    <div className={cn("relative aspect-square", className)}>
+      <div className={cn("pointer-events-none absolute inset-[12%] rounded-full blur-xl", dark ? "bg-[radial-gradient(closest-side,rgba(200,241,105,0.22),rgba(63,209,161,0.08)_60%,transparent)]" : "bg-[radial-gradient(closest-side,rgba(200,241,105,0.45),rgba(63,209,161,0.12)_60%,transparent)]")} aria-hidden />
+      <Ring r={27} dur={26} planets={inner} delay0={0.6} dark={dark} />
+      <Ring r={46} dur={44} reverse planets={outer} delay0={0.9} dark={dark} />
+      <div className="absolute top-1/2 left-1/2 h-[22%] w-[22%] -translate-x-1/2 -translate-y-1/2">
+        {!reduce && <span className="core-ring absolute inset-0 rounded-full border-2 border-lime-300" aria-hidden />}
+        {!reduce && <span className="core-ring absolute inset-0 rounded-full border-2 border-mint-400 [animation-delay:1.5s]" aria-hidden />}
+        <motion.span
+          animate={reduce ? undefined : { scale: [1, 1.06, 1] }}
+          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+          className={cn("absolute inset-0 flex items-center justify-center rounded-full bg-gradient-to-br from-lime-300 to-[#a8e85a] text-night-900", dark ? "shadow-[0_0_0_8px_rgba(200,241,105,0.12),0_0_60px_rgba(200,241,105,0.45)]" : "shadow-[0_0_0_8px_rgba(255,255,255,0.7),0_20px_50px_-12px_rgba(120,180,40,0.7)]")}
+          title="UddoyktaHub"
+        >
+          <Rocket className="h-[44%] w-[44%]" strokeWidth={1.8} />
+        </motion.span>
       </div>
-    </section>
+    </div>
   );
 }

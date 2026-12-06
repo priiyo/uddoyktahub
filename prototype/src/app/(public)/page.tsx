@@ -13,7 +13,6 @@ import { LandingHero } from "@/components/landing/hero";
 import { LandingBento } from "@/components/landing/bento";
 import { LandingAudiences } from "@/components/landing/audiences";
 import { LandingSteps } from "@/components/landing/steps";
-import { LandingOrbit } from "@/components/landing/orbit";
 import { LandingStories } from "@/components/landing/stories";
 import { LandingProduct } from "@/components/landing/product";
 import { LandingTrust, LandingPhotoBand, LandingCtaBanner } from "@/components/landing/extras";
@@ -67,7 +66,6 @@ export default function Home() {
       <div className="bg-[#eaf2ee]">
         <LandingHero />
       </div>
-      <LandingOrbit />
       <LandingBento />
       <LandingStories />
       <LandingSteps />

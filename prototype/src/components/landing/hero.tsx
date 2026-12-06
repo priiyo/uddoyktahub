@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { animate, AnimatePresence, motion, useInView, useMotionValue, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { ArrowRight, BadgeCheck, CheckCircle2, Circle, GraduationCap, Lightbulb, Store } from "lucide-react";
 import { useI18n } from "@/i18n";
+import { OrbitSystem } from "@/components/landing/orbit";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -150,6 +151,10 @@ export function LandingHero() {
 
         {/* Floating product cards (sample data) */}
         <div className="relative h-[420px] sm:h-[480px]" aria-label={tx("Sample screens from the platform", "প্ল্যাটফর্মের নমুনা স্ক্রিন")} role="img">
+          {/* module orbit behind the cards */}
+          <div className="pointer-events-auto absolute top-1/2 left-1/2 z-0 w-[440px] -translate-x-1/2 -translate-y-1/2 opacity-60 sm:w-[600px] sm:opacity-90 lg:w-[640px]">
+            <OrbitSystem dark />
+          </div>
           <Float y={y1} delay={0.35} rotate={-2} bob={0} className="top-0 left-0 w-[78%] sm:w-[64%]">
             <div className="flex items-center gap-2 text-[11.5px] text-white/60">
               <GraduationCap className="h-3.5 w-3.5 text-[#9aa6ff]" /> {tx("Academy · Rajshahi Cohort 1", "একাডেমি · রাজশাহী ব্যাচ ১")}
