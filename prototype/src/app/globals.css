@@ -248,3 +248,7 @@
   mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 40%, transparent 100%);
 }
 @media (prefers-reduced-motion: reduce) { .marquee, .glow-pulse { animation: none !important; } }
+.orbit { animation: orbit 40s linear infinite; }
+.orbit-counter { animation: orbit 40s linear infinite reverse; }
+@keyframes orbit { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .orbit, .orbit-counter { animation: none !important; } }
