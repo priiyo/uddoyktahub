@@ -44,6 +44,14 @@ export const PHOTOS = {
   market: P("1766859786343-776164be0b60", "Market street with shops, Dinajpur", "Fareed Akhyear Chowdhury"),
   spinning: P("1762943107490-3f6fdfb079c0", "Woman spinning thread on a wooden wheel, Dhaka", "Michael Gluzman"),
   potter: P("1756201409582-e0abcd78a12b", "Potter shaping clay in a workshop", "Amrit Das"),
+  bdOffice: P("1716703742424-16bbc0d1fad3", "Two young women working together in a Dhaka office", "Musemind"),
+  onlineSeller: P("1770013413878-2530e2c3d82b", "Young business owner checking an order on her phone beside boxes and a laptop", "Rifki Kurniawan"),
+  laptopGirl: P("1675664534136-51375fb40129", "Young woman working on a laptop", "Sanket Mishra"),
+  workshop: P("1576485436509-a7d286952b65", "Skills workshop in a co-working space", "Smartworks Coworking"),
+  meeting: P("1577962917302-cd874c4e31d2", "Team meeting in a co-working space", "Smartworks Coworking"),
+  pairLaptop: P("1659356874404-934e567df530", "Two colleagues looking at a laptop", "Fotos"),
+  meetingRoom: P("1716703432136-eb99e503a16c", "Meeting room in a Dhaka office", "Musemind"),
+  studentsLaptop: P("1758270705290-62b6294dd044", "Students gathered around a laptop in a lecture hall", "Vitaly Gariev"),
 } as const;
 
 export type PhotoKey = keyof typeof PHOTOS;
@@ -56,7 +64,7 @@ const BY_ENTITY: Record<string, PhotoKey> = {
   // courses
   c_found: "studentLaptop", c_digital: "appsPhone", c_finance: "takaNotes", c_brand: "sketch", c_agri: "rice", c_freelance: "freelancer", c_export: "garment",
   // programmes
-  p_youth26: "paperCraft", p_women: "sewingClass", p_campus: "campus",
+  p_youth26: "studentsLaptop", p_women: "sewingClass", p_campus: "campus",
 };
 
 export function photoUrl(p: Photo, w = 800) {

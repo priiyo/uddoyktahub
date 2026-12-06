@@ -12,7 +12,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
       <aside className="relative hidden overflow-hidden bg-brand-800 text-white lg:flex lg:flex-col">
-        <Cover hue={150} photo={PHOTOS.spinning} width={1000} priority className="absolute inset-0" />
+        <Cover hue={150} photo={PHOTOS.onlineSeller} width={1000} priority className="absolute inset-0" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink-900/85 via-ink-900/30 to-ink-900/40" aria-hidden />
         <div className="relative flex flex-1 flex-col p-10">
           <Link href="/" aria-label="UddoyktaHub home">
@@ -22,7 +22,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
             <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="font-display text-[34px] leading-[1.1] font-medium">
               {tx("Learn it, make it, sell it. In one place, in Bangla.", "শিখুন, বানান, বিক্রি করুন। এক জায়গায়, বাংলায়।")}
             </motion.p>
-            <p className="mt-4 text-[12px] text-white/60">{tx("Photo: Michael Gluzman on Unsplash (free licence), Dhaka", "ছবি: মাইকেল গ্লুজম্যান, আনস্প্ল্যাশ (ফ্রি লাইসেন্স), ঢাকা")}</p>
+            <p className="mt-4 text-[12px] text-white/60">{tx("Photo: Rifki Kurniawan on Unsplash (free licence)", "ছবি: রিফকি কুরনিয়াওয়ান, আনস্প্ল্যাশ (ফ্রি লাইসেন্স)")}</p>
           </div>
         </div>
       </aside>

@@ -40,8 +40,8 @@ export default function Institutions() {
           <div className="grid grid-cols-[1.3fr_1fr] gap-3">
             <Cover hue={160} photo={PHOTOS.classroom} width={640} priority className="aspect-[4/5] rounded-[6px]" />
             <div className="grid gap-3">
-              <Cover hue={40} photo={PHOTOS.tailor} width={420} priority className="aspect-square rounded-[6px]" />
-              <Cover hue={20} photo={PHOTOS.potter} width={420} priority className="aspect-square rounded-[6px]" />
+              <Cover hue={40} photo={PHOTOS.workshop} width={420} priority className="aspect-square rounded-[6px]" />
+              <Cover hue={20} photo={PHOTOS.meeting} width={420} priority className="aspect-square rounded-[6px]" />
             </div>
           </div>
           <figcaption className="mt-2 text-right text-[11px] text-ink-400">{tx("Photos: Unsplash, free licence. Scenes only.", "ছবি: আনস্প্ল্যাশ, ফ্রি লাইসেন্স। শুধু দৃশ্য।")}</figcaption>
