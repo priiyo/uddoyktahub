@@ -10,6 +10,7 @@ import { useI18n } from "@/i18n";
 import { allowedRoles, canAccess, ROLES } from "@/lib/rbac";
 import { Sidebar } from "./sidebar";
 import { Topbar } from "./topbar";
+import { AnnouncementBar } from "./announcement-bar";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty";
@@ -149,6 +150,21 @@ function Restricted({ path }: { path: string }) {
   );
 }
 
+function Suspended() {
+  const { tx } = useI18n();
+  const signOut = useApp((s) => s.signOut);
+  return (
+    <div className="flex min-h-dvh items-center justify-center p-6">
+      <Card className="max-w-md p-6 text-center">
+        <ShieldAlert className="mx-auto h-10 w-10 text-danger-600" />
+        <p className="mt-3 text-[17px] font-semibold text-ink-900">{tx("This account is suspended", "এই অ্যাকাউন্ট স্থগিত")}</p>
+        <p className="mt-1 text-[13.5px] text-ink-600">{tx("Contact support if you think this is a mistake.", "ভুল মনে হলে সাপোর্টে যোগাযোগ করুন।")}</p>
+        <div className="mt-4 flex justify-center gap-2"><Link href="/contact"><Button variant="secondary">{tx("Contact", "যোগাযোগ")}</Button></Link><Button onClick={() => signOut()}>{tx("Sign out", "সাইন আউট")}</Button></div>
+      </Card>
+    </div>
+  );
+}
+
 export function AppShell({ children }: { children: React.ReactNode }) {
   const hydrated = useHydrated();
   const { session, user, role } = useSession();
@@ -160,6 +176,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }, [hydrated, session.userId, pathname, router]);
 
   if (!hydrated || !user) return <ShellSkeleton />;
+  if (user.status === "suspended") return <Suspended />;
 
   const needsMfa = role && PRIVILEGED.includes(role) && !session.mfaVerified;
   const allowed = canAccess(pathname, role);
@@ -169,6 +186,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar />
+        <AnnouncementBar />
         <main id="main" className="flex-1 px-4 pt-6 pb-16 sm:px-6 lg:px-8">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
