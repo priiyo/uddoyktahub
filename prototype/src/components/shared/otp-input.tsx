@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 export function OtpInput({ value, onChange, invalid, label }: { value: string; onChange: (v: string) => void; invalid?: boolean; label: string }) {
   return (
-    <div className="relative" aria-label={label}>
+    <div className="relative">
       <input
         value={value}
         onChange={(e) => onChange(e.target.value.replace(/\D/g, "").slice(0, 6))}
