@@ -26,7 +26,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
       </aside>
-      <div className="flex flex-col">
+      <div className="paper-grain flex flex-col">
         <div className="flex h-16 items-center justify-between px-5 sm:px-8">
           <Link href="/" className="lg:invisible" aria-label="UddoyktaHub home">
             <Logo />

@@ -30,6 +30,8 @@ export async function db<T = unknown>(page: Page, fn: string): Promise<T> {
 
 export function collectErrors(page: Page) {
   const errors: string[] = [];
+  // Cover photos come from the Unsplash CDN, which the test container may not reach; serve a stand-in image.
+  void page.context().route("https://images.unsplash.com/**", (r) => r.fulfill({ contentType: "image/svg+xml", body: '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="100%" height="100%" fill="#9bb"/></svg>' }));
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
   return { assertNone: () => expect(errors, errors.join("\n")).toEqual([]) };

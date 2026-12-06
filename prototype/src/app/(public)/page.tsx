@@ -9,6 +9,7 @@ import { ListingCard, CourseCard, Cover } from "@/components/shared/cards";
 import { DemoBadge } from "@/components/ui/demo";
 import { PHOTOS, type Photo } from "@/data/photos";
 import { cn } from "@/lib/utils";
+import { HeroLight, Reveal, StitchDivider, StitchField } from "@/components/shared/texture";
 
 /** Photo block; falls back to the generated pattern art if the image cannot load. */
 function Shot({ p, w, className, eager }: { p: Photo; w: number; className?: string; eager?: boolean }) {
@@ -53,9 +54,12 @@ export default function Home() {
   const rise = (d = 0) => (reduce ? {} : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { delay: d, duration: 0.6, ease: [0.22, 1, 0.36, 1] as const } });
 
   return (
-    <div className="bg-canvas">
+    <div className="paper-grain bg-canvas">
       {/* Hero */}
-      <section className="mx-auto max-w-[1240px] px-4 pt-10 pb-16 sm:px-6 lg:pt-16 lg:pb-24">
+      <section className="relative overflow-hidden">
+        <HeroLight />
+        <StitchField />
+        <div className="mx-auto max-w-[1240px] px-4 pt-10 pb-16 sm:px-6 lg:pt-16 lg:pb-24">
         <div className="grid items-end gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
           <div>
             <motion.p {...rise(0)} className="text-[13px] text-ink-500">
@@ -100,6 +104,7 @@ export default function Home() {
             <figcaption className="mt-9 text-right text-[11px] text-ink-400">{tx("Photos: Unsplash, free licence. Scenes only, not the demo personas.", "ছবি: আনস্প্ল্যাশ, ফ্রি লাইসেন্স। শুধু দৃশ্য, ডেমো চরিত্র নন।")}</figcaption>
           </motion.figure>
         </div>
+      </div>
       </section>
 
       {/* How it works: numbered, rule-separated */}
@@ -117,7 +122,7 @@ export default function Home() {
           </div>
           <ol className="divide-y divide-line border-y border-line">
             {STEPS.map((s, i) => (
-              <li key={s.href + i} className="grid grid-cols-[3rem_1fr] gap-4 py-7 sm:grid-cols-[4.5rem_1fr]">
+              <Reveal as="li" key={s.href + i} delay={i * 0.05} className="grid grid-cols-[3rem_1fr] gap-4 py-7 sm:grid-cols-[4.5rem_1fr]">
                 <span className="font-display text-[34px] leading-none text-gold-500 tabular sm:text-[44px]">{num(i + 1)}</span>
                 <div className="min-w-0">
                   <h3 className="text-[19px] font-semibold text-ink-900">{tx(s.en[0], s.bn[0])}</h3>
@@ -127,7 +132,7 @@ export default function Home() {
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
-              </li>
+              </Reveal>
             ))}
           </ol>
         </div>
@@ -142,7 +147,7 @@ export default function Home() {
             { p: PHOTOS.meeting, t: tx("Whoever pays for the training", "যাঁরা প্রশিক্ষণের খরচ দেন"), b: tx("Banks' CSR teams, NGOs, universities. Fund a cohort and get a report that counts orders and income, not attendance.", "ব্যাংকের সিএসআর টিম, এনজিও, বিশ্ববিদ্যালয়। একটি ব্যাচে অর্থায়ন করুন, আর এমন রিপোর্ট পান যা উপস্থিতি নয়, অর্ডার ও আয় গোনে।"), href: "/institutions", cta: tx("For institutions", "প্রতিষ্ঠানের জন্য") },
             { p: PHOTOS.pairLaptop, t: tx("Small businesses that need help", "সাহায্য দরকার এমন ছোট ব্যবসা"), b: tx("Need a logo, a VAT return or two hundred gift boxes? Pick a fixed-price package or post a request and compare quotes.", "লোগো, ভ্যাট রিটার্ন বা দুশো গিফট বক্স দরকার? নির্দিষ্ট দামের প্যাকেজ বেছে নিন, অথবা অনুরোধ দিয়ে কোটেশন তুলনা করুন।"), href: "/marketplace", cta: tx("Open the marketplace", "মার্কেটপ্লেস খুলুন") },
           ].map((a) => (
-            <Link key={a.href} href={a.href} className="group block min-w-0">
+            <Reveal key={a.href}><Link href={a.href} className="group block min-w-0">
               <Shot p={a.p} w={520} className="aspect-[4/3] rounded-[6px] transition-[filter] duration-300 group-hover:brightness-95" />
               <h3 className="mt-5 text-[19px] font-semibold text-ink-900">{a.t}</h3>
               <p className="mt-2 text-[15px] leading-relaxed text-ink-600">{a.b}</p>
@@ -150,7 +155,7 @@ export default function Home() {
                 {a.cta}
                 <ArrowRight className="h-3.5 w-3.5" />
               </span>
-            </Link>
+            </Link></Reveal>
           ))}
         </div>
       </section>
@@ -170,18 +175,19 @@ export default function Home() {
               { p: PHOTOS.workshop, t: tx("Mentoring", "মেন্টরিং"), b: tx("Trainers and mentors give feedback.", "প্রশিক্ষক ও মেন্টর মতামত দেন।"), href: "/programmes" },
               { p: PHOTOS.analytics, t: tx("Admin & ops", "অ্যাডমিন ও অপস"), b: tx("Moderation, support and dashboards.", "মডারেশন, সহায়তা ও ড্যাশবোর্ড।"), href: "/login" },
             ].map((m) => (
-              <Link key={m.t} href={m.href} className="group block min-w-0">
+              <Reveal key={m.t}><Link href={m.href} className="group block min-w-0">
                 <Shot p={m.p} w={480} className="aspect-[4/3] rounded-[6px] transition-[filter] duration-300 group-hover:brightness-95" />
                 <h3 className="mt-3 text-[16px] font-semibold text-ink-900">{m.t}</h3>
                 <p className="mt-1 text-[13.5px] leading-relaxed text-ink-600">{m.b}</p>
-              </Link>
+              </Link></Reveal>
             ))}
           </div>
         </div>
       </section>
 
       {/* Marketplace */}
-      <section className="border-t border-line">
+      <StitchDivider className="pt-2" />
+      <section>
         <div className="mx-auto max-w-[1240px] px-4 py-16 sm:px-6 lg:py-20">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -193,8 +199,8 @@ export default function Home() {
             </Link>
           </div>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {featured.map((l) => (
-              <ListingCard key={l.id} l={l} />
+            {featured.map((l, i) => (
+              <Reveal key={l.id} delay={i * 0.06} className="h-full"><ListingCard l={l} /></Reveal>
             ))}
           </div>
         </div>
@@ -212,14 +218,15 @@ export default function Home() {
           </Link>
         </div>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {topCourses.map((c) => (
-            <CourseCard key={c.id} c={c} />
+          {topCourses.map((c, i) => (
+            <Reveal key={c.id} delay={i * 0.06} className="h-full"><CourseCard c={c} /></Reveal>
           ))}
         </div>
       </section>
 
       {/* Plain answers */}
-      <section className="border-t border-line">
+      <StitchDivider className="pt-2" />
+      <section>
         <div className="mx-auto grid max-w-[1240px] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:py-20">
           <h2 className="font-display text-[28px] leading-tight font-medium text-ink-900 sm:text-[34px]">{tx("Straight answers", "সোজা উত্তর")}</h2>
           <dl className="divide-y divide-line border-y border-line">
@@ -229,10 +236,10 @@ export default function Home() {
               [tx("Is this the real platform?", "এটা কি আসল প্ল্যাটফর্ম?"), tx("Not yet. This is a clickable prototype with sample data. Nothing you do here sends a message, takes a payment or stores personal details.", "এখনো না। এটি নমুনা ডেটাসহ একটি ক্লিকযোগ্য প্রোটোটাইপ। এখানে কিছু করলে কোনো বার্তা যায় না, পেমেন্ট হয় না, ব্যক্তিগত তথ্যও জমা হয় না।")],
               [tx("What are you aiming for?", "আপনাদের লক্ষ্য কী?"), tx(`The feasibility study targets ${num(3000)} learners and ${num(300)} businesses with real revenue in the first year. Those are targets, not results.`, `সম্ভাব্যতা সমীক্ষার লক্ষ্য প্রথম বছরে ${num(3000)} জন শিক্ষার্থী ও প্রকৃত আয়সহ ${num(300)}টি ব্যবসা। এগুলো লক্ষ্য, ফলাফল নয়।`)],
             ].map(([q, a]) => (
-              <div key={q} className="py-6">
+              <Reveal key={q} className="py-6">
                 <dt className="text-[17px] font-semibold text-ink-900">{q}</dt>
                 <dd className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ink-600">{a}</dd>
-              </div>
+              </Reveal>
             ))}
           </dl>
         </div>

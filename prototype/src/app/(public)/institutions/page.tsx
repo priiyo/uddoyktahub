@@ -9,6 +9,7 @@ import { SimNotice } from "@/components/ui/demo";
 import { isPaidOrder } from "@/services/metrics";
 import { Cover } from "@/components/shared/cards";
 import { PHOTOS } from "@/data/photos";
+import { HeroLight, StitchDivider, StitchField } from "@/components/shared/texture";
 
 /** Institutions & sponsors landing (P-02 companion; SRS §2.3 Institution admin, FR-LMS-004, FR-LMS-014/015). Outcome figures are live DEMO counts. */
 export default function Institutions() {
@@ -25,8 +26,11 @@ export default function Institutions() {
     { icon: <BarChart3 className="h-5 w-5" />, t: tx("See verified outcomes", "যাচাইকৃত ফলাফল দেখুন"), d: tx("Your report counts first verified transactions, not just completions.", "আপনার রিপোর্ট শুধু সমাপ্তি নয়, প্রথম যাচাইকৃত লেনদেন গণনা করে।") },
   ];
   return (
-    <div>
-      <section className="mx-auto grid max-w-[1240px] items-center gap-10 px-4 pt-10 pb-14 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:pt-16">
+    <div className="paper-grain">
+      <section className="relative overflow-hidden">
+        <HeroLight />
+        <StitchField />
+        <div className="mx-auto grid max-w-[1240px] items-center gap-10 px-4 pt-10 pb-14 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:pt-16">
         <div>
           <p className="text-[13px] text-ink-500">{tx("For banks' CSR teams, NGOs, universities and development partners", "ব্যাংকের সিএসআর টিম, এনজিও, বিশ্ববিদ্যালয় ও উন্নয়ন সহযোগীদের জন্য")}</p>
           <motion.h1 initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }} className="font-display mt-3 max-w-3xl text-[34px] leading-[1.08] font-medium text-ink-900 sm:text-[50px]">{tx("Fund entrepreneurs. Report income, not attendance.", "উদ্যোক্তাদের অর্থায়ন করুন। উপস্থিতি নয়, আয়ের রিপোর্ট দিন।")}</motion.h1>
@@ -46,7 +50,9 @@ export default function Institutions() {
           </div>
           <figcaption className="mt-2 text-right text-[11px] text-ink-400">{tx("Photos: Unsplash, free licence. Scenes only.", "ছবি: আনস্প্ল্যাশ, ফ্রি লাইসেন্স। শুধু দৃশ্য।")}</figcaption>
         </figure>
+      </div>
       </section>
+      <StitchDivider />
       <section className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
         <h2 className="font-display text-[28px] font-medium text-ink-900">{tx("How a sponsored cohort works", "স্পনসরকৃত ব্যাচ কীভাবে কাজ করে")}</h2>
         <ol className="mt-6 divide-y divide-line border-y border-line">{steps.map((s, i) => (

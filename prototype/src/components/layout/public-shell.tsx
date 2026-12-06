@@ -29,9 +29,6 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
   const signedIn = hydrated && user;
   return (
     <div className="flex min-h-dvh flex-col">
-      <div className="demo-stripes border-b border-gold-200 bg-gold-50 px-4 py-1.5 text-center text-[12px] text-gold-700">
-        <b className="tracking-wide">DEMO</b> · {tx("Interactive prototype with sample data. No real payments, messages or personal data.", "নমুনা ডেটাসহ ইন্টারঅ্যাকটিভ প্রোটোটাইপ। কোনো আসল পেমেন্ট, বার্তা বা ব্যক্তিগত তথ্য নেই।")}
-      </div>
       <header className="sticky top-0 z-30 border-b border-line/70 bg-canvas/85 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-[1240px] items-center gap-6 px-4 sm:px-6">
           <Link href="/" aria-label="UddoyktaHub home">
