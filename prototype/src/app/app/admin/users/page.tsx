@@ -19,7 +19,7 @@ import { ROLES } from "@/lib/rbac";
 import { setMembershipRoles, setUserStatus } from "@/services/admin";
 import type { RoleCode, User } from "@/data/types";
 
-/** X-07 Users and organisations: search, suspend/reactivate, role assignment per organisation (FR-IAM-005/006, FR-ADM-002). */
+/** X-07 Users and organisations: search, suspend/reactivate, role assignment per organisation (FR-IAM-011, FR-IAM-007/008, FR-ORG-003). */
 export default function AdminUsers() {
   const { tx, L, rel } = useI18n();
   const { user: me } = useSession();

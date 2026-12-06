@@ -7,7 +7,7 @@ import { Card, CardHeader } from "@/components/ui/card";
 import { StatusBadge } from "@/components/shared/status";
 import { SimNotice, StatusTag } from "@/components/ui/demo";
 
-/** X-14 Retention and data-subject requests (FR-GOV-001/002). Periods are proposals awaiting legal review. */
+/** X-14 Retention and data-subject requests (FR-GOV-002/003/004). Periods are proposals awaiting legal review. */
 export default function Retention() {
   const { tx, rel } = useI18n();
   const st = useApp();

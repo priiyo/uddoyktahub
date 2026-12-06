@@ -8,7 +8,7 @@ import { Switch } from "@/components/ui/form";
 import { toast } from "@/components/ui/toast";
 import { toggleFlag } from "@/services/admin";
 
-/** X-12 Feature flags (FR-ADM-001). Wallet/escrow is locked off: outside MVP scope (BR-012, C-02). */
+/** X-12 Feature flags (FR-ADM-007). Wallet/escrow is locked off: outside MVP scope (BR-012, C-02). */
 export default function Flags() {
   const { tx, L } = useI18n();
   const st = useApp();

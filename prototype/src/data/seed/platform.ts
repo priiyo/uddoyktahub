@@ -1,4 +1,4 @@
-import type {
+import type { Lead,
   AiLog, Announcement, ApiService, AuditEvent, Campaign, FeatureFlag, IncubationApp, Mentor, MentorRequest, ModerationItem,
   Notification, OutboxMsg, PlatformConfig, StudioWorkspace, Thread, Ticket, Verification,
 } from "../types";
@@ -222,4 +222,10 @@ export const apiServices: ApiService[] = [
 export const aiLogs: AiLog[] = [
   { id: "ai1", userId: "u_rahima", feature: "offer.describe", prompt: "Write a listing description for nakshi kantha cushion covers", output: "Hand-stitched in Rajshahi…", at: daysFromNow(-6), accepted: true },
   { id: "ai2", userId: "u_mitu", feature: "plan.section", prompt: "Draft marketing section", output: "Focus on office deliveries…", at: daysFromNow(-2), accepted: false },
+];
+
+export const leads: Lead[] = [
+  { id: "ld1", code: "LD-2026-0041", name: "Shamima Akter", org: "Bogura Women's Chamber", email: "shamima@example.org", topic: "institution", message: "We want to sponsor a 40-person cohort for women-led food businesses.", source: "institutions", status: "qualified", createdAt: daysFromNow(-4), consent: true },
+  { id: "ld2", code: "LD-2026-0042", name: "Rafiq Hasan", org: "Meghna Textiles", email: "procurement@example.com", topic: "corporate", message: "Looking for local suppliers for 800 Eid gift boxes.", source: "contact", status: "contacted", createdAt: daysFromNow(-2), consent: true },
+  { id: "ld3", code: "LD-2026-0043", name: "Nadia Islam", email: "nadia@example.com", topic: "seller", message: "Can I sell handmade jewellery without a trade licence?", source: "contact", status: "new", createdAt: daysFromNow(-1), consent: false },
 ];

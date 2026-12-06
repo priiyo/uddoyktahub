@@ -21,7 +21,7 @@ const TEMPLATES = [
   { id: "cohort_invite", ch: "email", en: "You're invited to {cohort}. Start date {date}.", bn: "আপনাকে {cohort}-এ আমন্ত্রণ। শুরু {date}।" },
 ];
 
-/** X-16 Message templates and the simulated outbox (FR-COM-002/003, SIM-13). Nothing is ever sent. */
+/** X-16 Message templates and the simulated outbox (FR-COM-002/004/005, SIM-13). Nothing is ever sent. */
 export default function Templates() {
   const { tx, L, dateTime } = useI18n();
   const st = useApp();

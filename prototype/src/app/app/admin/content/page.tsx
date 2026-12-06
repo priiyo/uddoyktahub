@@ -14,7 +14,7 @@ import { audit } from "@/services/core";
 import { ROLES } from "@/lib/rbac";
 import type { RoleCode } from "@/data/types";
 
-/** X-11 Platform content: announcements and links to the knowledge base and course publishing (FR-ADM-003, FR-COM-002). */
+/** X-11 Platform content: announcements and links to the knowledge base and course publishing (FR-ADM-006). */
 export default function AdminContent() {
   const { tx, L, rel } = useI18n();
   const st = useApp();

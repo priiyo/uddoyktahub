@@ -12,7 +12,7 @@ import {
 } from "@/data/seed/commerce";
 import {
   studios, mentors, mentorRequests, incubation, notificationsSeed, outboxSeed, threadsSeed, tickets, verifications, moderation, auditSeed,
-  announcements, flags, configSeed, campaigns, apiServices, aiLogs,
+  announcements, flags, configSeed, campaigns, apiServices, aiLogs, leads,
 } from "@/data/seed/platform";
 
 /** Every collection in the DEMO in-browser database. */
@@ -55,6 +55,7 @@ export type Db = {
   flags: T.FeatureFlag[];
   config: T.PlatformConfig;
   campaigns: T.Campaign[];
+  leads: T.Lead[];
   apiServices: T.ApiService[];
   aiLogs: T.AiLog[];
   notificationPrefs: Record<string, Record<string, { inApp: boolean; email: boolean; sms: boolean }>>;
@@ -105,7 +106,7 @@ export function seedDb(): Db {
       users, orgs, memberships, courses, programmes, cohorts, enrollments, submissions, certificates, studios, offers, categories, listings,
       wishlist: wishlistSeed, rfqs, quotes, orders, payments, invoices, refunds, settlements, subscriptions, reviews, disputes, tickets,
       notifications: notificationsSeed, outbox: outboxSeed, threads: threadsSeed, mentors, mentorRequests, incubation, verifications, moderation,
-      audit: auditSeed, announcements, flags, config: configSeed, campaigns, apiServices, aiLogs, notificationPrefs: {}, entProfiles, tasks, portfolio, learningLog, courseFeedback: [], courseVersions, articles, contracts, studioFeedback,
+      audit: auditSeed, announcements, flags, config: configSeed, campaigns, leads, apiServices, aiLogs, notificationPrefs: {}, entProfiles, tasks, portfolio, learningLog, courseFeedback: [], courseVersions, articles, contracts, studioFeedback,
     } satisfies Db),
   );
 }

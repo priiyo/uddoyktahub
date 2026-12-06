@@ -14,7 +14,7 @@ import { downloadText, toCsv } from "@/lib/download";
 
 const ENTITIES: (keyof Db)[] = ["users", "orgs", "memberships", "courses", "programmes", "cohorts", "enrollments", "certificates", "studios", "offers", "listings", "rfqs", "quotes", "orders", "payments", "invoices", "refunds", "settlements", "subscriptions", "reviews", "disputes", "tickets", "audit"];
 
-/** X-13 Data management: entity counts, CSV export per entity, full DEMO reset (FR-ADM-006). */
+/** X-13 Data management: entity counts, CSV export per entity, full DEMO reset (FR-ADM-008). */
 export default function DataAdmin() {
   const { tx, num } = useI18n();
   const st = useApp();

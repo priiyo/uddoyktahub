@@ -10,7 +10,7 @@ import { Field, Input, Switch } from "@/components/ui/form";
 import { toast } from "@/components/ui/toast";
 import { saveCategory } from "@/services/admin";
 
-/** X-05 Marketplace and course taxonomy (FR-MKT-002, FR-ADM-003). */
+/** X-05 Marketplace and course taxonomy (FR-MKT-001, FR-ADM-002). */
 export default function Taxonomy() {
   const { tx, L, num } = useI18n();
   const st = useApp();

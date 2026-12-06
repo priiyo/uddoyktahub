@@ -12,7 +12,7 @@ import { SimNotice } from "@/components/ui/demo";
 import { toast } from "@/components/ui/toast";
 import { updateConfig } from "@/services/admin";
 
-/** X-06 Global configuration (FR-ADM-001). Fee changes go through finance maker-checker instead. */
+/** X-06 Global configuration (FR-ADM-002, configurable rules). Fee changes go through finance maker-checker instead. */
 export default function Configuration() {
   const { tx, num } = useI18n();
   const st = useApp();

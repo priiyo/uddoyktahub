@@ -529,3 +529,6 @@ export type CourseVersion = { id: string; courseId: string; version: number; not
 export type Article = { id: string; slug: string; title: Bi; body: Bi; category: "getting-started" | "learning" | "selling" | "buying" | "payments" | "account" | "resources"; audience: "public" | "members"; status: "draft" | "review" | "published"; updatedAt: string; views: number; helpful: number };
 export type Contract = { id: string; code: string; orgId: string; title: Bi; counterparty: string; value: number; startDate: string; endDate: string; status: "draft" | "active" | "expired"; file?: string; programmeId?: string };
 export type StudioFeedback = { id: string; workspaceId: string; by: string; section: string; text: string; at: string; resolved: boolean };
+
+/** Visitor enquiry from the public contact form (SRS §2.3 Visitor "enquiry"; no FR). Marketing lead tracking is a proposal (D17, status C). */
+export type Lead = { id: string; code: string; name: string; org?: string; email: string; phone?: string; topic: "institution" | "corporate" | "seller" | "press" | "other"; message: string; source: "contact" | "institutions" | "campaign"; status: "new" | "contacted" | "qualified" | "closed"; createdAt: string; consent: boolean };
