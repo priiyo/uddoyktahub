@@ -1,0 +1,56 @@
+"use client";
+import { useState } from "react";
+import Link from "next/link";
+import { Rocket } from "lucide-react";
+import { useApp } from "@/store";
+import { useI18n } from "@/i18n";
+import { useSession } from "@/hooks/use-session";
+import { PageHeader } from "@/components/shared/page-header";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Field, Select, Textarea } from "@/components/ui/form";
+import { StatusBadge } from "@/components/shared/status";
+import { ProgressRing } from "@/components/ui/progress";
+import { SimNotice, StatusTag } from "@/components/ui/demo";
+import { toast } from "@/components/ui/toast";
+import { audit } from "@/services/core";
+import { daysFromNow, uid } from "@/lib/utils";
+
+const PROGRAMMES = [
+  { en: "North Bengal Craft Accelerator (DEMO, appendix feature)", bn: "উত্তরবঙ্গ হস্তশিল্প অ্যাক্সেলারেটর (ডেমো, পরিশিষ্ট ফিচার)" },
+  { en: "Women-led Food Business Incubator (DEMO)", bn: "নারী-নেতৃত্বাধীন খাদ্য ব্যবসা ইনকিউবেটর (ডেমো)" },
+];
+
+/** I-01 Incubation application (status C: SRS appendix only, no FR; pending AP-05). Saves locally as a DEMO. */
+export default function Incubation() {
+  const { tx, L, date, num } = useI18n();
+  const { user } = useSession();
+  const st = useApp();
+  const [prog, setProg] = useState(0);
+  const [pitch, setPitch] = useState("");
+  if (!user) return null;
+  const app = st.incubation.find((a) => a.userId === user.id);
+  const w = st.studios.find((s) => s.ownerId === user.id);
+  const readiness = w ? Math.round((Object.values(w.readiness).filter(Boolean).length / Math.max(1, Object.keys(w.readiness).length)) * 100) : 20;
+  return (
+    <div className="mx-auto max-w-3xl">
+      <PageHeader title={tx("Incubation", "ইনকিউবেশন")} meta={<StatusTag status="C" refs="AP-05" />} subtitle={tx("Structured support for businesses ready to grow.", "বাড়তে প্রস্তুত ব্যবসার জন্য কাঠামোবদ্ধ সহায়তা।")} />
+      <SimNotice tone="info" className="mb-4">{tx("Incubation is listed only in the SRS appendix with no functional requirement. This screen is a UI prototype pending decision AP-05; nothing here is an approved feature.", "ইনকিউবেশন শুধু SRS পরিশিষ্টে আছে, কোনো কার্যকরী চাহিদা নেই। এই স্ক্রিন AP-05 সিদ্ধান্তের অপেক্ষায় থাকা UI প্রোটোটাইপ; এখানে কিছুই অনুমোদিত ফিচার নয়।")}</SimNotice>
+      {app ? (
+        <Card className="flex flex-wrap items-center gap-5 p-5">
+          <ProgressRing value={app.readinessScore} size={76}><span className="text-[15px] font-semibold">{num(app.readinessScore)}</span></ProgressRing>
+          <div className="min-w-0 flex-1"><p className="font-semibold text-ink-900">{L(app.programme)}</p><p className="text-[12.5px] text-ink-500">{app.submittedAt ? tx(`Applied ${date(app.submittedAt)}`, `${date(app.submittedAt)} আবেদন`) : ""} · {tx(`${app.milestones.filter((m) => m.done).length}/${app.milestones.length} milestones`, `${num(app.milestones.filter((m) => m.done).length)}/${num(app.milestones.length)} মাইলফলক`)}</p><div className="mt-2"><StatusBadge status={app.status} /></div></div>
+          <Link href="/app/incubation/progress"><Button>{tx("View progress", "অগ্রগতি দেখুন")}</Button></Link>
+        </Card>
+      ) : (
+        <Card className="space-y-4 p-5">
+          <p className="flex items-center gap-2 font-semibold text-ink-900"><Rocket className="h-4 w-4 text-brand-600" />{tx("Apply to a programme", "কর্মসূচিতে আবেদন")}</p>
+          <p className="text-[13px] text-ink-600">{tx(`Your readiness from Business Studio: ${readiness}%.`, `বিজনেস স্টুডিও থেকে আপনার প্রস্তুতি: ${num(readiness)}%।`)}</p>
+          <Field label={tx("Programme", "কর্মসূচি")}><Select value={prog} onChange={(e) => setProg(Number(e.target.value))}>{PROGRAMMES.map((p, i) => <option key={i} value={i}>{L(p)}</option>)}</Select></Field>
+          <Field label={tx("Why now? (short pitch)", "কেন এখন? (সংক্ষিপ্ত পিচ)")} required><Textarea rows={4} value={pitch} onChange={(e) => setPitch(e.target.value)} /></Field>
+          <div className="flex justify-end"><Button disabled={pitch.trim().length < 20} onClick={() => { st.add("incubation", { id: uid("inc"), userId: user.id, programme: PROGRAMMES[prog], status: "submitted", readinessScore: readiness, submittedAt: new Date().toISOString(), milestones: [{ id: uid("ms"), title: { en: "Complete business plan", bn: "ব্যবসায়িক পরিকল্পনা সম্পন্ন" }, due: daysFromNow(14), done: false }, { id: uid("ms"), title: { en: "First verified sale", bn: "প্রথম যাচাইকৃত বিক্রি" }, due: daysFromNow(30), done: false }] }); audit("incubation.apply", "incubation", user.id); toast.success(tx("Application saved (DEMO)", "আবেদন সংরক্ষিত (ডেমো)")); }}>{tx("Submit application", "আবেদন জমা দিন")}</Button></div>
+        </Card>
+      )}
+    </div>
+  );
+}

@@ -42,5 +42,6 @@ export function outbox(channel: OutboxMsg["channel"], to: string, template: stri
 export function nextCode(prefix: string, list: { code: string }[]) {
   const nums = list.map((x) => Number(x.code.split("-").pop())).filter((n) => !Number.isNaN(n));
   const n = (nums.length ? Math.max(...nums) : 0) + 1;
-  return `${prefix}-${new Date().getFullYear()}-${String(n).padStart(4, "0")}`;
+  const withYear = /-\d{4}$/.test(prefix) ? prefix : `${prefix}-${new Date().getFullYear()}`;
+  return `${withYear}-${String(n).padStart(4, "0")}`;
 }
