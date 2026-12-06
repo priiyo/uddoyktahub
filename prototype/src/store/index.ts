@@ -2,6 +2,7 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import type * as T from "@/data/types";
+import { entProfiles, tasks, portfolio, learningLog } from "@/data/seed/ent";
 import type { Lang } from "@/lib/utils";
 import { users, orgs, memberships } from "@/data/seed/people";
 import { courses, programmes, cohorts, enrollments, submissions, certificates } from "@/data/seed/academy";
@@ -56,6 +57,11 @@ export type Db = {
   apiServices: T.ApiService[];
   aiLogs: T.AiLog[];
   notificationPrefs: Record<string, Record<string, { inApp: boolean; email: boolean; sms: boolean }>>;
+  entProfiles: T.EntProfile[];
+  tasks: T.PlanTask[];
+  portfolio: T.PortfolioItem[];
+  learningLog: T.LearningLog[];
+  courseFeedback: T.CourseFeedback[];
 };
 
 export type Session = {
@@ -94,7 +100,7 @@ export function seedDb(): Db {
       users, orgs, memberships, courses, programmes, cohorts, enrollments, submissions, certificates, studios, offers, categories, listings,
       wishlist: wishlistSeed, rfqs, quotes, orders, payments, invoices, refunds, settlements, subscriptions, reviews, disputes, tickets,
       notifications: notificationsSeed, outbox: outboxSeed, threads: threadsSeed, mentors, mentorRequests, incubation, verifications, moderation,
-      audit: auditSeed, announcements, flags, config: configSeed, campaigns, apiServices, aiLogs, notificationPrefs: {},
+      audit: auditSeed, announcements, flags, config: configSeed, campaigns, apiServices, aiLogs, notificationPrefs: {}, entProfiles, tasks, portfolio, learningLog, courseFeedback: [],
     } satisfies Db),
   );
 }

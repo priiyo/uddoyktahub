@@ -506,3 +506,20 @@ export type ApiService = {
 };
 
 export type AiLog = { id: string; userId: string; feature: string; prompt: string; output: string; at: string; accepted: boolean };
+
+export type EntProfile = {
+  id: string; // = userId
+  skills: string[];
+  experience: string;
+  interests: string[];
+  availability: "part" | "full" | "weekends";
+  stage: "idea" | "side" | "running" | "growing";
+  pathways: ("service" | "product" | "freelance" | "sme-digital" | "startup")[];
+  step: number;
+  completed: boolean;
+  updatedAt: string;
+};
+export type PlanTask = { id: string; userId: string; title: Bi; due: string; done: boolean; href?: string; source: "plan" | "mentor" | "custom" };
+export type PortfolioItem = { id: string; userId: string; kind: "skill" | "credential" | "project" | "sample"; title: string; detail: string; file?: string; scan?: "clean" | "pending"; createdAt: string };
+export type LearningLog = { id: string; userId: string; day: string; minutes: number; lessons: number };
+export type CourseFeedback = { id: string; userId: string; courseId: string; rating: number; text: string; at: string };

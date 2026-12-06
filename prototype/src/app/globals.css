@@ -57,6 +57,14 @@
   --color-danger-600: #b42318;
   --color-info-50: #edf3fc;
   --color-info-600: #1f5fbf;
+  --color-success-700: #0f5c36;
+  --color-warning-700: #7a4700;
+  --color-danger-700: #8f1c13;
+  --color-info-700: #184c99;
+  --color-success-100: #d3eedd;
+  --color-warning-100: #fae6c6;
+  --color-danger-100: #fad4cf;
+  --color-info-100: #d6e4f8;
 
   --color-stage-learn: #2563a8;
   --color-stage-build: #0f5c4d;
