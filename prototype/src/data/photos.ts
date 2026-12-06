@@ -52,6 +52,9 @@ export const PHOTOS = {
   pairLaptop: P("1659356874404-934e567df530", "Two colleagues looking at a laptop", "Fotos"),
   meetingRoom: P("1716703432136-eb99e503a16c", "Meeting room in a Dhaka office", "Musemind"),
   studentsLaptop: P("1758270705290-62b6294dd044", "Students gathered around a laptop in a lecture hall", "Vitaly Gariev"),
+  phoneOnDesk: P("1738640680088-7893beb0886b", "Smartphone on a desk, ready for a mobile payment", "Saradasish Pradhan"),
+  reportCharts: P("1763038311036-6d18805537e5", "Woman reviewing charts and graphs on a laptop", "Apex Virtual Education"),
+  analytics: P("1551288049-bebda4e38f71", "Analytics dashboard on a laptop screen", "Luke Chesser"),
 } as const;
 
 export type PhotoKey = keyof typeof PHOTOS;

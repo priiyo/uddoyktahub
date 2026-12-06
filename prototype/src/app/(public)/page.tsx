@@ -113,7 +113,7 @@ export default function Home() {
                 "বেশিরভাগ প্রোগ্রাম সনদেই থেমে যায়। এখানে একই অ্যাকাউন্ট একজন শিক্ষার্থীকে প্রথম ক্লাস থেকে প্রথম অর্ডার পর্যন্ত নিয়ে যায়, তাই কিছু আবার লিখতে হয় না, মাঝপথে কিছু হারায়ও না।",
               )}
             </p>
-            <Shot p={PHOTOS.workshop} w={640} className="mt-8 hidden aspect-[4/3] rounded-[6px] lg:block" />
+            <Shot p={PHOTOS.classroom} w={640} className="mt-8 hidden aspect-[4/3] rounded-[6px] lg:block" />
           </div>
           <ol className="divide-y divide-line border-y border-line">
             {STEPS.map((s, i) => (
@@ -155,8 +155,33 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Marketplace */}
+      {/* Inside the platform: one photo per module */}
       <section className="border-t border-line bg-surface">
+        <div className="mx-auto max-w-[1240px] px-4 py-16 sm:px-6 lg:py-20">
+          <h2 className="font-display max-w-2xl text-[28px] leading-tight font-medium text-ink-900 sm:text-[34px]">{tx("What's inside", "ভেতরে যা আছে")}</h2>
+          <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4">
+            {[
+              { p: PHOTOS.studentsLaptop, t: tx("Academy", "একাডেমি"), b: tx("Cohort classes, lessons and certificates.", "ব্যাচের ক্লাস, পাঠ ও সনদ।"), href: "/programmes" },
+              { p: PHOTOS.freelancer, t: tx("Business Studio", "বিজনেস স্টুডিও"), b: tx("Turn a project into a priced offer.", "প্রজেক্টকে দামসহ অফারে রূপ দিন।"), href: "/register" },
+              { p: PHOTOS.marketing, t: tx("Selling online", "অনলাইনে বিক্রি"), b: tx("Listings, orders and buyer messages.", "লিস্টিং, অর্ডার ও ক্রেতার বার্তা।"), href: "/marketplace" },
+              { p: PHOTOS.taxPapers, t: tx("Requests for quotes", "কোটেশনের অনুরোধ"), b: tx("SMEs post a need and compare quotes.", "এসএমই চাহিদা দেয়, কোটেশন তুলনা করে।"), href: "/marketplace" },
+              { p: PHOTOS.phoneOnDesk, t: tx("Payments & plans", "পেমেন্ট ও প্ল্যান"), b: tx("bKash, Nagad or card. No wallet.", "বিকাশ, নগদ বা কার্ড। কোনো ওয়ালেট নেই।"), href: "/plans" },
+              { p: PHOTOS.reportCharts, t: tx("Sponsor reports", "স্পনসর রিপোর্ট"), b: tx("Orders and income per cohort.", "প্রতি ব্যাচের অর্ডার ও আয়।"), href: "/institutions" },
+              { p: PHOTOS.workshop, t: tx("Mentoring", "মেন্টরিং"), b: tx("Trainers and mentors give feedback.", "প্রশিক্ষক ও মেন্টর মতামত দেন।"), href: "/programmes" },
+              { p: PHOTOS.analytics, t: tx("Admin & ops", "অ্যাডমিন ও অপস"), b: tx("Moderation, support and dashboards.", "মডারেশন, সহায়তা ও ড্যাশবোর্ড।"), href: "/login" },
+            ].map((m) => (
+              <Link key={m.t} href={m.href} className="group block min-w-0">
+                <Shot p={m.p} w={480} className="aspect-[4/3] rounded-[6px] transition-[filter] duration-300 group-hover:brightness-95" />
+                <h3 className="mt-3 text-[16px] font-semibold text-ink-900">{m.t}</h3>
+                <p className="mt-1 text-[13.5px] leading-relaxed text-ink-600">{m.b}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Marketplace */}
+      <section className="border-t border-line">
         <div className="mx-auto max-w-[1240px] px-4 py-16 sm:px-6 lg:py-20">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
