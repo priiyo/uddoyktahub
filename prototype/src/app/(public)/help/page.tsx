@@ -42,7 +42,7 @@ function Inner() {
         {art ? (
           <motion.article initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-4">
             <p className="text-[12px] font-semibold tracking-wide text-brand-700 uppercase">{L(CATS.find((c) => c.id === art.category) ?? { en: "", bn: "" })}</p>
-            <h1 className="mt-1 text-[28px] font-semibold tracking-tight text-ink-900">{L(art.title)}</h1>
+            <h1 className="font-display mt-1 text-[28px] font-medium text-ink-900">{L(art.title)}</h1>
             <p className="mt-1 text-[12.5px] text-ink-500">{tx("Updated", "হালনাগাদ")} {date(art.updatedAt)}</p>
             <p className="mt-6 text-[15.5px] leading-relaxed text-ink-800">{L(art.body)}</p>
             <div className="mt-10 flex flex-wrap items-center gap-3 rounded-lg border border-line bg-surface p-4">
@@ -61,7 +61,7 @@ function Inner() {
   return (
     <div>
       <section className="bg-gradient-to-b from-brand-50 to-transparent px-4 pt-14 pb-10 text-center sm:px-6">
-        <motion.h1 initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="text-[30px] font-semibold tracking-tight text-ink-900 sm:text-[38px]">{tx("How can we help?", "কীভাবে সাহায্য করতে পারি?")}</motion.h1>
+        <motion.h1 initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="font-display text-[30px] font-medium text-ink-900 sm:text-[38px]">{tx("How can we help?", "কীভাবে সাহায্য করতে পারি?")}</motion.h1>
         <div className="mx-auto mt-5 max-w-xl"><Input aria-label={tx("Search help", "সহায়তা খুঁজুন")} leading={<Search className="h-4 w-4" />} placeholder={tx("Search: refund, certificate, RFQ…", "খুঁজুন: রিফান্ড, সনদ, আরএফকিউ…")} value={q} onChange={(e) => setQ(e.target.value)} className="h-12 text-[15px]" /></div>
       </section>
       <div className="mx-auto max-w-5xl px-4 pb-10 sm:px-6">

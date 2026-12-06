@@ -60,7 +60,7 @@ export default function CourseDetail() {
         <div className="mx-auto grid max-w-[1240px] gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1.4fr_1fr]">
           <div>
             <nav className="mb-4 text-[12.5px] text-ink-500"><Link href="/programmes" className="hover:text-ink-900">{tx("Academy", "একাডেমি")}</Link> / <span className="text-ink-700">{L(c.title)}</span></nav>
-            <h1 className="text-[30px] leading-tight font-semibold tracking-[-0.02em] sm:text-[36px]">{L(c.title)}</h1>
+            <h1 className="font-display text-[30px] leading-tight font-medium sm:text-[36px]">{L(c.title)}</h1>
             <p className="mt-3 text-[16px] text-ink-600">{L(c.summary)}</p>
             <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[13.5px] text-ink-600">
               {c.rating > 0 && <span className="flex items-center gap-1.5"><Star className="h-4 w-4 fill-gold-400 text-gold-400" /><b className="text-ink-900">{dec(c.rating)}</b></span>}
@@ -77,7 +77,7 @@ export default function CourseDetail() {
             )}
           </div>
           <Card className="overflow-hidden lg:sticky lg:top-24 lg:self-start">
-            <Cover hue={c.hue} seed={c.id.length * 3} className="h-40" />
+            <Cover hue={c.hue} seed={c.id.length * 3} photoId={c.id} width={600} className="h-40" />
             <div className="p-5">
               <p className="text-[26px] font-semibold tabular">{c.price ? bdt(c.price) : tx("Free", "বিনামূল্যে")}</p>
               <p className="text-[12.5px] text-ink-500">{tx("or free through a sponsored cohort", "অথবা স্পনসরকৃত ব্যাচে বিনামূল্যে")}</p>

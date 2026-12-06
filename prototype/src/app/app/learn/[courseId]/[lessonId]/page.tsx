@@ -37,7 +37,7 @@ function FakeVideo({ c, l, onEnd }: { c: Course; l: Lesson; onEnd: () => void })
   const mm = (s: number) => `${Math.floor((s * l.minutes * 60) / dur / 60)}:${String(Math.floor(((s * l.minutes * 60) / dur) % 60)).padStart(2, "0")}`;
   return (
     <div className="overflow-hidden rounded-lg border border-line bg-ink-900">
-      <Cover hue={c.hue} seed={l.id.length} className="relative aspect-video w-full">
+      <Cover hue={c.hue} seed={l.id.length} photoId={c.id} width={1000} className="relative aspect-video w-full">
         <div className="absolute inset-0 bg-ink-900/35" />
         <motion.button whileHover={{ scale: 1.06 }} whileTap={{ scale: 0.95 }} onClick={() => setPlaying(!playing)} aria-label={playing ? tx("Pause", "বিরতি") : tx("Play", "চালান")} className="absolute top-1/2 left-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-ink-900 shadow-raised">
           {playing ? <Pause className="h-6 w-6" /> : <Play className="ml-1 h-6 w-6" />}

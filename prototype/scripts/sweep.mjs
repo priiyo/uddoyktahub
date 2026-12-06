@@ -20,6 +20,8 @@ const who = (r) => PERSONA.filter(([p]) => r === p || r.startsWith(p + "/")).sor
 const browser = await chromium.launch({ executablePath: "/usr/bin/google-chrome" });
 const ctx = await browser.newContext({ viewport: { width: Number(width), height: 800 } });
 const page = await ctx.newPage();
+// The CI container cannot reach the Unsplash CDN; serve a stand-in image so layout is checked with real <img> sizes.
+await ctx.route("https://images.unsplash.com/**", (r) => r.fulfill({ contentType: "image/svg+xml", body: '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800"><rect width="100%" height="100%" fill="#9bb"/></svg>' }));
 let errors = [];
 page.on("console", (m) => m.type() === "error" && errors.push(m.text().slice(0, 200)));
 page.on("pageerror", (e) => errors.push(String(e).slice(0, 200)));

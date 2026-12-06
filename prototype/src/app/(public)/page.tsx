@@ -1,266 +1,241 @@
 "use client";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight, BadgeCheck, BookOpen, Building2, CheckCircle2, GraduationCap, Lightbulb, LineChart, Rocket, ShieldCheck, Store, Wallet } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { Button } from "@/components/ui/button";
-import { ListingCard, CourseCard } from "@/components/shared/cards";
-import { CountUp } from "@/components/ui/countup";
-import { Stagger, StaggerItem } from "@/components/shared/motion";
+import { ListingCard, CourseCard, Cover } from "@/components/shared/cards";
 import { DemoBadge } from "@/components/ui/demo";
+import { PHOTOS, type Photo } from "@/data/photos";
+import { cn } from "@/lib/utils";
 
-const STAGES = [
-  { key: "learn", icon: GraduationCap, color: "var(--color-stage-learn)", en: ["Learn", "Cohort courses in Bangla and English, with mentors and certificates."], bn: ["শিখুন", "বাংলা ও ইংরেজিতে ব্যাচভিত্তিক কোর্স, মেন্টর ও সনদসহ।"] },
-  { key: "build", icon: Lightbulb, color: "var(--color-stage-build)", en: ["Build", "Business Studio turns your capstone into a priced, ready offer."], bn: ["গড়ুন", "বিজনেস স্টুডিও আপনার ক্যাপস্টোনকে দামসহ প্রস্তুত অফারে রূপ দেয়।"] },
-  { key: "launch", icon: Rocket, color: "var(--color-stage-launch)", en: ["Launch", "Moderated marketplace listings with clear packages."], bn: ["চালু করুন", "স্পষ্ট প্যাকেজসহ মডারেটেড মার্কেটপ্লেস লিস্টিং।"] },
-  { key: "earn", icon: Wallet, color: "var(--color-stage-earn)", en: ["Earn", "Orders and RFQs from buyers, paid through verified payment providers."], bn: ["আয় করুন", "ক্রেতাদের অর্ডার ও আরএফকিউ, যাচাইকৃত পেমেন্ট প্রোভাইডারের মাধ্যমে পরিশোধ।"] },
-  { key: "scale", icon: LineChart, color: "var(--color-stage-scale)", en: ["Scale", "Verified outcomes feed sponsor reports and growth support."], bn: ["বড় হোন", "যাচাইকৃত ফলাফল স্পনসর রিপোর্ট ও প্রবৃদ্ধি সহায়তায় যুক্ত হয়।"] },
-];
-
-function HeroVisual() {
-  const reduce = useReducedMotion();
-  const { tx, bdt } = useI18n();
-  return (
-    <div className="relative mx-auto h-[380px] w-full max-w-[520px] sm:h-[420px]" aria-hidden>
-      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.6 }} className="absolute top-4 left-0 w-[78%] rounded-xl border border-line bg-surface p-4 shadow-overlay sm:left-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="text-[11px] font-medium text-ink-500">{tx("Rahima · Rajshahi", "রহিমা · রাজশাহী")}</p>
-            <p className="text-[14px] font-semibold">{tx("Journey to first sale", "প্রথম বিক্রির যাত্রা")}</p>
-          </div>
-          <span className="rounded-full bg-success-50 px-2 py-0.5 text-[11px] font-semibold text-success-600">{tx("Earning", "আয় শুরু")}</span>
-        </div>
-        <div className="mt-4 flex items-center gap-1.5">
-          {STAGES.map((s, i) => (
-            <div key={s.key} className="flex-1">
-              <div className="h-1.5 overflow-hidden rounded-full bg-ink-100">
-                <motion.div className="h-full rounded-full" style={{ background: s.color }} initial={{ width: 0 }} animate={{ width: i < 4 ? "100%" : "35%" }} transition={{ delay: reduce ? 0 : 0.5 + i * 0.25, duration: reduce ? 0 : 0.6 }} />
-              </div>
-              <p className="mt-1.5 text-[10.5px] font-medium text-ink-500">{tx(s.en[0], s.bn[0])}</p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-4 grid grid-cols-3 gap-2 text-center">
-          {[
-            [tx("Course", "কোর্স"), "82%"],
-            [tx("Readiness", "প্রস্তুতি"), "6/8"],
-            [tx("Orders", "অর্ডার"), "3"],
-          ].map(([a, b]) => (
-            <div key={a} className="rounded-md bg-ink-50 py-2">
-              <p className="text-[15px] font-semibold tabular">{b}</p>
-              <p className="text-[10.5px] text-ink-500">{a}</p>
-            </div>
-          ))}
-        </div>
-      </motion.div>
-      <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5, duration: 0.6 }} className="absolute top-[180px] right-0 w-[64%] rounded-xl border border-line bg-surface p-4 shadow-overlay">
-        <div className="flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-md bg-gold-50 text-gold-600">
-            <Wallet className="h-4 w-4" />
-          </span>
-          <div className="min-w-0">
-            <p className="truncate text-[12.5px] font-semibold">ORD-2026-1175</p>
-            <p className="text-[11px] text-ink-500">{tx("bKash · verified callback", "বিকাশ · যাচাইকৃত কলব্যাক")}</p>
-          </div>
-          <span className="ml-auto text-[14px] font-semibold tabular">{bdt(7050)}</span>
-        </div>
-        <div className="mt-3 flex items-center gap-1.5 text-[11px] text-success-600">
-          <CheckCircle2 className="h-3.5 w-3.5" />
-          {tx("Paid only after provider verification", "প্রোভাইডার যাচাইয়ের পরেই পরিশোধিত")}
-        </div>
-      </motion.div>
-      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, duration: 0.6 }} className="absolute bottom-2 left-6 flex items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3 shadow-overlay">
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-50 text-brand-600">
-          <BadgeCheck className="h-5 w-5" />
-        </span>
-        <div>
-          <p className="text-[12.5px] font-semibold">{tx("Certificate issued", "সনদ প্রদান করা হয়েছে")}</p>
-          <p className="text-[11px] text-ink-500">UH-CRT-2026-0412</p>
-        </div>
-      </motion.div>
-      <div className="grain absolute inset-0 -z-10 rounded-[40px] bg-gradient-to-br from-brand-50 via-canvas to-gold-50" />
-    </div>
-  );
+/** Photo block; falls back to the generated pattern art if the image cannot load. */
+function Shot({ p, w, className, eager }: { p: Photo; w: number; className?: string; eager?: boolean }) {
+  return <Cover hue={155} seed={p.id.length} photo={p} width={w} priority={eager} className={cn("bg-ink-100", className)} />;
 }
 
+const STEPS = [
+  {
+    en: ["Learn", "A cohort of thirty to fifty people, a trainer who knows the district, and classes in Bangla. Lessons are short and every module ends with something you make, not a quiz."],
+    bn: ["শিখুন", "৩০ থেকে ৫০ জনের একটি ব্যাচ, জেলাটা চেনেন এমন একজন প্রশিক্ষক, আর বাংলায় ক্লাস। পাঠগুলো ছোট, আর প্রতিটি মডিউল শেষ হয় কিছু একটা বানিয়ে, কুইজ দিয়ে নয়।"],
+    href: "/programmes",
+  },
+  {
+    en: ["Build", "The capstone becomes an offer: what you sell, to whom, for how much and how fast. The Business Studio asks the questions a buyer would ask before you publish."],
+    bn: ["গড়ুন", "ক্যাপস্টোন হয়ে ওঠে একটি অফার: কী বিক্রি করবেন, কার কাছে, কত দামে, কত দিনে। প্রকাশের আগে ক্রেতা যে প্রশ্ন করবেন, বিজনেস স্টুডিও সেগুলোই আগে করে।"],
+    href: "/register",
+  },
+  {
+    en: ["Launch", "A person on the ops team reads every listing before it goes live. Packages have fixed prices and delivery days, so nobody has to haggle in the comments."],
+    bn: ["চালু করুন", "প্রতিটি লিস্টিং লাইভ হওয়ার আগে অপস টিমের একজন মানুষ পড়ে দেখেন। প্যাকেজের দাম ও ডেলিভারির দিন নির্দিষ্ট, তাই কমেন্টে দরদাম করতে হয় না।"],
+    href: "/marketplace",
+  },
+  {
+    en: ["Earn", "Buyers pay by bKash, Nagad or card. An order counts as paid only after the payment provider confirms it, and the platform never holds your money."],
+    bn: ["আয় করুন", "ক্রেতা বিকাশ, নগদ বা কার্ডে পরিশোধ করেন। পেমেন্ট প্রোভাইডার নিশ্চিত করার পরেই অর্ডার পরিশোধিত গণ্য হয়, আর প্ল্যাটফর্ম কখনো আপনার টাকা ধরে রাখে না।"],
+    href: "/marketplace",
+  },
+  {
+    en: ["Scale", "Completed orders flow back to whoever funded the cohort. They see who sold, what and to whom, which is what makes the next cohort easier to fund."],
+    bn: ["বড় হোন", "সম্পন্ন অর্ডারের তথ্য ফিরে যায় ব্যাচের অর্থদাতার কাছে। কে, কী, কার কাছে বিক্রি করলেন তা তাঁরা দেখেন, আর এটাই পরের ব্যাচের অর্থায়ন সহজ করে।"],
+    href: "/institutions",
+  },
+];
+
 export default function Home() {
-  const { tx, num } = useI18n();
+  const { tx, num, bdt } = useI18n();
+  const reduce = useReducedMotion();
   const listings = useApp((s) => s.listings);
   const courses = useApp((s) => s.courses);
   const featured = listings.filter((l) => l.status === "published" && l.featured).slice(0, 4);
   const topCourses = courses.filter((c) => c.status === "published").slice(0, 3);
+  const rise = (d = 0) => (reduce ? {} : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { delay: d, duration: 0.6, ease: [0.22, 1, 0.36, 1] as const } });
 
   return (
-    <div>
+    <div className="bg-canvas">
       {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div className="mx-auto grid max-w-[1240px] items-center gap-10 px-4 pt-12 pb-16 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:pt-20">
+      <section className="mx-auto max-w-[1240px] px-4 pt-10 pb-16 sm:px-6 lg:pt-16 lg:pb-24">
+        <div className="grid items-end gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
           <div>
-            <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-[12.5px] font-medium text-ink-600 shadow-xs">
-              <span className="h-1.5 w-1.5 rounded-full bg-brand-500" />
-              {tx("For Bangladesh's next million entrepreneurs", "বাংলাদেশের আগামী লক্ষ উদ্যোক্তার জন্য")}
-            </motion.div>
-            <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.06 }} className="mt-5 text-[36px] leading-[1.08] font-semibold tracking-[-0.03em] text-ink-900 sm:text-[52px]">
-              {tx("From skills to your", "দক্ষতা থেকে আপনার")}{" "}
-              <span className="relative whitespace-nowrap text-brand-600">
-                {tx("first verified sale.", "প্রথম যাচাইকৃত বিক্রি।")}
-                <motion.svg viewBox="0 0 300 12" className="absolute -bottom-2 left-0 w-full" initial={{ pathLength: 0 }} aria-hidden>
-                  <motion.path d="M2 8 C 80 2, 200 2, 298 7" fill="none" stroke="#e8a33d" strokeWidth="4" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.5, duration: 0.8 }} />
-                </motion.svg>
-              </span>
+            <motion.p {...rise(0)} className="text-[13px] text-ink-500">
+              {tx("Rajshahi · Rangpur · Bogura · Dhaka, and online", "রাজশাহী · রংপুর · বগুড়া · ঢাকা, এবং অনলাইনে")}
+            </motion.p>
+            <motion.h1 {...rise(0.05)} className="font-display mt-4 text-[40px] leading-[1.04] font-medium text-ink-900 sm:text-[60px] lg:text-[68px]">
+              {tx("Training that ends with a", "প্রশিক্ষণের শেষে শুধু সনদ নয়,")}{" "}
+              <em className="text-brand-600 italic">{tx("paying customer,", "একজন সত্যিকারের ক্রেতা।")}</em>
+              {tx(" not a certificate.", "")}
             </motion.h1>
-            <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 }} className="mt-6 max-w-xl text-[16.5px] leading-relaxed text-ink-600">
+            <motion.p {...rise(0.12)} className="mt-6 max-w-[34rem] text-[17px] leading-relaxed text-ink-600">
               {tx(
-                "UddoyktaHub connects learning, a guided business studio and a trusted marketplace, so institutions can fund cohorts and see real outcomes, not just course completions.",
-                "উদ্যোক্তাহাব শিক্ষা, নির্দেশিত বিজনেস স্টুডিও ও বিশ্বস্ত মার্কেটপ্লেসকে যুক্ত করে, যাতে প্রতিষ্ঠানগুলো ব্যাচে অর্থায়ন করে শুধু কোর্স সমাপ্তি নয়, প্রকৃত ফলাফল দেখতে পারে।",
+                "UddoyktaHub runs funded cohorts for new entrepreneurs, helps each one turn their final project into something they can sell, and lists it where local buyers already look. Sponsors see who actually got paid.",
+                "উদ্যোক্তাহাব নতুন উদ্যোক্তাদের জন্য অর্থায়িত ব্যাচ চালায়, প্রত্যেকের শেষ প্রজেক্টকে বিক্রিযোগ্য কিছুতে রূপ দিতে সাহায্য করে, আর সেটি তুলে ধরে যেখানে স্থানীয় ক্রেতারা আগে থেকেই খোঁজেন। কে সত্যিই টাকা পেলেন, স্পনসর তা দেখতে পান।",
               )}
             </motion.p>
-            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.18 }} className="mt-8 flex flex-wrap gap-3">
+            <motion.div {...rise(0.18)} className="mt-8 flex flex-wrap items-center gap-3">
               <Link href="/register">
                 <Button size="lg">
-                  {tx("Start your journey", "যাত্রা শুরু করুন")}
+                  {tx("Join a cohort", "ব্যাচে যোগ দিন")}
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </Link>
-              <Link href="/login">
-                <Button size="lg" variant="secondary">
-                  {tx("Explore as a demo persona", "ডেমো পারসোনা হিসেবে দেখুন")}
-                </Button>
+              <Link href="/login" className="group inline-flex items-center gap-1 px-2 py-2 text-[15px] font-medium text-ink-800 underline decoration-ink-300 underline-offset-4 hover:decoration-ink-800">
+                {tx("or look around as a demo user", "অথবা ডেমো ব্যবহারকারী হিসেবে ঘুরে দেখুন")}
               </Link>
             </motion.div>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-ink-500">
-              <span className="flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-brand-600" />{tx("Verified sellers & moderated listings", "যাচাইকৃত বিক্রেতা ও মডারেটেড লিস্টিং")}</span>
-              <span className="flex items-center gap-1.5"><Wallet className="h-4 w-4 text-brand-600" />{tx("No wallet. Pay via bKash, Nagad, cards", "কোনো ওয়ালেট নেই। বিকাশ, নগদ, কার্ডে পেমেন্ট")}</span>
-            </div>
           </div>
-          <HeroVisual />
-        </div>
-      </section>
 
-      {/* Stats */}
-      <section className="border-y border-line bg-surface">
-        <div className="mx-auto grid max-w-[1240px] grid-cols-2 gap-6 px-4 py-10 sm:px-6 md:grid-cols-4">
-          {[
-            [3000, tx("learners in year one (target)", "প্রথম বছরে শিক্ষার্থী (লক্ষ্য)")],
-            [500, tx("verified sellers (target)", "যাচাইকৃত বিক্রেতা (লক্ষ্য)")],
-            [300, tx("revenue-generating businesses (target)", "আয়কারী ব্যবসা (লক্ষ্য)")],
-            [64, tx("districts reachable online", "অনলাইনে পৌঁছানো জেলা")],
-          ].map(([n, l]) => (
-            <div key={String(l)}>
-              <p className="text-[30px] font-semibold tracking-[-0.02em] text-ink-900">
-                <CountUp value={Number(n)} format={(v) => num(Math.round(v)) + "+"} />
-              </p>
-              <p className="mt-1 text-[13px] text-ink-500">{l}</p>
+          {/* Photo collage */}
+          <motion.figure {...(reduce ? {} : { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { delay: 0.1, duration: 0.8 } })} className="relative">
+            <div className="grid grid-cols-[1.25fr_1fr] gap-3">
+              <Shot p={PHOTOS.sariPlant} w={560} eager className="row-span-2 aspect-[4/5] rounded-[6px] sm:aspect-auto sm:h-full" />
+              <Shot p={PHOTOS.basket} w={420} eager className="aspect-square rounded-[6px]" />
+              <Shot p={PHOTOS.rice} w={420} eager className="aspect-square rounded-[6px]" />
             </div>
-          ))}
-          <p className="col-span-2 text-[11.5px] text-ink-400 md:col-span-4">{tx("Targets are Feasibility Study projections shown as sample figures, not results.", "লক্ষ্যমাত্রাগুলো সম্ভাব্যতা সমীক্ষার প্রক্ষেপণ, নমুনা হিসেবে দেখানো; ফলাফল নয়।")}</p>
+            <div className="absolute -bottom-5 left-4 max-w-[15rem] rounded-[6px] border border-line bg-surface px-4 py-3 shadow-raised sm:left-[-1.5rem]">
+              <p className="text-[11px] tracking-wide text-ink-500 uppercase">{tx("Sample order", "নমুনা অর্ডার")} · DEMO</p>
+              <p className="mt-1 text-[14px] leading-snug text-ink-800">{tx("Cane baskets for a Dhaka gift shop", "ঢাকার একটি গিফট শপের জন্য বেতের ঝুড়ি")}</p>
+              <p className="mt-1 text-[13px] font-semibold text-ink-900 tabular">{bdt(7050)} <span className="font-normal text-success-600">· {tx("paid, confirmed by bKash", "পরিশোধিত, বিকাশ নিশ্চিত করেছে")}</span></p>
+            </div>
+            <figcaption className="mt-9 text-right text-[11px] text-ink-400">{tx("Photos: Unsplash, free licence. Scenes only, not the demo personas.", "ছবি: আনস্প্ল্যাশ, ফ্রি লাইসেন্স। শুধু দৃশ্য, ডেমো চরিত্র নন।")}</figcaption>
+          </motion.figure>
         </div>
       </section>
 
-      {/* Lifecycle */}
-      <section className="mx-auto max-w-[1240px] px-4 py-20 sm:px-6">
-        <div className="max-w-2xl">
-          <p className="text-[13px] font-semibold tracking-[0.08em] text-brand-600 uppercase">{tx("One connected path", "একটি সংযুক্ত পথ")}</p>
-          <h2 className="mt-2 text-[30px] font-semibold tracking-[-0.02em] sm:text-[36px]">{tx("Learn → Build → Launch → Earn → Scale", "শিখুন → গড়ুন → চালু করুন → আয় করুন → বড় হোন")}</h2>
-          <p className="mt-3 text-[15.5px] text-ink-600">{tx("Every step hands real work to the next, so a learner's capstone becomes a published offer and the offer becomes an order.", "প্রতিটি ধাপ পরের ধাপে বাস্তব কাজ এগিয়ে দেয়: শিক্ষার্থীর ক্যাপস্টোন হয় প্রকাশিত অফার, অফার হয় অর্ডার।")}</p>
+      {/* How it works: numbered, rule-separated */}
+      <section className="border-t border-line bg-surface">
+        <div className="mx-auto grid max-w-[1240px] gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:py-24">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <h2 className="font-display text-[32px] leading-[1.1] font-medium text-ink-900 sm:text-[42px]">{tx("Five steps, one record.", "পাঁচ ধাপ, একটাই রেকর্ড।")}</h2>
+            <p className="mt-4 max-w-sm text-[15.5px] leading-relaxed text-ink-600">
+              {tx(
+                "Most programmes stop at the certificate. Here the same account carries a learner from the first class to the first order, so nothing has to be re-entered and nothing gets lost between steps.",
+                "বেশিরভাগ প্রোগ্রাম সনদেই থেমে যায়। এখানে একই অ্যাকাউন্ট একজন শিক্ষার্থীকে প্রথম ক্লাস থেকে প্রথম অর্ডার পর্যন্ত নিয়ে যায়, তাই কিছু আবার লিখতে হয় না, মাঝপথে কিছু হারায়ও না।",
+              )}
+            </p>
+            <Shot p={PHOTOS.teacher} w={640} className="mt-8 hidden aspect-[4/3] rounded-[6px] lg:block" />
+          </div>
+          <ol className="divide-y divide-line border-y border-line">
+            {STEPS.map((s, i) => (
+              <li key={s.href + i} className="grid grid-cols-[3rem_1fr] gap-4 py-7 sm:grid-cols-[4.5rem_1fr]">
+                <span className="font-display text-[34px] leading-none text-gold-500 tabular sm:text-[44px]">{num(i + 1)}</span>
+                <div className="min-w-0">
+                  <h3 className="text-[19px] font-semibold text-ink-900">{tx(s.en[0], s.bn[0])}</h3>
+                  <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-ink-600">{tx(s.en[1], s.bn[1])}</p>
+                  <Link href={s.href} className="mt-3 inline-flex items-center gap-1 text-[13.5px] font-medium text-brand-700 hover:underline">
+                    {tx("See it in the demo", "ডেমোতে দেখুন")}
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
-        <Stagger className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {STAGES.map((s, i) => (
-            <StaggerItem key={s.key} className="relative rounded-xl border border-line bg-surface p-5 shadow-card">
-              <span className="flex h-10 w-10 items-center justify-center rounded-lg text-white" style={{ background: s.color }}>
-                <s.icon className="h-5 w-5" />
+      </section>
+
+      {/* Who it's for: photo-led */}
+      <section className="mx-auto max-w-[1240px] px-4 py-16 sm:px-6 lg:py-24">
+        <h2 className="font-display max-w-2xl text-[32px] leading-[1.1] font-medium text-ink-900 sm:text-[42px]">{tx("Three kinds of people use it.", "তিন ধরনের মানুষ এটি ব্যবহার করেন।")}</h2>
+        <div className="mt-10 grid gap-x-6 gap-y-12 md:grid-cols-3">
+          {[
+            { p: PHOTOS.twoWomen, t: tx("People starting something", "যাঁরা কিছু শুরু করছেন"), b: tx("Home cooks, tailors, designers, farmers with a surplus. You learn with your batch, then sell what you already know how to make.", "ঘরে রান্না করেন, দর্জি, ডিজাইনার, বাড়তি ফসলের কৃষক। ব্যাচের সঙ্গে শিখুন, তারপর যা বানাতে জানেন তা-ই বিক্রি করুন।"), href: "/programmes", cta: tx("Browse courses", "কোর্স দেখুন") },
+            { p: PHOTOS.classroom, t: tx("Whoever pays for the training", "যাঁরা প্রশিক্ষণের খরচ দেন"), b: tx("Banks' CSR teams, NGOs, universities. Fund a cohort and get a report that counts orders and income, not attendance.", "ব্যাংকের সিএসআর টিম, এনজিও, বিশ্ববিদ্যালয়। একটি ব্যাচে অর্থায়ন করুন, আর এমন রিপোর্ট পান যা উপস্থিতি নয়, অর্ডার ও আয় গোনে।"), href: "/institutions", cta: tx("For institutions", "প্রতিষ্ঠানের জন্য") },
+            { p: PHOTOS.shop, t: tx("Small businesses that need help", "সাহায্য দরকার এমন ছোট ব্যবসা"), b: tx("Need a logo, a VAT return or two hundred gift boxes? Pick a fixed-price package or post a request and compare quotes.", "লোগো, ভ্যাট রিটার্ন বা দুশো গিফট বক্স দরকার? নির্দিষ্ট দামের প্যাকেজ বেছে নিন, অথবা অনুরোধ দিয়ে কোটেশন তুলনা করুন।"), href: "/marketplace", cta: tx("Open the marketplace", "মার্কেটপ্লেস খুলুন") },
+          ].map((a) => (
+            <Link key={a.href} href={a.href} className="group block min-w-0">
+              <Shot p={a.p} w={520} className="aspect-[4/3] rounded-[6px] transition-[filter] duration-300 group-hover:brightness-95" />
+              <h3 className="mt-5 text-[19px] font-semibold text-ink-900">{a.t}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink-600">{a.b}</p>
+              <span className="mt-3 inline-flex items-center gap-1 text-[14px] font-medium text-brand-700 group-hover:underline">
+                {a.cta}
+                <ArrowRight className="h-3.5 w-3.5" />
               </span>
-              <p className="mt-4 text-[12px] font-semibold text-ink-400 tabular">0{i + 1}</p>
-              <h3 className="text-[17px] font-semibold">{tx(s.en[0], s.bn[0])}</h3>
-              <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink-600">{tx(s.en[1], s.bn[1])}</p>
-            </StaggerItem>
+            </Link>
           ))}
-        </Stagger>
+        </div>
       </section>
 
-      {/* Audiences */}
-      <section className="bg-ink-900 py-20 text-white">
-        <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
-          <h2 className="max-w-2xl text-[30px] font-semibold tracking-[-0.02em] sm:text-[36px]">{tx("Built for everyone in the ecosystem", "ইকোসিস্টেমের সবার জন্য তৈরি")}</h2>
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {[
-              { icon: GraduationCap, t: tx("Entrepreneurs & learners", "উদ্যোক্তা ও শিক্ষার্থী"), b: tx("Learn in Bangla, build your offer with guidance, and sell to verified buyers.", "বাংলায় শিখুন, নির্দেশনায় অফার গড়ুন এবং যাচাইকৃত ক্রেতাদের কাছে বিক্রি করুন।"), href: "/programmes" },
-              { icon: Building2, t: tx("Institutions & sponsors", "প্রতিষ্ঠান ও স্পনসর"), b: tx("Run funded cohorts and report verified outcomes: offers, orders and income.", "অর্থায়িত ব্যাচ চালান এবং যাচাইকৃত ফলাফল রিপোর্ট করুন: অফার, অর্ডার ও আয়।"), href: "/institutions" },
-              { icon: Store, t: tx("Buyers & SMEs", "ক্রেতা ও এসএমই"), b: tx("Find trusted local providers, post RFQs, compare quotes and track every order.", "বিশ্বস্ত স্থানীয় সেবাদাতা খুঁজুন, আরএফকিউ দিন, কোটেশন তুলনা করুন ও অর্ডার ট্র্যাক করুন।"), href: "/marketplace" },
-            ].map((a) => (
-              <Link key={a.t} href={a.href} className="group rounded-xl border border-white/10 bg-white/[0.04] p-6 transition-colors hover:bg-white/[0.08]">
-                <a.icon className="h-6 w-6 text-gold-300" />
-                <h3 className="mt-4 text-[18px] font-semibold">{a.t}</h3>
-                <p className="mt-2 text-[14px] leading-relaxed text-white/70">{a.b}</p>
-                <span className="mt-5 inline-flex items-center gap-1 text-[13.5px] font-medium text-gold-300">
-                  {tx("Learn more", "আরও জানুন")}
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                </span>
-              </Link>
+      {/* Marketplace */}
+      <section className="border-t border-line bg-surface">
+        <div className="mx-auto max-w-[1240px] px-4 py-16 sm:px-6 lg:py-20">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="font-display text-[28px] leading-tight font-medium text-ink-900 sm:text-[34px]">{tx("On the marketplace this week", "এই সপ্তাহে মার্কেটপ্লেসে")}</h2>
+              <p className="mt-2 text-[14.5px] text-ink-500">{tx("Sample listings from sample sellers. Prices are in taka and include delivery time.", "নমুনা বিক্রেতাদের নমুনা লিস্টিং। দাম টাকায়, ডেলিভারির সময়সহ।")}</p>
+            </div>
+            <Link href="/marketplace" className="inline-flex items-center gap-1 text-[14.5px] font-medium text-ink-800 underline decoration-ink-300 underline-offset-4 hover:decoration-ink-800">
+              {tx("See everything", "সব দেখুন")}
+            </Link>
+          </div>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {featured.map((l) => (
+              <ListingCard key={l.id} l={l} />
             ))}
           </div>
         </div>
       </section>
 
-      {/* Featured marketplace */}
-      <section className="mx-auto max-w-[1240px] px-4 py-20 sm:px-6">
-        <div className="flex items-end justify-between gap-4">
-          <div>
-            <p className="text-[13px] font-semibold tracking-[0.08em] text-brand-600 uppercase">{tx("Marketplace", "মার্কেটপ্লেস")}</p>
-            <h2 className="mt-2 text-[28px] font-semibold tracking-[-0.02em]">{tx("Services from verified local providers", "যাচাইকৃত স্থানীয় সেবাদাতাদের সেবা")}</h2>
-          </div>
-          <Link href="/marketplace" className="hidden sm:block">
-            <Button variant="secondary">{tx("Browse all", "সব দেখুন")}</Button>
-          </Link>
-        </div>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {featured.map((l) => (
-            <ListingCard key={l.id} l={l} />
-          ))}
-        </div>
-      </section>
-
       {/* Courses */}
-      <section className="mx-auto max-w-[1240px] px-4 pb-10 sm:px-6">
-        <div className="flex items-end justify-between gap-4">
+      <section className="mx-auto max-w-[1240px] px-4 py-16 sm:px-6 lg:py-20">
+        <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-[13px] font-semibold tracking-[0.08em] text-brand-600 uppercase">{tx("Academy", "একাডেমি")}</p>
-            <h2 className="mt-2 text-[28px] font-semibold tracking-[-0.02em]">{tx("Practical courses, taught in cohorts", "ব্যাচভিত্তিক ব্যবহারিক কোর্স")}</h2>
+            <h2 className="font-display text-[28px] leading-tight font-medium text-ink-900 sm:text-[34px]">{tx("Courses starting soon", "শিগগির শুরু হচ্ছে এমন কোর্স")}</h2>
+            <p className="mt-2 text-[14.5px] text-ink-500">{tx("Taught live in batches, with recordings for the days you can't make it.", "ব্যাচে সরাসরি পড়ানো হয়, যেদিন আসতে পারবেন না সেদিনের জন্য রেকর্ডিং থাকে।")}</p>
           </div>
-          <Link href="/programmes" className="hidden sm:block">
-            <Button variant="secondary">
-              <BookOpen className="h-4 w-4" />
-              {tx("All courses", "সব কোর্স")}
-            </Button>
+          <Link href="/programmes" className="inline-flex items-center gap-1 text-[14.5px] font-medium text-ink-800 underline decoration-ink-300 underline-offset-4 hover:decoration-ink-800">
+            {tx("All courses", "সব কোর্স")}
           </Link>
         </div>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {topCourses.map((c) => (
             <CourseCard key={c.id} c={c} />
           ))}
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="mx-auto max-w-[1240px] px-4 pt-10 sm:px-6">
-        <div className="relative overflow-hidden rounded-2xl bg-brand-600 px-6 py-12 text-white sm:px-12">
-          <svg className="absolute -right-10 -bottom-10 h-64 w-64 opacity-20" viewBox="0 0 100 100" aria-hidden>
-            <circle cx="50" cy="50" r="48" fill="none" stroke="#fff" strokeDasharray="3 5" />
-            <circle cx="50" cy="50" r="32" fill="none" stroke="#e8a33d" strokeDasharray="2 6" />
-          </svg>
-          <div className="relative max-w-xl">
-            <div className="flex items-center gap-2">
+      {/* Plain answers */}
+      <section className="border-t border-line">
+        <div className="mx-auto grid max-w-[1240px] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:py-20">
+          <h2 className="font-display text-[28px] leading-tight font-medium text-ink-900 sm:text-[34px]">{tx("Straight answers", "সোজা উত্তর")}</h2>
+          <dl className="divide-y divide-line border-y border-line">
+            {[
+              [tx("Do you hold my money?", "আপনারা কি আমার টাকা রাখেন?"), tx("No. There is no wallet. Buyers pay through bKash, Nagad or a card gateway, and the order is marked paid only when that provider confirms it.", "না। কোনো ওয়ালেট নেই। ক্রেতা বিকাশ, নগদ বা কার্ড গেটওয়ের মাধ্যমে পরিশোধ করেন, আর সেই প্রোভাইডার নিশ্চিত করলেই অর্ডার পরিশোধিত হিসেবে চিহ্নিত হয়।")],
+              [tx("What does it cost a seller?", "বিক্রেতার খরচ কত?"), tx(`In this demo we use a ${num(10)}% fee on completed orders and optional monthly plans. Final pricing has not been decided.`, `এই ডেমোতে সম্পন্ন অর্ডারে ${num(10)}% ফি আর ঐচ্ছিক মাসিক প্ল্যান ধরা হয়েছে। চূড়ান্ত মূল্য এখনো ঠিক হয়নি।`)],
+              [tx("Is this the real platform?", "এটা কি আসল প্ল্যাটফর্ম?"), tx("Not yet. This is a clickable prototype with sample data. Nothing you do here sends a message, takes a payment or stores personal details.", "এখনো না। এটি নমুনা ডেটাসহ একটি ক্লিকযোগ্য প্রোটোটাইপ। এখানে কিছু করলে কোনো বার্তা যায় না, পেমেন্ট হয় না, ব্যক্তিগত তথ্যও জমা হয় না।")],
+              [tx("What are you aiming for?", "আপনাদের লক্ষ্য কী?"), tx(`The feasibility study targets ${num(3000)} learners and ${num(300)} businesses with real revenue in the first year. Those are targets, not results.`, `সম্ভাব্যতা সমীক্ষার লক্ষ্য প্রথম বছরে ${num(3000)} জন শিক্ষার্থী ও প্রকৃত আয়সহ ${num(300)}টি ব্যবসা। এগুলো লক্ষ্য, ফলাফল নয়।`)],
+            ].map(([q, a]) => (
+              <div key={q} className="py-6">
+                <dt className="text-[17px] font-semibold text-ink-900">{q}</dt>
+                <dd className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ink-600">{a}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* Closing */}
+      <section className="mx-auto max-w-[1240px] px-4 sm:px-6">
+        <div className="relative overflow-hidden rounded-[8px] bg-brand-800 text-white">
+          <Shot p={PHOTOS.sunset} w={1400} className="absolute inset-0 opacity-35" />
+          <div className="relative grid gap-8 px-6 py-14 sm:px-12 md:grid-cols-[1.4fr_1fr] md:items-end">
+            <div>
               <DemoBadge />
+              <h2 className="font-display mt-4 text-[30px] leading-[1.1] font-medium sm:text-[40px]">{tx("Click through it as anyone.", "যে কারো চোখে ঘুরে দেখুন।")}</h2>
+              <p className="mt-3 max-w-lg text-[15.5px] leading-relaxed text-white/85">
+                {tx(
+                  `Sign in as a learner, a trainer, a sponsor, a buyer or one of the ops staff. There are ${num(12)} kinds of user and each sees a different workspace.`,
+                  `শিক্ষার্থী, প্রশিক্ষক, স্পনসর, ক্রেতা বা অপস কর্মী হিসেবে সাইন ইন করুন। ${num(12)} ধরনের ব্যবহারকারী আছেন, প্রত্যেকে আলাদা ওয়ার্কস্পেস দেখেন।`,
+                )}
+              </p>
             </div>
-            <h2 className="mt-3 text-[28px] font-semibold tracking-[-0.02em]">{tx("Walk through the whole platform", "পুরো প্ল্যাটফর্ম ঘুরে দেখুন")}</h2>
-            <p className="mt-2 text-[15px] text-white/80">{tx("Sign in as any of the 12 user classes, switch roles and organizations, and follow a learner from cohort to first verified sale.", "১২টি ব্যবহারকারী শ্রেণির যেকোনোটি হিসেবে সাইন ইন করুন, ভূমিকা ও প্রতিষ্ঠান পরিবর্তন করুন এবং একজন শিক্ষার্থীকে ব্যাচ থেকে প্রথম যাচাইকৃত বিক্রি পর্যন্ত অনুসরণ করুন।")}</p>
-            <Link href="/login" className="mt-6 inline-block">
-              <Button variant="gold" size="lg">
-                {tx("Choose a demo persona", "ডেমো পারসোনা বেছে নিন")}
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-            </Link>
+            <div className="md:text-right">
+              <Link href="/login" className="inline-block">
+                <Button variant="gold" size="lg">
+                  {tx("Pick a demo user", "ডেমো ব্যবহারকারী বেছে নিন")}
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
+            </div>
           </div>
         </div>
       </section>

@@ -32,7 +32,7 @@ export default function TrainerCohorts() {
           return (
             <StaggerItem key={c.id}>
               <Card className="overflow-hidden transition-shadow hover:shadow-raised">
-                <Cover hue={course.hue} seed={c.id.length} className="h-20" />
+                <Cover hue={course.hue} seed={c.id.length} photoId={course.id} width={400} className="h-24" />
                 <div className="space-y-3 p-4">
                   <div className="flex items-start justify-between gap-2"><div><p className="font-semibold text-ink-900">{L(c.name)}</p><p className="text-[12.5px] text-ink-500">{L(course.title)}</p></div><StatusBadge status={c.status} /></div>
                   <div className="space-y-1 text-[12.5px] text-ink-600">

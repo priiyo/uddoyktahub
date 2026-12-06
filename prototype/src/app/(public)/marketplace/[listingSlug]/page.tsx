@@ -64,7 +64,7 @@ export default function ListingDetail() {
       <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
         <div className="min-w-0 space-y-6">
           <div>
-            <h1 className="text-[26px] leading-tight font-semibold tracking-[-0.02em] text-ink-900 sm:text-[30px]">{L(l.title)}</h1>
+            <h1 className="font-display text-[26px] leading-tight font-medium text-ink-900 sm:text-[30px]">{L(l.title)}</h1>
             <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-ink-600">
               <Link href={`/sellers/${seller.id.replace("u_", "")}`} className="flex items-center gap-2 font-medium text-ink-900 hover:underline"><Avatar name={seller.name} hue={seller.avatarHue} size={26} />{lang === "bn" ? seller.nameBn : seller.name}<BadgeCheck className="h-4 w-4 text-brand-600" /></Link>
               <span className="flex items-center gap-1"><Star className="h-4 w-4 fill-gold-400 text-gold-400" /><b>{l.reviews ? dec(l.rating) : tx("New", "নতুন")}</b>{l.reviews > 0 && <span className="text-ink-400">({num(l.reviews)})</span>}</span>
@@ -72,7 +72,7 @@ export default function ListingDetail() {
               <span>{tx(`${l.orders} orders`, `${num(l.orders)}টি অর্ডার`)}</span>
             </div>
           </div>
-          <div className="relative overflow-hidden rounded-xl"><Cover hue={l.hue} seed={l.id.length + l.hue} className="aspect-[16/8]" /><div className="absolute top-3 right-3"><WishButton listingId={l.id} /></div></div>
+          <div className="relative overflow-hidden rounded-xl"><Cover hue={l.hue} seed={l.id.length + l.hue} photoId={l.id} width={1200} priority className="aspect-[16/8]" /><div className="absolute top-3 right-3"><WishButton listingId={l.id} /></div></div>
           <Card className="p-5 sm:p-6"><h2 className="mb-2 text-[16px] font-semibold">{tx("About this", "বিস্তারিত")}</h2><p className="text-[14.5px] leading-relaxed text-ink-700">{L(l.description)}</p>{l.tags.length > 0 && <div className="mt-4 flex flex-wrap gap-1.5">{l.tags.map((t) => <span key={t} className="rounded-full bg-ink-100 px-2.5 py-0.5 text-[12px] text-ink-600">#{t}</span>)}</div>}</Card>
           <Card className="overflow-x-auto p-5"><h2 className="mb-3 text-[16px] font-semibold">{tx("Compare packages", "প্যাকেজ তুলনা")}</h2>
             <table className="w-full min-w-[480px] text-[13px]"><thead><tr><th />{l.packages.map((x) => <th key={x.tier} className="px-2 pb-2 text-left font-semibold">{L(x.name)}<span className="block font-normal text-ink-500 tabular">{bdt(x.price)}</span></th>)}</tr></thead>

@@ -9,21 +9,36 @@ import { cn } from "@/lib/utils";
 import { DISTRICTS_BN } from "@/data/seed/people";
 import { toast } from "@/components/ui/toast";
 import { audit } from "@/services/core";
+import { useState } from "react";
+import { photoFor, photoUrl, type Photo } from "@/data/photos";
 
-/** Generated cover art (no stock photos): layered shapes inspired by kantha running-stitch motifs. */
-export function Cover({ hue, seed = 1, className, label, children }: { hue: number; seed?: number; className?: string; label?: string; children?: React.ReactNode }) {
+/**
+ * Card cover. Shows a free-licence photo when one is mapped to the entity (photoId or photo),
+ * otherwise (or if the image fails) the generated kantha-motif pattern.
+ */
+export function Cover({ hue, seed = 1, className, label, children, photoId, photo, width = 800, priority }: { hue: number; seed?: number; className?: string; label?: string; children?: React.ReactNode; photoId?: string; photo?: Photo; width?: number; priority?: boolean }) {
+  const ph = photo ?? photoFor(photoId);
+  const [failed, setFailed] = useState(false);
   const r = (n: number) => ((Math.sin(seed * 9301 + n * 49297) + 1) / 2) % 1;
   return (
-    <div className={cn("relative overflow-hidden", className)} style={{ background: `linear-gradient(145deg, hsl(${hue} 42% 93%), hsl(${(hue + 25) % 360} 38% 86%))` }} aria-label={label} role={label ? "img" : undefined}>
-      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden>
-        <circle cx={150 + r(1) * 30} cy={20 + r(2) * 30} r={44 + r(3) * 18} fill={`hsl(${hue} 45% 78%)`} opacity="0.55" />
-        <circle cx={30 + r(4) * 40} cy={110} r={38 + r(5) * 16} fill={`hsl(${(hue + 40) % 360} 50% 82%)`} opacity="0.6" />
-        <path d={`M0 ${80 + r(6) * 20} Q 60 ${50 + r(7) * 30} 110 ${78 + r(8) * 10} T 200 ${60 + r(9) * 20}`} fill="none" stroke={`hsl(${hue} 40% 35%)`} strokeWidth="1.2" strokeDasharray="4 5" opacity="0.45" />
-        <path d={`M0 ${92 + r(10) * 10} Q 70 ${70 + r(11) * 20} 120 ${90} T 200 ${78 + r(12) * 14}`} fill="none" stroke={`hsl(${(hue + 30) % 360} 60% 45%)`} strokeWidth="1" strokeDasharray="2 6" opacity="0.5" />
-        {[0, 1, 2, 3, 4].map((k) => (
-          <rect key={k} x={20 + k * 16} y={24} width="6" height="6" rx="1.5" transform={`rotate(45 ${23 + k * 16} 27)`} fill={`hsl(${hue} 45% ${40 + k * 6}%)`} opacity={0.35 + k * 0.08} />
-        ))}
-      </svg>
+    <div className={cn("relative overflow-hidden", className)} style={{ background: `linear-gradient(145deg, hsl(${hue} 42% 93%), hsl(${(hue + 25) % 360} 38% 86%))` }} aria-label={ph && !failed ? undefined : label} role={label && !(ph && !failed) ? "img" : undefined}>
+      {ph && !failed ? (
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={photoUrl(ph, width)} srcSet={`${photoUrl(ph, Math.round(width / 2))} ${Math.round(width / 2)}w, ${photoUrl(ph, width)} ${width}w, ${photoUrl(ph, width * 2)} ${width * 2}w`} sizes="(max-width: 640px) 100vw, 50vw" alt={label ?? ph.alt} loading={priority ? "eager" : "lazy"} decoding="async" onError={() => setFailed(true)} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-900/25 via-transparent to-transparent" aria-hidden />
+        </>
+      ) : (
+        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden>
+          <circle cx={150 + r(1) * 30} cy={20 + r(2) * 30} r={44 + r(3) * 18} fill={`hsl(${hue} 45% 78%)`} opacity="0.55" />
+          <circle cx={30 + r(4) * 40} cy={110} r={38 + r(5) * 16} fill={`hsl(${(hue + 40) % 360} 50% 82%)`} opacity="0.6" />
+          <path d={`M0 ${80 + r(6) * 20} Q 60 ${50 + r(7) * 30} 110 ${78 + r(8) * 10} T 200 ${60 + r(9) * 20}`} fill="none" stroke={`hsl(${hue} 40% 35%)`} strokeWidth="1.2" strokeDasharray="4 5" opacity="0.45" />
+          <path d={`M0 ${92 + r(10) * 10} Q 70 ${70 + r(11) * 20} 120 ${90} T 200 ${78 + r(12) * 14}`} fill="none" stroke={`hsl(${(hue + 30) % 360} 60% 45%)`} strokeWidth="1" strokeDasharray="2 6" opacity="0.5" />
+          {[0, 1, 2, 3, 4].map((k) => (
+            <rect key={k} x={20 + k * 16} y={24} width="6" height="6" rx="1.5" transform={`rotate(45 ${23 + k * 16} 27)`} fill={`hsl(${hue} 45% ${40 + k * 6}%)`} opacity={0.35 + k * 0.08} />
+          ))}
+        </svg>
+      )}
       {children}
     </div>
   );
@@ -69,7 +84,7 @@ export function ListingCard({ l, compact }: { l: Listing; compact?: boolean }) {
   return (
     <motion.div whileHover={{ y: -3 }} transition={{ type: "spring", stiffness: 400, damping: 28 }} className="group h-full">
       <Link href={`/marketplace/${l.slug}`} className="flex h-full flex-col overflow-hidden rounded-lg border border-line bg-surface shadow-card transition-shadow duration-200 group-hover:shadow-raised">
-        <Cover hue={l.hue} seed={l.id.length + l.hue} className={compact ? "h-28" : "h-36"}>
+        <Cover hue={l.hue} seed={l.id.length + l.hue} photoId={l.id} width={600} className={compact ? "h-32" : "h-44"}>
           <div className="absolute top-2.5 right-2.5">
             <WishButton listingId={l.id} />
           </div>
@@ -110,7 +125,7 @@ export function CourseCard({ c, href, progress }: { c: Course; href?: string; pr
   return (
     <motion.div whileHover={{ y: -3 }} transition={{ type: "spring", stiffness: 400, damping: 28 }} className="group h-full">
       <Link href={href ?? `/programmes/${c.slug}`} className="flex h-full flex-col overflow-hidden rounded-lg border border-line bg-surface shadow-card transition-shadow group-hover:shadow-raised">
-        <Cover hue={c.hue} seed={c.id.length * 3} className="h-32">
+        <Cover hue={c.hue} seed={c.id.length * 3} photoId={c.id} width={600} className="h-40">
           <div className="absolute top-2.5 left-2.5 flex gap-1.5">
             <span className="rounded-full bg-white/85 px-2 py-0.5 text-[10.5px] font-semibold text-ink-700 backdrop-blur">
               {c.level === "beginner" ? tx("Beginner", "প্রাথমিক") : c.level === "intermediate" ? tx("Intermediate", "মধ্যম") : tx("Advanced", "উচ্চতর")}

@@ -31,7 +31,7 @@ function Inner() {
   return (
     <div className="mx-auto grid max-w-5xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1fr_1.3fr]">
       <div>
-        <h1 className="text-[30px] font-semibold tracking-tight text-ink-900">{tx("Talk to us", "আমাদের সাথে কথা বলুন")}</h1>
+        <h1 className="font-display text-[30px] font-medium text-ink-900">{tx("Talk to us", "আমাদের সাথে কথা বলুন")}</h1>
         <p className="mt-2 text-[15px] text-ink-600">{tx("Institutions, corporate buyers, sellers and partners. We reply within two working days.", "প্রতিষ্ঠান, কর্পোরেট ক্রেতা, বিক্রেতা ও অংশীদার। আমরা দুই কর্মদিবসের মধ্যে উত্তর দিই।")}</p>
         <ul className="mt-6 space-y-3 text-[14px] text-ink-700">
           <li className="flex gap-3"><MapPin className="h-5 w-5 text-brand-600" />{tx("Dhaka, Bangladesh (sample address)", "ঢাকা, বাংলাদেশ (নমুনা ঠিকানা)")}</li>
