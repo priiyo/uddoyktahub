@@ -87,7 +87,7 @@ export function ListingCard({ l, compact }: { l: Listing; compact?: boolean }) {
           <div className="mt-2 flex items-center gap-3 text-[12px] text-ink-500">
             <span className="flex items-center gap-1">
               <Star className="h-3.5 w-3.5 fill-gold-400 text-gold-400" />
-              <b className="font-semibold text-ink-800">{dec(l.rating)}</b>({num(l.reviews)})
+              {l.reviews ? <><b className="font-semibold text-ink-800">{dec(l.rating)}</b>({num(l.reviews)})</> : <b className="font-semibold text-brand-700">{tx("New", "নতুন")}</b>}
             </span>
             <span className="flex items-center gap-1 truncate">
               <MapPin className="h-3.5 w-3.5" />

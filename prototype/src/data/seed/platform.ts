@@ -152,6 +152,7 @@ export const verifications: Verification[] = [
   { id: "v2", subjectType: "org", subjectId: "o_tania", docs: ["trade-licence.jpg", "nid-front.jpg"], status: "pending", submittedAt: daysFromNow(-2) },
   { id: "v3", subjectType: "seller", subjectId: "u_babul", docs: ["nid-front.jpg"], status: "info_requested", submittedAt: daysFromNow(-6), reviewer: "u_arif", note: "Trade licence missing" },
   { id: "v4", subjectType: "seller", subjectId: "u_priya", docs: ["nid.pdf", "portfolio.pdf"], status: "approved", submittedAt: daysFromNow(-40), reviewer: "u_arif" },
+  { id: "v5", subjectType: "seller", subjectId: "u_farhan", docs: ["nid.pdf", "trade-licence.pdf", "portfolio.pdf"], status: "approved", submittedAt: daysFromNow(-60), reviewer: "u_arif" },
 ];
 
 export const moderation: ModerationItem[] = [

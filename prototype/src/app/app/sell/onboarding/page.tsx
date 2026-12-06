@@ -1,0 +1,90 @@
+"use client";
+import { useState } from "react";
+import Link from "next/link";
+import { BadgeCheck, Check, FileText, Trash2 } from "lucide-react";
+import { useApp } from "@/store";
+import { useI18n } from "@/i18n";
+import { useSession } from "@/hooks/use-session";
+import { PageHeader } from "@/components/shared/page-header";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Checkbox, Field, Input, Select } from "@/components/ui/form";
+import { FileDrop, type DroppedFile } from "@/components/shared/file-drop";
+import { Stepper } from "@/components/shared/timeline";
+import { StatusBadge } from "@/components/shared/status";
+import { SimNotice } from "@/components/ui/demo";
+import { toast } from "@/components/ui/toast";
+import { sellerVerification, submitSellerVerification } from "@/services/seller";
+
+/** M-01 Seller onboarding and verification (FR-MKT-001, BR-004). Documents are simulated; nothing leaves the browser. */
+export default function SellerOnboarding() {
+  const { tx, date, L } = useI18n();
+  const { user, org } = useSession();
+  const st = useApp();
+  const [step, setStep] = useState(0);
+  const [kind, setKind] = useState<"individual" | "business">("individual");
+  const [files, setFiles] = useState<DroppedFile[]>([]);
+  const [payout, setPayout] = useState({ method: "bkash", account: "" });
+  const [agree, setAgree] = useState(false);
+  const [busy, setBusy] = useState(false);
+  if (!user) return null;
+  const v = sellerVerification(user.id);
+  const needed = kind === "business" ? 2 : 1;
+  if (v && (v.status === "pending" || v.status === "approved")) {
+    return (
+      <div className="mx-auto max-w-xl">
+        <PageHeader title={tx("Seller verification", "বিক্রেতা যাচাই")} />
+        <Card className="p-6 text-center">
+          <span className={`mx-auto flex h-14 w-14 items-center justify-center rounded-full ${v.status === "approved" ? "bg-success-50 text-success-600" : "bg-info-50 text-info-600"}`}><BadgeCheck className="h-7 w-7" /></span>
+          <p className="mt-3 text-[16px] font-semibold text-ink-900">{v.status === "approved" ? tx("You are a verified seller", "আপনি যাচাইকৃত বিক্রেতা") : tx("Verification submitted", "যাচাই জমা হয়েছে")}</p>
+          <p className="mt-1 text-[13px] text-ink-500">{v.status === "approved" ? tx("Buyers see the verified badge on your listings and profile.", "ক্রেতারা আপনার লিস্টিং ও প্রোফাইলে যাচাইকৃত ব্যাজ দেখেন।") : tx(`Submitted ${date(v.submittedAt)}. Marketplace Ops reviews within 2 working days (DEMO target).`, `${date(v.submittedAt)} জমা। মার্কেটপ্লেস অপস ২ কর্মদিবসে পর্যালোচনা করে (ডেমো লক্ষ্য)।`)}</p>
+          <div className="mt-3 flex justify-center"><StatusBadge status={v.status} /></div>
+          <ul className="mx-auto mt-4 max-w-xs space-y-1 text-left text-[12.5px] text-ink-600">{v.docs.map((d) => <li key={d} className="flex items-center gap-2"><FileText className="h-3.5 w-3.5" />{d}</li>)}</ul>
+          <Link href="/app/sell/listings"><Button className="mt-5">{tx("Go to listings", "লিস্টিংয়ে যান")}</Button></Link>
+        </Card>
+      </div>
+    );
+  }
+  const submit = async () => { setBusy(true); await submitSellerVerification(user.id, files.map((f) => f.name)); setBusy(false); toast.success(tx("Submitted for review", "পর্যালোচনায় জমা হয়েছে")); };
+  return (
+    <div className="mx-auto max-w-2xl">
+      <PageHeader title={tx("Become a verified seller", "যাচাইকৃত বিক্রেতা হোন")} subtitle={tx("Three short steps. Verification builds buyer trust and is required before your first listing goes live.", "তিনটি ছোট ধাপ। যাচাই ক্রেতার আস্থা বাড়ায় এবং প্রথম লিস্টিং প্রকাশের আগে প্রয়োজন।")} />
+      {v?.status === "info_requested" && <SimNotice tone="info" className="mb-4">{tx(`Ops asked for more information: ${v.note ?? ""}`, `অপস আরও তথ্য চেয়েছে: ${v.note ?? ""}`)}</SimNotice>}
+      {v?.status === "rejected" && <SimNotice tone="info" className="mb-4">{tx(`Previous request was declined: ${v.note ?? ""}. You can apply again.`, `আগের অনুরোধ নাকচ: ${v.note ?? ""}। আবার আবেদন করতে পারেন।`)}</SimNotice>}
+      <Stepper steps={[tx("Seller type", "বিক্রেতার ধরন"), tx("Documents", "নথি"), tx("Payout details", "পেআউট তথ্য")]} current={step} onStep={(i) => i < step && setStep(i)} />
+      <Card className="mt-5 p-5">
+        {step === 0 && (
+          <div className="space-y-3">
+            {(["individual", "business"] as const).map((k) => (
+              <button key={k} onClick={() => setKind(k)} className={`flex w-full items-start gap-3 rounded-lg border p-4 text-left transition-colors ${kind === k ? "border-brand-600 bg-brand-50/60" : "border-line hover:bg-ink-50"}`} aria-pressed={kind === k}>
+                <span className={`mt-0.5 flex h-5 w-5 items-center justify-center rounded-full border ${kind === k ? "border-brand-600 bg-brand-600 text-white" : "border-line-strong"}`}>{kind === k && <Check className="h-3 w-3" />}</span>
+                <span><b className="block text-[14px] text-ink-900">{k === "individual" ? tx("Individual / freelancer", "ব্যক্তি / ফ্রিল্যান্সার") : tx("Registered business", "নিবন্ধিত ব্যবসা")}</b><span className="text-[12.5px] text-ink-500">{k === "individual" ? tx("National ID needed.", "জাতীয় পরিচয়পত্র লাগবে।") : tx(`National ID and trade licence for ${org ? L(org.name) : "your organisation"}.`, `${org ? L(org.name) : "আপনার প্রতিষ্ঠান"}-এর জন্য জাতীয় পরিচয়পত্র ও ট্রেড লাইসেন্স।`)}</span></span>
+              </button>
+            ))}
+            <div className="flex justify-end"><Button onClick={() => setStep(1)}>{tx("Continue", "এগিয়ে যান")}</Button></div>
+          </div>
+        )}
+        {step === 1 && (
+          <div className="space-y-4">
+            <p className="text-[13px] text-ink-600">{kind === "business" ? tx("Upload your National ID and trade licence (at least 2 files).", "জাতীয় পরিচয়পত্র ও ট্রেড লাইসেন্স আপলোড করুন (অন্তত ২টি ফাইল)।") : tx("Upload your National ID (front and back in one file is fine).", "জাতীয় পরিচয়পত্র আপলোড করুন (সামনে ও পেছন এক ফাইলে চলবে)।")}</p>
+            <SimNotice>{tx("DEMO: use any file. Only its name is kept; no real identity data is stored. Real NID checks are pending a provider decision.", "ডেমো: যেকোনো ফাইল দিন। শুধু নাম রাখা হয়; কোনো আসল পরিচয় তথ্য সংরক্ষণ হয় না। আসল এনআইডি যাচাই প্রোভাইডার সিদ্ধান্তের অপেক্ষায়।")}</SimNotice>
+            <FileDrop onDone={(f) => setFiles((x) => [...x, f])} label={tx("Drop a document or browse", "নথি টেনে আনুন বা খুঁজুন")} />
+            <ul className="space-y-1.5">{files.map((f, i) => <li key={i} className="flex items-center gap-2 rounded-md border border-line px-3 py-2 text-[13px]"><FileText className="h-4 w-4 text-ink-400" /><span className="flex-1 truncate">{f.name}</span><span className="text-ink-400">{f.size}</span><button aria-label={tx("Remove", "সরান")} onClick={() => setFiles(files.filter((_, k) => k !== i))}><Trash2 className="h-4 w-4 text-ink-400 hover:text-danger-600" /></button></li>)}</ul>
+            <div className="flex justify-between"><Button variant="ghost" onClick={() => setStep(0)}>{tx("Back", "পেছনে")}</Button><Button disabled={files.length < needed} onClick={() => setStep(2)}>{tx("Continue", "এগিয়ে যান")}</Button></div>
+          </div>
+        )}
+        {step === 2 && (
+          <div className="space-y-4">
+            <SimNotice tone="info">{tx("Payouts are not part of this release (AP-02). We record where you would like to be paid for later; the platform holds no money for you.", "এই রিলিজে পেআউট নেই (AP-02)। পরে কোথায় টাকা নিতে চান তা শুধু লিখে রাখা হয়; প্ল্যাটফর্ম আপনার কোনো টাকা রাখে না।")}</SimNotice>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label={tx("Preferred method", "পছন্দের মাধ্যম")}><Select value={payout.method} onChange={(e) => setPayout({ ...payout, method: e.target.value })}><option value="bkash">bKash</option><option value="nagad">Nagad</option><option value="bank">{tx("Bank account", "ব্যাংক অ্যাকাউন্ট")}</option></Select></Field>
+              <Field label={tx("Account (sample only)", "অ্যাকাউন্ট (শুধু নমুনা)")} hint={tx("Use a made-up value like DEMO-1234.", "DEMO-1234 এর মতো বানানো মান দিন।")}><Input value={payout.account} onChange={(e) => setPayout({ ...payout, account: e.target.value })} placeholder="DEMO-1234" /></Field>
+            </div>
+            <Checkbox checked={agree} onChange={setAgree} label={tx("I agree to the seller terms (v1.0, DEMO) and to keep orders and payments on UddoyktaHub.", "আমি বিক্রেতার শর্তাবলি (v1.0, ডেমো) মেনে নিচ্ছি এবং অর্ডার ও পেমেন্ট উদ্যোক্তাহাবেই রাখব।")} />
+            <div className="flex justify-between"><Button variant="ghost" onClick={() => setStep(1)}>{tx("Back", "পেছনে")}</Button><Button disabled={!agree} loading={busy} onClick={submit}>{tx("Submit for verification", "যাচাইয়ের জন্য জমা দিন")}</Button></div>
+          </div>
+        )}
+      </Card>
+    </div>
+  );
+}
