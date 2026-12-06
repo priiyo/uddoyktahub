@@ -28,3 +28,9 @@ export const contracts: Contract[] = [
   { id: "ct2", code: "CT-2026-009", orgId: "o_jamuna", title: { en: "Campus Launchpad licence", bn: "ক্যাম্পাস লঞ্চপ্যাড লাইসেন্স" }, counterparty: "eHut Limited", value: 450000, startDate: daysFromNow(-140), endDate: daysFromNow(225), status: "active", file: "jamuna-launchpad.pdf", programmeId: "p_campus" },
   { id: "ct3", code: "CT-2025-031", orgId: "o_jamuna", title: { en: "2025 pilot cohort", bn: "২০২৫ পাইলট ব্যাচ" }, counterparty: "eHut Limited", value: 300000, startDate: daysFromNow(-500), endDate: daysFromNow(-140), status: "expired" },
 ];
+
+export const studioFeedback: import("@/data/types").StudioFeedback[] = [
+  { id: "sf1", workspaceId: "ws_rahima", by: "u_tanvir", section: "pricing", text: "Your corporate hamper price leaves only ~12% margin after courier. Try a minimum order of 20.", at: daysFromNow(-3), resolved: false },
+  { id: "sf2", workspaceId: "ws_rahima", by: "u_hasan", section: "documents", text: "Upload your trade licence renewal before publishing to corporate buyers.", at: daysFromNow(-6), resolved: false },
+  { id: "sf3", workspaceId: "ws_rahima", by: "u_tanvir", section: "canvas", text: "Good segments. Add 'diaspora gifting' as a test segment.", at: daysFromNow(-12), resolved: true },
+];

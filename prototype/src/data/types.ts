@@ -526,3 +526,4 @@ export type CourseFeedback = { id: string; userId: string; courseId: string; rat
 export type CourseVersion = { id: string; courseId: string; version: number; note: string; by: string; at: string; status: "published" | "draft" | "review"; lessons: number };
 export type Article = { id: string; slug: string; title: Bi; body: Bi; category: "getting-started" | "learning" | "selling" | "buying" | "payments" | "account" | "resources"; audience: "public" | "members"; status: "draft" | "review" | "published"; updatedAt: string; views: number; helpful: number };
 export type Contract = { id: string; code: string; orgId: string; title: Bi; counterparty: string; value: number; startDate: string; endDate: string; status: "draft" | "active" | "expired"; file?: string; programmeId?: string };
+export type StudioFeedback = { id: string; workspaceId: string; by: string; section: string; text: string; at: string; resolved: boolean };
