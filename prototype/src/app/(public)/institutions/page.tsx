@@ -33,7 +33,7 @@ export default function Institutions() {
         <div className="mx-auto grid max-w-[1240px] items-center gap-10 px-4 pt-10 pb-14 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:pt-16">
         <div>
           <p className="text-[13px] font-medium text-inst-600">{tx("For banks' CSR teams, NGOs, universities and development partners", "ব্যাংকের সিএসআর টিম, এনজিও, বিশ্ববিদ্যালয় ও উন্নয়ন সহযোগীদের জন্য")}</p>
-          <motion.h1 initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }} className="font-display mt-3 max-w-3xl text-[34px] leading-[1.08] font-medium text-ink-900 sm:text-[50px]">{tx("Fund entrepreneurs. Report income, not attendance.", "উদ্যোক্তাদের অর্থায়ন করুন। উপস্থিতি নয়, আয়ের রিপোর্ট দিন।")}</motion.h1>
+          <motion.h1 initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }} className="mt-3 max-w-3xl text-[34px] leading-[1.08] font-semibold tracking-[-0.03em] text-ink-900 sm:text-[50px]">{tx("Fund entrepreneurs. Report income, not attendance.", "উদ্যোক্তাদের অর্থায়ন করুন। উপস্থিতি নয়, আয়ের রিপোর্ট দিন।")}</motion.h1>
           <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="mt-5 max-w-xl text-[16.5px] leading-relaxed text-ink-600">{tx("You choose the district and who is eligible. We run the cohort, help each graduate list something to sell, and send you a report of who got their first paid order.", "জেলা ও কারা যোগ্য তা আপনি ঠিক করেন। আমরা ব্যাচ চালাই, প্রত্যেক স্নাতককে বিক্রির মতো কিছু লিস্ট করতে সাহায্য করি, আর কে প্রথম পরিশোধিত অর্ডার পেলেন তার রিপোর্ট পাঠাই।")}</motion.p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <Link href="/contact?topic=institution"><Button size="lg">{tx("Plan a cohort with us", "আমাদের সাথে ব্যাচ পরিকল্পনা")}</Button></Link>
@@ -54,7 +54,7 @@ export default function Institutions() {
       </section>
       <StitchDivider />
       <section className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
-        <h2 className="font-display text-[28px] font-medium text-ink-900">{tx("How a sponsored cohort works", "স্পনসরকৃত ব্যাচ কীভাবে কাজ করে")}</h2>
+        <h2 className="text-[28px] font-semibold tracking-[-0.03em] text-ink-900">{tx("How a sponsored cohort works", "স্পনসরকৃত ব্যাচ কীভাবে কাজ করে")}</h2>
         <ol className="mt-6 divide-y divide-line border-y border-line">{steps.map((s, i) => (
           <motion.li key={i} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.06 }} className="grid grid-cols-[3rem_1fr] gap-4 py-6 sm:grid-cols-[4rem_1fr]">
             <span className="font-display text-[34px] leading-none text-inst-600 tabular">{num(i + 1)}</span>
@@ -63,16 +63,16 @@ export default function Institutions() {
       </section>
       <section className="bg-ink-50 px-4 py-14 sm:px-6">
         <div className="mx-auto max-w-5xl">
-          <div className="flex flex-wrap items-end justify-between gap-3"><h2 className="font-display text-[28px] font-medium text-ink-900">{tx("Outcomes in this demo", "এই ডেমোর ফলাফল")}</h2><span className="rounded bg-gold-100 px-2 py-0.5 text-[11px] font-bold text-gold-700">DEMO</span></div>
+          <div className="flex flex-wrap items-end justify-between gap-3"><h2 className="text-[28px] font-semibold tracking-[-0.03em] text-ink-900">{tx("Outcomes in this demo", "এই ডেমোর ফলাফল")}</h2><span className="rounded bg-gold-100 px-2 py-0.5 text-[11px] font-bold text-gold-700">DEMO</span></div>
           <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">{[[tx("Enrolments", "ভর্তি"), learners], [tx("Certificates", "সনদ"), certs], [tx("Business workspaces", "বিজনেস ওয়ার্কস্পেস"), studios], [tx("Sellers with a paid order", "পরিশোধিত অর্ডারসহ বিক্রেতা"), earners]].map(([l, v]) => (
-            <div key={l as string} className="rounded-xl border border-line bg-surface p-5"><p className="font-display text-[34px] font-medium text-ink-900 tabular">{num(v as number)}</p><p className="text-[13px] text-ink-500">{l}</p></div>))}</div>
+            <div key={l as string} className="rounded-xl border border-line bg-surface p-5"><p className="text-[34px] font-semibold tracking-[-0.03em] text-ink-900 tabular">{num(v as number)}</p><p className="text-[13px] text-ink-500">{l}</p></div>))}</div>
           <SimNotice className="mt-4">{tx("Counted live from sample data in this browser. These are not real programme results.", "এই ব্রাউজারের নমুনা ডেটা থেকে সরাসরি গণনা। এগুলো আসল কর্মসূচির ফলাফল নয়।")}</SimNotice>
           <div className="mt-8 grid gap-3 md:grid-cols-2">{st.programmes.filter((p) => p.status === "active").map((p) => (
             <div key={p.id} className="overflow-hidden rounded-xl border border-line border-t-2 border-t-inst-600 bg-surface"><Cover hue={150} photoId={p.id} width={600} className="h-36" /><div className="p-5"><p className="text-[12px] font-medium text-inst-600">{L(p.sponsor)}</p><p className="font-semibold text-ink-900">{L(p.name)}</p><p className="mt-1 text-[13px] text-ink-500">{tx(`${p.target} learners · ${p.districts.join(", ")}`, `${num(p.target)} জন শিক্ষার্থী · ${p.districts.join(", ")}`)}</p></div></div>))}</div>
         </div>
       </section>
       <section className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
-        <h2 className="font-display text-[28px] font-medium text-ink-900">{tx("What your team gets", "আপনার টিম যা পায়")}</h2>
+        <h2 className="text-[28px] font-semibold tracking-[-0.03em] text-ink-900">{tx("What your team gets", "আপনার টিম যা পায়")}</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-3">{[
           [<Users key="u" className="h-5 w-5" />, tx("Cohort dashboard", "ব্যাচ ড্যাশবোর্ড"), tx("Enrolment, attendance, progress, capstones and launches in one place.", "ভর্তি, উপস্থিতি, অগ্রগতি, ক্যাপস্টোন ও চালু এক জায়গায়।")],
           [<FileSpreadsheet key="f" className="h-5 w-5" />, tx("Reports and exports", "রিপোর্ট ও রপ্তানি"), tx("Masked exports, limited to your own participants.", "আড়াল করা রপ্তানি, শুধু আপনার অংশগ্রহণকারীদের।")],

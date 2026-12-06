@@ -28,7 +28,7 @@ export default function Plans() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
       <div className="text-center">
-        <motion.h1 initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="font-display text-[32px] font-medium text-ink-900 sm:text-[40px]">{tx("Simple plans for every stage", "প্রতিটি ধাপের জন্য সহজ প্ল্যান")}</motion.h1>
+        <motion.h1 initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="text-[32px] font-semibold tracking-[-0.03em] text-ink-900 sm:text-[40px]">{tx("Simple plans for every stage", "প্রতিটি ধাপের জন্য সহজ প্ল্যান")}</motion.h1>
         <p className="mx-auto mt-2 max-w-xl text-[15px] text-ink-600">{tx("Start free. Upgrade when you are selling regularly. Institutions sponsor cohorts on a contract.", "ফ্রিতে শুরু করুন। নিয়মিত বিক্রি শুরু হলে আপগ্রেড করুন। প্রতিষ্ঠান চুক্তিতে ব্যাচ স্পনসর করে।")}</p>
         <div className="mt-5 flex justify-center"><Segmented id="pc" value={cycle} onChange={setCycle} options={[{ value: "monthly", label: tx("Monthly", "মাসিক") }, { value: "yearly", label: tx("Yearly · 2 months free", "বার্ষিক · ২ মাস ফ্রি") }]} /></div>
       </div>

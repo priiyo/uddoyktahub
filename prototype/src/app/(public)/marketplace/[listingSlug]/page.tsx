@@ -64,7 +64,7 @@ export default function ListingDetail() {
       <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
         <div className="min-w-0 space-y-6">
           <div>
-            <h1 className="font-display text-[26px] leading-tight font-medium text-ink-900 sm:text-[30px]">{L(l.title)}</h1>
+            <h1 className="text-[26px] leading-tight font-semibold tracking-[-0.03em] text-ink-900 sm:text-[30px]">{L(l.title)}</h1>
             <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-ink-600">
               <Link href={`/sellers/${seller.id.replace("u_", "")}`} className="flex items-center gap-2 font-medium text-ink-900 hover:underline"><Avatar name={seller.name} hue={seller.avatarHue} size={26} />{lang === "bn" ? seller.nameBn : seller.name}<BadgeCheck className="h-4 w-4 text-brand-600" /></Link>
               <span className="flex items-center gap-1"><Star className="h-4 w-4 fill-gold-400 text-gold-400" /><b>{l.reviews ? dec(l.rating) : tx("New", "নতুন")}</b>{l.reviews > 0 && <span className="text-ink-400">({num(l.reviews)})</span>}</span>

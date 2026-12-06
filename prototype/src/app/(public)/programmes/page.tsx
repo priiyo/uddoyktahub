@@ -32,7 +32,7 @@ export default function Catalogue() {
   return (
     <div className="mx-auto max-w-[1240px] px-4 py-10 sm:px-6">
       <div className="max-w-2xl">
-        <h1 className="font-display text-[32px] font-medium">{tx("Courses & cohort programmes", "কোর্স ও ব্যাচ কর্মসূচি")}</h1>
+        <h1 className="text-[32px] font-semibold tracking-[-0.03em]">{tx("Courses & cohort programmes", "কোর্স ও ব্যাচ কর্মসূচি")}</h1>
         <p className="mt-2 text-[15px] text-ink-600">{tx("Practical, Bangla-first learning that ends in a real business offer.", "বাংলা-প্রথম ব্যবহারিক শিক্ষা, যার শেষে থাকে বাস্তব ব্যবসায়িক অফার।")}</p>
       </div>
       <div className="mt-8 flex flex-wrap gap-2">

@@ -19,7 +19,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
             <Logo light sub={tx("Bangladesh", "বাংলাদেশ")} />
           </Link>
           <div className="mt-auto max-w-md">
-            <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="font-display text-[34px] leading-[1.1] font-medium">
+            <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="text-[34px] leading-[1.1] font-semibold tracking-[-0.03em]">
               {tx("Learn it, make it, sell it. In one place, in Bangla.", "শিখুন, বানান, বিক্রি করুন। এক জায়গায়, বাংলায়।")}
             </motion.p>
             <p className="mt-4 text-[12px] text-white/60">{tx("Photo: Rifki Kurniawan on Unsplash (free licence)", "ছবি: রিফকি কুরনিয়াওয়ান, আনস্প্ল্যাশ (ফ্রি লাইসেন্স)")}</p>

@@ -59,17 +59,18 @@ export default function Home() {
   const rise = (d = 0) => (reduce ? {} : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { delay: d, duration: 0.6, ease: [0.22, 1, 0.36, 1] as const } });
 
   return (
-    <div className="bg-night-900">
+    <div className="bg-canvas">
       <LandingHero />
+      <div className="h-24 bg-gradient-to-b from-night-900 to-[#eaf2ee]" aria-hidden />
       <LandingBento />
 
       <LandingSteps />
       <LandingAudiences />
 
       {/* Light sheet: marketplace + courses */}
-      <div className="mx-2 overflow-hidden rounded-[28px] bg-white sm:mx-4">
+      <div>
       {/* Marketplace */}
-      <section className="bg-white">
+      <section className="bg-canvas">
         <div className="mx-auto max-w-[1240px] px-4 py-16 sm:px-6 lg:py-20">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -89,7 +90,7 @@ export default function Home() {
       </section>
 
       {/* Courses */}
-      <section className="bg-[#f2f3f0]">
+      <section className="bg-[#eaf2ee]">
         <div className="mx-auto max-w-[1240px] px-4 py-16 sm:px-6 lg:py-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -111,20 +112,20 @@ export default function Home() {
       </div>
 
       {/* Plain answers */}
-      <section className="text-white">
+      <section className="bg-canvas">
         <div className="mx-auto grid max-w-[1240px] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:py-20">
-          <h2 className="text-[32px] leading-[1.08] font-semibold tracking-[-0.03em] text-white sm:text-[44px]">{tx("Straight answers", "সোজা উত্তর")}</h2>
+          <h2 className="text-[32px] leading-[1.08] font-semibold tracking-[-0.03em] text-ink-900 sm:text-[44px]">{tx("Straight answers", "সোজা উত্তর")}</h2>
           <dl className="grid gap-3">
             {[
               [tx("How do buyers pay?", "ক্রেতারা কীভাবে পরিশোধ করেন?"), tx("With bKash, Nagad or a card, at checkout. The seller sees the order as paid as soon as the provider confirms it.", "চেকআউটে বিকাশ, নগদ বা কার্ডে। প্রোভাইডার নিশ্চিত করলেই বিক্রেতা অর্ডারটি পরিশোধিত দেখেন।")],
               [tx("Do you hold my money?", "আপনারা কি আমার টাকা রাখেন?"), tx("No. There is no wallet. Buyers pay through bKash, Nagad or a card gateway, and the order is marked paid only when that provider confirms it.", "না। কোনো ওয়ালেট নেই। ক্রেতা বিকাশ, নগদ বা কার্ড গেটওয়ের মাধ্যমে পরিশোধ করেন, আর সেই প্রোভাইডার নিশ্চিত করলেই অর্ডার পরিশোধিত হিসেবে চিহ্নিত হয়।")],
             ].map(([q, a]) => (
-              <Reveal key={q} className="rounded-[20px] border border-white/10 bg-white/[0.035] p-5 transition-colors hover:border-mint-400/40 sm:p-6">
-                <dt className="text-[17px] font-semibold text-white">{q}</dt>
-                <dd className="mt-2 max-w-2xl text-[15px] leading-relaxed text-white/65">{a}</dd>
+              <Reveal key={q} className="rounded-[20px] border border-black/[0.06] bg-[#f6f8f7] p-5 sm:p-6">
+                <dt className="text-[17px] font-semibold text-ink-900">{q}</dt>
+                <dd className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ink-600">{a}</dd>
               </Reveal>
             ))}
-            <Link href="/plans" className="mt-1 inline-flex w-fit items-center gap-1 rounded-full border border-white/15 px-4 py-2 text-[14px] font-medium text-white transition-colors hover:bg-white hover:text-night-900">
+            <Link href="/plans" className="mt-1 inline-flex w-fit items-center gap-1 rounded-full border border-black/10 bg-white px-4 py-2 text-[14px] font-medium text-ink-900 transition-colors hover:bg-ink-900 hover:text-white">
               {tx("See plans and pricing", "প্ল্যান ও মূল্য দেখুন")}
             </Link>
           </dl>
@@ -132,7 +133,7 @@ export default function Home() {
       </section>
 
       {/* Closing */}
-      <section className="mx-auto max-w-[1240px] px-4 pb-4 sm:px-6">
+      <section className="mx-auto max-w-[1240px] px-4 pb-16 sm:px-6">
         <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-night-800 text-white">
           <Shot p={PHOTOS.meetingRoom} w={1400} className="absolute inset-0 opacity-25" />
           <div className="glow-pulse pointer-events-none absolute -top-24 right-0 h-72 w-96 rounded-full bg-[radial-gradient(closest-side,rgba(200,241,105,0.25),transparent)]" aria-hidden />

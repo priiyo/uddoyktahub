@@ -25,7 +25,7 @@ export default function LegalDoc() {
       {d ? (
         <motion.article key={d.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
           <div className="flex items-center gap-2 text-[12.5px] text-ink-500"><FileText className="h-4 w-4" />{d.version} · {tx("updated", "হালনাগাদ")} {date(d.updated)}</div>
-          <h1 className="font-display mt-1 text-[28px] font-medium text-ink-900">{L(d.title)}</h1>
+          <h1 className="mt-1 text-[28px] font-semibold tracking-[-0.03em] text-ink-900">{L(d.title)}</h1>
           <SimNotice className="mt-4">{tx("DRAFT for the prototype. Plain-language summary only, not legal text and not approved. Final wording needs legal review.", "প্রোটোটাইপের জন্য খসড়া। শুধু সহজ ভাষার সারাংশ, আইনি পাঠ নয় এবং অনুমোদিত নয়। চূড়ান্ত ভাষার জন্য আইনি পর্যালোচনা দরকার।")}</SimNotice>
           <div className="mt-6 space-y-6">{d.sections.map((s, i) => (
             <section key={i}><h2 className="text-[17px] font-semibold text-ink-900">{i + 1}. {L(s.h)}</h2><p className="mt-1.5 text-[14.5px] leading-relaxed text-ink-700">{L(s.p)}</p>{s.ref && <p className="mt-1 text-[11.5px] text-ink-400">{tx("Source", "উৎস")}: SRS {s.ref}</p>}</section>

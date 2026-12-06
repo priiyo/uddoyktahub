@@ -47,7 +47,7 @@
   --color-ink-800: #1e2438;
   --color-ink-900: #14213d;
 
-  --color-canvas: #f7f7f4;
+  --color-canvas: #f3f7f4;
   --color-surface: #ffffff;
   --color-line: #e6e5df;
   --color-line-strong: #d6d4cb;
@@ -80,10 +80,10 @@
   --color-inst-600: #7a3670;
   --color-stone: #efebe2;
   /* Landing night palette (dark green-black, mint glow, lime highlight) */
-  --color-night-950: #050d0b;
-  --color-night-900: #08130f;
-  --color-night-800: #0e1d18;
-  --color-night-700: #163028;
+  --color-night-950: #0c2620;
+  --color-night-900: #10302a;
+  --color-night-800: #173b33;
+  --color-night-700: #1f4a40;
   --color-mint-400: #3fd1a1;
   --color-lime-200: #dcf79c;
   --color-lime-300: #c8f169;

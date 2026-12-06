@@ -49,9 +49,9 @@ function Market() {
   );
   return (
     <div>
-      <section className="border-b border-line bg-surface">
+      <section className="border-b border-line">
         <div className="mx-auto max-w-[1240px] px-4 py-10 sm:px-6 sm:py-14">
-          <motion.h1 initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }} className="font-display max-w-2xl text-[32px] leading-tight font-medium sm:text-[42px]">{tx("Hire verified local entrepreneurs", "যাচাইকৃত স্থানীয় উদ্যোক্তাদের কাজে নিন")}</motion.h1>
+          <motion.h1 initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }} className="max-w-2xl text-[32px] leading-tight font-semibold tracking-[-0.03em] sm:text-[42px]">{tx("Hire verified local entrepreneurs", "যাচাইকৃত স্থানীয় উদ্যোক্তাদের কাজে নিন")}</motion.h1>
           <p className="mt-2 max-w-xl text-[15px] text-ink-600">{tx("Fixed packages in BDT, clear timelines, and payment confirmed only by the payment provider.", "টাকায় নির্দিষ্ট প্যাকেজ, স্পষ্ট সময়সীমা, এবং পেমেন্ট শুধু প্রোভাইডার নিশ্চিত করলে।")}</p>
           <form onSubmit={(e) => e.preventDefault()} className="mt-6 flex max-w-2xl gap-2"><Input className="h-11" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tx("Try “logo”, “bookkeeping”, “nakshi kantha”", "লিখুন “লোগো”, “হিসাবরক্ষণ”, “নকশিকাঁথা”")} leading={<Search className="h-4 w-4" />} aria-label={tx("Search marketplace", "মার্কেটপ্লেসে খুঁজুন")} /><Link href="/app/buy/rfqs/new"><Button size="lg" variant="secondary" className="h-11"><ClipboardList className="h-4 w-4" /><span className="hidden sm:inline">{tx("Request quotes", "কোটেশন চান")}</span></Button></Link></form>
         </div>

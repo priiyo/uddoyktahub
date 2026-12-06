@@ -29,7 +29,7 @@ export default function SellerProfile() {
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="-mt-14 flex flex-col gap-4 sm:flex-row sm:items-end">
           <Avatar name={u.name} hue={u.avatarHue} size={112} ring />
-          <div className="flex-1 pb-2"><h1 className="font-display flex items-center gap-2 text-[26px] font-medium">{lang === "bn" ? u.nameBn : u.name}<BadgeCheck className="h-6 w-6 text-brand-600" /></h1><p className="text-ink-600">{L(u.headline)}</p></div>
+          <div className="flex-1 pb-2"><h1 className="flex items-center gap-2 text-[26px] font-semibold tracking-[-0.03em]">{lang === "bn" ? u.nameBn : u.name}<BadgeCheck className="h-6 w-6 text-brand-600" /></h1><p className="text-ink-600">{L(u.headline)}</p></div>
         </motion.div>
         <div className="mt-6 grid gap-6 pb-16 lg:grid-cols-[300px_1fr]">
           <Card className="h-fit space-y-3 p-5 text-[13.5px]">

@@ -27,7 +27,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
     { href: "/help", label: tx("Help", "সহায়তা") },
   ];
   const signedIn = hydrated && user;
-  const dark = pathname === "/";
+  const dark = true;
   return (
     <div className="flex min-h-dvh flex-col">
       <header className={cn("sticky top-0 z-30 border-b backdrop-blur-md", dark ? "border-white/10 bg-night-900/85 text-white" : "border-line/70 bg-canvas/85")}>
@@ -97,7 +97,8 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
           )}
         </div>
       </Sheet>
-      <main id="main" className="flex-1">
+      <main id="main" className="relative isolate flex-1 bg-canvas">
+        {pathname !== "/" && <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-64 bg-gradient-to-b from-[#dcebe4] to-transparent" aria-hidden />}
         {children}
       </main>
       <Footer />

@@ -33,7 +33,7 @@ function Verify() {
   const cert = st.certificates.find((x) => x.id === found);
   return (
     <div className="mx-auto max-w-2xl px-4 py-14">
-      <h1 className="font-display text-center text-[30px] font-medium text-ink-900">{tx("Verify a certificate", "সনদ যাচাই করুন")}</h1>
+      <h1 className="text-center text-[30px] font-semibold tracking-[-0.03em] text-ink-900">{tx("Verify a certificate", "সনদ যাচাই করুন")}</h1>
       <p className="mt-2 text-center text-ink-500">{tx("Enter the code printed on an UddoyktaHub certificate.", "উদ্যোক্তাহাব সনদে ছাপা কোডটি লিখুন।")}</p>
       <form onSubmit={(e) => { e.preventDefault(); check(); }} className="mx-auto mt-6 flex max-w-md gap-2">
         <Input value={code} onChange={(e) => setCode(e.target.value)} placeholder="UH-CRT-0001" aria-label={tx("Certificate code", "সনদ কোড")} leading={<Search className="h-4 w-4" />} />
