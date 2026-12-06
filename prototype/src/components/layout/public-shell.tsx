@@ -107,13 +107,14 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
 
 function Footer() {
   const { tx } = useI18n();
+  const dark = usePathname() === "/";
   const cols = [
     { t: tx("Platform", "প্ল্যাটফর্ম"), l: [["/programmes", tx("Academy", "একাডেমি")], ["/marketplace", tx("Marketplace", "মার্কেটপ্লেস")], ["/plans", tx("Plans", "প্ল্যান")], ["/verify-certificate", tx("Verify a certificate", "সনদ যাচাই")]] },
     { t: tx("For partners", "অংশীদারদের জন্য"), l: [["/institutions", tx("Institutions & sponsors", "প্রতিষ্ঠান ও স্পনসর")], ["/register", tx("Become a seller", "বিক্রেতা হোন")], ["/contact", tx("Contact sales", "বিক্রয় বিভাগে যোগাযোগ")]] },
     { t: tx("Support", "সহায়তা"), l: [["/help", tx("Help centre", "সহায়তা কেন্দ্র")], ["/legal/terms", tx("Terms", "শর্তাবলি")], ["/legal/privacy", tx("Privacy", "গোপনীয়তা")], ["/legal/refunds", tx("Refund policy", "রিফান্ড নীতি")]] },
   ];
   return (
-    <footer className="mt-20 border-t border-line bg-ink-900 text-white/70">
+    <footer className={cn("border-t border-white/10 bg-night-950 text-white/70", dark ? "mt-0 pt-16" : "mt-20")}>
       <div className="mx-auto grid max-w-[1240px] gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Logo light sub={tx("Bangladesh · DEMO", "বাংলাদেশ · ডেমো")} />

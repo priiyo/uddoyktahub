@@ -59,13 +59,15 @@ export default function Home() {
   const rise = (d = 0) => (reduce ? {} : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { delay: d, duration: 0.6, ease: [0.22, 1, 0.36, 1] as const } });
 
   return (
-    <div className="bg-white">
+    <div className="bg-night-900">
       <LandingHero />
       <LandingBento />
 
       <LandingSteps />
       <LandingAudiences />
 
+      {/* Light sheet: marketplace + courses */}
+      <div className="mx-2 overflow-hidden rounded-[28px] bg-white sm:mx-4">
       {/* Marketplace */}
       <section className="bg-white">
         <div className="mx-auto max-w-[1240px] px-4 py-16 sm:px-6 lg:py-20">
@@ -106,29 +108,32 @@ export default function Home() {
       </div>
       </section>
 
+      </div>
+
       {/* Plain answers */}
-      <section className="bg-white">
+      <section className="text-white">
         <div className="mx-auto grid max-w-[1240px] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:py-20">
-          <h2 className="text-[32px] leading-[1.08] font-semibold tracking-[-0.03em] text-ink-900 sm:text-[44px]">{tx("Straight answers", "সোজা উত্তর")}</h2>
+          <h2 className="text-[32px] leading-[1.08] font-semibold tracking-[-0.03em] text-white sm:text-[44px]">{tx("Straight answers", "সোজা উত্তর")}</h2>
           <dl className="grid gap-3">
             {[
+              [tx("How do buyers pay?", "ক্রেতারা কীভাবে পরিশোধ করেন?"), tx("With bKash, Nagad or a card, at checkout. The seller sees the order as paid as soon as the provider confirms it.", "চেকআউটে বিকাশ, নগদ বা কার্ডে। প্রোভাইডার নিশ্চিত করলেই বিক্রেতা অর্ডারটি পরিশোধিত দেখেন।")],
               [tx("Do you hold my money?", "আপনারা কি আমার টাকা রাখেন?"), tx("No. There is no wallet. Buyers pay through bKash, Nagad or a card gateway, and the order is marked paid only when that provider confirms it.", "না। কোনো ওয়ালেট নেই। ক্রেতা বিকাশ, নগদ বা কার্ড গেটওয়ের মাধ্যমে পরিশোধ করেন, আর সেই প্রোভাইডার নিশ্চিত করলেই অর্ডার পরিশোধিত হিসেবে চিহ্নিত হয়।")],
-              [tx("What does it cost a seller?", "বিক্রেতার খরচ কত?"), tx(`In this demo we use a ${num(10)}% fee on completed orders and optional monthly plans. Final pricing has not been decided.`, `এই ডেমোতে সম্পন্ন অর্ডারে ${num(10)}% ফি আর ঐচ্ছিক মাসিক প্ল্যান ধরা হয়েছে। চূড়ান্ত মূল্য এখনো ঠিক হয়নি।`)],
-              [tx("Is this the real platform?", "এটা কি আসল প্ল্যাটফর্ম?"), tx("Not yet. This is a clickable prototype with sample data. Nothing you do here sends a message, takes a payment or stores personal details.", "এখনো না। এটি নমুনা ডেটাসহ একটি ক্লিকযোগ্য প্রোটোটাইপ। এখানে কিছু করলে কোনো বার্তা যায় না, পেমেন্ট হয় না, ব্যক্তিগত তথ্যও জমা হয় না।")],
-              [tx("What are you aiming for?", "আপনাদের লক্ষ্য কী?"), tx(`The feasibility study targets ${num(3000)} learners and ${num(300)} businesses with real revenue in the first year. Those are targets, not results.`, `সম্ভাব্যতা সমীক্ষার লক্ষ্য প্রথম বছরে ${num(3000)} জন শিক্ষার্থী ও প্রকৃত আয়সহ ${num(300)}টি ব্যবসা। এগুলো লক্ষ্য, ফলাফল নয়।`)],
             ].map(([q, a]) => (
-              <Reveal key={q} className="rounded-[20px] border border-black/[0.06] bg-[#f7f8f5] p-5 sm:p-6">
-                <dt className="text-[17px] font-semibold text-ink-900">{q}</dt>
-                <dd className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ink-600">{a}</dd>
+              <Reveal key={q} className="rounded-[20px] border border-white/10 bg-white/[0.035] p-5 transition-colors hover:border-mint-400/40 sm:p-6">
+                <dt className="text-[17px] font-semibold text-white">{q}</dt>
+                <dd className="mt-2 max-w-2xl text-[15px] leading-relaxed text-white/65">{a}</dd>
               </Reveal>
             ))}
+            <Link href="/plans" className="mt-1 inline-flex w-fit items-center gap-1 rounded-full border border-white/15 px-4 py-2 text-[14px] font-medium text-white transition-colors hover:bg-white hover:text-night-900">
+              {tx("See plans and pricing", "প্ল্যান ও মূল্য দেখুন")}
+            </Link>
           </dl>
         </div>
       </section>
 
       {/* Closing */}
       <section className="mx-auto max-w-[1240px] px-4 pb-4 sm:px-6">
-        <div className="relative overflow-hidden rounded-2xl bg-night-900 text-white">
+        <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-night-800 text-white">
           <Shot p={PHOTOS.meetingRoom} w={1400} className="absolute inset-0 opacity-25" />
           <div className="glow-pulse pointer-events-none absolute -top-24 right-0 h-72 w-96 rounded-full bg-[radial-gradient(closest-side,rgba(200,241,105,0.25),transparent)]" aria-hidden />
           <div className="relative grid gap-8 px-6 py-14 sm:px-12 md:grid-cols-[1.4fr_1fr] md:items-end">
