@@ -116,9 +116,19 @@ function Restricted({ path }: { path: string }) {
   const switchContext = useApp((s) => s.switchContext);
   const allowed = allowedRoles(path);
   const options = allowed === "any" ? [] : contexts.filter((c) => allowed.includes(c.role));
+  const curOrg = useApp((s) => s.session.orgId);
+  const auto = options.find((o) => o.orgId === curOrg) ?? options[0];
   useEffect(() => {
+    // The user owns a workspace that can open this page (e.g. a notification from their seller role): switch to it instead of blocking.
+    if (auto) {
+      switchContext(auto.orgId, auto.role);
+      toast.info(tx(`Switched to your ${ROLES[auto.role].short.en} workspace`, `আপনার ${ROLES[auto.role].short.bn} ওয়ার্কস্পেসে পরিবর্তন করা হয়েছে`));
+      return;
+    }
     audit("access.denied", "route", path, { severity: "notice" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [path]);
+  if (auto) return <ShellSkeleton />;
   return (
     <Card className="mx-auto max-w-xl">
       <EmptyState

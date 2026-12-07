@@ -25,7 +25,8 @@ export default function Disputes() {
   const { tx, L, bdt, rel, dateTime, lang } = useI18n();
   const { role } = useSession();
   const st = useApp();
-  const ro = isReadOnly(role);
+  // Support sees disputes/complaints to route escalations (App F D14); decisions stay with Operations (UC-10).
+  const ro = isReadOnly(role) || role === "SUP";
   const [tab, setTab] = useState<"open" | "done">("open");
   const [sel, setSel] = useState<string | null>(null);
   const [note, setNote] = useState("");

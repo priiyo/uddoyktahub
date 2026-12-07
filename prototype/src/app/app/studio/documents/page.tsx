@@ -31,8 +31,8 @@ export default function DocumentsPage() {
             <FileDrop onDone={(f) => { const d: StudioDoc = { id: uid("doc"), name: f.name, kind, size: f.size, uploadedAt: new Date().toISOString(), scan: "clean" }; saveStudio(w.id, (x) => ({ documents: [d, ...x.documents] })); audit("document.upload", "studio", w.id, { detail: f.name }); toast.success(tx("Uploaded and scanned", "আপলোড ও স্ক্যান সম্পন্ন"), undefined, true); }} />
             <p className="flex items-start gap-1.5 text-[12px] text-ink-500"><ShieldCheck className="mt-0.5 h-3.5 w-3.5 text-success-600" />{tx("Private to you. Shared with marketplace operations only when you submit for verification.", "শুধু আপনার জন্য। যাচাইয়ে জমা দিলে কেবল মার্কেটপ্লেস অপারেশনস দেখতে পারে।")}</p>
           </Card>
-          <div className="space-y-5">
-          <div className="grid grid-cols-3 gap-3">
+          <div className="min-w-0 space-y-5">
+          <div className="grid grid-cols-3 gap-2 sm:gap-3">
             {(["trade-license", "tin", "nid"] as const).map((k) => {
               const has = w.documents.some((d) => d.kind === k);
               return (

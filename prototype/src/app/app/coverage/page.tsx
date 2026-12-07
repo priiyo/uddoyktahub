@@ -3,6 +3,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, CircleDashed, Layers, ListChecks, MonitorSmartphone, Scale } from "lucide-react";
 import { useI18n } from "@/i18n";
+import { Lock } from "lucide-react";
+import { useSession } from "@/hooks/use-session";
+import { allowedRoles } from "@/lib/rbac";
 import { PageHeader } from "@/components/shared/page-header";
 import { DataTable } from "@/components/shared/data-table";
 import { DASHBOARDS, DASH_ADDITIONS, dashName } from "@/components/shared/dashboard";
@@ -20,6 +23,9 @@ const LETTERS = ["A", "B", "C", "D", "E"] as const;
 export default function Coverage() {
   const { tx, num, lang } = useI18n();
   const [tab, setTab] = useState<"dash" | "req" | "screens" | "ap">("dash");
+  const { contexts } = useSession();
+  /** Only link to pages one of my workspaces can open; others show a lock instead of a dead end. */
+  const open = (route: string) => { const a = allowedRoles(route); return a === "any" || contexts.some((c) => a.includes(c.role)); };
   const fnCount = DASHBOARDS.reduce((a, d) => a + d.functions.length, 0);
   const byStatus = (list: { s: string }[]) => LETTERS.map((l) => list.filter((x) => x.s === l).length);
   const fnStatus = byStatus(DASHBOARDS.flatMap((d) => d.functions.map((f) => ({ s: f.status }))));
@@ -53,7 +59,7 @@ export default function Coverage() {
             <Card key={d.id} className="p-4">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded bg-ink-900 px-1.5 py-px text-[11px] font-bold text-white tabular">{d.id}</span>
-                <Link href={d.route} className="font-semibold text-ink-900 hover:text-brand-700 hover:underline">{dashName(d.id, lang)}</Link>
+                {open(d.route) ? <Link href={d.route} className="font-semibold text-ink-900 hover:text-brand-700 hover:underline">{dashName(d.id, lang)}</Link> : <span className="font-semibold text-ink-900" title={tx("Open it from a role that has this dashboard", "যে রোলের এই ড্যাশবোর্ড আছে সেখান থেকে খুলুন")}>{dashName(d.id, lang)} <Lock className="inline h-3 w-3 text-ink-400" /></span>}
                 <span className="text-[12px] text-ink-400">{d.route}</span>
               </div>
               <ul className="mt-2 grid gap-1.5 text-[12.5px] md:grid-cols-2">
@@ -80,7 +86,7 @@ export default function Coverage() {
           filters={[{ key: "b", label: tx("Build", "তৈরি"), options: [{ value: "page", label: tx("Page exists", "পেজ আছে") }, { value: "embedded", label: tx("Dialog / layout part", "ডায়ালগ / লেআউট অংশ") }, { value: "missing", label: tx("Not built", "তৈরি হয়নি") }], test: (s, v) => s.built === v }]}
           columns={[
             { key: "c", header: tx("Code", "কোড"), cell: (s) => <span className="font-mono text-[12px] font-medium">{s.code}</span>, sort: (s) => s.code },
-            { key: "r", header: tx("Route", "রুট"), cell: (s) => (s.built === "page" && !s.route.includes("[") ? <Link href={s.route} className="font-mono text-[12px] text-brand-700 hover:underline">{s.route}</Link> : <span className="font-mono text-[12px] text-ink-600">{s.route}</span>) },
+            { key: "r", header: tx("Route", "রুট"), cell: (s) => (s.built === "page" && !s.route.includes("[") && open(s.route) ? <Link href={s.route} className="font-mono text-[12px] text-brand-700 hover:underline">{s.route}</Link> : <span className="font-mono text-[12px] text-ink-600">{s.route}</span>) },
             { key: "w", header: tx("Workspace", "ওয়ার্কস্পেস"), cell: (s) => s.workspace, hideOnMobile: true },
             { key: "b", header: tx("Build", "তৈরি"), cell: (s) => (s.built === "missing" ? <span className="inline-flex items-center gap-1 text-[12px] text-danger-600"><CircleDashed className="h-3.5 w-3.5" />{tx("Not built", "তৈরি হয়নি")}</span> : <span className="inline-flex items-center gap-1 text-[12px] text-success-600"><CheckCircle2 className="h-3.5 w-3.5" />{s.built === "page" ? tx("Page", "পেজ") : tx("In parent page", "মূল পেজে")}</span>) },
           ]} />}

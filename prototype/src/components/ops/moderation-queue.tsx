@@ -24,7 +24,8 @@ export function ModerationQueue({ kinds }: { kinds: ModerationItem["kind"][] }) 
   const { tx, L, bdt, rel, num } = useI18n();
   const { role } = useSession();
   const st = useApp();
-  const ro = isReadOnly(role);
+  // Support sees disputes/complaints to route escalations (App F D14); decisions stay with Operations (UC-10).
+  const ro = isReadOnly(role) || role === "SUP";
   const [tab, setTab] = useState<"pending" | "done">("pending");
   const [sel, setSel] = useState<string | null>(null);
   const [act, setAct] = useState<Act | null>(null);

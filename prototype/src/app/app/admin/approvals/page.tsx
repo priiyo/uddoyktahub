@@ -15,7 +15,7 @@ import { decideFee } from "@/services/billing";
 /** X-09 Approvals queue (maker-checker) for sensitive changes: fee changes and refunds (FR-ADM-004, FR-PAY-008). */
 export default function Approvals() {
   const { tx, num, bdt, rel, L } = useI18n();
-  const { user } = useSession();
+  const { user, role } = useSession();
   const st = useApp();
   if (!user) return null;
   const fee = st.config.pendingFeeChange;
@@ -41,14 +41,14 @@ export default function Approvals() {
           <Card key={c.id} className="flex flex-wrap items-center gap-4 p-4">
             <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#eceefb] text-[#3c4aa8]"><BookOpen className="h-5 w-5" /></span>
             <div className="min-w-0 flex-1"><p className="font-semibold text-ink-900">{tx(`Course: ${L(c.title)}`, `কোর্স: ${L(c.title)}`)}</p><p className="text-[12.5px] text-ink-500">{tx("Submitted for review", "পর্যালোচনায় জমা")} · {name(c.trainerId)}{c.submittedAt ? ` · ${rel(c.submittedAt)}` : ""}</p></div>
-            <Link href={`/app/content/courses/${c.id}/edit`}><Button size="sm" variant="secondary">{tx("Review", "পর্যালোচনা")}</Button></Link>
+            {role === "ADM" ? <Link href={`/app/content/courses/${c.id}/edit`}><Button size="sm" variant="secondary">{tx("Review", "পর্যালোচনা")}</Button></Link> : <span className="rounded bg-ink-100 px-2 py-1 text-[12px] text-ink-600">{tx("Platform admin reviews courses", "কোর্স পর্যালোচনা করেন প্ল্যাটফর্ম অ্যাডমিন")}</span>}
           </Card>
         ))}
         {articles.map((a) => (
           <Card key={a.id} className="flex flex-wrap items-center gap-4 p-4">
             <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-50 text-brand-700"><BookOpen className="h-5 w-5" /></span>
             <div className="min-w-0 flex-1"><p className="font-semibold text-ink-900">{tx(`Article: ${L(a.title)}`, `নিবন্ধ: ${L(a.title)}`)}</p><p className="text-[12.5px] text-ink-500">{tx("Submitted for review", "পর্যালোচনায় জমা")}{a.submittedBy ? ` · ${name(a.submittedBy)}` : ""}{a.submittedAt ? ` · ${rel(a.submittedAt)}` : ""}</p></div>
-            <Link href={`/app/content/articles/${a.id}`}><Button size="sm" variant="secondary">{tx("Review", "পর্যালোচনা")}</Button></Link>
+            {role === "ADM" ? <Link href={`/app/content/articles/${a.id}`}><Button size="sm" variant="secondary">{tx("Review", "পর্যালোচনা")}</Button></Link> : <span className="rounded bg-ink-100 px-2 py-1 text-[12px] text-ink-600">{tx("Platform admin reviews articles", "নিবন্ধ পর্যালোচনা করেন প্ল্যাটফর্ম অ্যাডমিন")}</span>}
           </Card>
         ))}
         {refunds.map((r) => (
