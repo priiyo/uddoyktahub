@@ -12,6 +12,7 @@ import { LandingProduct } from "@/components/landing/product";
 import { LandingAudiences } from "@/components/landing/audiences";
 import { LandingStories } from "@/components/landing/stories";
 import { LandingCtaBanner } from "@/components/landing/extras";
+import { LandingAnswers } from "@/components/landing/answers";
 
 const H2 = "text-[30px] leading-[1.08] font-semibold tracking-[-0.03em] text-ink-900 sm:text-[42px]";
 const PILL = "inline-flex items-center gap-1 rounded-full border border-black/10 bg-white px-4 py-2 text-[14px] font-medium text-ink-900 transition-colors hover:bg-ink-900 hover:text-white";
@@ -105,24 +106,7 @@ export function Landing() {
       </section>
 
       {/* 10 answers, cost first */}
-      <section className="bg-[#eaf2ee]">
-        <div className="mx-auto grid max-w-[1240px] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:py-20">
-          <h2 className={H2}>{tx("Straight answers", "সোজা উত্তর")}</h2>
-          <dl className="grid gap-3">
-            {[
-              [tx("What does it cost me?", "আমার খরচ কত?"), tx("Nothing if a sponsor funds your batch. Self-paced courses cost ৳1,800 to ৳3,200, and the freelancing course is free. Selling later has a 10% fee on paid orders (sample rate).", "স্পনসর ব্যাচের খরচ দিলে কিছুই না। নিজের গতিতে কোর্স ৳১,৮০০ থেকে ৳৩,২০০, আর ফ্রিল্যান্সিং কোর্স ফ্রি। পরে বিক্রি করলে পরিশোধিত অর্ডারে ১০% ফি (নমুনা হার)।")],
-              [tx("How do buyers pay?", "ক্রেতারা কীভাবে পরিশোধ করেন?"), tx("With bKash, Nagad or a card, at checkout. The seller sees the order as paid as soon as the provider confirms it.", "চেকআউটে বিকাশ, নগদ বা কার্ডে। প্রোভাইডার নিশ্চিত করলেই বিক্রেতা অর্ডারটি পরিশোধিত দেখেন।")],
-              [tx("Do you hold my money?", "আপনারা কি আমার টাকা রাখেন?"), tx("No. There is no wallet. The order is marked paid only when bKash, Nagad or the card gateway confirms it.", "না। কোনো ওয়ালেট নেই। বিকাশ, নগদ বা কার্ড গেটওয়ে নিশ্চিত করলেই অর্ডার পরিশোধিত হয়।")],
-            ].map(([q, a]) => (
-              <Reveal key={q} className="rounded-[20px] border border-black/[0.06] bg-[#f6f8f7] p-5 sm:p-6">
-                <dt className="text-[17px] font-semibold text-ink-900">{q}</dt>
-                <dd className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ink-600">{a}</dd>
-              </Reveal>
-            ))}
-            <Link href="/plans" className={`mt-1 w-fit ${PILL}`}>{tx("See plans and pricing", "প্ল্যান ও মূল্য দেখুন")}</Link>
-          </dl>
-        </div>
-      </section>
+      <LandingAnswers h2={H2} pill={PILL} />
 
       {/* 11 CTA */}
       <div className="bg-canvas"><LandingCtaBanner /></div>
