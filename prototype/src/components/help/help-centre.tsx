@@ -14,7 +14,7 @@ import type { Article } from "@/data/types";
 const EASE = [0.22, 1, 0.36, 1] as const;
 type CatId = Article["category"];
 
-const CATS: { id: CatId; en: string; bn: string; d: { en: string; bn: string }; icon: typeof UserRound; c: string }[] = [
+export const CATS: { id: CatId; en: string; bn: string; d: { en: string; bn: string }; icon: typeof UserRound; c: string }[] = [
   { id: "getting-started", en: "Getting started", bn: "শুরু করা", d: { en: "Accounts, roles, first steps", bn: "অ্যাকাউন্ট, ভূমিকা, প্রথম ধাপ" }, icon: UserRound, c: "#0f5c4d" },
   { id: "learning", en: "Learning", bn: "শেখা", d: { en: "Cohorts, courses, certificates", bn: "ব্যাচ, কোর্স, সনদ" }, icon: BookOpen, c: "#3c4aa8" },
   { id: "selling", en: "Selling", bn: "বিক্রি", d: { en: "Studio, listings, orders", bn: "স্টুডিও, লিস্টিং, অর্ডার" }, icon: Store, c: "#b04a1e" },
@@ -23,7 +23,7 @@ const CATS: { id: CatId; en: string; bn: string; d: { en: string; bn: string }; 
   { id: "account", en: "Account", bn: "অ্যাকাউন্ট", d: { en: "Profile, privacy, security", bn: "প্রোফাইল, গোপনীয়তা, নিরাপত্তা" }, icon: Wrench, c: "#475569" },
   { id: "resources", en: "Resources", bn: "রিসোর্স", d: { en: "Guides and templates", bn: "গাইড ও টেমপ্লেট" }, icon: LifeBuoy, c: "#7a3670" },
 ];
-const catOf = (id: CatId) => CATS.find((c) => c.id === id)!;
+export const catOf = (id: CatId) => CATS.find((c) => c.id === id)!;
 
 /** P-08 Help centre (FR-ADM-006 help pages and FAQs): search, categories, accordion FAQs, article view with helpful vote. */
 export function HelpCentre() {
