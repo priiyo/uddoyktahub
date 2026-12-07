@@ -16,7 +16,7 @@ import { LandingSteps } from "@/components/landing/steps";
 import { LandingJourney } from "@/components/landing/journey";
 import { LandingStories } from "@/components/landing/stories";
 import { LandingProduct } from "@/components/landing/product";
-import { LandingTrust, LandingPhotoBand, LandingCtaBanner } from "@/components/landing/extras";
+import { LandingTrust, LandingCtaBanner } from "@/components/landing/extras";
 import { MODULE_ACCENT } from "@/lib/modules";
 import { HeroLight, Reveal, StitchField } from "@/components/shared/texture";
 
@@ -69,17 +69,11 @@ export default function Home() {
         <LandingJourney />
       </div>
       <LandingBento />
-      <LandingStories />
-      <LandingSteps />
-      <LandingProduct />
-      <LandingPhotoBand />
-      <LandingAudiences />
-      <LandingTrust />
-
-      {/* Light sheet: marketplace + courses */}
-      <div>
+      <div className="bg-canvas"><LandingSteps /></div>
+      <div className="bg-[#eaf2ee]"><LandingProduct /></div>
+      <div className="bg-canvas"><LandingAudiences /></div>
       {/* Marketplace */}
-      <section className="bg-canvas">
+      <section className="bg-[#eaf2ee]">
         <div className="mx-auto max-w-[1240px] px-4 py-16 sm:px-6 lg:py-20">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -97,9 +91,8 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Courses */}
-      <section className="bg-[#eaf2ee]">
+      <section className="bg-canvas">
         <div className="mx-auto max-w-[1240px] px-4 py-16 sm:px-6 lg:py-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -117,13 +110,10 @@ export default function Home() {
         </div>
       </div>
       </section>
-
-      </div>
-
-      <LandingCtaBanner />
-
+      <div className="bg-[#eaf2ee]"><LandingTrust /></div>
+      <div className="bg-canvas"><LandingStories /></div>
       {/* Plain answers */}
-      <section className="bg-canvas">
+      <section className="bg-[#eaf2ee]">
         <div className="mx-auto grid max-w-[1240px] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:py-20">
           <h2 className="text-[32px] leading-[1.08] font-semibold tracking-[-0.03em] text-ink-900 sm:text-[44px]">{tx("Straight answers", "সোজা উত্তর")}</h2>
           <dl className="grid gap-3">
@@ -142,34 +132,9 @@ export default function Home() {
           </dl>
         </div>
       </section>
+      <div className="bg-canvas"><LandingCtaBanner /></div>
 
-      {/* Closing */}
-      <section className="mx-auto max-w-[1240px] px-4 pb-16 sm:px-6">
-        <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-night-800 text-white">
-          <Shot p={PHOTOS.meetingRoom} w={1400} className="absolute inset-0 opacity-25" />
-          <div className="glow-pulse pointer-events-none absolute -top-24 right-0 h-72 w-96 rounded-full bg-[radial-gradient(closest-side,rgba(200,241,105,0.25),transparent)]" aria-hidden />
-          <div className="relative grid gap-8 px-6 py-14 sm:px-12 md:grid-cols-[1.4fr_1fr] md:items-end">
-            <div>
-              <DemoBadge />
-              <h2 className="font-display mt-4 text-[30px] leading-[1.1] font-medium sm:text-[40px]">{tx("Click through it as anyone.", "যে কারো চোখে ঘুরে দেখুন।")}</h2>
-              <p className="mt-3 max-w-lg text-[15.5px] leading-relaxed text-white/85">
-                {tx(
-                  `Sign in as a learner, a trainer, a sponsor, a buyer or one of the ops staff. There are ${num(12)} kinds of user and each sees a different workspace.`,
-                  `শিক্ষার্থী, প্রশিক্ষক, স্পনসর, ক্রেতা বা অপস কর্মী হিসেবে সাইন ইন করুন। ${num(12)} ধরনের ব্যবহারকারী আছেন, প্রত্যেকে আলাদা ওয়ার্কস্পেস দেখেন।`,
-                )}
-              </p>
-            </div>
-            <div className="md:text-right">
-              <Link href="/login" className="inline-block">
-                <Button variant="lime" size="lg">
-                  {tx("Pick a demo user", "ডেমো ব্যবহারকারী বেছে নিন")}
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+
     </div>
   );
 }

@@ -23,8 +23,8 @@ export function LandingTrust() {
     { icon: ShieldCheck, t: tx("Paid only on provider confirmation", "প্রোভাইডার নিশ্চিত করলেই পরিশোধিত"), c: "#7a3670" },
   ];
   return (
-    <section className="bg-canvas">
-      <div className="mx-auto max-w-[1240px] px-4 pt-14 sm:px-6">
+    <section>
+      <div className="mx-auto max-w-[1240px] px-4 py-12 sm:px-6">
         <div className="rounded-[24px] border border-black/[0.06] bg-white px-5 py-6 shadow-[0_18px_40px_-30px_rgba(16,48,42,0.35)] sm:px-8">
           <p className="text-center text-[13px] font-medium text-ink-500">{tx("Payments and promises you can check", "যে পেমেন্ট ও প্রতিশ্রুতি যাচাই করা যায়")}</p>
           <ul className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
@@ -73,7 +73,7 @@ export function LandingPhotoBand() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["-8%", "8%"]);
   return (
-    <section className="bg-canvas">
+    <section>
       <div className="mx-auto max-w-[1400px] px-3 py-6 sm:px-6">
         <div ref={ref} className="relative h-[340px] overflow-hidden rounded-[28px] sm:h-[440px] lg:h-[520px]">
           <motion.div className="absolute -inset-y-[10%] inset-x-0" style={{ y }}>
@@ -107,7 +107,7 @@ export function LandingCtaBanner() {
   const { tx } = useI18n();
   const reduce = useReducedMotion();
   return (
-    <section className="bg-canvas">
+    <section>
       <div className="mx-auto max-w-[1240px] px-4 py-14 sm:px-6">
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 30, scale: 0.98 }}

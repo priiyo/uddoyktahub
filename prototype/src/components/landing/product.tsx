@@ -37,7 +37,7 @@ export function LandingProduct() {
   const cur = tabs[idx];
 
   return (
-    <section className="overflow-x-clip bg-canvas">
+    <section className="overflow-x-clip">
       <div className="mx-auto max-w-[1240px] px-4 py-16 sm:px-6 lg:py-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 className="max-w-xl text-[32px] leading-[1.08] font-semibold tracking-[-0.03em] text-ink-900 sm:text-[44px]">

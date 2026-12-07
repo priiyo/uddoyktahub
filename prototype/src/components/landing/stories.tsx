@@ -109,14 +109,14 @@ export function LandingStories() {
   };
 
   return (
-    <section className="overflow-x-clip bg-canvas">
-      <div className="mx-auto max-w-[1240px] px-4 py-16 sm:px-6 lg:py-24">
+    <section className="overflow-x-clip">
+      <div className="mx-auto max-w-[1100px] px-4 py-14 sm:px-6 lg:py-16">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="flex items-center gap-2 text-[13px] font-medium text-brand-600">
               {tx("Stories from the path", "পথের গল্প")} <DemoBadge label={tx("Sample stories. People, names and figures are invented to show the journey; photos show scenes, not these people.", "নমুনা গল্প। মানুষ, নাম ও সংখ্যা যাত্রাটা দেখাতে বানানো; ছবিগুলো দৃশ্য, এই মানুষদের নয়।")} />
             </p>
-            <h2 className="mt-2 max-w-xl text-[32px] leading-[1.08] font-semibold tracking-[-0.03em] text-ink-900 sm:text-[44px]">
+            <h2 className="mt-2 max-w-xl text-[28px] leading-[1.08] font-semibold tracking-[-0.03em] text-ink-900 sm:text-[36px]">
               {tx("From first class to", "প্রথম ক্লাস থেকে")} <span className="font-display font-normal text-brand-600 italic">{tx("first order.", "প্রথম অর্ডার।")}</span>
             </h2>
           </div>
@@ -132,7 +132,7 @@ export function LandingStories() {
 
         <div
           ref={ref}
-          className="relative mt-10"
+          className="relative mt-7"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
           onFocusCapture={() => setPaused(true)}
@@ -156,11 +156,11 @@ export function LandingStories() {
                 dragConstraints={{ left: 0, right: 0 }}
                 dragElastic={0.18}
                 onDragEnd={onDragEnd}
-                className="grid cursor-grab touch-pan-y active:cursor-grabbing lg:grid-cols-[1.05fr_1fr]"
+                className="grid cursor-grab touch-pan-y active:cursor-grabbing md:grid-cols-[0.8fr_1.2fr]"
                 aria-live="polite"
               >
                 {/* Photo side */}
-                <div className="relative min-h-[260px] min-w-0 overflow-hidden sm:min-h-[340px] lg:min-h-[480px]">
+                <div className="relative min-h-[200px] min-w-0 overflow-hidden md:min-h-[300px]">
                   <motion.div className="absolute inset-0" initial={reduce ? false : { scale: 1.12 }} animate={{ scale: 1 }} transition={{ duration: DURATION / 1000, ease: "linear" }}>
                     <Cover hue={155} seed={s.key.length} photo={s.photo} width={900} className="h-full w-full" />
                   </motion.div>
@@ -177,26 +177,26 @@ export function LandingStories() {
                   </motion.div>
 
                   {/* result badge */}
-                  <motion.div initial={reduce ? false : { opacity: 0, scale: 0.8, y: -10 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.6, ease: EASE }} className="absolute top-5 right-5 rounded-2xl bg-night-900/90 px-4 py-3 text-white shadow-[0_16px_30px_-14px_rgba(0,0,0,0.6)] backdrop-blur">
+                  <motion.div initial={reduce ? false : { opacity: 0, scale: 0.8, y: -10 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.6, ease: EASE }} className="absolute top-5 right-5 rounded-2xl bg-night-900/90 px-3 py-2 text-white shadow-[0_16px_30px_-14px_rgba(0,0,0,0.6)] backdrop-blur">
                     <p className="text-[11px] tracking-wide text-white/65 uppercase">{L(s.result.label)}</p>
-                    <p className="mt-0.5 text-[22px] font-semibold tabular text-lime-300">{bdt(s.result.amount)}</p>
+                    <p className="mt-0.5 text-[18px] font-semibold tabular text-lime-300">{bdt(s.result.amount)}</p>
                   </motion.div>
                 </div>
 
                 {/* Story side */}
-                <div className="flex min-w-0 flex-col p-6 sm:p-8 lg:p-10">
-                  <Quote className="h-7 w-7" style={{ color: s.accent }} aria-hidden />
-                  <motion.blockquote initial={reduce ? false : { opacity: 0, y: 12, filter: "blur(6px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ delay: 0.15, duration: 0.7, ease: EASE }} className="mt-3 text-[20px] leading-[1.4] font-medium tracking-[-0.01em] text-ink-900 sm:text-[23px]">
+                <div className="flex min-w-0 flex-col p-5 sm:p-7">
+                  <Quote className="h-5 w-5" style={{ color: s.accent }} aria-hidden />
+                  <motion.blockquote initial={reduce ? false : { opacity: 0, y: 12, filter: "blur(6px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ delay: 0.15, duration: 0.7, ease: EASE }} className="mt-2 text-[17px] leading-[1.45] font-medium tracking-[-0.01em] text-ink-900 sm:text-[19px]">
                     {L(s.quote)}
                   </motion.blockquote>
 
                   {/* week-by-week timeline */}
-                  <ol className="relative mt-7 space-y-3.5">
+                  <ol className="relative mt-5 space-y-2.5">
                     <span className="absolute top-2 bottom-2 left-[17px] w-[2px] rounded-full bg-ink-100" aria-hidden />
                     <motion.span className="absolute top-2 left-[17px] w-[2px] origin-top rounded-full" style={{ background: s.accent, height: "calc(100% - 1rem)" }} initial={reduce ? false : { scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ delay: 0.3, duration: 1.6, ease: EASE }} aria-hidden />
-                    {s.steps.map((st, k) => (
+                    {[s.steps[0], s.steps[1], s.steps[3]].map((st, k) => (
                       <motion.li key={k} initial={reduce ? false : { opacity: 0, x: 14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.35 + k * 0.35, duration: 0.5, ease: EASE }} className="relative flex items-center gap-3">
-                        <span className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_6px_14px_-6px_rgba(16,24,40,0.45)]" style={{ background: k === s.steps.length - 1 ? s.accent : `${s.accent}cc` }}>
+                        <span className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_6px_14px_-6px_rgba(16,24,40,0.45)]" style={{ background: k === 2 ? s.accent : `${s.accent}cc` }}>
                           <st.icon className="h-4 w-4" />
                         </span>
                         <span className="min-w-0 flex-1 text-[14px] text-ink-800">{L(st.t)}</span>
@@ -205,15 +205,7 @@ export function LandingStories() {
                     ))}
                   </ol>
 
-                  <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-black/[0.06] pt-5 mt-7">
-                    {s.stats.map((x, k) => (
-                      <div key={k}>
-                        <p className="text-[20px] font-semibold tabular text-ink-900">{lang === "bn" ? x.v.replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[+d]) : x.v}</p>
-                        <p className="text-[12px] text-ink-500">{L(x.l)}</p>
-                      </div>
-                    ))}
-                    <p className="ml-auto text-[11.5px] text-ink-400">{tx("Sample story", "নমুনা গল্প")}</p>
-                  </div>
+                  <p className="mt-auto pt-4 text-right text-[11.5px] text-ink-400">{tx("Sample story", "নমুনা গল্প")}</p>
                 </div>
               </motion.div>
             </AnimatePresence>

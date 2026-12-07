@@ -28,7 +28,7 @@ export function LandingSteps() {
     { icon: LineChart, c: "#b04aa0", t: tx("Scale", "বড় হোন"), b: tx("Completed orders reach the sponsor's report, which funds the next cohort.", "সম্পন্ন অর্ডার স্পনসরের রিপোর্টে যায়, যা পরের ব্যাচের অর্থায়ন আনে।"), href: "/institutions" },
   ];
   return (
-    <section className="bg-[#eaf2ee]">
+    <section>
       <div className="mx-auto max-w-[1240px] px-4 py-16 sm:px-6 lg:py-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 className="max-w-xl text-[32px] leading-[1.08] font-semibold tracking-[-0.03em] text-ink-900 sm:text-[44px]">
