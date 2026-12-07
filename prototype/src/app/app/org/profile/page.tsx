@@ -5,8 +5,10 @@ import { BadgeCheck, Clock, FileCheck2, Save, ShieldAlert } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
-import { PageHeader } from "@/components/shared/page-header";
-import { Card, CardHeader } from "@/components/ui/card";
+import { EntHero, Panel, Ring } from "@/components/ent/kit";
+import Link from "next/link";
+import { Users } from "lucide-react";
+import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select } from "@/components/ui/form";
 import { FileDrop } from "@/components/shared/file-drop";
@@ -52,15 +54,34 @@ export default function OrgProfile() {
     setDocs([]);
     toast.success(tx("Submitted for verification", "যাচাইয়ের জন্য জমা হয়েছে"), tx("Marketplace operations will review it.", "মার্কেটপ্লেস অপারেশনস পর্যালোচনা করবে।"));
   }
+  const filled = [f.en.trim(), f.bn.trim(), f.district, f.tradeLicense, f.tin, org.verified === "verified" ? "y" : ""];
+  const strength = Math.round((filled.filter(Boolean).length / filled.length) * 100);
+  const members = st.memberships.filter((m) => m.orgId === org.id);
+  const orgOrders = st.orders.filter((o) => o.buyerOrgId === org.id);
   const vIcon = { verified: BadgeCheck, pending: Clock, unverified: ShieldAlert, rejected: ShieldAlert }[org.verified];
   const VI = vIcon;
   return (
     <div>
-      <PageHeader title={tx("Organization profile", "প্রতিষ্ঠানের প্রোফাইল")} subtitle={L(org.name)} actions={role !== "AUD" && <Button onClick={save}><Save className="h-4 w-4" />{tx("Save", "সংরক্ষণ")}</Button>} />
+      <EntHero
+        eyebrow={personal ? tx("Business profile", "ব্যবসার প্রোফাইল") : tx("Company profile", "কোম্পানি প্রোফাইল")}
+        title={<span className="flex flex-wrap items-center gap-3">{L(org.name)}<StatusBadge status={org.verified} /></span>}
+        sub={`${org.type} · ${org.district}${org.tradeLicense ? ` · ${org.tradeLicense}` : ""}`}
+        actions={role !== "AUD" && <Button variant="lime" onClick={save}><Save className="h-4 w-4" />{tx("Save changes", "পরিবর্তন সংরক্ষণ")}</Button>}
+        art={
+          <div className="flex items-center justify-center gap-6 lg:justify-end">
+            <div className="hidden space-y-2 sm:block">
+              {[[tx("Submitted", "জমা"), !!ver || org.verified !== "unverified"], [tx("Under review", "পর্যালোচনায়"), org.verified === "pending" || org.verified === "verified"], [tx("Verified", "যাচাইকৃত"), org.verified === "verified"]].map(([l, on], i) => (
+                <motion.p key={i} initial={{ opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 + i * 0.12 }} className={`flex items-center gap-2 text-[12.5px] ${on ? "text-white/85" : "text-white/40"}`}><span className={`flex h-5 w-5 items-center justify-center rounded-full ${on ? "bg-lime-300 text-night-900" : "bg-white/10"}`}>{on ? <BadgeCheck className="h-3.5 w-3.5" /> : null}</span>{l as string}</motion.p>
+              ))}
+            </div>
+            <Ring value={strength} size={120} stroke={10} color="#c8f169" track="rgba(255,255,255,0.1)"><div className="text-center"><p className="text-[26px] leading-none font-semibold tabular">{strength}%</p><p className="mt-1 text-[10.5px] text-white/55">{tx("profile", "প্রোফাইল")}</p></div></Ring>
+          </div>
+        }
+      />
       <div className="grid gap-5 lg:grid-cols-[1fr_340px]">
-        <Card>
-          <CardHeader title={tx("Details", "বিবরণ")} />
-          <div className="grid gap-4 px-5 pb-5 sm:grid-cols-2">
+        <div className="min-w-0 space-y-5">
+        <Panel title={tx("Details", "বিবরণ")} sub={tx("Shown to sellers on quotes and invoices.", "কোটেশন ও ইনভয়েসে বিক্রেতারা দেখেন।")}>
+          <div className="grid gap-4 sm:grid-cols-2">
             <Field label={tx("Legal name (English)", "আইনি নাম (ইংরেজি)")} required error={err.en}><Input value={f.en} onChange={(e) => setF({ ...f, en: e.target.value })} /></Field>
             <Field label={tx("Name (Bangla)", "নাম (বাংলা)")}><Input lang="bn" value={f.bn} onChange={(e) => setF({ ...f, bn: e.target.value })} /></Field>
             <Field label={tx("Type", "ধরন")}><Input disabled value={org.type} /></Field>
@@ -68,9 +89,21 @@ export default function OrgProfile() {
             <Field label={tx("Trade licence no.", "ট্রেড লাইসেন্স নং")} error={err.tradeLicense} optional={personal ? tx("optional", "ঐচ্ছিক") : undefined}><Input value={f.tradeLicense} onChange={(e) => setF({ ...f, tradeLicense: e.target.value })} placeholder="TRAD/DNCC/012345/2026" /></Field>
             <Field label={tx("e-TIN", "ই-টিআইএন")} error={err.tin} optional={tx("optional", "ঐচ্ছিক")}><Input inputMode="numeric" value={f.tin} onChange={(e) => setF({ ...f, tin: e.target.value })} placeholder="123456789012" /></Field>
           </div>
-        </Card>
+        </Panel>
+        <Panel title={tx("At a glance", "এক নজরে")} delay={0.05} action={<Link href="/app/org/members" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("Team", "টিম")}</Link>}>
+          <div className="grid grid-cols-3 gap-3">
+            {[[tx("Team members", "টিম সদস্য"), members.length], [tx("Orders placed", "দেওয়া অর্ডার"), orgOrders.length], [tx("Completed", "সম্পন্ন"), orgOrders.filter((o) => o.status === "completed").length]].map(([l, n], i) => (
+              <div key={i} className="rounded-2xl bg-[#f3f7f4] p-3.5"><p className="text-[24px] leading-none font-semibold text-ink-900 tabular">{n as number}</p><p className="mt-1 text-[12px] text-ink-500">{l as string}</p></div>
+            ))}
+          </div>
+          <div className="mt-4 flex items-center gap-2">
+            <span className="flex -space-x-2">{members.slice(0, 6).map((m) => { const u = st.users.find((x) => x.id === m.userId); return <span key={m.userId} className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-brand-600 text-[11px] font-semibold text-white" title={u?.name}>{(u?.name ?? "?").split(" ").map((x) => x[0]).slice(0, 2).join("")}</span>; })}</span>
+            <span className="text-[12.5px] text-ink-500"><Users className="mr-1 inline h-3.5 w-3.5" />{members.map((m) => m.roles.join("/")).slice(0, 3).join(" · ")}</span>
+          </div>
+        </Panel>
+        </div>
         <div className="space-y-5">
-          <Card className="p-5">
+          <Card className="rounded-[20px] p-5">
             <div className="flex items-center gap-3"><motion.span initial={{ scale: 0.6 }} animate={{ scale: 1 }} className={`flex h-10 w-10 items-center justify-center rounded-full ${org.verified === "verified" ? "bg-success-50 text-success-600" : org.verified === "pending" ? "bg-gold-50 text-gold-600" : "bg-danger-50 text-danger-600"}`}><VI className="h-5 w-5" /></motion.span><div><p className="text-[13px] text-ink-500">{tx("Verification", "যাচাই")}</p><StatusBadge status={org.verified} /></div></div>
             {ver && <p className="mt-3 text-[12.5px] text-ink-500">{tx("Last submitted", "সর্বশেষ জমা")} {date(ver.submittedAt)}{ver.note ? ` · ${ver.note}` : ""}</p>}
             {org.verified !== "verified" && org.verified !== "pending" && role !== "AUD" && (

@@ -5,6 +5,7 @@ import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { EntHero } from "@/components/ent/kit";
+import { OrderTrackMini } from "@/components/market/order-track";
 import { motion } from "motion/react";
 import { CheckCircle2, Clock, AlertTriangle } from "lucide-react";
 import { DataTable } from "@/components/shared/data-table";
@@ -61,6 +62,7 @@ export default function OrdersList() {
             { key: "p", header: backOffice ? tx("Buyer → seller", "ক্রেতা → বিক্রেতা") : role === "SEL" ? tx("Buyer", "ক্রেতা") : tx("Seller", "বিক্রেতা"), cell: (o) => backOffice ? <span className="text-[12.5px]">{st.users.find((u) => u.id === o.buyerId)?.name} → {st.users.find((u) => u.id === o.sellerId)?.name}</span> : (() => { const u = counter(o); return u ? <span className="flex items-center gap-2"><Avatar name={u.name} hue={u.avatarHue} size={22} />{u.name}</span> : null; })(), hideOnMobile: true },
             { key: "a", header: tx("Amount", "পরিমাণ"), cell: (o) => bdt(o.amount), sort: (o) => o.amount, align: "right" },
             { key: "c", header: tx("Created", "তৈরি"), cell: (o) => date(o.createdAt), sort: (o) => o.createdAt, hideOnMobile: true },
+            { key: "tr", header: tx("Progress", "অগ্রগতি"), cell: (o) => <div className="w-[200px]"><OrderTrackMini o={o} /></div> },
             { key: "s", header: tx("Status", "অবস্থা"), cell: (o) => <StatusBadge status={o.status} /> },
           ]} />
       </div>
