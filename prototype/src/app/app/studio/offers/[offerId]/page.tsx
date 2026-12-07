@@ -14,6 +14,10 @@ import { EmptyState } from "@/components/ui/empty";
 import { toast } from "@/components/ui/toast";
 import { aiSuggest } from "@/services/studio";
 import { audit } from "@/services/core";
+import { latestReview, withdrawReview } from "@/services/ops";
+import { ApprovalTracker } from "@/components/shared/approval-tracker";
+import Link from "next/link";
+import { ArrowUpRight, Undo2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Offer, Pkg } from "@/data/types";
 
@@ -27,7 +31,7 @@ export default function OfferEditor() {
   const [busy, setBusy] = useState(false);
   if (!o) return <StudioShell>{() => <EmptyState title={tx("Offer not found", "অফার পাওয়া যায়নি")} />}</StudioShell>;
   const locked = o.status === "submitted" || o.status === "published" || o.status === "approved";
-  const up = (p: Partial<Offer>) => st.patch("offers", o.id, { ...p, updatedAt: new Date().toISOString(), status: o.status === "changes" ? "draft" : o.status });
+  const up = (p: Partial<Offer>) => st.patch("offers", o.id, { ...p, updatedAt: new Date().toISOString(), status: o.status });
   const setPkg = (i: number, p: Partial<Pkg>) => up({ packages: o.packages.map((x, k) => (k === i ? { ...x, ...p } : x)) });
   return (
     <StudioShell>
@@ -37,7 +41,16 @@ export default function OfferEditor() {
             <div className="flex items-center gap-2"><h1 className="text-[20px] font-semibold text-ink-900">{L(o.title)}</h1><StatusBadge status={o.status} />{o.aiAssisted && <span className="rounded bg-[#6b4ab0]/10 px-1.5 text-[11px] font-semibold text-[#6b4ab0]">AI-assisted</span>}</div>
             <div className="flex gap-2">{!locked && <Button variant="danger-ghost" onClick={() => { st.remove("offers", o.id); audit("offer.delete", "offer", o.id); router.push("/app/studio"); }}><Trash2 className="h-4 w-4" />{tx("Delete", "মুছুন")}</Button>}<Button onClick={() => router.push(`/app/studio/publish?offer=${o.id}`)} disabled={locked}><Send className="h-4 w-4" />{tx("Review & publish", "পর্যালোচনা ও প্রকাশ")}</Button></div>
           </div>
-          {locked && <p className="rounded-md bg-info-50 px-3 py-2 text-[13px] text-info-700">{tx("This offer is under review or live, so editing is locked.", "অফারটি পর্যালোচনায় বা প্রকাশিত, তাই সম্পাদনা বন্ধ।")}</p>}
+          {(() => {
+            const rv = latestReview("offer", o.id);
+            const reviewer = tx("Marketplace ops", "মার্কেটপ্লেস অপস");
+            if (o.status === "submitted") return <ApprovalTracker state="waiting" reviewer={reviewer} submittedAt={rv?.createdAt} title={tx("Waiting for marketplace approval", "মার্কেটপ্লেস অনুমোদনের অপেক্ষায়")} body={tx("Editing is locked while ops reviews it. Withdraw it if you need to change something.", "অপস পর্যালোচনা করার সময় সম্পাদনা বন্ধ। কিছু বদলাতে চাইলে ফিরিয়ে নিন।")}
+              actions={<Button size="sm" variant="secondary" onClick={() => { withdrawReview("offer", o.id); st.patch("offers", o.id, { status: "draft" }); toast.info(tx("Withdrawn. You can edit again.", "ফিরিয়ে নেওয়া হয়েছে। আবার সম্পাদনা করতে পারবেন।")); }}><Undo2 className="h-4 w-4" />{tx("Withdraw to edit", "ফিরিয়ে নিয়ে সম্পাদনা")}</Button>} />;
+            if (o.status === "published" || o.status === "approved") return <ApprovalTracker state="approved" reviewer={reviewer} outcome={tx("Live", "চালু")} submittedAt={rv?.createdAt} decidedAt={rv?.decidedAt} decidedBy={rv?.decidedBy} note={rv?.note} title={tx("Approved and live on the marketplace", "অনুমোদিত ও মার্কেটপ্লেসে চালু")} body={tx("Buyers can now find and order it.", "ক্রেতারা এখন এটি খুঁজে অর্ডার করতে পারবেন।")}
+              actions={<Link href={`/marketplace/${o.id}`}><Button size="sm" variant="lime"><ArrowUpRight className="h-4 w-4" />{tx("View live listing", "লাইভ লিস্টিং দেখুন")}</Button></Link>} />;
+            if (o.status === "changes") return <ApprovalTracker state="changes" reviewer={reviewer} submittedAt={rv?.createdAt} decidedAt={rv?.decidedAt} decidedBy={rv?.decidedBy} note={rv?.note} title={tx("Ops asked for changes", "অপস পরিবর্তন চেয়েছে")} body={tx("Fix the points below, then submit again.", "নিচের বিষয়গুলো ঠিক করে আবার জমা দিন।")} />;
+            return null;
+          })()}
           <Card className="grid gap-4 p-5 sm:grid-cols-2">
             <Field label={tx("Offer title (English)", "অফারের শিরোনাম (ইংরেজি)")} required><Input disabled={locked} value={o.title.en} onChange={(e) => up({ title: { ...o.title, en: e.target.value } })} /></Field>
             <Field label={tx("Offer title (Bangla)", "অফারের শিরোনাম (বাংলা)")} required><Input lang="bn" disabled={locked} value={o.title.bn} onChange={(e) => up({ title: { ...o.title, bn: e.target.value } })} /></Field>

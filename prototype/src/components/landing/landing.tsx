@@ -13,6 +13,7 @@ import { LandingAudiences } from "@/components/landing/audiences";
 import { LandingStories } from "@/components/landing/stories";
 import { LandingCtaBanner } from "@/components/landing/extras";
 import { LandingAnswers } from "@/components/landing/answers";
+import { isLive } from "@/services/academy";
 
 const H2 = "text-[30px] leading-[1.08] font-semibold tracking-[-0.03em] text-ink-900 sm:text-[42px]";
 const PILL = "inline-flex items-center gap-1 rounded-full border border-black/10 bg-white px-4 py-2 text-[14px] font-medium text-ink-900 transition-colors hover:bg-ink-900 hover:text-white";
@@ -27,7 +28,7 @@ export function Landing() {
   const listings = useApp((s) => s.listings);
   const courses = useApp((s) => s.courses);
   const featured = listings.filter((l) => l.status === "published" && l.featured).slice(0, 4);
-  const topCourses = courses.filter((c) => c.status === "published").sort((a, b) => b.learners - a.learners).slice(0, 3);
+  const topCourses = courses.filter(isLive).sort((a, b) => b.learners - a.learners).slice(0, 3);
 
   return (
     <div className="bg-canvas">

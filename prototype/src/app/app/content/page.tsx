@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Tabs } from "@/components/ui/tabs";
 import { toast } from "@/components/ui/toast";
 import { audit } from "@/services/core";
-import { lessonsOf } from "@/services/academy";
+import { lessonsOf, isLive } from "@/services/academy";
 import { uid, daysFromNow } from "@/lib/utils";
 
 /** D16 Content & Knowledge: courses, resources, knowledge base, publishing. */
@@ -43,7 +43,7 @@ export default function ContentHome() {
       <DashHeader id="D16" subtitle={tx("Courses, resources and help articles, with a review step before anything is published.", "কোর্স, রিসোর্স ও সহায়তা নিবন্ধ; প্রকাশের আগে পর্যালোচনা ধাপসহ।")}
         actions={<><Button variant="secondary" onClick={newArticle}><Newspaper className="h-4 w-4" />{tx("New article", "নতুন নিবন্ধ")}</Button><Button onClick={newCourse}><Plus className="h-4 w-4" />{tx("New course", "নতুন কোর্স")}</Button></>} />
       <Stagger className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard label={tx("Published courses", "প্রকাশিত কোর্স")} value={courses.filter((c) => c.status === "published").length} format={num} icon={<BookOpen />} />
+        <StatCard label={tx("Published courses", "প্রকাশিত কোর্স")} value={courses.filter(isLive).length} format={num} icon={<BookOpen />} />
         <StatCard label={tx("In review", "পর্যালোচনায়")} value={courses.filter((c) => c.status === "review").length + st.articles.filter((a) => a.status === "review").length} format={num} icon={<Send />} tone="#9a5b00" />
         <StatCard label={tx("Help & resource articles", "সহায়তা ও রিসোর্স নিবন্ধ")} value={st.articles.length} format={num} icon={<Library />} tone="#2563a8" />
         <StatCard label={tx("Article views (30 days)", "নিবন্ধ দেখা (৩০ দিন)")} value={st.articles.reduce((a, x) => a + x.views, 0)} format={num} icon={<Eye />} tone="#6b4ab0" demo />

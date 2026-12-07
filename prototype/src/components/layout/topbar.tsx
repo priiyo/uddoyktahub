@@ -22,6 +22,7 @@ import { Logo } from "@/components/shared/logo";
 import { NavList } from "./sidebar";
 import { WorkspaceSwitcher } from "./workspace-switcher";
 import { audit } from "@/services/core";
+import { isLive } from "@/services/academy";
 
 export function LangToggle({ className }: { className?: string }) {
   const lang = useApp((s) => s.lang);
@@ -139,7 +140,7 @@ function CommandPalette() {
   const results = useMemo(() => {
     const pages = role && role !== "VIS" ? [...NAV[role].flatMap((s) => s.items), ...SHARED_NAV].map((p) => ({ group: tx("Pages", "পাতা"), label: L(p.label), href: p.href })) : [];
     const ls = listings.filter((l) => l.status === "published").map((l) => ({ group: tx("Marketplace", "মার্কেটপ্লেস"), label: L(l.title), href: `/marketplace/${l.slug}` }));
-    const cs = courses.filter((c) => c.status === "published").map((c) => ({ group: tx("Courses", "কোর্স"), label: L(c.title), href: `/programmes/${c.slug}` }));
+    const cs = courses.filter(isLive).map((c) => ({ group: tx("Courses", "কোর্স"), label: L(c.title), href: `/programmes/${c.slug}` }));
     const os = orders.map((o) => ({ group: tx("Orders", "অর্ডার"), label: `${o.code} · ${L(o.title)}`, href: `/app/orders/${o.id}` }));
     const all = [...pages, ...ls, ...cs, ...os];
     const s = q.trim().toLowerCase();

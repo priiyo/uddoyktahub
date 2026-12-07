@@ -6,7 +6,7 @@ import { ArrowRight, Search, SlidersHorizontal, Star, X } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { useHydrated, useSession } from "@/hooks/use-session";
-import { coursePct, lessonsOf, resumeLesson } from "@/services/academy";
+import { coursePct, lessonsOf, resumeLesson, isLive } from "@/services/academy";
 import { Cover } from "@/components/shared/cards";
 import { Avatar } from "@/components/ui/avatar";
 import { Select } from "@/components/ui/form";
@@ -22,7 +22,7 @@ export function Catalogue() {
   const st = useApp();
   const hydrated = useHydrated();
   const { user } = useSession();
-  const courses = st.courses.filter((c) => c.status === "published");
+  const courses = st.courses.filter(isLive);
   const userById = (id: string) => st.users.find((u) => u.id === id);
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("");

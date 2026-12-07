@@ -18,6 +18,9 @@ import { Dialog } from "@/components/ui/dialog";
 import { toast } from "@/components/ui/toast";
 import { DISTRICTS, DISTRICTS_BN } from "@/data/seed/people";
 import { saveListing, submitListing } from "@/services/seller";
+import { latestReview, withdrawReview } from "@/services/ops";
+import { ApprovalTracker } from "@/components/shared/approval-tracker";
+import { ArrowUpRight, PencilLine, Undo2 } from "lucide-react";
 import type { Listing, Pkg } from "@/data/types";
 
 const OFF_PLATFORM = /whatsapp|imo|bkash\s*number|01[3-9]\d{8}|@gmail|telegram/i;
@@ -34,6 +37,7 @@ export default function ListingEditor() {
   const [busy, setBusy] = useState(false);
   const [del, setDel] = useState(false);
   const [tag, setTag] = useState("");
+  const [editLive, setEditLive] = useState(false);
   if (!user) return null;
   if (!d || !orig || orig.sellerId !== user.id) return <EmptyState title={tx("Listing not found", "লিস্টিং পাওয়া যায়নি")} body={tx("It may belong to another seller.", "এটি অন্য বিক্রেতার হতে পারে।")} action={<Link href="/app/sell/listings"><Button size="sm">{tx("Back to listings", "লিস্টিংয়ে ফিরুন")}</Button></Link>} />;
   const set = (p: Partial<Listing>) => setD({ ...d, ...p });
@@ -49,14 +53,22 @@ export default function ListingEditor() {
   const save = () => { saveListing(d.id, d); toast.success(tx("Draft saved", "খসড়া সংরক্ষিত")); };
   const submit = async () => { setBusy(true); saveListing(d.id, d); await submitListing(d.id); setBusy(false); toast.success(tx("Sent for review. Ops usually replies within 1 working day (DEMO).", "পর্যালোচনায় পাঠানো হয়েছে। অপস সাধারণত ১ কর্মদিবসে উত্তর দেয় (ডেমো)।")); router.push("/app/sell/listings"); };
   const commission = st.config.commissionPct;
+  const locked = orig.status === "pending" || orig.status === "suspended" || (orig.status === "published" && !editLive);
+  const rv = latestReview("listing", orig.id);
+  const reviewer = tx("Marketplace ops", "মার্কেটপ্লেস অপস");
   return (
     <div>
       <PageHeader crumbs={[{ label: tx("Listings", "লিস্টিং"), href: "/app/sell/listings" }, { label: L(d.title) }]} title={tx("Edit listing", "লিস্টিং সম্পাদনা")} meta={<StatusBadge status={orig.status} />}
-        actions={<><Button variant="secondary" onClick={save} disabled={!dirty}><Save className="h-4 w-4" />{tx("Save draft", "খসড়া সংরক্ষণ")}</Button><Button onClick={submit} loading={busy} disabled={!valid}><Send className="h-4 w-4" />{tx("Submit for review", "পর্যালোচনায় পাঠান")}</Button></>} />
-      {orig.status === "published" && <SimNotice tone="info" className="mb-4">{tx("This listing is live. Submitting changes sends it back to review and hides it until approved (working assumption).", "এই লিস্টিং সক্রিয়। পরিবর্তন পাঠালে এটি আবার পর্যালোচনায় যাবে ও অনুমোদন পর্যন্ত লুকানো থাকবে (কার্যকর অনুমান)।")}</SimNotice>}
-      {orig.status === "changes" && <SimNotice tone="info" className="mb-4">{tx("Marketplace Ops asked for changes. Check the notes in your notifications, update and resubmit.", "মার্কেটপ্লেস অপস পরিবর্তন চেয়েছে। নোটিফিকেশনে নোট দেখে হালনাগাদ করে আবার পাঠান।")}</SimNotice>}
+        actions={orig.status === "pending" ? <Button variant="secondary" onClick={() => { withdrawReview("listing", orig.id); saveListing(orig.id, { status: "draft" }); toast.info(tx("Withdrawn. You can edit again.", "ফিরিয়ে নেওয়া হয়েছে। আবার সম্পাদনা করতে পারবেন।")); }}><Undo2 className="h-4 w-4" />{tx("Withdraw to edit", "ফিরিয়ে নিয়ে সম্পাদনা")}</Button>
+          : locked ? (orig.status === "published" ? <><Link href={`/marketplace/${orig.slug}`}><Button variant="secondary"><ArrowUpRight className="h-4 w-4" />{tx("View live", "লাইভ দেখুন")}</Button></Link><Button onClick={() => setEditLive(true)}><PencilLine className="h-4 w-4" />{tx("Edit listing", "লিস্টিং সম্পাদনা")}</Button></> : undefined)
+          : <><Button variant="secondary" onClick={save} disabled={!dirty}><Save className="h-4 w-4" />{tx("Save draft", "খসড়া সংরক্ষণ")}</Button><Button onClick={submit} loading={busy} disabled={!valid}><Send className="h-4 w-4" />{tx("Submit for review", "পর্যালোচনায় পাঠান")}</Button></>} />
+      {orig.status === "pending" && <ApprovalTracker className="mb-5" state="waiting" reviewer={reviewer} submittedAt={rv?.createdAt} title={tx("Waiting for marketplace approval", "মার্কেটপ্লেস অনুমোদনের অপেক্ষায়")} body={tx("Editing is locked while ops reviews it. Usually within 1 working day (DEMO).", "অপস পর্যালোচনার সময় সম্পাদনা বন্ধ। সাধারণত ১ কর্মদিবসে (ডেমো)।")} />}
+      {orig.status === "published" && !editLive && <ApprovalTracker className="mb-5" state="approved" reviewer={reviewer} outcome={tx("Live", "চালু")} submittedAt={rv?.createdAt} decidedAt={rv?.decidedAt} decidedBy={rv?.decidedBy} title={tx("Approved and live", "অনুমোদিত ও চালু")} body={tx("Buyers can find and order this listing.", "ক্রেতারা এই লিস্টিং খুঁজে অর্ডার করতে পারবেন।")} />}
+      {orig.status === "published" && editLive && <SimNotice tone="info" className="mb-4">{tx("Submitting changes sends this listing back to review and hides it until approved (working assumption).", "পরিবর্তন পাঠালে লিস্টিং আবার পর্যালোচনায় যাবে ও অনুমোদন পর্যন্ত লুকানো থাকবে (কার্যকর ধারণা)।")}</SimNotice>}
+      {orig.status === "changes" && <ApprovalTracker className="mb-5" state="changes" reviewer={reviewer} submittedAt={rv?.createdAt} decidedAt={rv?.decidedAt} decidedBy={rv?.decidedBy} note={rv?.note} title={tx("Ops asked for changes", "অপস পরিবর্তন চেয়েছে")} body={tx("Update the listing, then submit again.", "লিস্টিং হালনাগাদ করে আবার জমা দিন।")} />}
+      {orig.status === "suspended" && <ApprovalTracker className="mb-5" state="rejected" reviewer={reviewer} submittedAt={rv?.createdAt} decidedAt={rv?.decidedAt} decidedBy={rv?.decidedBy} note={rv?.note} title={tx("Listing is not live", "লিস্টিং চালু নেই")} body={tx("It was paused or removed. Resume it from your listings, or contact support.", "এটি থামানো বা সরানো হয়েছে। লিস্টিং পেজ থেকে আবার চালু করুন বা সাপোর্টে যোগাযোগ করুন।")} />}
       <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
-        <div className="space-y-5">
+        <fieldset disabled={locked} className={`min-w-0 space-y-5 ${locked ? "opacity-80" : ""}`}>
           <Card className="space-y-4 p-5">
             <p className="font-semibold text-ink-900">{tx("Basics", "মৌলিক তথ্য")}</p>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -105,7 +117,7 @@ export default function ListingEditor() {
             </div>
           </Card>
           {orig.status === "draft" && <div className="flex justify-end"><Button variant="ghost" className="text-danger-600" onClick={() => setDel(true)}><Trash2 className="h-4 w-4" />{tx("Delete draft", "খসড়া মুছুন")}</Button></div>}
-        </div>
+        </fieldset>
         <div className="lg:sticky lg:top-20 lg:self-start">
           <p className="mb-2 text-[12.5px] font-medium text-ink-500">{tx("Preview in search", "সার্চে যেমন দেখাবে")}</p>
           <div className="pointer-events-none"><ListingCard l={d} /></div>

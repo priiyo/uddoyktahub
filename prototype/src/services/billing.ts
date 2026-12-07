@@ -100,6 +100,7 @@ export function decideRefund(refundId: string, approve: boolean, note: string) {
   if (r.requestedBy === actor().id) throw new Error("maker-checker");
   s.patch("refunds", refundId, { status: approve ? "approved" : "rejected", approvedBy: actor().id });
   audit(approve ? "refund.approve" : "refund.reject", "refund", r.code, { detail: note, severity: "warning" });
+  notify(r.requestedBy, approve ? { en: "Refund approved by checker", bn: "রিফান্ড যাচাইকারী অনুমোদন করেছেন" } : { en: "Refund request declined", bn: "রিফান্ড অনুরোধ নাকচ" }, { en: `${r.code}${note ? `: ${note}` : ""}`, bn: `${r.code}${note ? `: ${note}` : ""}` }, "payment", "/app/finance/refunds");
 }
 
 /** Simulated PSP refund execution. Money returns through the provider; the platform holds no balance. */
@@ -128,7 +129,7 @@ export function decideFee(approve: boolean) {
   const p = s.config.pendingFeeChange;
   if (!p) return;
   if (p.by === actor().id) throw new Error("maker-checker");
-  s.setDb({ config: { ...s.config, commissionPct: approve ? p.value : s.config.commissionPct, pendingFeeChange: undefined } });
+  s.setDb({ config: { ...s.config, commissionPct: approve ? p.value : s.config.commissionPct, pendingFeeChange: undefined, lastFeeDecision: { value: p.value, from: s.config.commissionPct, by: p.by, at: p.at, approved: approve, decidedBy: actor().id, decidedAt: now() } } });
   audit(approve ? "fee.change.approved" : "fee.change.rejected", "config", "commissionPct", { detail: `${s.config.commissionPct}% → ${p.value}%`, severity: "warning" });
   notify(p.by, { en: approve ? "Fee change approved" : "Fee change rejected", bn: approve ? "ফি পরিবর্তন অনুমোদিত" : "ফি পরিবর্তন নাকচ" }, { en: `Commission ${p.value}%`, bn: `কমিশন ${p.value}%` }, "system", "/app/finance/fees");
 }

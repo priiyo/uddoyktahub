@@ -22,7 +22,8 @@ export default function Approvals() {
   const refunds = st.refunds.filter((r) => r.status === "requested");
   const name = (id: string) => st.users.find((u) => u.id === id)?.name ?? id;
   const courses = st.courses.filter((c) => c.status === "review");
-  const items = (fee ? 1 : 0) + refunds.length + courses.length;
+  const articles = st.articles.filter((a) => a.status === "review");
+  const items = (fee ? 1 : 0) + refunds.length + courses.length + articles.length;
   return (
     <div className="mx-auto max-w-3xl">
       <PageHeader title={tx("Approvals", "অনুমোদন")} subtitle={tx("Sensitive changes need a second person. You cannot approve your own request.", "সংবেদনশীল পরিবর্তনে দ্বিতীয় ব্যক্তি লাগে। নিজের অনুরোধ নিজে অনুমোদন করা যায় না।")} />
@@ -41,6 +42,13 @@ export default function Approvals() {
             <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#eceefb] text-[#3c4aa8]"><BookOpen className="h-5 w-5" /></span>
             <div className="min-w-0 flex-1"><p className="font-semibold text-ink-900">{tx(`Course: ${L(c.title)}`, `কোর্স: ${L(c.title)}`)}</p><p className="text-[12.5px] text-ink-500">{tx("Submitted for review", "পর্যালোচনায় জমা")} · {name(c.trainerId)}{c.submittedAt ? ` · ${rel(c.submittedAt)}` : ""}</p></div>
             <Link href={`/app/content/courses/${c.id}/edit`}><Button size="sm" variant="secondary">{tx("Review", "পর্যালোচনা")}</Button></Link>
+          </Card>
+        ))}
+        {articles.map((a) => (
+          <Card key={a.id} className="flex flex-wrap items-center gap-4 p-4">
+            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-50 text-brand-700"><BookOpen className="h-5 w-5" /></span>
+            <div className="min-w-0 flex-1"><p className="font-semibold text-ink-900">{tx(`Article: ${L(a.title)}`, `নিবন্ধ: ${L(a.title)}`)}</p><p className="text-[12.5px] text-ink-500">{tx("Submitted for review", "পর্যালোচনায় জমা")}{a.submittedBy ? ` · ${name(a.submittedBy)}` : ""}{a.submittedAt ? ` · ${rel(a.submittedAt)}` : ""}</p></div>
+            <Link href={`/app/content/articles/${a.id}`}><Button size="sm" variant="secondary">{tx("Review", "পর্যালোচনা")}</Button></Link>
           </Card>
         ))}
         {refunds.map((r) => (

@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Field, Input, Select } from "@/components/ui/form";
 import { FileDrop } from "@/components/shared/file-drop";
 import { StatusBadge } from "@/components/shared/status";
+import { ApprovalTracker } from "@/components/shared/approval-tracker";
 import { EmptyState } from "@/components/ui/empty";
 import { SimNotice } from "@/components/ui/demo";
 import { toast } from "@/components/ui/toast";
@@ -78,6 +79,12 @@ export default function OrgProfile() {
           </div>
         }
       />
+      {ver && (() => {
+        const state = ver.status === "approved" ? "approved" : ver.status === "rejected" ? "rejected" : ver.status === "info_requested" ? "changes" : "waiting";
+        return <ApprovalTracker className="mb-5" state={state} reviewer={tx("Marketplace ops", "মার্কেটপ্লেস অপস")} outcome={tx("Verified", "যাচাইকৃত")} submittedAt={ver.submittedAt} decidedAt={ver.decidedAt} decidedBy={ver.reviewer} note={ver.note}
+          title={state === "approved" ? tx("Organization verified", "প্রতিষ্ঠান যাচাইকৃত") : state === "rejected" ? tx("Verification declined", "যাচাই নাকচ") : state === "changes" ? tx("Ops needs more information", "অপস আরও তথ্য চেয়েছে") : tx("Waiting for verification", "যাচাইয়ের অপেক্ষায়")}
+          body={state === "approved" ? tx("The verified badge shows on quotes, invoices and your profile.", "কোটেশন, ইনভয়েস ও প্রোফাইলে যাচাইকৃত ব্যাজ দেখায়।") : state === "waiting" ? tx("Trade licence is locked until ops decides.", "অপস সিদ্ধান্ত না নেওয়া পর্যন্ত ট্রেড লাইসেন্স লক।") : tx("Upload clearer documents and submit again.", "আরও স্পষ্ট ডকুমেন্ট দিয়ে আবার জমা দিন।")} />;
+      })()}
       <div className="grid gap-5 lg:grid-cols-[1fr_340px]">
         <div className="min-w-0 space-y-5">
         <Panel icon="file" tone="#0f5c4d" title={tx("Details", "বিবরণ")} sub={tx("Shown to sellers on quotes and invoices.", "কোটেশন ও ইনভয়েসে বিক্রেতারা দেখেন।")}>
@@ -86,7 +93,7 @@ export default function OrgProfile() {
             <Field label={tx("Name (Bangla)", "নাম (বাংলা)")}><Input lang="bn" value={f.bn} onChange={(e) => setF({ ...f, bn: e.target.value })} /></Field>
             <Field label={tx("Type", "ধরন")}><Input disabled value={org.type} /></Field>
             <Field label={tx("District", "জেলা")}><Select value={f.district} onChange={(e) => setF({ ...f, district: e.target.value })}>{DISTRICTS.map((d) => <option key={d}>{d}</option>)}</Select></Field>
-            <Field label={tx("Trade licence no.", "ট্রেড লাইসেন্স নং")} error={err.tradeLicense} optional={personal ? tx("optional", "ঐচ্ছিক") : undefined}><Input value={f.tradeLicense} onChange={(e) => setF({ ...f, tradeLicense: e.target.value })} placeholder="TRAD/DNCC/012345/2026" /></Field>
+            <Field label={tx("Trade licence no.", "ট্রেড লাইসেন্স নং")} error={err.tradeLicense} optional={personal ? tx("optional", "ঐচ্ছিক") : undefined}><Input disabled={(org.verified === "pending" && ver?.status !== "info_requested") || org.verified === "verified"} value={f.tradeLicense} onChange={(e) => setF({ ...f, tradeLicense: e.target.value })} placeholder="TRAD/DNCC/012345/2026" /></Field>
             <Field label={tx("e-TIN", "ই-টিআইএন")} error={err.tin} optional={tx("optional", "ঐচ্ছিক")}><Input inputMode="numeric" value={f.tin} onChange={(e) => setF({ ...f, tin: e.target.value })} placeholder="123456789012" /></Field>
           </div>
         </Panel>
@@ -106,7 +113,7 @@ export default function OrgProfile() {
           <Card className="rounded-[20px] p-5">
             <div className="flex items-center gap-3"><motion.span initial={{ scale: 0.6 }} animate={{ scale: 1 }} className={`flex h-10 w-10 items-center justify-center rounded-full ${org.verified === "verified" ? "bg-success-50 text-success-600" : org.verified === "pending" ? "bg-gold-50 text-gold-600" : "bg-danger-50 text-danger-600"}`}><VI className="h-5 w-5" /></motion.span><div><p className="text-[13px] text-ink-500">{tx("Verification", "যাচাই")}</p><StatusBadge status={org.verified} /></div></div>
             {ver && <p className="mt-3 text-[12.5px] text-ink-500">{tx("Last submitted", "সর্বশেষ জমা")} {date(ver.submittedAt)}{ver.note ? ` · ${ver.note}` : ""}</p>}
-            {org.verified !== "verified" && org.verified !== "pending" && role !== "AUD" && (
+            {((org.verified !== "verified" && org.verified !== "pending") || ver?.status === "info_requested") && role !== "AUD" && (
               <div className="mt-4 space-y-3">
                 <FileDrop compact label={tx("Trade licence / registration (PDF, JPG)", "ট্রেড লাইসেন্স / নিবন্ধন (PDF, JPG)")} onDone={(d) => setDocs([...docs, d.name])} />
                 {docs.map((d) => <p key={d} className="flex items-center gap-1.5 text-[12.5px] text-ink-700"><FileCheck2 className="h-3.5 w-3.5 text-success-600" />{d}</p>)}

@@ -63,6 +63,10 @@ export type Course = {
   submittedAt?: string;
   /** Admin's note when changes are requested. */
   reviewNote?: string;
+  /** Latest approved version that learners see (stays live while an update is reviewed). */
+  liveVersion?: number;
+  publishedAt?: string;
+  publishedBy?: string;
 };
 export type Lesson = {
   id: string;
@@ -445,6 +449,7 @@ export type Verification = {
   submittedAt: string;
   reviewer?: string;
   note?: string;
+  decidedAt?: string;
 };
 
 export type ModerationItem = {
@@ -457,6 +462,9 @@ export type ModerationItem = {
   status: "pending" | "approved" | "changes" | "rejected" | "removed";
   createdAt: string;
   aiFlag?: string;
+  note?: string;
+  decidedAt?: string;
+  decidedBy?: string;
 };
 
 export type AuditEvent = {
@@ -487,6 +495,7 @@ export type PlatformConfig = {
   maxUploadMb: number;
   aiQuotaPerDay: number;
   pendingFeeChange?: { value: number; by: string; at: string };
+  lastFeeDecision?: { value: number; from: number; by: string; at: string; approved: boolean; decidedBy: string; decidedAt: string };
 };
 
 export type Campaign = {
@@ -530,7 +539,7 @@ export type PortfolioItem = { id: string; userId: string; kind: "skill" | "crede
 export type LearningLog = { id: string; userId: string; day: string; minutes: number; lessons: number };
 export type CourseFeedback = { id: string; userId: string; courseId: string; rating: number; text: string; at: string };
 export type CourseVersion = { id: string; courseId: string; version: number; note: string; by: string; at: string; status: "published" | "draft" | "review"; lessons: number };
-export type Article = { id: string; slug: string; title: Bi; body: Bi; category: "getting-started" | "learning" | "selling" | "buying" | "payments" | "account" | "resources"; audience: "public" | "members"; status: "draft" | "review" | "published"; updatedAt: string; views: number; helpful: number };
+export type Article = { id: string; slug: string; title: Bi; body: Bi; category: "getting-started" | "learning" | "selling" | "buying" | "payments" | "account" | "resources"; audience: "public" | "members"; status: "draft" | "review" | "published" | "changes"; updatedAt: string; views: number; helpful: number; submittedAt?: string; submittedBy?: string; reviewNote?: string; publishedAt?: string; publishedBy?: string };
 export type Contract = { id: string; code: string; orgId: string; title: Bi; counterparty: string; value: number; startDate: string; endDate: string; status: "draft" | "active" | "expired"; file?: string; programmeId?: string };
 export type StudioFeedback = { id: string; workspaceId: string; by: string; section: string; text: string; at: string; resolved: boolean };
 

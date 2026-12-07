@@ -10,6 +10,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Field, Select, Textarea } from "@/components/ui/form";
 import { StatusBadge } from "@/components/shared/status";
+import { ApprovalTracker } from "@/components/shared/approval-tracker";
 import { ProgressRing } from "@/components/ui/progress";
 import { SimNotice, StatusTag } from "@/components/ui/demo";
 import { toast } from "@/components/ui/toast";
@@ -36,6 +37,9 @@ export default function Incubation() {
     <div className="mx-auto max-w-3xl">
       <PageHeader title={tx("Incubation", "ইনকিউবেশন")} meta={<StatusTag status="C" refs="AP-05" />} subtitle={tx("Structured support for businesses ready to grow.", "বাড়তে প্রস্তুত ব্যবসার জন্য কাঠামোবদ্ধ সহায়তা।")} />
       <SimNotice tone="info" className="mb-4">{tx("Incubation is listed only in the SRS appendix with no functional requirement. This screen is a UI prototype pending decision AP-05; nothing here is an approved feature.", "ইনকিউবেশন শুধু SRS পরিশিষ্টে আছে, কোনো কার্যকরী চাহিদা নেই। এই স্ক্রিন AP-05 সিদ্ধান্তের অপেক্ষায় থাকা UI প্রোটোটাইপ; এখানে কিছুই অনুমোদিত ফিচার নয়।")}</SimNotice>
+      {app && app.status !== "draft" && <ApprovalTracker className="mb-4" state={app.status === "accepted" ? "approved" : app.status === "rejected" ? "rejected" : "waiting"} reviewer={tx("Programme team", "কর্মসূচি টিম")} outcome={tx("Accepted", "গৃহীত")} submittedAt={app.submittedAt}
+        title={app.status === "accepted" ? tx("You're accepted into the programme", "আপনি কর্মসূচিতে গৃহীত") : app.status === "rejected" ? tx("Not selected this round", "এই দফায় নির্বাচিত হননি") : app.status === "shortlisted" ? tx("Shortlisted: waiting for the final decision", "সংক্ষিপ্ত তালিকায়: চূড়ান্ত সিদ্ধান্তের অপেক্ষায়") : tx("Application received: waiting for review", "আবেদন পাওয়া গেছে: পর্যালোচনার অপেক্ষায়")}
+        body={tx("The reviewer screen for incubation is not built yet (status C, AP-05), so this stays waiting in the demo.", "ইনকিউবেশনের পর্যালোচক স্ক্রিন এখনো তৈরি হয়নি (স্ট্যাটাস C, AP-05), তাই ডেমোতে এটি অপেক্ষমাণ থাকবে।")} />}
       {app ? (
         <Card className="flex flex-wrap items-center gap-5 p-5">
           <ProgressRing value={app.readinessScore} size={76}><span className="text-[15px] font-semibold">{num(app.readinessScore)}</span></ProgressRing>

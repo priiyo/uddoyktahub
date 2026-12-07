@@ -13,6 +13,7 @@ import { Checkbox, Field, Input, Select } from "@/components/ui/form";
 import { FileDrop, type DroppedFile } from "@/components/shared/file-drop";
 import { Stepper } from "@/components/shared/timeline";
 import { StatusBadge } from "@/components/shared/status";
+import { ApprovalTracker } from "@/components/shared/approval-tracker";
 import { SimNotice } from "@/components/ui/demo";
 import { toast } from "@/components/ui/toast";
 import { sellerVerification, submitSellerVerification } from "@/services/seller";
@@ -46,6 +47,9 @@ export default function SellerOnboarding() {
             </div>
           }
         />
+        <ApprovalTracker className="mb-5" state={v.status === "approved" ? "approved" : "waiting"} reviewer={tx("Marketplace ops", "মার্কেটপ্লেস অপস")} outcome={tx("Verified", "যাচাইকৃত")} submittedAt={v.submittedAt} decidedAt={v.decidedAt} decidedBy={v.reviewer} note={v.note}
+          title={v.status === "approved" ? tx("Approved: verified badge is live", "অনুমোদিত: যাচাইকৃত ব্যাজ চালু") : tx("Waiting for ops approval", "অপস অনুমোদনের অপেক্ষায়")}
+          body={v.status === "approved" ? tx("You can now publish listings.", "এখন লিস্টিং প্রকাশ করতে পারবেন।") : tx("You'll get a notification when it is decided.", "সিদ্ধান্ত হলে নোটিফিকেশন পাবেন।")} />
         <div className="grid gap-5 md:grid-cols-2">
           <Panel icon="map" tone="#0f5c4d" title={tx("Where you are", "আপনি কোথায়")}>
             <ol className="space-y-3">
@@ -66,8 +70,8 @@ export default function SellerOnboarding() {
   return (
     <div className="mx-auto max-w-2xl">
       <PageHeader title={tx("Become a verified seller", "যাচাইকৃত বিক্রেতা হোন")} subtitle={tx("Three short steps. Verification builds buyer trust and is required before your first listing goes live.", "তিনটি ছোট ধাপ। যাচাই ক্রেতার আস্থা বাড়ায় এবং প্রথম লিস্টিং প্রকাশের আগে প্রয়োজন।")} />
-      {v?.status === "info_requested" && <SimNotice tone="info" className="mb-4">{tx(`Ops asked for more information: ${v.note ?? ""}`, `অপস আরও তথ্য চেয়েছে: ${v.note ?? ""}`)}</SimNotice>}
-      {v?.status === "rejected" && <SimNotice tone="info" className="mb-4">{tx(`Previous request was declined: ${v.note ?? ""}. You can apply again.`, `আগের অনুরোধ নাকচ: ${v.note ?? ""}। আবার আবেদন করতে পারেন।`)}</SimNotice>}
+      {v?.status === "info_requested" && <ApprovalTracker className="mb-5" state="changes" reviewer={tx("Marketplace ops", "মার্কেটপ্লেস অপস")} submittedAt={v.submittedAt} decidedAt={v.decidedAt} decidedBy={v.reviewer} note={v.note} title={tx("Ops needs more information", "অপস আরও তথ্য চেয়েছে")} body={tx("Add what is asked below and submit again.", "নিচে চাওয়া তথ্য দিয়ে আবার জমা দিন।")} />}
+      {v?.status === "rejected" && <ApprovalTracker className="mb-5" state="rejected" reviewer={tx("Marketplace ops", "মার্কেটপ্লেস অপস")} submittedAt={v.submittedAt} decidedAt={v.decidedAt} decidedBy={v.reviewer} note={v.note} title={tx("Previous request was declined", "আগের অনুরোধ নাকচ হয়েছে")} body={tx("You can apply again with clearer documents.", "আরও স্পষ্ট ডকুমেন্ট দিয়ে আবার আবেদন করতে পারেন।")} />}
       <Stepper steps={[tx("Seller type", "বিক্রেতার ধরন"), tx("Documents", "নথি"), tx("Payout details", "পেআউট তথ্য")]} current={step} onStep={(i) => i < step && setStep(i)} />
       <Card className="mt-5 p-5">
         {step === 0 && (

@@ -12,6 +12,7 @@ import { Field, Input } from "@/components/ui/form";
 import { SimNotice } from "@/components/ui/demo";
 import { toast } from "@/components/ui/toast";
 import { proposeFee } from "@/services/billing";
+import { ApprovalTracker } from "@/components/shared/approval-tracker";
 import { isPaidOrder } from "@/services/metrics";
 
 /** F-13 Fee schedule: commission and VAT settings; changes need a second approver (FR-PAY-006, BR-010, maker-checker). */
@@ -33,12 +34,16 @@ export default function Fees() {
         <Card className="p-5"><p className="text-[12.5px] text-ink-500">{tx("VAT on subscriptions and programmes", "সাবস্ক্রিপশন ও কর্মসূচিতে ভ্যাট")}</p><p className="mt-1 text-[30px] font-semibold">{num(c.vatPct)}%</p><p className="text-[12px] text-ink-500">{tx("Sample; tax treatment needs advice", "নমুনা; কর বিষয়ে পরামর্শ দরকার")}</p></Card>
       </div>
       {pend ? (
-        <Card className="mt-5 border-gold-300 bg-gold-50/50 p-5">
-          <p className="font-semibold text-ink-900">{tx(`Proposed: ${pend.value}% (from ${c.commissionPct}%)`, `প্রস্তাবিত: ${num(pend.value)}% (${num(c.commissionPct)}% থেকে)`)}</p>
-          <p className="text-[13px] text-ink-600">{tx(`By ${st.users.find((u) => u.id === pend.by)?.name} ${rel(pend.at)}. Waiting for a different approver.`, `${st.users.find((u) => u.id === pend.by)?.nameBn} ${rel(pend.at)}। অন্য অনুমোদনকারীর অপেক্ষায়।`)}</p>
-          <Link href="/app/admin/approvals"><Button size="sm" variant="secondary" className="mt-3">{tx("Open approvals", "অনুমোদন খুলুন")}</Button></Link>
-        </Card>
-      ) : can && (
+        <ApprovalTracker className="mt-5" state="waiting" reviewer={tx("Second approver", "দ্বিতীয় অনুমোদনকারী")} outcome={tx("Rate applied", "হার চালু")} submittedAt={pend.at}
+          title={tx(`Proposed ${pend.value}% (from ${c.commissionPct}%)`, `প্রস্তাবিত ${num(pend.value)}% (${num(c.commissionPct)}% থেকে)`)}
+          body={tx(`By ${st.users.find((u) => u.id === pend.by)?.name}. A different person must approve it before it applies.`, `${st.users.find((u) => u.id === pend.by)?.nameBn}। কার্যকর হওয়ার আগে অন্য একজনকে অনুমোদন দিতে হবে।`)}
+          actions={<Link href="/app/admin/approvals"><Button size="sm" variant="lime">{tx("Open approvals", "অনুমোদন খুলুন")}</Button></Link>} />
+      ) : c.lastFeeDecision && (
+        <ApprovalTracker className="mt-5" state={c.lastFeeDecision.approved ? "approved" : "rejected"} reviewer={tx("Second approver", "দ্বিতীয় অনুমোদনকারী")} outcome={tx("Rate applied", "হার চালু")} submittedAt={c.lastFeeDecision.at} decidedAt={c.lastFeeDecision.decidedAt} decidedBy={c.lastFeeDecision.decidedBy}
+          title={c.lastFeeDecision.approved ? tx(`Approved: commission is now ${c.lastFeeDecision.value}%`, `অনুমোদিত: কমিশন এখন ${num(c.lastFeeDecision.value)}%`) : tx(`Declined: ${c.lastFeeDecision.value}% was not applied`, `নাকচ: ${num(c.lastFeeDecision.value)}% চালু হয়নি`)}
+          body={c.lastFeeDecision.approved ? tx("Applies to new orders only.", "শুধু নতুন অর্ডারে প্রযোজ্য।") : tx(`Rate stays at ${c.commissionPct}%.`, `হার ${num(c.commissionPct)}% থাকছে।`)} />
+      )}
+      {!pend && can && (
         <Card className="mt-5 p-5">
           <p className="font-semibold text-ink-900">{tx("Propose a new commission rate", "নতুন কমিশন হার প্রস্তাব")}</p>
           <div className="mt-3 flex flex-wrap items-end gap-3">

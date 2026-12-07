@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { AnimatePresence, Reorder, motion } from "motion/react";
-import { ArrowDown, ArrowUp, Check, Clock, GripVertical, History, Lock, MessageSquareWarning, Plus, Save, Send, Trash2, Undo2, UploadCloud } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpRight, Check, CircleCheckBig, PencilLine, Users, X, Clock, GripVertical, History, Lock, MessageSquareWarning, Plus, Save, Send, Trash2, Undo2, UploadCloud } from "lucide-react";
 import { Dialog } from "@/components/ui/dialog";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
@@ -30,11 +30,13 @@ export default function CourseEditor() {
   const [d, setD] = useState<Course | null>(c ? structuredClone(c) : null);
   const [dirty, setDirty] = useState(false);
   const [askChanges, setAskChanges] = useState(false);
+  const [editing, setEditing] = useState(false);
   const [note, setNote] = useState("");
   useEffect(() => { if (c && !d) setD(structuredClone(c)); }, [c, d]);
   if (!c || !d) return <EmptyState title={tx("Course not found", "কোর্স পাওয়া যায়নি")} />;
   const waiting = role !== "ADM" && d.status === "review";
-  const ro = role === "AUD" || waiting;
+  const live = d.status === "published" && !editing;
+  const ro = role === "AUD" || waiting || live;
   const author = c.trainerId;
   const up = (p: Partial<Course>) => { setD({ ...d, ...p }); setDirty(true); };
   const setMod = (mi: number, p: Partial<Course["modules"][number]>) => up({ modules: d.modules.map((m, i) => (i === mi ? { ...m, ...p } : m)) });
@@ -43,13 +45,13 @@ export default function CourseEditor() {
     if (!d!.title.en.trim() || !d!.title.bn.trim()) return toast.error(tx("Both English and Bangla titles are required", "ইংরেজি ও বাংলা দুই শিরোনামই প্রয়োজন"));
     const publishing = status === "published";
     const now = new Date().toISOString();
-    const next: Course = { ...d!, status: status ?? d!.status, updatedAt: now, version: publishing ? d!.version + 1 : d!.version, ...(status === "review" ? { submittedAt: now, reviewNote: undefined } : {}), ...(publishing ? { reviewNote: undefined } : {}) };
+    const next: Course = { ...d!, status: status ?? d!.status, updatedAt: now, version: publishing ? d!.version + 1 : d!.version, ...(status === "review" ? { submittedAt: now, reviewNote: undefined } : {}), ...(publishing ? { reviewNote: undefined, liveVersion: d!.version + 1, publishedAt: now, publishedBy: st.session.userId! } : { liveVersion: d!.liveVersion ?? (c!.status === "published" ? c!.version : undefined) }) };
     st.patch("courses", c!.id, next);
     if (publishing) st.add("courseVersions", { id: uid("cv"), courseId: c!.id, version: next.version, note: tx("Published from editor", "এডিটর থেকে প্রকাশিত"), by: st.session.userId!, at: next.updatedAt, status: "published", lessons: lessonsOf(next).length });
     audit(publishing ? "course.publish" : status === "review" ? "course.submit_review" : "course.save", "course", c!.id, { detail: `v${next.version}` });
     if (status === "review") st.users.filter((u) => st.memberships.some((m) => m.userId === u.id && m.roles.includes("ADM"))).forEach((u) => notify(u.id, { en: "Course submitted for review", bn: "কোর্স পর্যালোচনায় জমা" }, next.title, "system", `/app/content/courses/${c!.id}/edit`));
     if (publishing && author !== st.session.userId) notify(author, { en: "Your course is approved and live", bn: "আপনার কোর্স অনুমোদিত ও প্রকাশিত" }, next.title, "system", `/app/content/courses/${c!.id}/edit`);
-    setD(next); setDirty(false);
+    setD(next); setDirty(false); setEditing(false);
     toast.success(publishing ? tx(`Published as version ${next.version}`, `সংস্করণ ${num(next.version)} হিসেবে প্রকাশিত`) : status === "review" ? tx("Submitted for review", "পর্যালোচনায় জমা হয়েছে") : tx("Draft saved", "খসড়া সংরক্ষিত"));
   }
   function withdraw() {
@@ -72,15 +74,21 @@ export default function CourseEditor() {
       <PageHeader crumbs={[{ label: tx("Content", "কনটেন্ট"), href: "/app/content" }, { label: L(d.title) }]} title={L(d.title)} meta={<><StatusBadge status={d.status} /><span className="text-[12.5px] text-ink-500">v{num(d.version)}</span>{dirty && <span className="text-[12.5px] font-medium text-gold-700">● {tx("Unsaved changes", "অসংরক্ষিত পরিবর্তন")}</span>}</>}
         actions={role !== "AUD" && <>
           <Link href={`/app/content/courses/${c.id}/versions`}><Button variant="ghost"><History className="h-4 w-4" />{tx("Versions", "সংস্করণ")}</Button></Link>
-          {waiting ? <Button variant="secondary" onClick={withdraw}><Undo2 className="h-4 w-4" />{tx("Withdraw to edit", "ফিরিয়ে নিয়ে সম্পাদনা")}</Button>
+          {live ? <>
+            <Link href={`/programmes/${c.slug}`} target="_blank"><Button variant="secondary"><ArrowUpRight className="h-4 w-4" />{tx("View live page", "লাইভ পেজ দেখুন")}</Button></Link>
+            <Button onClick={() => setEditing(true)}><PencilLine className="h-4 w-4" />{tx("Edit as new version", "নতুন সংস্করণ সম্পাদনা")}</Button>
+          </> : waiting ? <Button variant="secondary" onClick={withdraw}><Undo2 className="h-4 w-4" />{tx("Withdraw to edit", "ফিরিয়ে নিয়ে সম্পাদনা")}</Button>
           : reviewing ? <>
             <Button variant="secondary" onClick={() => setAskChanges(true)}><MessageSquareWarning className="h-4 w-4" />{tx("Request changes", "পরিবর্তন চান")}</Button>
             <Button onClick={() => save("published")}><Check className="h-4 w-4" />{tx("Approve & publish", "অনুমোদন ও প্রকাশ")}</Button>
           </> : <>
+            {editing && <Button variant="ghost" onClick={() => { setD(structuredClone(c)); setEditing(false); setDirty(false); }}><X className="h-4 w-4" />{tx("Cancel", "বাতিল")}</Button>}
             <Button variant="secondary" onClick={() => save()}><Save className="h-4 w-4" />{tx("Save draft", "খসড়া সংরক্ষণ")}</Button>
             {role === "ADM" ? <Button onClick={() => save("published")}><UploadCloud className="h-4 w-4" />{tx("Publish", "প্রকাশ")}</Button> : <Button onClick={() => save("review")}><Send className="h-4 w-4" />{d.status === "changes" ? tx("Submit again", "আবার জমা দিন") : tx("Submit for review", "পর্যালোচনায় জমা")}</Button>}
           </>}
         </>} />
+      {live && <LiveBanner course={d} />}
+      {editing && <div className="mb-5 flex items-center gap-2.5 rounded-2xl border border-info-600/20 bg-info-50 px-4 py-3 text-[13px] text-info-700"><PencilLine className="h-4 w-4 shrink-0" />{tx(`You are editing a new version. Learners keep seeing v${d.version} until it is approved.`, `আপনি নতুন সংস্করণ সম্পাদনা করছেন। অনুমোদন না হওয়া পর্যন্ত শিক্ষার্থীরা v${d.version} দেখবেন।`)}</div>}
       <ReviewTracker course={d} admin={role === "ADM"} />
       <Dialog open={askChanges} onOpenChange={setAskChanges} title={tx("Request changes", "পরিবর্তন চান")} footer={<Button disabled={note.trim().length < 5} onClick={requestChanges}><Send className="h-4 w-4" />{tx("Send to trainer", "প্রশিক্ষককে পাঠান")}</Button>}>
         <Field label={tx("What should the trainer fix?", "প্রশিক্ষক কী ঠিক করবেন?")} htmlFor="rn"><Textarea id="rn" rows={4} value={note} onChange={(e) => setNote(e.target.value)} /></Field>
@@ -180,7 +188,36 @@ function ReviewTracker({ course, admin }: { course: Course; admin: boolean }) {
           ))}
         </ol>
       </div>
+      {(course.liveVersion ?? 0) > 0 && <div className={`border-t px-5 py-2.5 text-[12.5px] ${changes ? "border-warning-600/15 text-ink-600" : "border-white/10 text-white/60"}`}>{tx(`v${course.liveVersion} stays live for learners while this update is reviewed.`, `এই হালনাগাদ পর্যালোচনার সময় v${course.liveVersion} শিক্ষার্থীদের জন্য চালু থাকবে।`)}</div>}
       {changes && course.reviewNote && <div className="border-t border-warning-600/15 bg-white/60 px-5 py-3 text-[13px] text-ink-800"><span className="font-semibold">{tx("Admin note: ", "অ্যাডমিনের নোট: ")}</span>{course.reviewNote}</div>}
     </div>
+  );
+}
+
+/** Shown once a course is approved: who approved it, when, and what learners now see. */
+function LiveBanner({ course }: { course: Course }) {
+  const { tx, num, dateTime } = useI18n();
+  const st = useApp();
+  const by = course.publishedBy ? st.users.find((u) => u.id === course.publishedBy)?.name : undefined;
+  const enrolled = st.enrollments.filter((e) => e.courseId === course.id && e.status !== "withdrawn").length;
+  const cohorts = st.cohorts.filter((h) => h.courseId === course.id).length;
+  const lessons = lessonsOf(course).length;
+  return (
+    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mb-5 overflow-hidden rounded-[20px] bg-night-900 text-white">
+      <div className="flex flex-col gap-5 p-5 sm:flex-row sm:items-center">
+        <div className="flex min-w-0 flex-1 items-start gap-3">
+          <motion.span initial={{ scale: 0.5 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 300, damping: 14 }} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-lime-300 text-night-900"><CircleCheckBig className="h-5 w-5" /></motion.span>
+          <div className="min-w-0">
+            <p className="text-[16px] font-semibold">{tx(`Live for learners · version ${course.version}`, `শিক্ষার্থীদের জন্য চালু · সংস্করণ ${num(course.version)}`)}</p>
+            <p className="mt-0.5 text-[12.5px] text-white/60">{by ? tx(`Approved by ${by}`, `অনুমোদন: ${by}`) : tx("Approved", "অনুমোদিত")} · {dateTime(course.publishedAt ?? course.updatedAt)} · {tx("Shown in the course catalogue", "কোর্স তালিকায় দেখা যাচ্ছে")}</p>
+          </div>
+        </div>
+        <div className="grid grid-cols-3 gap-2 sm:w-[330px]">
+          {[[num(enrolled), tx("Enrolled", "ভর্তি"), Users], [num(cohorts), tx("Cohorts", "ব্যাচ"), Users], [num(lessons), tx("Lessons", "পাঠ"), Check]].map(([v, l], i) => (
+            <div key={i} className="rounded-xl bg-white/[0.06] px-3 py-2.5"><p className="text-[18px] leading-none font-semibold tabular">{v as string}</p><p className="mt-1 text-[11px] text-white/55">{l as string}</p></div>
+          ))}
+        </div>
+      </div>
+    </motion.div>
   );
 }

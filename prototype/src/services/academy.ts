@@ -120,3 +120,6 @@ export function markAttendance(enrollmentId: string, session: string, value: "pr
   const st = useApp.getState();
   st.patch("enrollments", enrollmentId, (e) => ({ attendance: { ...e.attendance, [session]: value } }));
 }
+
+/** A course is visible to learners once any version is approved, even while an update is in review. */
+export const isLive = (c: Course) => c.status === "published" || (c.liveVersion ?? 0) > 0;

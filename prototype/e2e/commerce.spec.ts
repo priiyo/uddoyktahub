@@ -60,6 +60,8 @@ test("Seller: create listing draft → edit → submit to moderation", async ({ 
 test("Seller verification: off-platform contact is blocked in listing copy", async ({ page }) => {
   await as(page, "u_farhan", "SEL");
   await page.goto("/app/sell/listings/l_pack/edit");
+  // Live listings are read-only until the seller chooses to edit them.
+  await page.getByRole("button", { name: "Edit listing" }).click();
   await page.getByLabel("Description (English)").fill("Call me on whatsapp 01712345678 for a discount");
   await expect(page.getByText(/Remove phone numbers/)).toBeVisible();
   await expect(page.getByRole("button", { name: "Submit for review" })).toBeDisabled();

@@ -7,11 +7,23 @@ import type { Dispute, ModerationItem, Verification } from "@/data/types";
 const now = () => new Date().toISOString();
 const st = () => useApp.getState();
 
+/** Latest moderation decision for an offer or listing, so the submitter sees the reviewer's note. */
+export function latestReview(kind: ModerationItem["kind"], refId: string) {
+  return st().moderation.filter((m) => m.kind === kind && m.refId === refId).sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0];
+}
+
+/** Pull a pending item back so the owner can edit again. */
+export function withdrawReview(kind: ModerationItem["kind"], refId: string) {
+  const s = st();
+  s.moderation.filter((m) => m.kind === kind && m.refId === refId && m.status === "pending").forEach((m) => s.remove("moderation", m.id));
+  audit(`${kind}.withdraw_review`, kind, refId, {});
+}
+
 /** X-01: decide a verification. Approving an org marks it verified; approving a seller unlocks the verified badge (FR-ORG-004, FR-MKT-001). */
 export function decideVerification(id: string, decision: Verification["status"], note: string) {
   const s = st();
   const v = s.verifications.find((x) => x.id === id)!;
-  s.patch("verifications", id, { status: decision, reviewer: actor().id, note: note || undefined });
+  s.patch("verifications", id, { status: decision, reviewer: actor().id, note: note || undefined, decidedAt: now() });
   if (v.subjectType === "org") s.patch("orgs", v.subjectId, { verified: decision === "approved" ? "verified" : decision === "rejected" ? "rejected" : "pending" });
   audit(`verification.${decision}`, v.subjectType, v.subjectId, { detail: note, severity: decision === "rejected" ? "notice" : "info" });
   const userIds = v.subjectType === "org" ? s.memberships.filter((m) => m.orgId === v.subjectId && (m.roles.includes("SEL") || m.roles.includes("INS") || m.roles.includes("SME") || m.roles.includes("ENT"))).map((m) => m.userId) : [v.subjectId];
@@ -23,7 +35,7 @@ export function decideVerification(id: string, decision: Verification["status"],
 export function decideModeration(id: string, decision: ModerationItem["status"], note: string) {
   const s = st();
   const m = s.moderation.find((x) => x.id === id)!;
-  s.patch("moderation", id, { status: decision });
+  s.patch("moderation", id, { status: decision, note: note || undefined, decidedAt: now(), decidedBy: actor().id });
   if (m.kind === "offer") {
     const o = s.offers.find((x) => x.id === m.refId);
     if (o) {
