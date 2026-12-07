@@ -9,6 +9,7 @@ import { LandingHero } from "@/components/landing/hero";
 import { LandingJourney } from "@/components/landing/journey";
 import { LandingBento } from "@/components/landing/bento";
 import { LandingProduct } from "@/components/landing/product";
+import { LandingAudiences } from "@/components/landing/audiences";
 import { LandingStories } from "@/components/landing/stories";
 import { LandingCtaBanner } from "@/components/landing/extras";
 
@@ -16,12 +17,11 @@ const H2 = "text-[30px] leading-[1.08] font-semibold tracking-[-0.03em] text-ink
 const PILL = "inline-flex items-center gap-1 rounded-full border border-black/10 bg-white px-4 py-2 text-[14px] font-medium text-ink-900 transition-colors hover:bg-ink-900 hover:text-white";
 
 /**
- * Landing v2 (preview for Boss review): 10 sections instead of 14, learner first.
- * Calm hero (spotlight dots + 3 cards), learner-outcome sample figures, cost line near the hero,
- * Five steps merged into the journey band, audiences merged into product tabs, sponsor content reduced to one pointer,
- * empty partner-logo slots replaced by one honest status line.
+ * Landing page (v2, approved 07 Dec): learner first. Five steps merged into the journey band,
+ * learner-outcome sample figures and a cost line in the hero, sponsor content reduced to one pointer,
+ * one honest status line instead of empty partner-logo slots.
  */
-export function LandingV2() {
+export function Landing() {
   const { tx } = useI18n();
   const listings = useApp((s) => s.listings);
   const courses = useApp((s) => s.courses);
@@ -32,7 +32,7 @@ export function LandingV2() {
     <div className="bg-canvas">
       {/* 1 hero + 2 journey (the five steps live here now) */}
       <div className="bg-[#eaf2ee]">
-        <LandingHero calm />
+        <LandingHero />
         <LandingJourney />
       </div>
 
@@ -55,11 +55,14 @@ export function LandingV2() {
       {/* 4 modules */}
       <LandingBento />
 
-      {/* 5 product views (replaces "Built for everyone") */}
+      {/* 5 product views */}
       <div className="bg-[#eaf2ee]"><LandingProduct /></div>
 
-      {/* 6 marketplace */}
-      <section className="bg-canvas">
+      {/* 6 who it is for */}
+      <div className="bg-canvas"><LandingAudiences /></div>
+
+      {/* 7 marketplace */}
+      <section className="bg-[#eaf2ee]">
         <div className="mx-auto max-w-[1240px] px-4 py-16 sm:px-6 lg:py-20">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -74,8 +77,8 @@ export function LandingV2() {
         </div>
       </section>
 
-      {/* 7 stories + an honest status line instead of empty logo slots */}
-      <div className="bg-[#eaf2ee]">
+      {/* 8 stories + an honest status line instead of empty logo slots */}
+      <div className="bg-canvas">
         <LandingStories />
         <div className="mx-auto max-w-[1100px] px-4 pb-14 sm:px-6">
           <p className="rounded-2xl border border-black/[0.06] bg-white/70 px-5 py-4 text-[13.5px] leading-relaxed text-ink-600">
@@ -85,7 +88,7 @@ export function LandingV2() {
         </div>
       </div>
 
-      {/* 8 sponsor pointer (details live on /institutions) */}
+      {/* 9 sponsor pointer (details live on /institutions) */}
       <section className="bg-canvas">
         <div className="mx-auto max-w-[1240px] px-4 py-12 sm:px-6">
           <Link href="/institutions" className="group flex flex-col gap-4 rounded-[24px] bg-night-900 p-6 text-white transition hover:bg-night-800 sm:flex-row sm:items-center sm:justify-between sm:p-8">
@@ -101,7 +104,7 @@ export function LandingV2() {
         </div>
       </section>
 
-      {/* 9 answers, cost first */}
+      {/* 10 answers, cost first */}
       <section className="bg-[#eaf2ee]">
         <div className="mx-auto grid max-w-[1240px] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:py-20">
           <h2 className={H2}>{tx("Straight answers", "সোজা উত্তর")}</h2>
@@ -121,7 +124,7 @@ export function LandingV2() {
         </div>
       </section>
 
-      {/* 10 CTA */}
+      {/* 11 CTA */}
       <div className="bg-canvas"><LandingCtaBanner /></div>
     </div>
   );

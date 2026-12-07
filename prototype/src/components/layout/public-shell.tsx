@@ -108,7 +108,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
 function Footer() {
   const { tx } = useI18n();
   const p = usePathname();
-  const dark = p === "/" || p === "/landing-v2";
+  const dark = p === "/";
   const cols = [
     { t: tx("Platform", "প্ল্যাটফর্ম"), l: [["/programmes", tx("Academy", "একাডেমি")], ["/marketplace", tx("Marketplace", "মার্কেটপ্লেস")], ["/plans", tx("Plans", "প্ল্যান")], ["/verify-certificate", tx("Verify a certificate", "সনদ যাচাই")]] },
     { t: tx("For partners", "অংশীদারদের জন্য"), l: [["/institutions", tx("Institutions & sponsors", "প্রতিষ্ঠান ও স্পনসর")], ["/register", tx("Become a seller", "বিক্রেতা হোন")], ["/contact", tx("Contact sales", "বিক্রয় বিভাগে যোগাযোগ")]] },
