@@ -16,7 +16,7 @@ import { EmptyState } from "@/components/ui/empty";
 import { RadioCards } from "@/components/ui/form";
 import { PaymentSimulator } from "@/components/shared/payment-simulator";
 import { toast } from "@/components/ui/toast";
-import { enrol, lessonsOf, recordCoursePayment } from "@/services/academy";
+import { enrol, lessonsOf, recordCoursePayment, resumeLesson } from "@/services/academy";
 import { cn } from "@/lib/utils";
 
 const KIND_ICON = { video: PlayCircle, reading: BookOpen, quiz: FileQuestion, assignment: PenLine, live: Radio };
@@ -82,7 +82,7 @@ export default function CourseDetail() {
               <p className="text-[26px] font-semibold tabular">{c.price ? bdt(c.price) : tx("Free", "বিনামূল্যে")}</p>
               <p className="text-[12.5px] text-ink-500">{tx("or free through a sponsored cohort", "অথবা স্পনসরকৃত ব্যাচে বিনামূল্যে")}</p>
               {enr ? (
-                <Link href={`/app/learn/${c.id}/${enr.lastLessonId ?? lessons[0].id}`}><Button size="lg" className="mt-4 w-full">{enr.status === "waitlist" ? tx("On waitlist", "অপেক্ষা তালিকায়") : tx("Continue learning", "শেখা চালিয়ে যান")}</Button></Link>
+                <Link href={`/app/learn/${c.id}/${resumeLesson(c, enr.completedLessons).id}`}><Button size="lg" className="mt-4 w-full">{enr.status === "waitlist" ? tx("On waitlist", "অপেক্ষা তালিকায়") : tx("Continue learning", "শেখা চালিয়ে যান")}</Button></Link>
               ) : (
                 <Button size="lg" className="mt-4 w-full" onClick={() => (user ? setDlg(true) : router.push(`/login?next=/programmes/${c.slug}`))}>{tx("Enrol now", "এখনই ভর্তি হোন")}</Button>
               )}

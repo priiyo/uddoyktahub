@@ -6,7 +6,7 @@ import { BookOpen, Check, CheckCircle2, ChevronDown, Circle, FileQuestion, Messa
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
-import { coursePct, lessonsOf } from "@/services/academy";
+import { coursePct, isWork, lessonsOf } from "@/services/academy";
 import { cn } from "@/lib/utils";
 import { CourseSteps } from "@/components/ent/course-steps";
 import { Ring } from "@/components/ent/kit";
@@ -28,28 +28,33 @@ function Outline({ c, e, active, onNav }: { c: Course; e?: Enrollment; active?: 
   const { tx, L, num } = useI18n();
   const reduce = useReducedMotion();
   const done = e?.completedLessons ?? [];
+  const uid = useApp((st) => st.session.userId);
+  const allSubs = useApp((st) => st.submissions);
+  const subs = allSubs.filter((x) => x.userId === uid && x.courseId === c.id).sort((a, b) => b.submittedAt.localeCompare(a.submittedAt));
+  const works = lessonsOf(c).filter(isWork);
   const activeMod = c.modules.find((m) => m.lessons.some((l) => l.id === active))?.id;
   const [open, setOpen] = useState<Record<string, boolean>>(() => Object.fromEntries(c.modules.map((m, i) => [m.id, m.id === activeMod || (!activeMod && i === 0)])));
   return (
     <div className="space-y-2.5">
       {c.modules.map((m, mi) => {
-        const n = m.lessons.filter((l) => done.includes(l.id)).length;
+        const ml = m.lessons.filter((l) => !isWork(l));
+        const n = ml.filter((l) => done.includes(l.id)).length;
         const isOpen = !!open[m.id];
-        const full = n === m.lessons.length;
+        const full = n === ml.length;
         return (
           <div key={m.id} className={cn("overflow-hidden rounded-2xl border transition-colors", isOpen ? "border-black/[0.08] bg-surface" : "border-black/[0.05] bg-[#f6f8f7]")}>
             <button onClick={() => setOpen({ ...open, [m.id]: !isOpen })} aria-expanded={isOpen} className="flex w-full items-center gap-3 px-3.5 py-3 text-left">
               <span className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-[12px] font-bold tabular", full ? "bg-mint-400/20 text-brand-700" : "bg-night-900 text-lime-300")}>{full ? <Check className="h-4 w-4" /> : num(mi + 1)}</span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[13.5px] font-semibold text-ink-900">{L(m.title)}</span>
-                <span className="mt-1 flex items-center gap-2"><span className="h-1 flex-1 overflow-hidden rounded-full bg-ink-100"><motion.span initial={reduce ? false : { width: 0 }} animate={{ width: `${(n / Math.max(1, m.lessons.length)) * 100}%` }} transition={{ duration: 0.7 }} className="block h-full rounded-full bg-mint-400" /></span><span className="text-[11px] font-medium text-ink-500 tabular">{num(n)}/{num(m.lessons.length)}</span></span>
+                <span className="mt-1 flex items-center gap-2"><span className="h-1 flex-1 overflow-hidden rounded-full bg-ink-100"><motion.span initial={reduce ? false : { width: 0 }} animate={{ width: `${(n / Math.max(1, ml.length)) * 100}%` }} transition={{ duration: 0.7 }} className="block h-full rounded-full bg-mint-400" /></span><span className="text-[11px] font-medium text-ink-500 tabular">{num(n)}/{num(ml.length)}</span></span>
               </span>
               <ChevronDown className={cn("h-4 w-4 shrink-0 text-ink-400 transition-transform", !isOpen && "-rotate-90")} />
             </button>
             <AnimatePresence initial={false}>
               {isOpen && (
                 <motion.ul initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.22 }} className="overflow-hidden px-1.5 pb-1.5">
-                  {m.lessons.map((l) => {
+                  {ml.map((l) => {
                     const Icon = KIND_ICON[l.kind];
                     const isDone = done.includes(l.id);
                     const isActive = active === l.id;
@@ -75,9 +80,25 @@ function Outline({ c, e, active, onNav }: { c: Course; e?: Enrollment; active?: 
           </div>
         );
       })}
-      <div className="grid grid-cols-2 gap-2 pt-1">
-        <Link href={`/app/learn/${c.id}/capstone`} onClick={onNav} className={cn("flex items-center gap-2 rounded-xl border px-3 py-2.5 text-[12.5px] font-medium", active === "capstone" ? "border-brand-600/20 bg-brand-50 text-brand-800" : "border-black/[0.06] text-ink-700 hover:bg-ink-50")}><Trophy className="h-4 w-4 text-gold-500" />{tx("Capstone", "ক্যাপস্টোন")}</Link>
-        <Link href={`/app/learn/${c.id}/feedback`} onClick={onNav} className={cn("flex items-center gap-2 rounded-xl border px-3 py-2.5 text-[12.5px] font-medium", active === "feedback" ? "border-brand-600/20 bg-brand-50 text-brand-800" : "border-black/[0.06] text-ink-700 hover:bg-ink-50")}><MessageSquareHeart className="h-4 w-4 text-ink-400" />{tx("Feedback", "মতামত")}</Link>
+      <div className="rounded-2xl border border-black/[0.06] p-3">
+        <p className="px-1 pb-2 text-[13px] font-semibold text-ink-900">{tx("Your work", "আপনার কাজ")}</p>
+        <ul className="space-y-1">
+          {works.map((w) => {
+            const Icon = KIND_ICON[w.kind];
+            const sub = subs.find((x) => x.lessonId === w.id);
+            const isDone = done.includes(w.id) || sub?.status === "graded";
+            const label = isDone ? tx("Done", "সম্পন্ন") : sub?.status === "submitted" ? tx("With trainer", "প্রশিক্ষকের কাছে") : sub?.status === "returned" ? tx("Fix", "ঠিক করুন") : tx("To do", "বাকি");
+            return (
+              <li key={w.id}><Link href={lessonHref(c, w)} onClick={onNav} aria-current={active === w.id ? "page" : undefined} className={cn("flex items-center gap-2.5 rounded-xl px-2 py-2 text-[12.5px]", active === w.id ? "bg-brand-50 text-brand-800" : "text-ink-700 hover:bg-ink-50")}>
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-white" style={{ background: KIND_TONE[w.kind] }}><Icon className="h-3.5 w-3.5" /></span>
+                <span className="min-w-0 flex-1 truncate">{L(w.title)}</span>
+                <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-semibold", isDone ? "bg-success-50 text-success-700" : sub?.status === "submitted" ? "bg-info-50 text-info-700" : sub?.status === "returned" ? "bg-gold-50 text-gold-700" : "bg-ink-100 text-ink-500")}>{label}</span>
+              </Link></li>
+            );
+          })}
+          <li><Link href={`/app/learn/${c.id}/capstone`} onClick={onNav} className={cn("flex items-center gap-2.5 rounded-xl px-2 py-2 text-[12.5px]", active === "capstone" ? "bg-brand-50 text-brand-800" : "text-ink-700 hover:bg-ink-50")}><span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gold-50 text-gold-600"><Trophy className="h-3.5 w-3.5" /></span><span className="flex-1">{tx("Capstone project", "ক্যাপস্টোন প্রকল্প")}</span></Link></li>
+          <li><Link href={`/app/learn/${c.id}/feedback`} onClick={onNav} className={cn("flex items-center gap-2.5 rounded-xl px-2 py-2 text-[12.5px]", active === "feedback" ? "bg-brand-50 text-brand-800" : "text-ink-700 hover:bg-ink-50")}><span className="flex h-7 w-7 items-center justify-center rounded-lg bg-ink-100 text-ink-500"><MessageSquareHeart className="h-3.5 w-3.5" /></span><span className="flex-1">{tx("Course feedback", "কোর্স মতামত")}</span></Link></li>
+        </ul>
       </div>
     </div>
   );

@@ -6,7 +6,7 @@ import { ArrowRight, Search, SlidersHorizontal, Star, X } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { useHydrated, useSession } from "@/hooks/use-session";
-import { coursePct, lessonsOf } from "@/services/academy";
+import { coursePct, lessonsOf, resumeLesson } from "@/services/academy";
 import { Cover } from "@/components/shared/cards";
 import { Avatar } from "@/components/ui/avatar";
 import { Select } from "@/components/ui/form";
@@ -66,7 +66,7 @@ export function Catalogue() {
           <div className="mt-5 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             {mine.map((e, i) => {
               const c = st.courses.find((x) => x.id === e.courseId)!;
-              const next = lessonsOf(c).find((l) => !e.completedLessons.includes(l.id)) ?? lessonsOf(c)[0];
+              const next = resumeLesson(c, e.completedLessons);
               return <ContinueCard key={e.id} c={c} i={i} pct={coursePct(c, e.completedLessons)} nextTitle={L(next.title)} href={`/app/learn/${c.id}/${next.id}`} />;
             })}
           </div>

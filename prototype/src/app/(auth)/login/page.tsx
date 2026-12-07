@@ -114,51 +114,8 @@ function LoginInner() {
               </Link>
             </p>
 
-            <div className="mt-6">
-              <p className="mb-2 text-[12.5px] font-medium text-ink-500">{tx("Quick start: pick a demo persona (one per SRS user class)", "দ্রুত শুরু: একটি ডেমো পারসোনা বাছুন (প্রতিটি SRS ব্যবহারকারী শ্রেণির জন্য একটি)")}</p>
-              <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-                {PERSONAS.map((id) => {
-                  const u = users.find((x) => x.id === id);
-                  if (!u) return null;
-                  const roles = [...new Set(memberships.filter((m) => m.userId === id).flatMap((m) => m.roles))];
-                  const main = ROLE_ORDER.find((r) => roles.includes(r))!;
-                  const on = identifier === u.email;
-                  return (
-                    <button
-                      key={id}
-                      type="button"
-                      onClick={() => {
-                        setMode("password");
-                        setIdentifier(u.email);
-                        setPassword(DEMO_PASSWORD);
-                        setErr("");
-                      }}
-                      className={cn("flex items-center gap-2.5 rounded-md border p-2 text-left transition-all duration-150", on ? "border-brand-500 bg-brand-50/70 shadow-[0_0_0_3px_rgba(29,122,101,0.12)]" : "border-line bg-surface hover:border-line-strong")}
-                    >
-                      <Avatar name={u.name} hue={u.avatarHue} size={30} />
-                      <span className="min-w-0">
-                        <span className="block truncate text-[13px] font-medium">{lang === "bn" ? u.nameBn : u.name}</span>
-                        <span className="block truncate text-[11.5px] text-ink-500">
-                          {L(ROLES[main].name)}
-                          {roles.length > 1 && ` +${roles.length - 1}`}
-                          {u.mfaEnabled && " · MFA"}
-                        </span>
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-              <Link href="/" className="mt-2 inline-block text-[12.5px] font-medium text-ink-500 hover:text-ink-900">
-                {tx("or continue as a Visitor (no sign-in) →", "অথবা দর্শনার্থী হিসেবে চালিয়ে যান (সাইন ইন ছাড়া) →")}
-              </Link>
-            </div>
-
-            <div className="my-6 flex items-center gap-3 text-[12px] text-ink-400">
-              <span className="h-px flex-1 bg-line" />
-              {tx("or sign in with", "অথবা সাইন ইন করুন")}
-              <span className="h-px flex-1 bg-line" />
-            </div>
-
+            <button type="button" onClick={() => document.getElementById("personas")?.scrollIntoView({ behavior: "smooth", block: "start" })} className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#eaf2ee] px-3 py-1.5 text-[12.5px] font-medium text-brand-800 hover:bg-[#dfece5]">{tx("Demo: sign in as any of 11 personas", "ডেমো: ১১টি পারসোনার যেকোনোটি হিসেবে ঢুকুন")} ↓</button>
+            <div className="mt-6" />
             <Segmented
               id="login-mode"
               value={mode}
@@ -230,6 +187,51 @@ function LoginInner() {
               <b className="tabular">{DEMO_OTP}</b>
               {tx(". Five wrong passwords lock the account for 5 minutes.", "। পাঁচবার ভুল পাসওয়ার্ডে অ্যাকাউন্ট ৫ মিনিট লক হয়।")}
             </SimNotice>
+            <div id="personas" className="my-6 flex scroll-mt-6 items-center gap-3 text-[12px] text-ink-400">
+              <span className="h-px flex-1 bg-line" />
+              {tx("or try the demo as anyone", "অথবা যেকোনো ভূমিকায় ডেমো দেখুন")}
+              <span className="h-px flex-1 bg-line" />
+            </div>
+            <div>
+              <p className="mb-2.5 text-[12.5px] font-medium text-ink-500">{tx("Quick start: pick a demo persona (one per SRS user class)", "দ্রুত শুরু: একটি ডেমো পারসোনা বাছুন (প্রতিটি SRS ব্যবহারকারী শ্রেণির জন্য একটি)")}</p>
+              <div className="grid grid-cols-2 gap-1.5">
+                {PERSONAS.map((id) => {
+                  const u = users.find((x) => x.id === id);
+                  if (!u) return null;
+                  const roles = [...new Set(memberships.filter((m) => m.userId === id).flatMap((m) => m.roles))];
+                  const main = ROLE_ORDER.find((r) => roles.includes(r))!;
+                  const on = identifier === u.email;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => {
+                        setMode("password");
+                        setIdentifier(u.email);
+                        setPassword(DEMO_PASSWORD);
+                        setErr("");
+                        document.getElementById("login-mode")?.scrollIntoView({ behavior: "smooth", block: "center" });
+                      }}
+                      className={cn("flex min-w-0 items-center gap-2 rounded-xl border p-2 text-left transition-all duration-150", on ? "border-brand-500 bg-brand-50/70 shadow-[0_0_0_3px_rgba(29,122,101,0.12)]" : "border-line bg-surface hover:border-line-strong")}
+                    >
+                      <Avatar name={u.name} hue={u.avatarHue} size={28} />
+                      <span className="min-w-0">
+                        <span className="block truncate text-[13px] font-medium">{lang === "bn" ? u.nameBn : u.name}</span>
+                        <span className="block truncate text-[11.5px] text-ink-500">
+                          {L(ROLES[main].name)}
+                          {roles.length > 1 && ` +${roles.length - 1}`}
+                          {u.mfaEnabled && " · MFA"}
+                        </span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+              <Link href="/" className="mt-2 inline-block text-[12.5px] font-medium text-ink-500 hover:text-ink-900">
+                {tx("or continue as a Visitor (no sign-in) →", "অথবা দর্শনার্থী হিসেবে চালিয়ে যান (সাইন ইন ছাড়া) →")}
+              </Link>
+            </div>
+
           </motion.div>
         ) : (
           <motion.div key={step} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 12 }} transition={{ duration: 0.22 }}>

@@ -4,6 +4,20 @@ import { uid } from "@/lib/utils";
 import type { Course } from "@/data/types";
 
 export const lessonsOf = (c: Course) => c.modules.flatMap((m) => m.lessons);
+/** Quizzes and assignments are "work", kept out of the lesson flow. */
+export const isWork = (l: { kind: string }) => l.kind === "quiz" || l.kind === "assignment";
+export const learnLessons = (c: Course) => lessonsOf(c).filter((l) => !isWork(l));
+/** Where a learner picks up: the first lesson (not work) they haven't completed. */
+export function resumeLesson(c: Course, completed: string[] = []) {
+  const ls = learnLessons(c);
+  return ls.find((l) => !completed.includes(l.id)) ?? ls[ls.length - 1] ?? lessonsOf(c)[0];
+}
+/** Next lesson in the flow after a given lesson or work item (skips work). */
+export function nextLearnAfter(c: Course, id: string) {
+  const all = lessonsOf(c);
+  const i = all.findIndex((l) => l.id === id);
+  return all.slice(i + 1).find((l) => !isWork(l));
+}
 export function coursePct(c: Course, completed: string[]) {
   const n = lessonsOf(c).length || 1;
   return Math.round((completed.filter((id) => lessonsOf(c).some((l) => l.id === id)).length / n) * 100);

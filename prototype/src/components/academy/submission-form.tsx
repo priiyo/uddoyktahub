@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/form";
 import { FileDrop } from "@/components/shared/file-drop";
 import { toast } from "@/components/ui/toast";
-import { submitWork, lessonsOf } from "@/services/academy";
+import { submitWork, nextLearnAfter } from "@/services/academy";
 import { lessonHref } from "@/components/academy/course-frame";
 import { cn } from "@/lib/utils";
 
@@ -56,8 +56,7 @@ export function SubmissionForm({ courseId, lessonId, kind, brief, title }: { cou
   const returned = latest?.status === "returned";
   const canSubmit = !latest || returned;
   const course = st.courses.find((c) => c.id === courseId);
-  const all = course ? lessonsOf(course) : [];
-  const next = all[all.findIndex((l) => l.id === lessonId) + 1];
+  const next = course ? nextLearnAfter(course, lessonId) : undefined;
   const cap = kind === "capstone";
 
   async function submit(e: React.FormEvent) {

@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { ProgressBar, ProgressRing } from "@/components/ui/progress";
 import { SimNotice } from "@/components/ui/demo";
 import { QUIZ } from "@/data/seed/academy";
-import { completeLesson, lessonsOf, submitWork } from "@/services/academy";
+import { completeLesson, lessonsOf, submitWork, nextLearnAfter } from "@/services/academy";
 import { cn } from "@/lib/utils";
 
 const PASS = 70; // working assumption: pass mark not stated in SRS
@@ -36,7 +36,7 @@ export default function QuizPage() {
     <CourseFrame courseId={courseId} active={assessmentId}>
       {({ c, e }) => {
         const l = lessonsOf(c).find((x) => x.id === assessmentId);
-        const nextL = lessonsOf(c)[lessonsOf(c).findIndex((x) => x.id === assessmentId) + 1];
+        const nextL = nextLearnAfter(c, assessmentId);
         const q = qs[i];
         const sel = answers[i];
         async function finish() {

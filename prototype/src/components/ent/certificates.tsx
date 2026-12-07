@@ -12,7 +12,7 @@ import { StatusBadge } from "@/components/shared/status";
 import { CertificateArt } from "@/components/shared/certificate";
 import { toast } from "@/components/ui/toast";
 import { audit } from "@/services/core";
-import { coursePct, lessonsOf } from "@/services/academy";
+import { coursePct, lessonsOf, resumeLesson } from "@/services/academy";
 import type { Certificate } from "@/data/types";
 import { EASE, EntHero, Panel, Ring, ghostOnDark } from "./kit";
 
@@ -119,7 +119,7 @@ export function Certificates() {
                 <p className="mt-4 text-[11px] font-semibold tracking-[0.18em] text-[#c27a12] uppercase">{tx("Your next certificate", "আপনার পরের সনদ")}</p>
                 <p className="mt-1.5 max-w-[280px] text-[16px] font-semibold text-ink-900">{L(c.title)}</p>
                 <p className="mt-1 text-[12.5px] text-ink-500">{tx(`${pct}% there`, `${num(pct)}% পথ পেরিয়েছেন`)}</p>
-                <Link href={`/app/learn/${c.id}/${(lessonsOf(c).find((l) => !e.completedLessons.includes(l.id)) ?? lessonsOf(c)[0]).id}`} className="relative mt-4"><Button size="sm">{tx("Keep going", "এগিয়ে যান")}</Button></Link>
+                <Link href={`/app/learn/${c.id}/${(resumeLesson(c, e.completedLessons)).id}`} className="relative mt-4"><Button size="sm">{tx("Keep going", "এগিয়ে যান")}</Button></Link>
               </motion.div>
             );
           })()}
@@ -139,7 +139,7 @@ export function Certificates() {
                     <p className="line-clamp-1 text-[14px] font-semibold text-ink-900">{L(c.title)}</p>
                     <p className="text-[12.5px] text-ink-500">{tx(`${left} lessons to go · ${pct}% done`, `আর ${num(left)}টি পাঠ · ${num(pct)}% সম্পন্ন`)}</p>
                   </div>
-                  <Link href={`/app/learn/${c.id}/${(lessonsOf(c).find((l) => !e.completedLessons.includes(l.id)) ?? lessonsOf(c)[0]).id}`}><Button size="sm" variant="secondary">{tx("Continue", "চালিয়ে যান")}</Button></Link>
+                  <Link href={`/app/learn/${c.id}/${(resumeLesson(c, e.completedLessons)).id}`}><Button size="sm" variant="secondary">{tx("Continue", "চালিয়ে যান")}</Button></Link>
                 </motion.li>
               );
             })}

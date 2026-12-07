@@ -9,7 +9,7 @@ import { Cover } from "@/components/shared/cards";
 import { BarChart } from "@/components/charts";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/shared/status";
-import { coursePct, lessonsOf } from "@/services/academy";
+import { coursePct, lessonsOf, resumeLesson } from "@/services/academy";
 import { streakOf } from "@/app/app/learn/streak";
 import { cn } from "@/lib/utils";
 import { EASE, EntHero, FnFooter, Panel, Ring, ghostOnDark, useCount } from "./kit";
@@ -85,7 +85,7 @@ export function LearnDashboard() {
   const active = enr.filter((e) => e.status === "active");
   const cur = active[0];
   const cc = cur && st.courses.find((c) => c.id === cur.courseId);
-  const nxt = cc && cur ? lessonsOf(cc).find((l) => !cur.completedLessons.includes(l.id)) ?? lessonsOf(cc)[0] : undefined;
+  const nxt = cc && cur ? resumeLesson(cc, cur.completedLessons) : undefined;
   const badges = [
     { icon: Flame, t: tx("7-day streak", "৭ দিনের ধারা"), ok: streak >= 7 },
     { icon: BookOpen, t: tx("10 lessons", "১০টি পাঠ"), ok: lessonsDone >= 10 },
@@ -122,7 +122,7 @@ export function LearnDashboard() {
               const c = st.courses.find((x) => x.id === e.courseId)!;
               const pct = coursePct(c, e.completedLessons);
               const total = lessonsOf(c).length;
-              const n = lessonsOf(c).find((l) => !e.completedLessons.includes(l.id)) ?? lessonsOf(c)[0];
+              const n = resumeLesson(c, e.completedLessons);
               return (
                 <motion.li key={e.id} initial={reduce ? false : { opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}>
                   <Link href={`/app/learn/${c.id}/${n.id}`} className="group flex items-center gap-4 rounded-2xl border border-black/[0.05] p-3 transition hover:border-academy-600/30 hover:bg-ink-50/40">

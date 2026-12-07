@@ -8,7 +8,7 @@ import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { Cover } from "@/components/shared/cards";
 import { Button } from "@/components/ui/button";
-import { coursePct, lessonsOf } from "@/services/academy";
+import { coursePct, lessonsOf, resumeLesson } from "@/services/academy";
 import { lessonHref } from "@/components/academy/course-frame";
 import { streakOf } from "@/app/app/learn/streak";
 import { cn } from "@/lib/utils";
@@ -22,7 +22,7 @@ function CourseTile({ e, i }: { e: Enrollment; i: number }) {
   const c = useApp((s) => s.courses.find((x) => x.id === e.courseId))!;
   const cohort = useApp((s) => s.cohorts.find((h) => h.id === e.cohortId));
   const pct = coursePct(c, e.completedLessons);
-  const next = lessonsOf(c).find((l) => !e.completedLessons.includes(l.id)) ?? lessonsOf(c)[0];
+  const next = resumeLesson(c, e.completedLessons);
   const href = e.status === "completed" ? `/app/learn/${c.id}/${lessonsOf(c)[0].id}` : lessonHref(c, next);
   return (
     <motion.article layout initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ delay: i * 0.06, duration: 0.5, ease: EASE }} whileHover={reduce ? undefined : { y: -4 }} className="group min-w-0 overflow-hidden rounded-[20px] border border-black/[0.06] bg-surface transition-shadow hover:shadow-[0_24px_48px_-26px_rgba(16,48,42,0.35)]">

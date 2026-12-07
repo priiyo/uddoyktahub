@@ -13,7 +13,7 @@ import { Checkbox, Input } from "@/components/ui/form";
 import { toast } from "@/components/ui/toast";
 import { useNow } from "@/components/academy/catalogue-parts";
 import { readiness, milestones, READINESS } from "@/services/ent";
-import { coursePct, lessonsOf } from "@/services/academy";
+import { coursePct, lessonsOf, resumeLesson } from "@/services/academy";
 import { audit } from "@/services/core";
 import { cn, uid, daysFromNow } from "@/lib/utils";
 import { EASE, EntHero, FnFooter, Panel, Ring, ghostOnDark, useCount } from "./kit";
@@ -145,7 +145,7 @@ export function EntHome() {
   const active = state.enrollments.filter((e) => e.userId === user.id && e.status === "active");
   const current = active.sort((a, b) => (b.lastLessonId ? 1 : 0) - (a.lastLessonId ? 1 : 0))[0];
   const cc = current && state.courses.find((c) => c.id === current.courseId);
-  const nextLesson = cc && current ? lessonsOf(cc).find((l) => !current.completedLessons.includes(l.id)) ?? lessonsOf(cc)[0] : undefined;
+  const nextLesson = cc && current ? resumeLesson(cc, current.completedLessons) : undefined;
   const firstRun = active.length === 0 && !ws;
   const missing = READINESS.filter((c) => !r.done[c.key]).slice(0, 3);
   const openTasks = myTasks.filter((t) => !t.done).length;

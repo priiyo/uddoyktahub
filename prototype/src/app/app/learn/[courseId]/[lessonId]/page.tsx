@@ -18,7 +18,7 @@ import { Sheet } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/form";
 import { SimNotice } from "@/components/ui/demo";
 import { toast } from "@/components/ui/toast";
-import { completeLesson, lessonsOf } from "@/services/academy";
+import { completeLesson, lessonsOf, learnLessons, nextLearnAfter } from "@/services/academy";
 import type { Course, Lesson } from "@/data/types";
 
 const TABS = ["overview", "notes", "quiz", "resources"] as const;
@@ -98,8 +98,10 @@ export default function LessonPlayer() {
         const idx = all.findIndex((l) => l.id === lessonId);
         const l = all[idx];
         if (!l) return <Card className="p-8 text-center text-ink-500">{tx("Lesson not found.", "পাঠ পাওয়া যায়নি।")}</Card>;
-        const prev = all[idx - 1];
-        const next = all[idx + 1];
+        const flow = learnLessons(c);
+        const fi = flow.findIndex((x) => x.id === l.id);
+        const prev = fi > 0 ? flow[fi - 1] : undefined;
+        const next = nextLearnAfter(c, l.id);
         const mod = c.modules.find((m) => m.lessons.some((x) => x.id === l.id))!;
         const done = !!e?.completedLessons.includes(l.id);
         const Icon = KIND_ICON[l.kind];
@@ -141,7 +143,7 @@ export default function LessonPlayer() {
             {/* title + actions */}
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-[12px] font-medium text-ink-500">{L(mod.title)} · {tx(`Lesson ${idx + 1} of ${all.length}`, `পাঠ ${num(idx + 1)} / ${num(all.length)}`)}</p>
+                <p className="text-[12px] font-medium text-ink-500">{L(mod.title)} · {tx(`Lesson ${fi + 1} of ${flow.length}`, `পাঠ ${num(fi + 1)} / ${num(flow.length)}`)}</p>
                 <h1 className="mt-1 text-[21px] leading-snug font-semibold tracking-[-0.02em] text-ink-900 sm:text-[23px]">{L(l.title)}</h1>
                 <div className="mt-2 flex flex-wrap gap-2"><Badge tone="neutral"><Icon className="mr-1 inline h-3 w-3" />{{ video: tx("Video", "ভিডিও"), reading: tx("Reading", "পাঠ্য"), live: tx("Live session", "লাইভ সেশন"), quiz: tx("Quiz", "কুইজ"), assignment: tx("Assignment", "অ্যাসাইনমেন্ট") }[l.kind]}</Badge><Badge tone="neutral">{tx(`${l.minutes} min`, `${num(l.minutes)} মিনিট`)}</Badge>{done && <Badge tone="success" dot>{tx("Completed", "সম্পন্ন")}</Badge>}</div>
               </div>
@@ -211,9 +213,9 @@ export default function LessonPlayer() {
               <Button variant="ghost" disabled={!prev} onClick={() => prev && router.push(lessonHref(c, prev))}><ArrowLeft className="h-4 w-4" /><span className="hidden sm:inline">{tx("Previous", "আগের")}</span></Button>
               {e && l.kind !== "quiz" && l.kind !== "assignment" && (
                 done ? <motion.span initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="flex items-center gap-1.5 text-[13px] font-medium text-success-600"><CheckCircle2 className="h-4 w-4" />{tx("Done", "সম্পন্ন")}</motion.span>
-                : <Button variant="gold" onClick={markDone}><CheckCircle2 className="h-4 w-4" />{tx("Mark complete", "সম্পন্ন চিহ্নিত করুন")}</Button>
+                : <Button variant="gold" onClick={markDone}><CheckCircle2 className="h-4 w-4" /><span className="sm:hidden">{tx("Complete", "সম্পন্ন")}</span><span className="hidden sm:inline">{tx("Mark complete", "সম্পন্ন চিহ্নিত করুন")}</span></Button>
               )}
-              {next ? <Button onClick={() => router.push(lessonHref(c, next))}>{tx("Next lesson", "পরের পাঠ")}<ArrowRight className="h-4 w-4" /></Button> : <Link href={`/app/learn/${c.id}/capstone`}><Button>{tx("Capstone", "ক্যাপস্টোন")}<ArrowRight className="h-4 w-4" /></Button></Link>}
+              {next ? <Button onClick={() => router.push(lessonHref(c, next))}><span className="sm:hidden">{tx("Next", "পরের")}</span><span className="hidden sm:inline">{tx("Next lesson", "পরের পাঠ")}</span><ArrowRight className="h-4 w-4" /></Button> : <Link href={`/app/learn/${c.id}/capstone`}><Button>{tx("Capstone", "ক্যাপস্টোন")}<ArrowRight className="h-4 w-4" /></Button></Link>}
             </div>
             <Sheet open={tutor} onOpenChange={setTutor} side="right" title={tx("Learning assistant", "শেখার সহকারী")} widthClass="w-[380px]"><div className="h-screen"><AiTutor context={`${c.id}/${l.id}`} /></div></Sheet>
           </motion.div>
