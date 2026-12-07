@@ -243,7 +243,7 @@ export function SupportCentre() {
 
         {/* tickets */}
         <div className="min-w-0 space-y-4">
-          <Panel title={tx("My tickets", "আমার টিকিট")} sub={active.length ? tx(`${active.length} open`, `${num(active.length)}টি খোলা`) : undefined} action={<Button size="sm" onClick={() => go("new")}><Plus className="h-4 w-4" />{tx("New", "নতুন")}</Button>} className="p-0 [&>div:first-child]:px-5 [&>div:first-child]:pt-5">
+          <Panel title={tx("My tickets", "আমার টিকিট")} sub={active.length ? tx(`${active.length} open`, `${num(active.length)}টি খোলা`) : undefined} action={<Button size="sm" onClick={() => go("new")}><Plus className="h-4 w-4" />{tx("New ticket", "নতুন টিকিট")}</Button>} className="p-0 [&>div:first-child]:px-5 [&>div:first-child]:pt-5">
             {mine.length === 0 ? (
               <div className="px-5 pb-5 text-center">
                 <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#eaf2ee] text-brand-700"><LifeBuoy className="h-6 w-6" /></span>

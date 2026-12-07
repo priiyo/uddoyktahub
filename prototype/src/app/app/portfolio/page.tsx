@@ -5,7 +5,7 @@ import { Award, Briefcase, FileText, Plus, Sparkles, Trash2 } from "lucide-react
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
-import { PageHeader } from "@/components/shared/page-header";
+import { EntHero } from "@/components/ent/kit";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
@@ -20,10 +20,11 @@ import { uid } from "@/lib/utils";
 import type { PortfolioItem } from "@/data/types";
 
 const ICON = { skill: Sparkles, credential: Award, project: Briefcase, sample: FileText };
+const TONE = { skill: "#3c4aa8", credential: "#c27a12", project: "#0f5c4d", sample: "#b04a1e" };
 
 /** E-04 portfolio of skills, credentials, projects and work samples (FR-ENT-006). */
 export default function Portfolio() {
-  const { tx, date, L } = useI18n();
+  const { tx, date, L, num } = useI18n();
   const { user } = useSession();
   const st = useApp();
   const [tab, setTab] = useState<"all" | PortfolioItem["kind"]>("all");
@@ -37,7 +38,22 @@ export default function Portfolio() {
   const label = { skill: tx("Skill", "দক্ষতা"), credential: tx("Credential", "সনদ"), project: tx("Project", "প্রকল্প"), sample: tx("Work sample", "কাজের নমুনা") };
   return (
     <div>
-      <PageHeader title={tx("Portfolio", "পোর্টফোলিও")} subtitle={tx("Show buyers and sponsors what you can do. Items appear on your public seller profile.", "ক্রেতা ও স্পনসরদের দেখান আপনি কী পারেন। আইটেমগুলো আপনার পাবলিক বিক্রেতা প্রোফাইলে দেখা যায়।")} actions={<Button onClick={() => setOpen(true)}><Plus className="h-4 w-4" />{tx("Add item", "আইটেম যোগ")}</Button>} />
+      <EntHero
+        eyebrow={tx("Portfolio", "পোর্টফোলিও")}
+        title={tx("Show what you can do", "দেখান আপনি কী পারেন")}
+        sub={tx("Items appear on your public seller profile, so buyers and sponsors can trust your work.", "আইটেমগুলো আপনার পাবলিক বিক্রেতা প্রোফাইলে দেখা যায়, যাতে ক্রেতা ও স্পনসররা আস্থা পান।")}
+        actions={<Button variant="lime" onClick={() => setOpen(true)}><Plus className="h-4 w-4" />{tx("Add item", "আইটেম যোগ")}</Button>}
+        art={
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-2">
+            {(["skill", "credential", "project", "sample"] as const).map((k, i) => { const I = ICON[k]; const n = mine.filter((p) => p.kind === k).length; return (
+              <motion.div key={k} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.08, duration: 0.5 }} className="rounded-2xl border border-white/10 bg-white/[0.05] p-3">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg" style={{ background: `${TONE[k]}`, color: "#fff" }}><I className="h-4 w-4" /></span>
+                <p className="mt-2 text-[22px] leading-none font-semibold tabular">{num(n)}</p>
+                <p className="mt-1 text-[11.5px] text-white/60">{label[k]}</p>
+              </motion.div>); })}
+          </div>
+        }
+      />
       <Tabs id="pf" value={tab} onChange={setTab} tabs={[{ value: "all", label: tx("All", "সব"), count: mine.length }, ...(["skill", "credential", "project", "sample"] as const).map((k) => ({ value: k, label: label[k], count: mine.filter((p) => p.kind === k).length }))]} />
       <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence>
@@ -45,9 +61,10 @@ export default function Portfolio() {
             const I = ICON[p.kind];
             return (
               <motion.div key={p.id} layout initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }}>
-                <Card className="group h-full p-4">
+                <Card className="group relative h-full overflow-hidden rounded-[20px] p-4 transition hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-24px_rgba(16,48,42,0.5)]">
+                  <span className="absolute inset-x-0 top-0 h-1" style={{ background: TONE[p.kind] }} />
                   <div className="flex items-start gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-brand-50 text-brand-600"><I className="h-4.5 w-4.5" /></span>
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" style={{ background: `${TONE[p.kind]}14`, color: TONE[p.kind] }}><I className="h-[18px] w-[18px]" /></span>
                     <div className="min-w-0 flex-1">
                       <p className="text-[11.5px] font-medium text-ink-400">{label[p.kind]}</p>
                       <h3 className="text-[14px] font-semibold">{p.title}</h3>

@@ -27,19 +27,19 @@ const TABS = [
   { href: "/app/studio/publish", en: "Publish", bn: "প্রকাশ" },
 ];
 
-export function SavedPill({ at }: { at: string }) {
+export function SavedPill({ at, dark }: { at: string; dark?: boolean }) {
   const { tx, rel } = useI18n();
   return (
     <AnimatePresence mode="wait">
-      <motion.span key={at} initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="inline-flex items-center gap-1 text-[12px] text-ink-500" aria-live="polite">
-        <Cloud className="h-3.5 w-3.5" /><Check className="-ml-2 h-2.5 w-2.5 text-success-600" />{tx("Saved", "সংরক্ষিত")} {rel(at)}
+      <motion.span key={at} initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className={cn("inline-flex items-center gap-1 text-[12px]", dark ? "text-white/60" : "text-ink-500")} aria-live="polite">
+        <Cloud className="h-3.5 w-3.5" /><Check className={cn("-ml-2 h-2.5 w-2.5", dark ? "text-lime-300" : "text-success-600")} />{tx("Saved", "সংরক্ষিত")} {rel(at)}
       </motion.span>
     </AnimatePresence>
   );
 }
 
 /** Business Studio frame: workspace header, section tabs, AI assistant drawer. Shows the setup wizard (B-01) when no workspace exists. */
-export function StudioShell({ children, hideTabs }: { children: (ctx: { w: StudioWorkspace; offers: Offer[] }) => React.ReactNode; hideTabs?: boolean }) {
+export function StudioShell({ children, hideTabs }: { children: (ctx: { w: StudioWorkspace; offers: Offer[]; openAi: () => void }) => React.ReactNode; hideTabs?: boolean }) {
   const { tx, L } = useI18n();
   const { user } = useSession();
   const pathname = usePathname();
@@ -52,27 +52,30 @@ export function StudioShell({ children, hideTabs }: { children: (ctx: { w: Studi
   const offers = allOffers.filter((o) => o.workspaceId === w.id);
   return (
     <div>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-600 text-white shadow-card"><Lightbulb className="h-5 w-5" /></span>
-          <div><p className="text-[12px] font-medium text-ink-500">{tx("Business Studio", "বিজনেস স্টুডিও")}</p><p className="text-[18px] font-semibold tracking-[-0.01em] text-ink-900">{w.businessName}</p></div>
-        </div>
-        <div className="flex items-center gap-3"><SavedPill at={w.savedAt} /><Button variant="secondary" onClick={() => setAi(true)}><Sparkles className="h-4 w-4 text-[#6b4ab0]" />{tx("AI assistant", "এআই সহকারী")}<DemoBadge label="DEMO" /></Button></div>
-      </div>
       {!hideTabs && (
-        <nav aria-label={tx("Studio sections", "স্টুডিও অংশ")} className="scrollbar-thin -mx-1 mb-6 flex gap-1 overflow-x-auto border-b border-line px-1">
-          {TABS.map((t) => {
-            const on = t.href === "/app/studio" ? pathname === t.href : pathname.startsWith(t.href);
-            return (
-              <Link key={t.href} href={t.href} aria-current={on ? "page" : undefined} className={cn("relative shrink-0 px-3 py-2.5 text-[13.5px] font-medium transition-colors", on ? "text-ink-900" : "text-ink-500 hover:text-ink-800")}>
-                {L({ en: t.en, bn: t.bn })}
-                {on && <motion.span layoutId="studio-tab" className="absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-brand-600" />}
-              </Link>
-            );
-          })}
-        </nav>
+        <div className="relative mb-5 overflow-hidden rounded-[22px] bg-night-900 text-white">
+          <div className="spot-dots pointer-events-none absolute inset-0 opacity-50" aria-hidden />
+          <div className="relative flex flex-wrap items-center justify-between gap-3 px-4 pt-4 sm:px-5">
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-studio-600 text-white"><Lightbulb className="h-5 w-5" /></span>
+              <div className="min-w-0"><p className="text-[12px] font-medium text-white/55">{tx("Business Studio", "বিজনেস স্টুডিও")}</p><p className="truncate text-[18px] font-semibold tracking-[-0.01em]">{w.businessName}</p></div>
+            </div>
+            <div className="flex items-center gap-3"><SavedPill at={w.savedAt} dark /><Button variant="ghost" className="border border-white/15 bg-white/[0.04] text-white hover:bg-white/10 hover:text-white" onClick={() => setAi(true)}><Sparkles className="h-4 w-4 text-lime-300" />{tx("AI assistant", "এআই সহকারী")}<DemoBadge label="DEMO" /></Button></div>
+          </div>
+          <nav aria-label={tx("Studio sections", "স্টুডিও অংশ")} className="relative mt-3 flex gap-1 overflow-x-auto px-3 pb-3 [scrollbar-width:none] sm:px-4">
+            {TABS.map((t) => {
+              const on = t.href === "/app/studio" ? pathname === t.href : pathname.startsWith(t.href);
+              return (
+                <Link key={t.href} href={t.href} aria-current={on ? "page" : undefined} className={cn("relative shrink-0 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors", on ? "text-night-900" : "text-white/65 hover:text-white")}>
+                  {on && <motion.span layoutId="studio-tab" className="absolute inset-0 rounded-full bg-lime-300" transition={{ type: "spring", stiffness: 400, damping: 34 }} />}
+                  <span className="relative">{L({ en: t.en, bn: t.bn })}</span>
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
       )}
-      <motion.div key={pathname} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>{children({ w, offers })}</motion.div>
+      <motion.div key={pathname} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>{children({ w, offers, openAi: () => setAi(true) })}</motion.div>
       <Sheet open={ai} onOpenChange={setAi} side="right" title={tx("AI assistant", "এআই সহকারী")} widthClass="w-[400px]"><AiPanel w={w} /></Sheet>
     </div>
   );

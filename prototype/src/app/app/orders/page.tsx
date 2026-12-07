@@ -4,7 +4,9 @@ import { useRouter } from "next/navigation";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
-import { PageHeader } from "@/components/shared/page-header";
+import { EntHero } from "@/components/ent/kit";
+import { motion } from "motion/react";
+import { CheckCircle2, Clock, AlertTriangle } from "lucide-react";
 import { DataTable } from "@/components/shared/data-table";
 import { StatusBadge } from "@/components/shared/status";
 import { Avatar } from "@/components/ui/avatar";
@@ -19,19 +21,36 @@ const GROUPS: Record<string, Order["status"][]> = {
 
 /** Q-07 Orders list for buyers, sellers and back-office roles (FR-ORD-006/009). */
 export default function OrdersList() {
-  const { tx, L, bdt, date } = useI18n();
+  const { tx, L, bdt, date, num } = useI18n();
   const { user, role } = useSession();
   const st = useApp();
   const router = useRouter();
-  const [tab, setTab] = useState<"active" | "done" | "issues" | "all">("active");
+  const [pick, setTab] = useState<"active" | "done" | "issues" | "all" | null>(null);
   if (!user) return null;
   const backOffice = ["OPS", "SUP", "ADM", "FIN", "AUD"].includes(role ?? "");
   const mine = st.orders.filter((o) => backOffice || (role === "SEL" ? o.sellerId === user.id : o.buyerId === user.id));
+  const nAct = mine.filter((o) => GROUPS.active.includes(o.status)).length;
+  const tab = pick ?? (nAct ? "active" : "all");
   const rows = tab === "all" ? mine : mine.filter((o) => GROUPS[tab].includes(o.status));
   const counter = (o: Order) => st.users.find((u) => u.id === (role === "SEL" ? o.buyerId : o.sellerId));
   return (
     <div>
-      <PageHeader title={backOffice ? tx("All orders", "সব অর্ডার") : role === "SEL" ? tx("Orders received", "প্রাপ্ত অর্ডার") : tx("My orders", "আমার অর্ডার")} subtitle={backOffice ? tx("Read-only lookup across the marketplace.", "মার্কেটপ্লেসজুড়ে শুধু-দেখার খোঁজ।") : undefined} />
+      <EntHero
+        eyebrow={backOffice ? tx("All orders", "সব অর্ডার") : role === "SEL" ? tx("Orders received", "প্রাপ্ত অর্ডার") : tx("My orders", "আমার অর্ডার")}
+        title={nAct ? tx(`${nAct} order${nAct === 1 ? "" : "s"} in progress`, `${num(nAct)}টি অর্ডার চলছে`) : tx("Nothing in progress right now", "এখন কোনো অর্ডার চলছে না")}
+        sub={backOffice ? tx("Read-only lookup across the marketplace.", "মার্কেটপ্লেসজুড়ে শুধু-দেখার খোঁজ।") : tx("An order counts as paid only after the payment provider confirms it.", "পেমেন্ট প্রোভাইডার নিশ্চিত করলে তবেই অর্ডার পরিশোধিত গণ্য হয়।")}
+        art={
+          <div className="grid grid-cols-3 gap-2.5">
+            {([["active", Clock, tx("In progress", "চলমান"), nAct], ["done", CheckCircle2, tx("Completed", "সম্পন্ন"), mine.filter((o) => o.status === "completed").length], ["issues", AlertTriangle, tx("Cancelled / disputes", "বাতিল / বিরোধ"), mine.filter((o) => GROUPS.issues.includes(o.status)).length]] as const).map(([k, I, l, n], i) => (
+              <motion.button key={k} type="button" onClick={() => setTab(k)} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.08, duration: 0.5 }} className={`rounded-2xl border p-3 text-left transition ${tab === k ? "border-lime-300/60 bg-white/[0.1]" : "border-white/10 bg-white/[0.04] hover:bg-white/[0.08]"}`}>
+                <I className={`h-4 w-4 ${k === "issues" ? "text-gold-300" : "text-lime-300"}`} />
+                <p className="mt-2 text-[24px] leading-none font-semibold tabular">{num(n)}</p>
+                <p className="mt-1 text-[11.5px] leading-tight text-white/60">{l}</p>
+              </motion.button>
+            ))}
+          </div>
+        }
+      />
       <Tabs id="ord" value={tab} onChange={setTab} tabs={[{ value: "active", label: tx("Active", "সক্রিয়"), count: mine.filter((o) => GROUPS.active.includes(o.status)).length }, { value: "done", label: tx("Completed", "সম্পন্ন"), count: mine.filter((o) => o.status === "completed").length }, { value: "issues", label: tx("Cancelled & disputes", "বাতিল ও বিরোধ"), count: mine.filter((o) => GROUPS.issues.includes(o.status)).length }, { value: "all", label: tx("All", "সব"), count: mine.length }]} />
       <div className="mt-4">
         <DataTable rows={rows} onRowClick={(o) => router.push(`/app/orders/${o.id}`)} search={(o) => `${o.code} ${o.title.en} ${o.title.bn} ${counter(o)?.name ?? ""}`} exportName="orders" initialSort={{ key: "c", dir: "desc" }}

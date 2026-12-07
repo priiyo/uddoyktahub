@@ -5,7 +5,7 @@ import { Check, CreditCard } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
-import { PageHeader } from "@/components/shared/page-header";
+import { EntHero, Ring, ghostOnDark } from "@/components/ent/kit";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Segmented } from "@/components/ui/form";
@@ -21,7 +21,7 @@ import type { Invoice, Subscription } from "@/data/types";
 
 /** F-04 Subscription: current plan, change plan (pays an invoice first), cancel (FR-SUB-001…004). */
 export default function SubscriptionPage() {
-  const { tx, L, bdt, date } = useI18n();
+  const { tx, L, bdt, date, num } = useI18n();
   const { user, org } = useSession();
   const st = useApp();
   const [cycle, setCycle] = useState<Subscription["cycle"]>("monthly");
@@ -40,25 +40,24 @@ export default function SubscriptionPage() {
   };
   return (
     <div>
-      <PageHeader title={tx("Subscription", "সাবস্ক্রিপশন")} subtitle={tx("Your plan, renewal and billing.", "আপনার প্ল্যান, নবায়ন ও বিল।")} />
+      <EntHero
+        eyebrow={tx("Your plan", "আপনার প্ল্যান")}
+        title={<span className="flex flex-wrap items-center gap-3">{L(PLANS.find((p) => p.id === current)!.name)}{sub && <StatusBadge status={sub.status} />}</span>}
+        sub={sub ? (sub.status === "cancelled" ? tx(`Cancelled · access until ${date(sub.renewsAt)}`, `বাতিল · ${date(sub.renewsAt)} পর্যন্ত ব্যবহার`) : tx(`${sub.cycle === "yearly" ? "Yearly" : "Monthly"} · renews ${date(sub.renewsAt)}`, `${sub.cycle === "yearly" ? "বার্ষিক" : "মাসিক"} · নবায়ন ${date(sub.renewsAt)}`)) : tx("You are on the free plan.", "আপনি ফ্রি প্ল্যানে আছেন।")}
+        actions={<><Link href="/app/billing/invoices"><Button variant="lime">{tx("Invoices", "ইনভয়েস")}</Button></Link>{sub && sub.status !== "cancelled" && sub.plan !== "free" && <Button variant="ghost" className={ghostOnDark} onClick={() => setCancel(true)}>{tx("Cancel plan", "প্ল্যান বাতিল")}</Button>}</>}
+        art={sub && sub.status !== "cancelled" ? (() => { const total = sub.cycle === "yearly" ? 365 : 30; const left = Math.max(0, Math.ceil((new Date(sub.renewsAt).getTime() - Date.now()) / 864e5)); return (
+          <div className="flex items-center justify-center gap-4 lg:justify-end">
+            <Ring value={Math.min(100, (left / total) * 100)} size={120} stroke={10} color="#c8f169" track="rgba(255,255,255,0.1)"><div className="text-center"><p className="text-[28px] leading-none font-semibold tabular">{num(left)}</p><p className="mt-1 text-[11px] text-white/55">{tx("days left", "দিন বাকি")}</p></div></Ring>
+          </div>); })() : undefined}
+      />
       <SimNotice className="mb-4">{tx("Plan prices are samples within the Feasibility Study range (৳499–1,999/month) and pending pricing approval (TBD-06). Payments are simulated.", "প্ল্যানের দাম সম্ভাব্যতা সমীক্ষার সীমার (মাসে ৳৪৯৯–১,৯৯৯) নমুনা এবং মূল্য অনুমোদনের অপেক্ষায় (TBD-06)। পেমেন্ট অনুকরণ।")}</SimNotice>
       {overdue && <div className="mb-4 flex flex-wrap items-center gap-3 rounded-lg border border-warning-600/30 bg-warning-50 px-4 py-3 text-[13px] text-warning-700"><span className="flex-1">{tx(`Invoice ${overdue.code} is overdue. Premium tools may pause after the grace period (working assumption: 7 days).`, `ইনভয়েস ${overdue.code} বকেয়া। গ্রেস পিরিয়ডের পর প্রিমিয়াম টুল বন্ধ হতে পারে (কার্যকর অনুমান: ৭ দিন)।`)}</span><Button size="sm" onClick={() => setPay(overdue)}><CreditCard className="h-4 w-4" />{tx("Pay now", "এখনই পরিশোধ")}</Button></div>}
-      <Card className="mb-6 flex flex-wrap items-center gap-4 p-5">
-        <div className="flex-1">
-          <p className="text-[12.5px] text-ink-500">{tx("Current plan", "বর্তমান প্ল্যান")}</p>
-          <p className="text-[20px] font-semibold text-ink-900">{L(PLANS.find((p) => p.id === current)!.name)}</p>
-          {sub && <p className="text-[12.5px] text-ink-500">{sub.status === "cancelled" ? tx(`Cancelled · access until ${date(sub.renewsAt)}`, `বাতিল · ${date(sub.renewsAt)} পর্যন্ত ব্যবহার`) : tx(`${sub.cycle === "yearly" ? "Yearly" : "Monthly"} · renews ${date(sub.renewsAt)}`, `${sub.cycle === "yearly" ? "বার্ষিক" : "মাসিক"} · নবায়ন ${date(sub.renewsAt)}`)}</p>}
-        </div>
-        {sub && <StatusBadge status={sub.status} />}
-        {sub && sub.status !== "cancelled" && sub.plan !== "free" && <Button variant="ghost" onClick={() => setCancel(true)}>{tx("Cancel plan", "প্ল্যান বাতিল")}</Button>}
-        <Link href="/app/billing/invoices"><Button variant="secondary">{tx("Invoices", "ইনভয়েস")}</Button></Link>
-      </Card>
       <div className="mb-4 flex justify-center"><Segmented id="cyc" value={cycle} onChange={setCycle} options={[{ value: "monthly", label: tx("Monthly", "মাসিক") }, { value: "yearly", label: tx("Yearly · 2 months free", "বার্ষিক · ২ মাস ফ্রি") }]} /></div>
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {PLANS.map((p) => {
           const isCur = p.id === current && (p.id === "free" || sub?.cycle === cycle);
           return (
-            <Card key={p.id} className={cn("relative flex flex-col p-5", p.popular && "border-brand-600 shadow-raised")}>
+            <Card key={p.id} className={cn("relative flex flex-col rounded-[20px] p-5 transition hover:-translate-y-0.5", p.popular && "border-brand-600 shadow-raised", p.id === current && "ring-2 ring-lime-300")}>
               {p.popular && <span className="absolute -top-2.5 left-5 rounded-full bg-brand-700 px-2 py-0.5 text-[11px] font-semibold text-white">{tx("Most popular", "সবচেয়ে জনপ্রিয়")}</span>}
               <p className="font-semibold text-ink-900">{L(p.name)}</p>
               <p className="mt-0.5 text-[12.5px] text-ink-500">{L(p.tagline)}</p>
