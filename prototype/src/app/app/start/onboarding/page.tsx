@@ -20,7 +20,7 @@ const SKILL_SUGGEST = ["Embroidery", "Cooking", "Graphic design", "Web developme
 
 /** E-01 guided onboarding questionnaire (FR-ENT-001) with draft save & resume (FR-ENT-005). */
 export default function Onboarding() {
-  const { tx, lang } = useI18n();
+  const { tx, lang, num } = useI18n();
   const { user } = useSession();
   const st = useApp();
   const router = useRouter();
@@ -32,13 +32,15 @@ export default function Onboarding() {
   const [district, setDistrict] = useState(user?.district ?? "Dhaka");
   const [skill, setSkill] = useState("");
   const [err, setErr] = useState("");
+  const [interestsRaw, setInterestsRaw] = useState((existing?.interests ?? []).join(", "));
+  const MIN_EXP = 5;
   const [saved, setSaved] = useState<string | null>(null);
   useEffect(() => setErr(""), [step]);
   if (!user) return null;
   const steps = [tx("Skills", "দক্ষতা"), tx("Experience", "অভিজ্ঞতা"), tx("Location & time", "অবস্থান ও সময়"), tx("Business stage", "ব্যবসার পর্যায়")];
 
-  function save(nextStep: number, completed = false) {
-    const rec = { ...p, step: nextStep, completed, updatedAt: new Date().toISOString() };
+  function save(nextStep: number, completed = false, base: EntProfile = p) {
+    const rec = { ...base, step: nextStep, completed, updatedAt: new Date().toISOString() };
     if (st.entProfiles.some((x) => x.id === rec.id)) st.patch("entProfiles", rec.id, rec);
     else st.add("entProfiles", rec);
     st.patch("users", user!.id, { district });
@@ -46,10 +48,17 @@ export default function Onboarding() {
     setSaved(new Date().toISOString());
   }
   function next() {
-    if (step === 0 && p.skills.length === 0) return setErr(tx("Add at least one skill.", "অন্তত একটি দক্ষতা যোগ করুন।"));
-    if (step === 1 && p.experience.trim().length < 10) return setErr(tx("Tell us a little more (10+ characters).", "আরেকটু লিখুন (১০+ অক্ষর)।"));
+    let cur = p;
+    if (step === 0 && p.skills.length === 0) {
+      const typed = skill.trim();
+      if (!typed) { document.getElementById("skill")?.focus(); return setErr(tx("Add at least one skill: type it, or tap a suggestion below.", "অন্তত একটি দক্ষতা দিন: লিখুন, বা নিচের পরামর্শে চাপুন।")); }
+      cur = { ...p, skills: [typed] };
+      setSkill("");
+    }
+    if (step === 1 && p.experience.trim().length < MIN_EXP) { document.getElementById("exp")?.focus(); return setErr(tx(`Write a few words about your experience (at least ${MIN_EXP} characters).`, `অভিজ্ঞতা নিয়ে কয়েকটি শব্দ লিখুন (কমপক্ষে ${num(MIN_EXP)} অক্ষর)।`)); }
+    setErr("");
     if (step < 3) {
-      save(step + 1);
+      save(step + 1, false, cur);
       setStep(step + 1);
     } else {
       save(4, true);
@@ -76,7 +85,7 @@ export default function Onboarding() {
                 <div className="space-y-4">
                   <h2 className="text-[17px] font-semibold">{tx("What are you good at?", "আপনি কোন কাজে দক্ষ?")}</h2>
                   <form onSubmit={(e) => { e.preventDefault(); addSkill(skill); }} className="flex gap-2">
-                    <Input value={skill} onChange={(e) => setSkill(e.target.value)} placeholder={tx("Type a skill and press Enter", "দক্ষতা লিখে এন্টার চাপুন")} aria-label={tx("Skill", "দক্ষতা")} />
+                    <Input id="skill" value={skill} aria-invalid={!!err} onChange={(e) => { setSkill(e.target.value); setErr(""); }} placeholder={tx("Type a skill and press Enter", "দক্ষতা লিখে এন্টার চাপুন")} aria-label={tx("Skill", "দক্ষতা")} />
                     <Button type="submit" variant="secondary">{tx("Add", "যোগ")}</Button>
                   </form>
                   <div className="flex min-h-9 flex-wrap gap-2">
@@ -106,11 +115,11 @@ export default function Onboarding() {
               {step === 1 && (
                 <div className="space-y-4">
                   <h2 className="text-[17px] font-semibold">{tx("Your experience and interests", "আপনার অভিজ্ঞতা ও আগ্রহ")}</h2>
-                  <Field label={tx("Experience", "অভিজ্ঞতা")} htmlFor="exp" required>
-                    <Textarea id="exp" value={p.experience} onChange={(e) => setP({ ...p, experience: e.target.value })} placeholder={tx("e.g. 3 years cooking for neighbours, sold at a local fair", "যেমন: ৩ বছর প্রতিবেশীদের জন্য রান্না, স্থানীয় মেলায় বিক্রি")} />
+                  <Field label={tx("Experience", "অভিজ্ঞতা")} htmlFor="exp" required error={err || false} hint={!err && tx(`${p.experience.trim().length} characters · a few words is enough`, `${num(p.experience.trim().length)} অক্ষর · কয়েকটি শব্দই যথেষ্ট`)}>
+                    <Textarea id="exp" aria-invalid={!!err} value={p.experience} onChange={(e) => { setP({ ...p, experience: e.target.value }); setErr(""); }} placeholder={tx("e.g. 3 years cooking for neighbours, sold at a local fair", "যেমন: ৩ বছর প্রতিবেশীদের জন্য রান্না, স্থানীয় মেলায় বিক্রি")} />
                   </Field>
                   <Field label={tx("Interests (comma separated)", "আগ্রহ (কমা দিয়ে আলাদা)")} htmlFor="int">
-                    <Input id="int" value={p.interests.join(", ")} onChange={(e) => setP({ ...p, interests: e.target.value.split(",").map((x) => x.trim()).filter(Boolean) })} />
+                    <Input id="int" value={interestsRaw} placeholder={tx("e.g. food, online selling, design", "যেমন: খাবার, অনলাইন বিক্রি, ডিজাইন")} onChange={(e) => { setInterestsRaw(e.target.value); setP({ ...p, interests: e.target.value.split(",").map((x) => x.trim()).filter(Boolean) }); }} />
                   </Field>
                 </div>
               )}
@@ -142,7 +151,7 @@ export default function Onboarding() {
               )}
             </motion.div>
           </AnimatePresence>
-          {err && <p className="mt-3 text-[13px] text-danger-600" role="alert">{err}</p>}
+          {err && step !== 1 && <p className="mt-3 text-[13px] text-danger-600" role="alert">{err}</p>}
         </div>
         <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-line pt-5">
           <Button variant="ghost" disabled={step === 0} onClick={() => setStep(step - 1)}>
