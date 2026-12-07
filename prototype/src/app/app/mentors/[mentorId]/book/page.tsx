@@ -45,7 +45,7 @@ export default function BookMentor() {
           <Field label={tx("What would you like help with?", "কোন বিষয়ে সাহায্য চান?")} hint={tx("Share context so the mentor can prepare. Do not share contact details; the session link appears here.", "প্রস্তুতির জন্য প্রেক্ষাপট দিন। যোগাযোগের তথ্য দেবেন না; সেশন লিংক এখানেই আসবে।")}><Textarea rows={4} value={msg} onChange={(e) => setMsg(e.target.value)} /></Field>
         </div>
         <SimNotice className="mt-4">{tx("Video calls are not built. In the DEMO a session is a booking with notes.", "ভিডিও কল তৈরি হয়নি। ডেমোতে সেশন মানে নোটসহ বুকিং।")}</SimNotice>
-        <div className="mt-5 flex justify-end"><Button loading={busy} disabled={!slot || topic.trim().length < 4} onClick={async () => { setBusy(true); await requestSession(m.id, user.id, topic.trim(), msg.trim(), slot); setBusy(false); toast.success(tx("Request sent. You'll be notified when the mentor replies.", "অনুরোধ পাঠানো হয়েছে। মেন্টর উত্তর দিলে জানানো হবে।")); router.push("/app/mentors"); }}>{tx("Request session", "সেশনের অনুরোধ")}</Button></div>
+        <div className="mt-5 flex justify-end"><Button loading={busy} disabled={!slot || topic.trim().length < 4} onClick={async () => { setBusy(true); const r = await requestSession(m.id, user.id, topic.trim(), msg.trim(), slot); try { sessionStorage.setItem("uh-booked", r.id); } catch {} setBusy(false); toast.success(tx("Request sent. You'll be notified when the mentor replies.", "অনুরোধ পাঠানো হয়েছে। মেন্টর উত্তর দিলে জানানো হবে।")); router.push("/app/mentors"); }}>{tx("Request session", "সেশনের অনুরোধ")}</Button></div>
       </Card>
     </div>
   );

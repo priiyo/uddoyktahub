@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { CalendarCheck, Check, Languages, Search, Star, Sprout, ArrowRight } from "lucide-react";
@@ -8,6 +8,7 @@ import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/shared/status";
+import { Avatar } from "@/components/ui/avatar";
 import { SimNotice, StatusTag } from "@/components/ui/demo";
 import { PlaceholderPanel } from "@/components/shared/dashboard";
 import { useNow } from "@/components/academy/catalogue-parts";
@@ -19,15 +20,21 @@ const initials = (n: string) => n.split(" ").map((x) => x[0]).slice(0, 2).join("
 
 /** N-01 Mentor directory and my sessions. Mentorship is an SRS appendix feature with no FR (pending AP-05). */
 export function MentorsPage() {
-  const { tx, L, num, dec, dateTime } = useI18n();
+  const { tx, L, num, dec, dateTime, lang } = useI18n();
   const { user } = useSession();
   const st = useApp();
   const reduce = useReducedMotion();
   const now = useNow();
   const [q, setQ] = useState("");
+  const [fresh, setFresh] = useState<string | null>(null);
+  useEffect(() => { try { const id = sessionStorage.getItem("uh-booked"); if (id) { setFresh(id); sessionStorage.removeItem("uh-booked"); } } catch {} }, []);
   if (!user) return null;
   const list = st.mentors.filter((m) => m.userId !== user.id && (!q || (m.expertise.join(" ") + st.users.find((u) => u.id === m.userId)?.name).toLowerCase().includes(q.toLowerCase())));
-  const mine = st.mentorRequests.filter((r) => r.menteeId === user.id).sort((a, b) => b.slot.localeCompare(a.slot));
+  const mineAll = st.mentorRequests.filter((r) => r.menteeId === user.id);
+  const t0 = now ?? 0;
+  const upcoming = mineAll.filter((r) => (r.status === "requested" || r.status === "accepted") && new Date(r.slot).getTime() >= t0).sort((a, b) => a.slot.localeCompare(b.slot));
+  const past = mineAll.filter((r) => !upcoming.includes(r)).sort((a, b) => b.slot.localeCompare(a.slot));
+  const mine = [...upcoming, ...past];
   const next = now == null ? undefined : [...mine].filter((r) => r.status === "accepted" && new Date(r.slot).getTime() > now).sort((a, b) => a.slot.localeCompare(b.slot))[0];
   const nextMentor = next ? st.users.find((u) => u.id === st.mentors.find((m) => m.id === next.mentorId)?.userId) : undefined;
   const ms = next && now != null ? new Date(next.slot).getTime() - now : 0;
@@ -58,9 +65,50 @@ export function MentorsPage() {
           </div>
         )}
       />
+      <section className="mb-6" aria-labelledby="my-sessions">
+        <div className="mb-3 flex items-center justify-between"><h2 id="my-sessions" className="text-[20px] font-semibold tracking-[-0.01em] text-ink-900">{tx("My sessions", "আমার সেশন")}</h2>{mine.length > 0 && <span className="text-[12.5px] text-ink-500">{tx(`${upcoming.length} upcoming · ${past.length} past`, `${num(upcoming.length)}টি আসন্ন · ${num(past.length)}টি আগের`)}</span>}</div>
+        {mine.length === 0 ? (
+          <div className="flex items-center gap-4 rounded-[20px] border border-dashed border-ink-200 bg-white p-5"><span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-academy-50 text-academy-600"><CalendarCheck className="h-6 w-6" /></span><p className="text-[14px] text-ink-600">{tx("No sessions yet. Pick a mentor below to book one.", "এখনো সেশন নেই। নিচে একজন মেন্টর বেছে বুক করুন।")}</p></div>
+        ) : (
+          <div className="-mx-1 flex snap-x gap-3 overflow-x-auto px-1 pb-2 [scrollbar-width:thin]">
+            {mine.map((r, i) => {
+              const mu = st.users.find((u) => u.id === st.mentors.find((m) => m.id === r.mentorId)?.userId);
+              const d = new Date(r.slot);
+              const isUp = upcoming.includes(r);
+              const first = i === 0 && isUp;
+              const left = now != null ? d.getTime() - now : 0;
+              const leftTxt = left <= 0 ? "" : left < 36e5 ? tx(`in ${Math.ceil(left / 6e4)} min`, `${num(Math.ceil(left / 6e4))} মিনিট পরে`) : left < 864e5 ? tx(`in ${Math.round(left / 36e5)} h`, `${num(Math.round(left / 36e5))} ঘণ্টা পরে`) : tx(`in ${Math.round(left / 864e5)} days`, `${num(Math.round(left / 864e5))} দিন পরে`);
+              const ST = { requested: { l: tx("Waiting for mentor", "মেন্টরের অপেক্ষা"), c: "#c27a12", bg: "#fdf4e6" }, accepted: { l: tx("Confirmed", "নিশ্চিত"), c: "#16794a", bg: "#ecf7f0" }, declined: { l: tx("Declined", "প্রত্যাখ্যাত"), c: "#c2362f", bg: "#fdeeec" }, completed: { l: tx("Completed", "সম্পন্ন"), c: "#5a6178", bg: "#f1f3f5" } }[r.status];
+              return (
+                <motion.div key={r.id} initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }} className={cn("relative flex w-[300px] shrink-0 snap-start flex-col overflow-hidden rounded-[20px] border sm:w-[340px]", first ? "border-transparent bg-night-900 text-white" : "border-black/[0.06] bg-white", !isUp && "opacity-75", fresh === r.id && "ring-2 ring-lime-300 ring-offset-2")}>
+                  {first && <div className="spot-dots pointer-events-none absolute inset-0 opacity-40" aria-hidden />}
+                  <div className="relative flex items-start gap-4 p-5">
+                    <div className={cn("flex w-16 shrink-0 flex-col items-center overflow-hidden rounded-2xl text-center", first ? "bg-white/10" : "bg-ink-50")}>
+                      <span className={cn("w-full py-1 text-[11px] font-bold uppercase", first ? "bg-lime-300 text-night-900" : "bg-academy-600 text-white")}>{d.toLocaleString(lang === "bn" ? "bn-BD" : "en-GB", { month: "short", timeZone: "Asia/Dhaka" })}</span>
+                      <span className="py-1.5 text-[26px] leading-none font-semibold tabular">{num(Number(d.toLocaleString("en-GB", { day: "numeric", timeZone: "Asia/Dhaka" })))}</span>
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className={cn("text-[11px] font-semibold uppercase", first ? "text-lime-300" : "text-ink-400")}>{first ? tx("Next session", "পরের সেশন") : isUp ? tx("Upcoming", "আসন্ন") : tx("Past", "আগের")}{fresh === r.id ? ` · ${tx("just booked", "এইমাত্র বুক")}` : ""}</p>
+                      <p className="mt-0.5 line-clamp-2 text-[15px] leading-snug font-semibold">{r.topic}</p>
+                      <p className={cn("mt-1 text-[12.5px]", first ? "text-white/65" : "text-ink-500")}>{d.toLocaleString(lang === "bn" ? "bn-BD" : "en-GB", { weekday: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Dhaka" })}{isUp && leftTxt ? ` · ${leftTxt}` : ""}</p>
+                    </div>
+                  </div>
+                  <div className={cn("relative mt-auto flex items-center gap-2 border-t px-5 py-3", first ? "border-white/10" : "border-line")}>
+                    {mu && <Avatar src={mu.photo} name={mu.name} hue={mu.avatarHue} size={26} />}
+                    <span className={cn("min-w-0 flex-1 truncate text-[12.5px] font-medium", first ? "text-white/85" : "text-ink-700")}>{mu?.name}</span>
+                    <span className="rounded-full px-2.5 py-1 text-[11.5px] font-semibold" style={{ background: first ? "rgba(255,255,255,0.1)" : ST.bg, color: first ? (r.status === "accepted" ? "#c8f169" : "#fcd38a") : ST.c }}>{ST.l}</span>
+                  </div>
+                  {r.notes && <p className={cn("relative mx-5 mb-4 rounded-lg px-2.5 py-1.5 text-[12px]", first ? "bg-white/10 text-white/80" : "bg-[#eaf2ee] text-ink-700")}>{r.notes}</p>}
+                </motion.div>
+              );
+            })}
+          </div>
+        )}
+      </section>
       <SimNotice tone="info" className="mb-5">{tx("Mentorship appears only in the SRS appendix (no functional requirement). Shown as a working assumption pending AP-05. Sessions are free in the DEMO.", "মেন্টরশিপ শুধু SRS পরিশিষ্টে আছে (কোনো কার্যকরী চাহিদা নেই)। AP-05 পর্যন্ত কার্যকর অনুমান হিসেবে দেখানো। ডেমোতে সেশন ফ্রি।")}</SimNotice>
-      <div className="grid gap-5 lg:grid-cols-[1fr_330px]">
-        <div className="grid min-w-0 gap-4 sm:grid-cols-2">
+      <h2 className="mb-3 text-[17px] font-semibold text-ink-900">{tx("Find a mentor", "মেন্টর খুঁজুন")}</h2>
+      <div>
+        <div className="grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((m, i) => { const u = st.users.find((x) => x.id === m.userId)!; const hue = HUES[i % HUES.length]; return (
             <motion.div key={m.id} initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.07, duration: 0.5, ease: EASE }} className="group flex min-w-0 flex-col overflow-hidden rounded-[20px] border border-black/[0.06] bg-white transition hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-24px_rgba(16,48,42,0.5)]">
               <div className="relative h-16" style={{ background: `linear-gradient(120deg, ${hue}, ${hue}cc)` }}>
@@ -77,20 +125,6 @@ export function MentorsPage() {
             </motion.div>); })}
           {list.length === 0 && <p className="rounded-2xl border border-dashed border-ink-200 p-6 text-center text-[13px] text-ink-500 sm:col-span-2">{tx("No mentor matches that skill.", "এই দক্ষতায় কোনো মেন্টর নেই।")}</p>}
         </div>
-        <Panel icon="cal" tone="#3c4aa8" title={tx("My sessions", "আমার সেশন")} className="h-fit">
-          {mine.length === 0 ? <p className="text-[13px] text-ink-500">{tx("No sessions yet. Pick a mentor to book one.", "এখনো সেশন নেই। বুক করতে একজন মেন্টর বাছুন।")}</p> : (
-            <ol className="relative space-y-4 pl-5">
-              <span className="absolute top-1 bottom-1 left-[5px] w-px bg-ink-100" aria-hidden />
-              {mine.map((r) => { const mu = st.users.find((u) => u.id === st.mentors.find((m) => m.id === r.mentorId)?.userId); return (
-                <li key={r.id} className="relative">
-                  <span className={cn("absolute top-1.5 -left-5 h-[11px] w-[11px] rounded-full ring-4 ring-white", r.status === "accepted" ? "bg-brand-600" : r.status === "completed" ? "bg-ink-300" : "bg-gold-400")} />
-                  <div className="flex items-center justify-between gap-2"><b className="truncate text-[13.5px] font-semibold text-ink-900">{r.topic}</b><StatusBadge status={r.status} /></div>
-                  <p className="text-[12px] text-ink-500">{mu?.name} · {dateTime(r.slot)}</p>
-                  {r.notes && <p className="mt-1.5 rounded-lg bg-[#eaf2ee] px-2.5 py-1.5 text-[12px] text-ink-700">{r.notes}</p>}
-                </li>); })}
-            </ol>
-          )}
-        </Panel>
       </div>
     </div>
   );
