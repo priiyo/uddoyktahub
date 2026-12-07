@@ -13,7 +13,7 @@ export default function AssignmentPage() {
     <CourseFrame courseId={courseId} active={assessmentId}>
       {({ c }) => {
         const l = lessonsOf(c).find((x) => x.id === assessmentId);
-        return <SubmissionForm courseId={c.id} lessonId={assessmentId} kind="assignment" title={l ? L(l.title) : tx("Assignment", "অ্যাসাইনমেন্ট")} brief={tx("Apply this module to your own business idea. Explain what you did, what you learnt from one real customer conversation, and what you'll change. Attach a photo, sheet or document if useful.", "এই মডিউলটি আপনার নিজের ব্যবসার ধারণায় প্রয়োগ করুন। কী করেছেন, একজন সত্যিকারের গ্রাহকের সঙ্গে কথা বলে কী শিখেছেন এবং কী বদলাবেন তা লিখুন। প্রয়োজনে ছবি, শিট বা ডকুমেন্ট যুক্ত করুন।")} />;
+        return <SubmissionForm courseId={c.id} lessonId={assessmentId} kind="assignment" title={l ? L(l.title) : tx("Assignment", "অ্যাসাইনমেন্ট")} brief={tx("Try this module on your own business idea and talk to one real customer. Write what you learnt and what you'll change.", "মডিউলটি নিজের ব্যবসার ধারণায় প্রয়োগ করুন এবং একজন সত্যিকারের গ্রাহকের সঙ্গে কথা বলুন। কী শিখলেন আর কী বদলাবেন লিখুন।")} />;
       }}
     </CourseFrame>
   );
