@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "motion/react";
-import { CalendarPlus, Radio, Video } from "lucide-react";
+import { CalendarPlus, Radio } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { Button } from "@/components/ui/button";
@@ -31,7 +31,7 @@ function whenLabel(i: LiveItem, t: number, tx: (en: string, bn: string) => strin
   return dateTime(i.live.at);
 }
 
-/** Trainer dashboard: the week's live classes with Go live, room and recording actions, plus scheduling. DEMO. */
+/** Trainer dashboard: the week's live classes (FR-LMS-003) with start and scheduling. DEMO. */
 export function LiveClassesPanel({ trainerId }: { trainerId: string }) {
   const { tx, L, dateTime, lang } = useI18n();
   const st = useApp();
@@ -49,7 +49,7 @@ export function LiveClassesPanel({ trainerId }: { trainerId: string }) {
   const fc = courses.find((c) => c.id === form.courseId);
 
   return (
-    <Panel icon="cal" tone="#b4412f" title={tx("Live classes", "লাইভ ক্লাস")} sub={tx("Schedule, go live, then add the recording.", "সময় ঠিক করুন, লাইভে যান, পরে রেকর্ডিং দিন।")}
+    <Panel icon="cal" tone="#b4412f" title={tx("Live classes", "লাইভ ক্লাস")} sub={tx("Schedule classes and share the meeting link.", "ক্লাসের সময় ঠিক করুন ও মিটিং লিংক দিন।")}
       action={<Button size="sm" variant="secondary" onClick={() => setOpen(true)}><CalendarPlus className="h-4 w-4" />{tx("Schedule", "নির্ধারণ")}</Button>}>
       <div className="mb-4 grid grid-cols-7 gap-1.5">
         {days.map((d, k) => {
@@ -81,14 +81,14 @@ export function LiveClassesPanel({ trainerId }: { trainerId: string }) {
                   <p className="truncate text-[11.5px] text-ink-500">{L(i.course.title)} · {PROVIDERS[i.live.provider]} · <span className={isLive ? "font-semibold text-[#c2362f]" : soon ? "font-semibold text-success-700" : ""}>{whenLabel(i, t, tx, dateTime)}</span></p>
                 </div>
                 {isLive ? <Link href={`/app/live/${i.course.id}/${i.lesson.id}`}><Button size="sm">{tx("Open room", "রুম খুলুন")}</Button></Link>
-                  : over ? <Link href={`/app/live/${i.course.id}/${i.lesson.id}`}><Button size="sm" variant="secondary"><Video className="h-4 w-4" />{tx("Add recording", "রেকর্ডিং দিন")}</Button></Link>
-                  : <Button size="sm" variant={soon ? "lime" : "secondary"} onClick={() => { startLive(i.course.id, i.lesson.id); router.push(`/app/live/${i.course.id}/${i.lesson.id}`); }}>{tx("Go live", "লাইভ শুরু")}</Button>}
+                  : over ? <span className="text-[12px] font-medium text-ink-400">{tx("Ended", "শেষ")}</span>
+                  : <Button size="sm" variant={soon ? "lime" : "secondary"} onClick={() => { startLive(i.course.id, i.lesson.id); router.push(`/app/live/${i.course.id}/${i.lesson.id}`); }}>{tx("Start class", "ক্লাস শুরু")}</Button>}
               </li>
             );
           })}
         </ul>
       )}
-      <p className="mt-3 text-[11px] text-ink-400">DEMO · {tx("No real call starts; the room is a sample screen.", "আসল কল শুরু হয় না; রুমটি নমুনা স্ক্রিন।")}</p>
+      <p className="mt-3 text-[11px] text-ink-400">DEMO · {tx("Classes run on the meeting link; no real meeting is created.", "ক্লাস চলে মিটিং লিংকে; আসল মিটিং তৈরি হয় না।")}</p>
 
       <Dialog open={open} onOpenChange={setOpen} title={tx("Schedule a live class", "লাইভ ক্লাস নির্ধারণ")} description={tx("It is added to the course as a live lesson and enrolled learners are notified.", "এটি কোর্সে লাইভ পাঠ হিসেবে যোগ হবে এবং ভর্তি শিক্ষার্থীরা নোটিফিকেশন পাবেন।")}
         footer={<Button disabled={!fc || form.title.trim().length < 4 || !live?.link} onClick={() => { scheduleLive(form.courseId, form.module, form.title.trim(), live!); setOpen(false); setForm({ ...form, title: "" }); setLive(undefined); toast.success(tx("Live class scheduled", "লাইভ ক্লাস নির্ধারিত"), tx("Learners were notified (DEMO).", "শিক্ষার্থীদের জানানো হয়েছে (ডেমো)।")); }}><CalendarPlus className="h-4 w-4" />{tx("Schedule", "নির্ধারণ")}</Button>}>

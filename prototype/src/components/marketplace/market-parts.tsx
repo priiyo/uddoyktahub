@@ -27,7 +27,7 @@ export function MarketHero({ q, setQ, listings }: { q: string; setQ: (v: string)
     const id = setInterval(() => setToast((t) => t + 1), 3200);
     return () => clearInterval(id);
   }, [reduce, inView]);
-  const picks = [...listings].sort((a, b) => Number(!!b.featured) - Number(!!a.featured) || b.rating - a.rating).slice(0, 3);
+  const picks = [...listings].sort((a, b) => b.rating - a.rating).slice(0, 3);
   const toasts = [tx("New order · paid via bKash", "নতুন অর্ডার · বিকাশে পরিশোধিত"), tx("Listing checked by ops", "অপস লিস্টিং যাচাই করেছে"), tx("Quote accepted", "কোটেশন গৃহীত")];
   const tags = [tx("logo", "লোগো"), tx("nakshi kantha", "নকশিকাঁথা"), tx("bookkeeping", "হিসাবরক্ষণ"), tx("photography", "ফটোগ্রাফি")];
 

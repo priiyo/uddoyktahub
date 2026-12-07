@@ -1,8 +1,8 @@
 import { useApp } from "@/store";
 import { audit, notify } from "./core";
-import type { Course, Lesson, LessonLive, LessonVideo } from "@/data/types";
+import type { Course, Lesson, LessonLive } from "@/data/types";
 
-/** DEMO live classes: scheduling, a sample room, and turning a recording into a video lesson. No real call or upload happens. */
+/** DEMO live classes (FR-LMS-003; SRS 2.6 video meeting provider): scheduling, meeting link, start/end. No real call happens. */
 const st = () => useApp.getState();
 const now = () => new Date().toISOString();
 
@@ -82,15 +82,6 @@ export function endLive(courseId: string, lessonId: string) {
   if (!l?.live) return;
   patchLesson(courseId, lessonId, { live: { ...l.live, status: "ended", endedAt: now() } });
   audit("live.end", "lesson", lessonId);
-}
-
-/** The recording replaces the live slot: the lesson becomes a video lesson learners can watch. */
-export function attachRecording(courseId: string, lessonId: string, video: LessonVideo) {
-  const l = st().courses.find((x) => x.id === courseId)?.modules.flatMap((m) => m.lessons).find((x) => x.id === lessonId);
-  if (!l) return;
-  patchLesson(courseId, lessonId, { kind: "video", video: { ...video, fromLive: true }, minutes: Math.max(1, Math.round(video.seconds / 60)), live: l.live ? { ...l.live, status: "ended" } : undefined });
-  st().enrollments.filter((e) => e.courseId === courseId && e.status === "active").forEach((e) => notify(e.userId, { en: "Class recording is ready", bn: "ক্লাসের রেকর্ডিং প্রস্তুত" }, l.title, "system", `/app/learn/${courseId}/${lessonId}`));
-  audit("live.recording_attached", "lesson", lessonId, { detail: video.name });
 }
 
 export function scheduleLive(courseId: string, moduleIndex: number, title: string, live: Omit<LessonLive, "status">) {

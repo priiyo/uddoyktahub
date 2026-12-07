@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import { CalendarClock, ImagePlus, Link2, Play, RefreshCw, Trash2, UploadCloud, Video } from "lucide-react";
+import { motion } from "motion/react";
+import { CalendarClock, Link2, Play, RefreshCw, Trash2, UploadCloud, Video } from "lucide-react";
 import { useI18n } from "@/i18n";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select } from "@/components/ui/form";
@@ -32,15 +32,6 @@ function readVideo(file: File): Promise<{ seconds: number; thumb?: string }> {
     };
     v.onerror = () => done({ seconds: guess() });
   });
-}
-
-/** 16:9 crop of an image at a vertical focus point (0 top … 1 bottom), as a small JPEG data URL. */
-function cropImage(img: HTMLImageElement, focus: number, w = 640, h = 360) {
-  const c = document.createElement("canvas"); c.width = w; c.height = h;
-  const r = Math.max(w / img.naturalWidth, h / img.naturalHeight);
-  const dw = img.naturalWidth * r, dh = img.naturalHeight * r;
-  c.getContext("2d")!.drawImage(img, (w - dw) / 2, (h - dh) * focus, dw, dh);
-  return c.toDataURL("image/jpeg", 0.8);
 }
 
 const ytId = (u: string) => u.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/)?.[1];
@@ -77,7 +68,7 @@ export function VideoPicker({ value, onChange, disabled, hue = 160 }: { value?: 
         </div>
         <div className="min-w-0 flex-1">
           <p className="truncate text-[13px] font-medium text-ink-900">{value.name}</p>
-          <p className="text-[11.5px] text-ink-500">{value.source === "upload" ? tx("Uploaded file", "আপলোড করা ফাইল") : linkKind(value.url ?? "")} · {fmtDur(value.seconds)}{value.fromLive ? ` · ${tx("live class recording", "লাইভ ক্লাসের রেকর্ডিং")}` : ""} · <span className="font-semibold text-gold-700">DEMO</span></p>
+          <p className="text-[11.5px] text-ink-500">{value.source === "upload" ? tx("Uploaded file", "আপলোড করা ফাইল") : linkKind(value.url ?? "")} · {fmtDur(value.seconds)} · <span className="font-semibold text-gold-700">DEMO</span></p>
         </div>
         {!disabled && <div className="flex gap-1"><Button size="sm" variant="ghost" onClick={() => onChange(undefined)}><RefreshCw className="h-3.5 w-3.5" />{tx("Replace", "বদলান")}</Button><Button size="icon-sm" variant="danger-ghost" aria-label={tx("Remove video", "ভিডিও সরান")} onClick={() => onChange(undefined)}><Trash2 className="h-3.5 w-3.5" /></Button></div>}
       </div>
@@ -134,43 +125,6 @@ export function LiveEditor({ value, onChange, disabled }: { value?: LessonLive; 
         hint={!disabled && <button type="button" className="font-medium text-brand-700 hover:underline" onClick={() => set({ link: v.provider === "zoom" ? "https://zoom.us/j/0000000000" : v.provider === "jitsi" ? `https://meet.jit.si/uddoyktahub-${Date.now().toString(36)}` : `https://meet.google.com/demo-${Date.now().toString(36).slice(-6)}` })}>{tx("Use a demo link", "ডেমো লিংক দিন")}</button>}>
         <Input disabled={disabled} value={v.link} onChange={(e) => set({ link: e.target.value })} placeholder="https://meet.google.com/…" leading={<Link2 className="h-4 w-4" />} />
       </Field>
-    </div>
-  );
-}
-
-/** Course cover: upload an image, see it as learners will, and nudge the crop up or down. */
-export function CoverPicker({ value, onChange, hue, title, disabled }: { value?: string; onChange: (v: string | undefined) => void; hue: number; title: string; disabled?: boolean }) {
-  const { tx } = useI18n();
-  const img = useRef<HTMLImageElement | null>(null);
-  const [focus, setFocus] = useState(0.5);
-  const [fresh, setFresh] = useState(false);
-  const input = useRef<HTMLInputElement>(null);
-  function load(f: File) {
-    const url = URL.createObjectURL(f);
-    const i = new Image();
-    i.onload = () => { img.current = i; setFocus(0.5); setFresh(true); onChange(cropImage(i, 0.5)); };
-    i.src = url;
-  }
-  return (
-    <div>
-      <div className="group relative aspect-video overflow-hidden rounded-xl">
-        <Cover hue={hue} src={value} className="h-full w-full" />
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night-900/80 to-transparent p-3 pt-8"><p className="line-clamp-2 text-[13px] leading-snug font-semibold text-white">{title}</p></div>
-        <AnimatePresence>{!value && <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute top-2 left-2 rounded-full bg-white/85 px-2 py-0.5 text-[10.5px] font-medium text-ink-600">{tx("Default pattern", "ডিফল্ট নকশা")}</motion.span>}</AnimatePresence>
-      </div>
-      {fresh && value && !disabled && (
-        <label className="mt-2 flex items-center gap-2 text-[12px] text-ink-500">{tx("Position", "অবস্থান")}
-          <input type="range" min={0} max={100} value={Math.round(focus * 100)} onChange={(e) => { const f = Number(e.target.value) / 100; setFocus(f); if (img.current) onChange(cropImage(img.current, f)); }} className="flex-1 accent-[#0f5c4d]" />
-        </label>
-      )}
-      {!disabled && (
-        <div className="mt-2 flex gap-2">
-          <Button size="sm" variant="secondary" className="flex-1" onClick={() => input.current?.click()}><ImagePlus className="h-4 w-4" />{value ? tx("Change image", "ছবি বদলান") : tx("Upload cover", "কভার আপলোড")}</Button>
-          {value && <Button size="icon-sm" variant="danger-ghost" aria-label={tx("Remove cover", "কভার সরান")} onClick={() => { onChange(undefined); setFresh(false); }}><Trash2 className="h-4 w-4" /></Button>}
-          <input ref={input} type="file" accept="image/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) load(f); e.target.value = ""; }} />
-        </div>
-      )}
-      <p className="mt-1.5 text-[11px] text-ink-400">{tx("16:9, cropped automatically. Shown on course cards. DEMO: stored in this browser only.", "১৬:৯, নিজে থেকে ক্রপ হয়। কোর্স কার্ডে দেখায়। ডেমো: শুধু এই ব্রাউজারে রাখা হয়।")}</p>
     </div>
   );
 }

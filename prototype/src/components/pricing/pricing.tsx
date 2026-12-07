@@ -39,9 +39,6 @@ export function Pricing() {
     { l: tx("RFQ inbox", "আরএফকিউ ইনবক্স"), v: [N, Y, Y, Y] },
     { l: tx("Team members", "টিম সদস্য"), v: [N, N, num(5), num(20)] },
     { l: tx("Sales and order reports", "বিক্রি ও অর্ডার রিপোর্ট"), v: [N, N, Y, Y] },
-    { l: tx("Priority support", "অগ্রাধিকার সহায়তা"), v: [N, N, Y, Y] },
-    { l: tx("Featured placement requests", "ফিচার্ড প্লেসমেন্ট অনুরোধ"), v: [N, N, N, Y] },
-    { l: tx("Dedicated success contact", "নির্দিষ্ট সাফল্য যোগাযোগ"), v: [N, N, N, Y] },
   ];
 
   return (

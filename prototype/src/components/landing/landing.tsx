@@ -10,7 +10,6 @@ import { LandingJourney } from "@/components/landing/journey";
 import { LandingBento } from "@/components/landing/bento";
 import { LandingProduct } from "@/components/landing/product";
 import { LandingAudiences } from "@/components/landing/audiences";
-import { LandingStories } from "@/components/landing/stories";
 import { LandingCtaBanner } from "@/components/landing/extras";
 import { LandingAnswers } from "@/components/landing/answers";
 import { isLive } from "@/services/academy";
@@ -27,7 +26,7 @@ export function Landing() {
   const { tx } = useI18n();
   const listings = useApp((s) => s.listings);
   const courses = useApp((s) => s.courses);
-  const featured = listings.filter((l) => l.status === "published" && l.featured).slice(0, 4);
+  const featured = listings.filter((l) => l.status === "published").sort((a, b) => b.rating - a.rating || b.orders - a.orders).slice(0, 4);
   const topCourses = courses.filter(isLive).sort((a, b) => b.learners - a.learners).slice(0, 3);
 
   return (
@@ -79,13 +78,12 @@ export function Landing() {
         </div>
       </section>
 
-      {/* 8 stories + an honest status line instead of empty logo slots */}
+      {/* 8 honest status line */}
       <div className="bg-canvas">
-        <LandingStories />
-        <div className="mx-auto max-w-[1100px] px-4 pb-14 sm:px-6">
+        <div className="mx-auto max-w-[1100px] px-4 pt-10 pb-14 sm:px-6">
           <p className="rounded-2xl border border-black/[0.06] bg-white/70 px-5 py-4 text-[13.5px] leading-relaxed text-ink-600">
             <b className="font-semibold text-ink-900">{tx("Where things stand:", "এখনকার অবস্থা:")}</b>{" "}
-            {tx("this is a working prototype. Pilot cohorts are being arranged with training partners, and their names will appear here once agreements are signed. Stories and figures on this page are samples.", "এটি একটি চালু প্রোটোটাইপ। প্রশিক্ষণ অংশীদারদের সাথে পাইলট ব্যাচের আয়োজন চলছে, চুক্তি সই হলে তাঁদের নাম এখানে থাকবে। এই পাতার গল্প ও সংখ্যা নমুনা।")}
+            {tx("this is a working prototype. Pilot cohorts are being arranged with training partners, and their names will appear here once agreements are signed. Figures on this page are samples.", "এটি একটি চালু প্রোটোটাইপ। প্রশিক্ষণ অংশীদারদের সাথে পাইলট ব্যাচের আয়োজন চলছে, চুক্তি সই হলে তাঁদের নাম এখানে থাকবে। এই পাতার এই পেজের সংখ্যাগুলো নমুনা।")}
           </p>
         </div>
       </div>

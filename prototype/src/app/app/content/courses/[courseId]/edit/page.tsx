@@ -5,7 +5,7 @@ import { useParams } from "next/navigation";
 import { AnimatePresence, Reorder, motion } from "motion/react";
 import { ArrowDown, ArrowUp, ArrowUpRight, Check, CircleCheckBig, PencilLine, Users, X, Clock, GripVertical, History, Lock, MessageSquareWarning, Plus, Save, Send, Trash2, Undo2, UploadCloud } from "lucide-react";
 import { Dialog } from "@/components/ui/dialog";
-import { CoverPicker, LiveEditor, VideoPicker, fmtDur } from "@/components/academy/lesson-media";
+import { LiveEditor, VideoPicker, fmtDur } from "@/components/academy/lesson-media";
 import { ChevronDown, Radio, Video as VideoIcon } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
@@ -143,12 +143,6 @@ export default function CourseEditor() {
                                 ? <VideoPicker hue={d.hue} disabled={ro} value={l.video} onChange={(v) => setLesson(mi, li, { video: v, ...(v ? { minutes: Math.max(1, Math.round(v.seconds / 60)) } : {}) })} />
                                 : <div className="space-y-2">
                                     <LiveEditor disabled={ro} value={l.live} onChange={(v) => setLesson(mi, li, { live: v, minutes: v.minutes })} />
-                                    {l.live && new Date(l.live.at).getTime() < Date.now() && !ro && (
-                                      <div className="rounded-xl border border-dashed border-line p-3">
-                                        <p className="mb-2 text-[12.5px] font-medium text-ink-800">{tx("Class is over? Attach the recording and this becomes a video lesson.", "ক্লাস শেষ? রেকর্ডিং দিন, এটি ভিডিও পাঠ হয়ে যাবে।")}</p>
-                                        <VideoPicker hue={d.hue} onChange={(v) => v && setLesson(mi, li, { kind: "video", video: { ...v, fromLive: true }, minutes: Math.max(1, Math.round(v.seconds / 60)) })} />
-                                      </div>
-                                    )}
                                   </div>}
                             </div>
                           )}
@@ -163,10 +157,6 @@ export default function CourseEditor() {
           </Card>
         </div>
         <div className="space-y-5">
-          <Card className="p-5">
-            <p className="mb-3 text-[13.5px] font-semibold text-ink-900">{tx("Course cover", "কোর্স কভার")}</p>
-            <CoverPicker hue={d.hue} title={L(d.title)} value={d.cover} disabled={ro} onChange={(v) => up({ cover: v })} />
-          </Card>
           <Card className="p-5">
             <p className="mb-3 text-[13.5px] font-semibold text-ink-900">{tx("Settings", "সেটিংস")}</p>
             <div className="space-y-3">

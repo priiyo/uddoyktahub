@@ -3,7 +3,7 @@ import { LiveAlert } from "@/components/academy/live-classes";
 import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowRight, Compass, Flame, PlayCircle } from "lucide-react";
+import { ArrowRight, Compass, PlayCircle } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
@@ -11,7 +11,6 @@ import { Cover } from "@/components/shared/cards";
 import { Button } from "@/components/ui/button";
 import { coursePct, lessonsOf, resumeLesson } from "@/services/academy";
 import { lessonHref } from "@/components/academy/course-frame";
-import { streakOf } from "@/app/app/learn/streak";
 import { cn } from "@/lib/utils";
 import type { Enrollment } from "@/data/types";
 import { EASE, EntHero, Ring, ghostOnDark } from "./kit";
@@ -28,7 +27,7 @@ function CourseTile({ e, i }: { e: Enrollment; i: number }) {
   return (
     <motion.article layout initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ delay: i * 0.06, duration: 0.5, ease: EASE }} whileHover={reduce ? undefined : { y: -4 }} className="group min-w-0 overflow-hidden rounded-[20px] border border-black/[0.06] bg-surface transition-shadow hover:shadow-[0_24px_48px_-26px_rgba(16,48,42,0.35)]">
       <Link href={href} className="relative block h-36 overflow-hidden">
-        <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.05]"><Cover hue={c.hue} photoId={c.id} src={c.cover} width={600} className="h-full w-full" /></div>
+        <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.05]"><Cover hue={c.hue} photoId={c.id} width={600} className="h-full w-full" /></div>
         <div className="absolute inset-0 bg-gradient-to-t from-[#0c2620]/70 via-transparent to-transparent" />
         {cohort && <span className="absolute top-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-night-900">{L(cohort.name)}</span>}
         <span className="absolute right-3 bottom-3 flex h-11 w-11 items-center justify-center rounded-full bg-lime-300 text-night-900 opacity-0 shadow-lg transition-all duration-300 group-hover:opacity-100"><PlayCircle className="h-5 w-5" /></span>
@@ -54,7 +53,6 @@ export function MyCourses() {
   if (!user) return null;
   const mine = st.enrollments.filter((e) => e.userId === user.id && e.status !== "withdrawn");
   const view = mine.filter((e) => e.status === tab);
-  const streak = streakOf(st.learningLog.filter((l) => l.userId === user.id));
   const tabs = [
     { v: "active" as const, l: tx("In progress", "চলমান") },
     { v: "completed" as const, l: tx("Finished", "সম্পন্ন") },
@@ -68,7 +66,6 @@ export function MyCourses() {
         title={tx("My courses", "আমার কোর্স")}
         sub={tx("Each course has five steps: lessons, a quiz, assignments, a capstone, then your certificate.", "প্রতিটি কোর্সে পাঁচটি ধাপ: পাঠ, কুইজ, অ্যাসাইনমেন্ট, ক্যাপস্টোন, তারপর সনদ।")}
         actions={<>
-          <span className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-white/[0.06] px-3 text-[13px] font-semibold text-[#ffcf9e] ring-1 ring-white/10"><Flame className="h-4 w-4" />{tx(`${streak}-day streak`, `${num(streak)} দিনের ধারা`)}</span>
           <Link href="/programmes"><Button variant="ghost" className={ghostOnDark}><Compass className="h-4 w-4" />{tx("Browse courses", "কোর্স দেখুন")}</Button></Link>
         </>}
         art={(() => {

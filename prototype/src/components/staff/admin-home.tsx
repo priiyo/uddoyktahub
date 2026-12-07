@@ -5,14 +5,12 @@ import { KeyRound, ListChecks, Settings2, ShieldAlert, Tags, Users } from "lucid
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { Button } from "@/components/ui/button";
-import { StatusBadge } from "@/components/shared/status";
-import { StatusTag } from "@/components/ui/demo";
 import { ROLES } from "@/lib/rbac";
 import type { RoleCode } from "@/data/types";
 import { EntHero, Panel, FnFooter, ghostOnDark, EASE } from "@/components/ent/kit";
 import { Bars, linkCls } from "./bits";
 
-/** D01 Super Admin: configuration, users, roles, permissions (matrix pending AP-08), governance. Plus blueprint addition: system-health tile (status C). */
+/** D01 Super Admin: configuration, users, roles, permissions (matrix pending AP-08), governance. */
 export function AdminHome() {
   const { tx, L, num, rel } = useI18n();
   const st = useApp();
@@ -20,7 +18,6 @@ export function AdminHome() {
   const roleCounts = (Object.keys(ROLES) as RoleCode[]).filter((r) => r !== "VIS").map((r) => ({ label: L(ROLES[r].short), value: new Set(st.memberships.filter((m) => m.roles.includes(r)).map((m) => m.userId)).size }));
   const pending = (st.config.pendingFeeChange ? 1 : 0) + st.refunds.filter((r) => r.status === "requested").length;
   const sensitive = st.audit.filter((a) => a.severity === "warning" || a.severity === "critical").sort((a, b) => b.at.localeCompare(a.at)).slice(0, 6);
-  const degraded = st.apiServices.filter((s) => s.status !== "operational");
   const suspended = st.users.filter((u) => u.status === "suspended").length;
   const verifiedOrgs = st.orgs.filter((o) => o.verified === "verified").length;
   const flagsOn = st.flags.filter((f) => f.enabled).length;
@@ -59,11 +56,7 @@ export function AdminHome() {
         }
       />
 
-      <div className="grid items-start gap-5 lg:grid-cols-3">
-        <Panel icon="heart" tone="#1d7340" title={<span className="flex flex-wrap items-center gap-2">{tx("System health", "সিস্টেমের অবস্থা")}<StatusTag status="C" /></span>} sub={tx("Blueprint addition. Simulated provider status; real monitoring needs infrastructure (NFR-AVL-001).", "ব্লুপ্রিন্ট সংযোজন। সিমুলেটেড প্রোভাইডার অবস্থা; আসল পর্যবেক্ষণে অবকাঠামো দরকার (NFR-AVL-001)।")}>
-          <ul className="grid grid-cols-2 gap-2">{st.apiServices.map((s) => <li key={s.id} className={`rounded-xl border p-2.5 ${s.status === "operational" ? "border-black/[0.06]" : "border-warning-600/30 bg-warning-50"}`}><span className="flex items-center gap-1.5"><span className="relative flex h-2 w-2">{s.status === "operational" && !reduce && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success-600 opacity-40" />}<span className={`relative h-2 w-2 rounded-full ${s.status === "operational" ? "bg-success-600" : s.status === "degraded" ? "bg-warning-600" : "bg-danger-600"}`} /></span><span className="truncate text-[12px] font-medium text-ink-900">{s.name}</span></span><span className="mt-1 block"><StatusBadge status={s.status} /></span></li>)}</ul>
-          <Link href="/app/admin/integrations/dashboard" className={`mt-3 inline-block ${linkCls}`}>{degraded.length ? tx(`${degraded.length} need attention`, `${num(degraded.length)}টিতে মনোযোগ দরকার`) : tx("Integrations", "ইন্টিগ্রেশন")}</Link>
-        </Panel>
+      <div className="grid items-start gap-5 lg:grid-cols-2">
         <Panel icon="users" tone="#7a3670" title={tx("People by role", "ভূমিকা অনুযায়ী মানুষ")} action={<Link href="/app/admin/roles" className={`inline-flex items-center gap-1 ${linkCls}`}><KeyRound className="h-3.5 w-3.5" />{tx("Matrix", "ম্যাট্রিক্স")}</Link>} sub={tx("Permission matrix is proposed (AP-08)", "অনুমতি ম্যাট্রিক্স প্রস্তাবিত (AP-08)")} delay={0.05}>
           <Bars items={roleCounts} color="#7a3670" format={num} />
         </Panel>

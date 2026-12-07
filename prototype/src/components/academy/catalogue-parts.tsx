@@ -115,7 +115,7 @@ function NextCohortCard({ h, c, trainer, seats }: { h: Cohort; c: Course; traine
     <motion.div initial={reduce ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.8, ease: EASE }} className="min-w-0">
       <Link href={`/programmes/${c.slug}`} className="group block overflow-hidden rounded-[22px] bg-night-950/70 ring-1 ring-white/10 backdrop-blur transition hover:ring-lime-300/50">
         <div className="relative h-36 overflow-hidden">
-          <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.05]"><Cover hue={130} photoId={c.id} src={c.cover} width={640} className="h-full w-full" priority /></div>
+          <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.05]"><Cover hue={130} photoId={c.id} width={640} className="h-full w-full" priority /></div>
           <div className="absolute inset-0 bg-gradient-to-t from-[#0c2620] via-[#0c2620]/30 to-transparent" />
           <span className="absolute top-3 left-3 rounded-full bg-lime-300 px-2.5 py-1 text-[11.5px] font-semibold text-night-900">{tx("Next cohort", "পরবর্তী ব্যাচ")}</span>
           <p className="absolute right-4 bottom-3 left-4 text-[19px] leading-tight font-semibold">{L(h.name)}</p>
@@ -200,7 +200,7 @@ export function SpotlightCard({ c, rank, big }: { c: Course; rank: number; big?:
   return (
     <motion.div initial={reduce ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ delay: rank * 0.1, duration: 0.7, ease: EASE }} className="min-w-0">
       <Link href={`/programmes/${c.slug}`} className={cn("group relative block overflow-hidden rounded-[22px] text-white", big ? "h-[320px] sm:h-[380px]" : "h-[320px] sm:h-[380px]")}>
-        <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.05]"><Cover hue={c.hue} photoId={c.id} src={c.cover} width={big ? 900 : 600} className="h-full w-full" /></div>
+        <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.05]"><Cover hue={c.hue} photoId={c.id} width={big ? 900 : 600} className="h-full w-full" /></div>
         <div className="absolute inset-0 bg-gradient-to-t from-[#0c2620]/95 via-[#0c2620]/35 to-[#0c2620]/5" />
         <div className="absolute top-4 left-4 flex gap-1.5">
           <span className="rounded-full bg-white/90 px-2.5 py-1 text-[11.5px] font-semibold text-night-900">{rank === 0 ? tx("Most joined", "সর্বাধিক ভর্তি") : tx("Learners’ favourite", "শিক্ষার্থীদের প্রিয়")}</span>
@@ -233,7 +233,7 @@ export function CatalogueCard({ c, trainer, saved, onSave }: { c: Course; traine
     <motion.div whileHover={reduce ? undefined : { y: -4 }} transition={{ type: "spring", stiffness: 380, damping: 28 }} className="group relative h-full min-w-0">
       <Link href={`/programmes/${c.slug}`} className="relative flex h-full flex-col overflow-hidden rounded-[18px] border border-black/[0.06] bg-surface transition-shadow duration-300 group-hover:shadow-[0_24px_48px_-24px_rgba(16,48,42,0.3)]">
         <div className="relative h-44 overflow-hidden">
-          <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.05]"><Cover hue={c.hue} seed={c.id.length * 3} photoId={c.id} src={c.cover} width={600} className="h-full w-full" /></div>
+          <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.05]"><Cover hue={c.hue} seed={c.id.length * 3} photoId={c.id} width={600} className="h-full w-full" /></div>
           <div className="absolute top-3 left-3 flex gap-1.5">
             <span className="rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-semibold text-academy-600 backdrop-blur">{level(c.level)}</span>
             <span className="rounded-full bg-white/80 px-2 py-0.5 text-[11px] font-semibold text-ink-700 backdrop-blur">{langLabel(c.language)}</span>
@@ -279,7 +279,7 @@ export function ContinueCard({ c, pct, nextTitle, href, i }: { c: Course; pct: n
     <motion.div initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.08, duration: 0.6, ease: EASE }} className="min-w-0">
       <Link href={href} className="group flex items-center gap-4 rounded-[18px] border border-black/[0.06] bg-surface p-3 pr-4 transition-shadow hover:shadow-[0_18px_40px_-24px_rgba(16,48,42,0.35)]">
         <div className="relative h-20 w-24 shrink-0 overflow-hidden rounded-xl sm:w-28">
-          <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.05]"><Cover hue={c.hue} photoId={c.id} src={c.cover} width={240} className="h-full w-full" /></div>
+          <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.05]"><Cover hue={c.hue} photoId={c.id} width={240} className="h-full w-full" /></div>
           <span className="absolute inset-0 flex items-center justify-center bg-night-900/25 opacity-0 transition-opacity group-hover:opacity-100"><PlayCircle className="h-8 w-8 text-white" /></span>
         </div>
         <div className="min-w-0 flex-1">
