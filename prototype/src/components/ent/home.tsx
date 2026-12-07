@@ -99,7 +99,7 @@ function GettingStarted({ hasProfile, hasCourse, hasStudio }: { hasProfile: bool
         <Panel delay={0.1} className="overflow-hidden p-0">
           <Link href={`/programmes/${course.slug}`} className="group block">
             <div className="relative h-40 overflow-hidden">
-              <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.05]"><Cover hue={course.hue} photoId={course.id} width={600} className="h-full w-full" /></div>
+              <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.05]"><Cover hue={course.hue} photoId={course.id} src={course.cover} width={600} className="h-full w-full" /></div>
               <span className="absolute top-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-[11.5px] font-semibold text-night-900">{tx("Suggested first course", "প্রথম কোর্স হিসেবে প্রস্তাবিত")}</span>
             </div>
             <div className="p-5">
@@ -192,7 +192,7 @@ export function EntHome() {
           {cc && nextLesson && current ? (
             <Panel icon="play" tone="#3c4aa8" title={tx("Pick up where you left off", "যেখানে থেমেছিলেন")} className="overflow-hidden">
               <Link href={`/app/learn/${cc.id}/${nextLesson.id}`} className="group flex gap-4">
-                <div className="relative h-20 w-24 shrink-0 overflow-hidden rounded-xl"><div className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.06]"><Cover hue={cc.hue} photoId={cc.id} width={240} className="h-full w-full" /></div></div>
+                <div className="relative h-20 w-24 shrink-0 overflow-hidden rounded-xl"><div className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.06]"><Cover hue={cc.hue} photoId={cc.id} src={cc.cover} width={240} className="h-full w-full" /></div></div>
                 <div className="min-w-0 flex-1">
                   <p className="line-clamp-1 text-[12px] text-ink-500">{L(cc.title)}</p>
                   <p className="mt-0.5 line-clamp-2 text-[14px] leading-snug font-semibold text-ink-900">{L(nextLesson.title)}</p>

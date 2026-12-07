@@ -77,7 +77,7 @@ export default function CourseDetail() {
             )}
           </div>
           <Card className="overflow-hidden lg:sticky lg:top-24 lg:self-start">
-            <Cover hue={c.hue} seed={c.id.length * 3} photoId={c.id} width={600} className="h-40" />
+            <Cover hue={c.hue} seed={c.id.length * 3} photoId={c.id} src={c.cover} width={600} className="h-40" />
             <div className="p-5">
               <p className="text-[26px] font-semibold tabular">{c.price ? bdt(c.price) : tx("Free", "বিনামূল্যে")}</p>
               <p className="text-[12.5px] text-ink-500">{tx("or free through a sponsored cohort", "অথবা স্পনসরকৃত ব্যাচে বিনামূল্যে")}</p>

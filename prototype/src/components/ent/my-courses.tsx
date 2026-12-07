@@ -27,7 +27,7 @@ function CourseTile({ e, i }: { e: Enrollment; i: number }) {
   return (
     <motion.article layout initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ delay: i * 0.06, duration: 0.5, ease: EASE }} whileHover={reduce ? undefined : { y: -4 }} className="group min-w-0 overflow-hidden rounded-[20px] border border-black/[0.06] bg-surface transition-shadow hover:shadow-[0_24px_48px_-26px_rgba(16,48,42,0.35)]">
       <Link href={href} className="relative block h-36 overflow-hidden">
-        <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.05]"><Cover hue={c.hue} photoId={c.id} width={600} className="h-full w-full" /></div>
+        <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.05]"><Cover hue={c.hue} photoId={c.id} src={c.cover} width={600} className="h-full w-full" /></div>
         <div className="absolute inset-0 bg-gradient-to-t from-[#0c2620]/70 via-transparent to-transparent" />
         {cohort && <span className="absolute top-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-night-900">{L(cohort.name)}</span>}
         <span className="absolute right-3 bottom-3 flex h-11 w-11 items-center justify-center rounded-full bg-lime-300 text-night-900 opacity-0 shadow-lg transition-all duration-300 group-hover:opacity-100"><PlayCircle className="h-5 w-5" /></span>

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowLeft, ArrowRight, BookOpen, CalendarClock, Check, CheckCircle2, Download, FileQuestion, FileText, MessageCircleQuestion, Pause, Play, Video } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, CalendarClock, Check, CheckCircle2, Download, FileQuestion, FileText, Flag, MessageCircleQuestion, Pause, Play, Video } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
@@ -23,7 +23,7 @@ import type { Course, Lesson } from "@/data/types";
 const TABS = ["overview", "quiz", "resources"] as const;
 
 function FakeVideo({ c, l, onEnd }: { c: Course; l: Lesson; onEnd: () => void }) {
-  const { tx } = useI18n();
+  const { tx, num } = useI18n();
   const [playing, setPlaying] = useState(false);
   const [t, setT] = useState(0);
   const dur = Math.max(20, Math.min(l.minutes * 4, 60)); // compressed demo duration in seconds
@@ -39,12 +39,12 @@ function FakeVideo({ c, l, onEnd }: { c: Course; l: Lesson; onEnd: () => void })
   const mm = (s: number) => `${Math.floor((s * total) / dur / 60)}:${String(Math.floor(((s * total) / dur) % 60)).padStart(2, "0")}`;
   return (
     <div className="overflow-hidden rounded-[20px] bg-night-900">
-      <Cover hue={c.hue} seed={l.id.length} photoId={c.id} src={l.video?.thumb} width={1000} className="relative aspect-video w-full">
+      <Cover hue={c.hue} seed={l.id.length} photoId={c.id} src={l.video?.thumb ?? c.cover} width={1000} className="relative aspect-video w-full">
         <div className="absolute inset-0 bg-ink-900/35" />
         <motion.button whileHover={{ scale: 1.06 }} whileTap={{ scale: 0.95 }} onClick={() => setPlaying(!playing)} aria-label={playing ? tx("Pause", "বিরতি") : tx("Play", "চালান")} className="absolute top-1/2 left-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-ink-900 shadow-raised">
           {playing ? <Pause className="h-6 w-6" /> : <Play className="ml-1 h-6 w-6" />}
         </motion.button>
-        <span className="absolute top-3 left-3 rounded-full bg-night-900/80 px-2.5 py-1 text-[10.5px] font-bold text-lime-300">DEMO {l.video ? tx("trainer video (preview only)", "প্রশিক্ষকের ভিডিও (শুধু প্রিভিউ)") : tx("video placeholder", "ভিডিও প্লেসহোল্ডার")}</span>
+        <span className="absolute top-3 left-3 rounded-full bg-night-900/80 px-2.5 py-1 text-[10.5px] font-bold text-lime-300">DEMO {l.video ? (l.video.fromLive ? tx("class recording (preview only)", "ক্লাস রেকর্ডিং (শুধু প্রিভিউ)") : tx("trainer video (preview only)", "প্রশিক্ষকের ভিডিও (শুধু প্রিভিউ)")) : tx("video placeholder", "ভিডিও প্লেসহোল্ডার")}</span>
       </Cover>
       <div className="flex items-center gap-3 px-4 py-2.5 text-[12px] text-white/80">
         <span className="tabular">{mm(t)}</span>
@@ -57,7 +57,6 @@ function FakeVideo({ c, l, onEnd }: { c: Course; l: Lesson; onEnd: () => void })
     </div>
   );
 }
-
 
 /** L-02 Lesson player (FR-LMS-006/008/009, SIM-14 assistant). */
 export default function LessonPlayer() {
@@ -122,6 +121,7 @@ export default function LessonPlayer() {
                   <div className="relative flex-1">
                     <p className="text-[18px] font-semibold">{isOn ? tx("Live now with your trainer", "প্রশিক্ষকের সঙ্গে এখন লাইভ") : lv?.status === "ended" ? tx("This live class has ended", "এই লাইভ ক্লাস শেষ") : tx("Live class with your trainer", "প্রশিক্ষকের সঙ্গে লাইভ ক্লাস")}</p>
                     <p className="mt-0.5 flex items-center gap-1 text-[13px] text-white/60"><CalendarClock className="h-3.5 w-3.5" />{lv ? `${dateTime(lv.at)} · ${l.minutes} min${!isOn && lv.status === "scheduled" && mins > 0 && mins < 180 ? ` · ${tx(`starts in ${mins} min`, `${mins} মিনিট পরে`)}` : ""}` : tx("Time to be announced", "সময় পরে জানানো হবে")}</p>
+                    {lv?.status === "ended" && <p className="mt-1 text-[12.5px] text-white/50">{tx("The recording will appear here once the trainer adds it.", "প্রশিক্ষক রেকর্ডিং দিলে এখানে দেখাবে।")}</p>}
                   </div>
                   {lv && lv.status !== "ended" && <Link href={`/app/live/${c.id}/${l.id}`} className="relative"><Button variant="lime">{isOn ? tx("Join now", "এখনই যোগ দিন") : tx("Open class", "ক্লাস খুলুন")}</Button></Link>}
                 </div>
@@ -140,6 +140,7 @@ export default function LessonPlayer() {
               </div>
               <div className="flex items-center gap-2">
                 <Button variant="secondary" className="rounded-full" onClick={() => setTutor(true)}><MessageCircleQuestion className="h-4 w-4 text-brand-600" />{tx("Ask the assistant", "সহকারীকে জিজ্ঞেস করুন")}</Button>
+                <button onClick={() => toast.info(tx("Thanks, feedback noted", "ধন্যবাদ, মতামত নেওয়া হয়েছে"), tx("Learner feedback (FR-LMS-017). In the real product this goes to the course team.", "শিক্ষার্থীর মতামত (FR-LMS-017)। আসল পণ্যে এটি কোর্স টিমের কাছে যাবে।"), true)} className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink-500 hover:bg-ink-50" aria-label={tx("Report a problem with this lesson", "এই পাঠে সমস্যা জানান")}><Flag className="h-4 w-4" /></button>
               </div>
             </div>
 
@@ -177,7 +178,7 @@ export default function LessonPlayer() {
                     <p className="text-[11.5px] text-ink-400">{tx("Sample lesson content written for the prototype.", "প্রোটোটাইপের জন্য লেখা নমুনা পাঠ।")}</p>
                   </article>
                 )}
-                {tab === "quiz" && (quiz ? (
+                                {tab === "quiz" && (quiz ? (
                   <div className="flex flex-wrap items-center gap-4">
                     <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold-50 text-gold-600"><FileQuestion className="h-5 w-5" /></span>
                     <div className="min-w-0 flex-1"><p className="font-semibold text-ink-900">{L(quiz.title)}</p><p className="text-[12.5px] text-ink-500">{tx(`Module quiz · ${quiz.minutes} min`, `মডিউল কুইজ · ${num(quiz.minutes)} মিনিট`)}{e?.completedLessons.includes(quiz.id) ? ` · ${tx("done", "সম্পন্ন")}` : ""}</p></div>
