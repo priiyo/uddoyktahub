@@ -22,6 +22,7 @@ const S: Record<string, [Tone, string, string]> = {
   completed: ["success", "Completed", "সম্পন্ন"],
   withdrawn: ["neutral", "Withdrawn", "প্রত্যাহৃত"],
   waitlist: ["info", "Waitlist", "অপেক্ষা তালিকা"],
+  invited: ["info", "Invited", "আমন্ত্রিত"],
   running: ["brand", "Running", "চলমান"],
   rolled_back: ["warning", "Rolled back", "রোলব্যাক"],
   mitigated: ["warning", "Mitigated", "প্রশমিত"],

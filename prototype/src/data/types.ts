@@ -115,6 +115,8 @@ export type Cohort = {
   status: "planned" | "running" | "completed";
   schedule: Bi;
   venue: Bi;
+  /** People invited by the institution who have not joined yet (status "Invited"). */
+  invites?: { id: string; phone: string; name?: string; userId?: string; at: string; by: string }[];
 };
 
 export type Enrollment = {
@@ -454,6 +456,13 @@ export type IncubationApp = {
   milestones: { id: string; title: Bi; due: string; done: boolean }[];
   readinessScore: number;
   submittedAt?: string;
+  pitch?: string;
+  /** Reviewer scores per criterion (1-5). Criteria are a working assumption, not SRS. */
+  scores?: Record<string, number>;
+  reviewNote?: string;
+  decidedAt?: string;
+  decidedBy?: string;
+  history?: { at: string; by: string; status: IncubationApp["status"] | "scored"; note?: string }[];
 };
 
 export type Verification = {

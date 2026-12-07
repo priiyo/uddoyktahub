@@ -13,6 +13,7 @@ import { SimNotice, StatusTag } from "@/components/ui/demo";
 import { PlaceholderPanel } from "@/components/shared/dashboard";
 import { useNow } from "@/components/academy/catalogue-parts";
 import { EntHero, Panel, FnFooter, EASE } from "@/components/ent/kit";
+import { IncubationReview } from "@/components/institution/incubation-review";
 import { cn } from "@/lib/utils";
 
 const HUES = ["#0f5c4d", "#3c4aa8", "#b04a1e", "#7a3670", "#1d7340", "#c27a12"];
@@ -132,6 +133,12 @@ export function MentorsPage() {
 
 /** D12 Incubation dashboard: every App F function is status C (UI only) pending AP-05. */
 export function IncubationPage() {
+  const { role } = useSession();
+  if (role === "INS") return <IncubationReview />;
+  return <ApplicantIncubation />;
+}
+
+function ApplicantIncubation() {
   const { tx, L, num, date } = useI18n();
   const { user } = useSession();
   const st = useApp();
@@ -189,8 +196,7 @@ export function IncubationPage() {
             </li>); })}</ul>
         </Panel>
       </div>
-      <div className="mt-5 grid gap-4 md:grid-cols-2">
-        <PlaceholderPanel status="C" title={tx("Selection panels and scoring", "নির্বাচন প্যানেল ও স্কোরিং")} note={tx("Not defined in the SRS. Needs AP-05 and a programme policy.", "SRS-এ সংজ্ঞায়িত নয়। AP-05 ও কর্মসূচি নীতিমালা দরকার।")} />
+      <div className="mt-5 grid gap-4">
         <PlaceholderPanel status="C" title={tx("Investor and funding links", "বিনিয়োগকারী ও অর্থায়ন সংযোগ")} note={tx("Finance Link appears only in the CP and App F. No lending or investment flows in the MVP (C-02).", "ফাইন্যান্স লিংক শুধু CP ও App F-এ আছে। এমভিপিতে ঋণ বা বিনিয়োগ প্রবাহ নেই (C-02)।")} />
       </div>
       <FnFooter id="D12" />

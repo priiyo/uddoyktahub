@@ -1,3 +1,4 @@
+import { INC_SAMPLE } from "@/data/incubation";
 import type { Lead,
   AiLog, Announcement, ApiService, AuditEvent, Campaign, FeatureFlag, IncubationApp, Mentor, MentorRequest, ModerationItem,
   Notification, OutboxMsg, PlatformConfig, StudioWorkspace, Thread, Ticket, Verification,
@@ -89,6 +90,7 @@ export const mentorRequests: MentorRequest[] = [
 ];
 
 export const incubation: IncubationApp[] = [
+  ...INC_SAMPLE,
   {
     id: "inc1",
     userId: "u_rahima",
