@@ -19,7 +19,7 @@ export function OrgGlyph({ name, hue, size = 28 }: { name: string; hue: string; 
   );
 }
 
-export function WorkspaceSwitcher({ collapsed }: { collapsed?: boolean }) {
+export function WorkspaceSwitcher({ collapsed, dark }: { collapsed?: boolean; dark?: boolean }) {
   const { contexts, org, role, session } = useSession();
   const switchContext = useApp((s) => s.switchContext);
   const { L, tx } = useI18n();
@@ -41,7 +41,7 @@ export function WorkspaceSwitcher({ collapsed }: { collapsed?: boolean }) {
       <MenuTrigger asChild>
         <button
           className={cn(
-            "group flex w-full items-center gap-2.5 rounded-lg border border-transparent p-1.5 text-left transition-colors hover:border-line hover:bg-surface data-[state=open]:border-line data-[state=open]:bg-surface",
+            dark ? "group flex w-full items-center gap-2.5 rounded-lg border border-white/10 bg-white/[0.04] p-1.5 text-left transition-colors hover:bg-white/[0.08] data-[state=open]:bg-white/[0.08]" : "group flex w-full items-center gap-2.5 rounded-lg border border-transparent p-1.5 text-left transition-colors hover:border-line hover:bg-surface data-[state=open]:border-line data-[state=open]:bg-surface",
             collapsed && "justify-center",
           )}
           aria-label={tx("Switch organization or role", "প্রতিষ্ঠান বা ভূমিকা পরিবর্তন")}
@@ -50,10 +50,10 @@ export function WorkspaceSwitcher({ collapsed }: { collapsed?: boolean }) {
           {!collapsed && (
             <>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[13px] font-semibold text-ink-900">{L(org.name)}</span>
-                <span className="block truncate text-[11.5px] text-ink-500">{L(ROLES[role].name)}</span>
+                <span className={cn("block truncate text-[13px] font-semibold", dark ? "text-white" : "text-ink-900")}>{L(org.name)}</span>
+                <span className={cn("block truncate text-[11.5px]", dark ? "text-white/50" : "text-ink-500")}>{L(ROLES[role].name)}</span>
               </span>
-              <ChevronsUpDown className="h-3.5 w-3.5 shrink-0 text-ink-400" />
+              <ChevronsUpDown className={cn("h-3.5 w-3.5 shrink-0", dark ? "text-white/40" : "text-ink-400")} />
             </>
           )}
         </button>

@@ -32,7 +32,7 @@ export const ghostOnDark = "border border-white/15 bg-white/[0.04] text-white ho
 export function Panel({ children, className, title, action, sub, delay = 0 }: { children: React.ReactNode; className?: string; title?: React.ReactNode; action?: React.ReactNode; sub?: React.ReactNode; delay?: number }) {
   const reduce = useReducedMotion();
   return (
-    <motion.section initial={reduce ? false : { opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ delay, duration: 0.55, ease: EASE }} className={cn("min-w-0 rounded-[20px] border border-black/[0.06] bg-surface p-5", className)}>
+    <motion.section initial={reduce ? false : { opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ delay, duration: 0.55, ease: EASE }} className={cn("min-w-0 rounded-[20px] border border-black/[0.05] bg-surface p-5 shadow-[0_1px_2px_rgba(16,48,42,0.04),0_12px_28px_-16px_rgba(16,48,42,0.14)]", className)}>
       {(title || action) && (
         <div className="mb-4 flex items-start justify-between gap-3">
           <div className="min-w-0">

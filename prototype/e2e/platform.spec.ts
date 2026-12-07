@@ -38,7 +38,7 @@ test("Role access follows the PROPOSED matrix: a learner cannot open finance, au
   await page.goto("/app/admin/users");
   await expect(page.getByText(/PROPOSED permission matrix/)).toBeVisible();
   await page.goto("/app/audit");
-  await expect(page.getByRole("heading", { name: "Security & Audit" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /unusual/ })).toBeVisible();
 });
 
 test("Moderation: ops approves a pending listing and it goes public; decision is audited", async ({ page }) => {

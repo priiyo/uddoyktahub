@@ -52,6 +52,7 @@ export function InstitutionHome() {
       />
 
       <div className="grid items-start gap-5 lg:grid-cols-[1fr_340px]">
+        <div className="min-w-0 space-y-5">
         <Panel title={tx("Programmes", "কর্মসূচি")} action={<Link href="/app/institution/programmes" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("Manage", "পরিচালনা")}</Link>}>
           {progs.length === 0 ? <EmptyState kind="growth" title={tx("No programmes yet", "এখনো কোনো কর্মসূচি নেই")} /> : (
             <ul className="space-y-3">
@@ -75,6 +76,12 @@ export function InstitutionHome() {
             </ul>
           )}
         </Panel>
+          <Link href={`/app/institution/cohorts/${m.cohorts[0]?.id ?? ""}/learners`} className="flex items-center gap-3 rounded-[20px] bg-night-900 p-5 text-white transition hover:bg-night-800">
+            <GraduationCap className="h-7 w-7 text-lime-300" />
+            <span className="flex-1"><b className="block text-[14px] font-semibold">{tx("Invite beneficiaries in bulk", "একসঙ্গে উপকারভোগী আমন্ত্রণ")}</b><span className="text-[12px] text-white/60">{tx("Upload a CSV or add learners to a cohort.", "CSV আপলোড করুন বা ব্যাচে শিক্ষার্থী যোগ করুন।")}</span></span>
+            <ArrowRight className="h-4 w-4 text-lime-300" />
+          </Link>
+        </div>
         <div className="min-w-0 space-y-5">
           <Panel title={tx("Learning health", "শেখার অবস্থা")} delay={0.05}>
             <div className="flex justify-around">
@@ -93,11 +100,6 @@ export function InstitutionHome() {
               ))}
             </ul>
           </Panel>
-          <Link href={`/app/institution/cohorts/${m.cohorts[0]?.id ?? ""}/learners`} className="flex items-center gap-3 rounded-[20px] bg-night-900 p-5 text-white transition hover:bg-night-800">
-            <GraduationCap className="h-7 w-7 text-lime-300" />
-            <span className="flex-1"><b className="block text-[14px] font-semibold">{tx("Invite beneficiaries in bulk", "একসঙ্গে উপকারভোগী আমন্ত্রণ")}</b><span className="text-[12px] text-white/60">{tx("Upload a CSV or add learners to a cohort.", "CSV আপলোড করুন বা ব্যাচে শিক্ষার্থী যোগ করুন।")}</span></span>
-            <ArrowRight className="h-4 w-4 text-lime-300" />
-          </Link>
         </div>
       </div>
       <div className="mt-5"><PlaceholderPanel status="C" title={tx("Budget tracking", "বাজেট ট্র্যাকিং")} note={tx("Budget and spend figures are static sample values. Budget management is UI-only (App F 'budgets' = C); no SRS FR defines it.", "বাজেট ও খরচ স্থির নমুনা মান। বাজেট ব্যবস্থাপনা শুধু UI (App F 'budgets' = C); SRS-এ কোনো FR নেই।")} /></div>
