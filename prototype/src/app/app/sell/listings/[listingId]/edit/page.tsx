@@ -14,6 +14,7 @@ import { StatusBadge } from "@/components/shared/status";
 import { ListingCard } from "@/components/shared/cards";
 import { EmptyState } from "@/components/ui/empty";
 import { SimNotice, StatusTag } from "@/components/ui/demo";
+import { CoverPicker } from "@/components/academy/lesson-media";
 import { Dialog } from "@/components/ui/dialog";
 import { toast } from "@/components/ui/toast";
 import { DISTRICTS, DISTRICTS_BN } from "@/data/seed/people";
@@ -69,6 +70,10 @@ export default function ListingEditor() {
       {orig.status === "suspended" && <ApprovalTracker className="mb-5" state="rejected" reviewer={reviewer} submittedAt={rv?.createdAt} decidedAt={rv?.decidedAt} decidedBy={rv?.decidedBy} note={rv?.note} title={tx("Listing is not live", "লিস্টিং চালু নেই")} body={tx("It was paused or removed. Resume it from your listings, or contact support.", "এটি থামানো বা সরানো হয়েছে। লিস্টিং পেজ থেকে আবার চালু করুন বা সাপোর্টে যোগাযোগ করুন।")} />}
       <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
         <fieldset disabled={locked} className={`min-w-0 space-y-5 ${locked ? "opacity-80" : ""}`}>
+          <Card className="p-5">
+            <p className="mb-3 font-semibold text-ink-900">{tx("Thumbnail", "থাম্বনেইল")}</p>
+            <div className="max-w-[420px]"><CoverPicker hue={d.hue} title={L(d.title)} value={d.cover} disabled={locked} onChange={(v) => set({ cover: v })} note={tx("Shown on your listing card and page.", "লিস্টিং কার্ড ও পেজে দেখায়।")} /></div>
+          </Card>
           <Card className="space-y-4 p-5">
             <p className="font-semibold text-ink-900">{tx("Basics", "মৌলিক তথ্য")}</p>
             <div className="grid gap-4 sm:grid-cols-2">

@@ -36,7 +36,7 @@ export default function StudioFeedbackPage() {
                 <AnimatePresence initial={false}>
                   {list.map((f) => { const u = st.users.find((x) => x.id === f.by)!; return (
                     <motion.div key={f.id} layout initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, height: 0 }}>
-                      <Card className="flex gap-3 p-4"><Avatar name={u.name} hue={u.avatarHue} size={34} /><div className="flex-1"><p className="text-[13px]"><span className="font-semibold text-ink-900">{u.name}</span> <span className="text-ink-500">· {f.section} · {rel(f.at)}</span></p><p className="mt-1 text-[13.5px] text-ink-700">{f.text}</p></div>
+                      <Card className="flex gap-3 p-4"><Avatar src={u.photo} name={u.name} hue={u.avatarHue} size={34} /><div className="flex-1"><p className="text-[13px]"><span className="font-semibold text-ink-900">{u.name}</span> <span className="text-ink-500">· {f.section} · {rel(f.at)}</span></p><p className="mt-1 text-[13.5px] text-ink-700">{f.text}</p></div>
                         <Button size="sm" variant="ghost" onClick={() => { st.patch("studioFeedback", f.id, { resolved: !f.resolved }); audit(f.resolved ? "feedback.reopen" : "feedback.resolve", "studio", w.id); }}>{f.resolved ? <><RotateCcw className="h-3.5 w-3.5" />{tx("Reopen", "আবার খুলুন")}</> : <><Check className="h-3.5 w-3.5" />{tx("Resolve", "সমাধান")}</>}</Button></Card>
                     </motion.div>
                   ); })}

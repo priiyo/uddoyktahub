@@ -14,6 +14,8 @@ import { Tabs } from "@/components/ui/tabs";
 import { EmptyState } from "@/components/ui/empty";
 import { StatusBadge } from "@/components/shared/status";
 import { FileDrop } from "@/components/shared/file-drop";
+import { CoverPicker } from "@/components/academy/lesson-media";
+import { Cover } from "@/components/shared/cards";
 import { toast } from "@/components/ui/toast";
 import { audit } from "@/services/core";
 import { uid } from "@/lib/utils";
@@ -29,7 +31,7 @@ export default function Portfolio() {
   const st = useApp();
   const [tab, setTab] = useState<"all" | PortfolioItem["kind"]>("all");
   const [open, setOpen] = useState(false);
-  const [f, setF] = useState({ kind: "project" as PortfolioItem["kind"], title: "", detail: "", file: "" });
+  const [f, setF] = useState<{ kind: PortfolioItem["kind"]; title: string; detail: string; file: string; cover?: string }>({ kind: "project", title: "", detail: "", file: "" });
   const [err, setErr] = useState("");
   if (!user) return null;
   const mine = st.portfolio.filter((p) => p.userId === user.id);
@@ -63,6 +65,7 @@ export default function Portfolio() {
               <motion.div key={p.id} layout initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }}>
                 <Card className="group relative h-full overflow-hidden rounded-[20px] p-4 transition hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-24px_rgba(16,48,42,0.5)]">
                   <span className="absolute inset-x-0 top-0 h-1" style={{ background: TONE[p.kind] }} />
+                  {p.cover && <div className="relative -mx-4 -mt-4 mb-3 h-36 overflow-hidden"><Cover hue={150} src={p.cover} className="h-full w-full transition-transform duration-700 group-hover:scale-[1.04]" /></div>}
                   <div className="flex items-start gap-3">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" style={{ background: `${TONE[p.kind]}14`, color: TONE[p.kind] }}><I className="h-[18px] w-[18px]" /></span>
                     <div className="min-w-0 flex-1">
@@ -89,7 +92,7 @@ export default function Portfolio() {
       )}
       <Dialog open={open} onOpenChange={setOpen} title={tx("Add portfolio item", "পোর্টফোলিও আইটেম যোগ")} footer={<><Button variant="secondary" onClick={() => setOpen(false)}>{tx("Cancel", "বাতিল")}</Button><Button onClick={() => {
         if (f.title.trim().length < 3) return setErr(tx("Add a title (3+ characters).", "শিরোনাম দিন (৩+ অক্ষর)।"));
-        st.add("portfolio", { id: uid("pf"), userId: user.id, kind: f.kind, title: f.title.trim(), detail: f.detail.trim(), file: f.file || undefined, scan: f.file ? "clean" : undefined, createdAt: new Date().toISOString() });
+        st.add("portfolio", { id: uid("pf"), userId: user.id, kind: f.kind, title: f.title.trim(), detail: f.detail.trim(), file: f.file || undefined, scan: f.file ? "clean" : undefined, cover: f.kind !== "skill" ? f.cover : undefined, createdAt: new Date().toISOString() });
         audit("portfolio.add", "portfolio", f.title);
         toast.success(tx("Added to portfolio", "পোর্টফোলিওতে যোগ হয়েছে"));
         setOpen(false); setF({ kind: "project", title: "", detail: "", file: "" }); setErr("");
@@ -98,6 +101,7 @@ export default function Portfolio() {
           <Field label={tx("Type", "ধরন")} htmlFor="pk"><Select id="pk" value={f.kind} onChange={(e) => setF({ ...f, kind: e.target.value as PortfolioItem["kind"] })}>{(["skill", "credential", "project", "sample"] as const).map((k) => <option key={k} value={k}>{label[k]}</option>)}</Select></Field>
           <Field label={tx("Title", "শিরোনাম")} htmlFor="pt" required error={err}><Input id="pt" value={f.title} onChange={(e) => { setF({ ...f, title: e.target.value }); setErr(""); }} /></Field>
           <Field label={tx("Details", "বিস্তারিত")} htmlFor="pd"><Textarea id="pd" value={f.detail} onChange={(e) => setF({ ...f, detail: e.target.value })} /></Field>
+          {f.kind !== "skill" && <div><p className="mb-2 text-[13px] font-medium text-ink-800">{tx("Thumbnail", "থাম্বনেইল")} <span className="font-normal text-ink-400">{tx("(optional)", "(ঐচ্ছিক)")}</span></p><div className="max-w-[300px]"><CoverPicker hue={150} title={f.title || tx("Your work", "আপনার কাজ")} value={f.cover} onChange={(v) => setF((s) => ({ ...s, cover: v }))} note={tx("Shown on the item card and your public profile.", "আইটেম কার্ড ও পাবলিক প্রোফাইলে দেখায়।")} /></div></div>}
           {f.file ? <p className="text-[13px] text-success-600">✓ {f.file}</p> : <FileDrop compact onDone={(x) => setF((s) => ({ ...s, file: x.name }))} />}
         </div>
       </Dialog>

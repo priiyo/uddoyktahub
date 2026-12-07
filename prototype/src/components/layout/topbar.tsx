@@ -229,7 +229,7 @@ function UserMenu() {
       <Menu>
         <MenuTrigger asChild>
           <button className="flex items-center gap-2 rounded-full p-0.5 pr-0.5 transition-colors hover:bg-ink-100 sm:pr-2" aria-label={tx("Account menu", "অ্যাকাউন্ট মেনু")}>
-            <Avatar name={user.name} hue={user.avatarHue} size={30} />
+            <Avatar src={user.photo} name={user.name} hue={user.avatarHue} size={30} />
             <span className="hidden text-left leading-tight sm:block">
               <span className="block text-[12.5px] font-semibold text-ink-900">{lang === "bn" ? user.nameBn : user.name}</span>
               <span className="block text-[11px] text-ink-500">{role && L(ROLES[role].short)}</span>

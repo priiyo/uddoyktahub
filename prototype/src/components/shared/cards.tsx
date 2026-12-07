@@ -90,7 +90,7 @@ export function ListingCard({ l, compact }: { l: Listing; compact?: boolean }) {
   return (
     <motion.div whileHover={{ y: -3 }} transition={{ type: "spring", stiffness: 400, damping: 28 }} className="group h-full">
       <Link href={`/marketplace/${l.slug}`} className="flex h-full flex-col overflow-hidden rounded-[18px] border border-black/[0.06] bg-surface shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition-shadow duration-300 group-hover:shadow-[0_24px_48px_-24px_rgba(16,24,40,0.25)]">
-        <Cover hue={l.hue} seed={l.id.length + l.hue} photoId={l.id} width={600} className={compact ? "h-32" : "h-44"}>
+        <Cover hue={l.hue} seed={l.id.length + l.hue} photoId={l.id} src={l.cover} width={600} className={compact ? "h-32" : "h-44"}>
           <div className="absolute top-2.5 right-2.5">
             <WishButton listingId={l.id} />
           </div>

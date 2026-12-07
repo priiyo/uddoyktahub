@@ -228,7 +228,7 @@ export function EntHome() {
               const mu = m && state.users.find((u) => u.id === m.userId);
               return (
                 <div className="flex items-center gap-3">
-                  {mu && <Avatar name={mu.name} hue={mu.avatarHue} size={44} />}
+                  {mu && <Avatar src={mu.photo} name={mu.name} hue={mu.avatarHue} size={44} />}
                   <div className="min-w-0">
                     <p className="text-[14px] font-semibold text-ink-900">{mu ? name(mu.id) : ""}</p>
                     <p className="truncate text-[12.5px] text-ink-500">{upcoming.topic}</p>

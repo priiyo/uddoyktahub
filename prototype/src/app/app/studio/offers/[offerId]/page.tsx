@@ -15,6 +15,7 @@ import { toast } from "@/components/ui/toast";
 import { aiSuggest } from "@/services/studio";
 import { audit } from "@/services/core";
 import { latestReview, withdrawReview } from "@/services/ops";
+import { CoverPicker } from "@/components/academy/lesson-media";
 import { ApprovalTracker } from "@/components/shared/approval-tracker";
 import Link from "next/link";
 import { ArrowUpRight, Undo2 } from "lucide-react";
@@ -51,6 +52,10 @@ export default function OfferEditor() {
             if (o.status === "changes") return <ApprovalTracker state="changes" reviewer={reviewer} submittedAt={rv?.createdAt} decidedAt={rv?.decidedAt} decidedBy={rv?.decidedBy} note={rv?.note} title={tx("Ops asked for changes", "অপস পরিবর্তন চেয়েছে")} body={tx("Fix the points below, then submit again.", "নিচের বিষয়গুলো ঠিক করে আবার জমা দিন।")} />;
             return null;
           })()}
+          <Card className="grid gap-4 p-5 sm:grid-cols-[220px_1fr] sm:items-start">
+            <div><p className="mb-2 text-[13px] font-semibold text-ink-900">{tx("Thumbnail", "থাম্বনেইল")}</p><CoverPicker hue={30} title={L(o.title)} value={o.cover} disabled={locked} onChange={(v) => up({ cover: v })} note={tx("Used on the listing when this offer is published.", "অফার প্রকাশ হলে লিস্টিংয়ে ব্যবহার হয়।")} /></div>
+            <p className="text-[13px] leading-relaxed text-ink-500 sm:pt-7">{tx("A clear photo of your work helps buyers trust the offer. Use your own photo; no contact details on the image.", "কাজের স্পষ্ট ছবি ক্রেতার আস্থা বাড়ায়। নিজের ছবি দিন; ছবিতে যোগাযোগের তথ্য নয়।")}</p>
+          </Card>
           <Card className="grid gap-4 p-5 sm:grid-cols-2">
             <Field label={tx("Offer title (English)", "অফারের শিরোনাম (ইংরেজি)")} required><Input disabled={locked} value={o.title.en} onChange={(e) => up({ title: { ...o.title, en: e.target.value } })} /></Field>
             <Field label={tx("Offer title (Bangla)", "অফারের শিরোনাম (বাংলা)")} required><Input lang="bn" disabled={locked} value={o.title.bn} onChange={(e) => up({ title: { ...o.title, bn: e.target.value } })} /></Field>

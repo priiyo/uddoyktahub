@@ -9,7 +9,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select, Switch } from "@/components/ui/form";
 import { Tabs } from "@/components/ui/tabs";
-import { Avatar } from "@/components/ui/avatar";
+import { PhotoPicker } from "@/components/shared/photo-picker";
 import { Dialog } from "@/components/ui/dialog";
 import { SimNotice } from "@/components/ui/demo";
 import { StatusBadge } from "@/components/shared/status";
@@ -46,7 +46,7 @@ export default function Account() {
       <div className="mt-4 space-y-4">
         {tab === "profile" && (
           <Card className="p-5">
-            <div className="mb-5 flex items-center gap-4"><Avatar name={user.name} hue={user.avatarHue} size={56} /><div><p className="text-[16px] font-semibold text-ink-900">{L({ en: user.name, bn: user.nameBn })}</p><p className="text-[13px] text-ink-500">{user.email} · {tx("roles:", "ভূমিকা:")} {Array.from(new Set(memberships.flatMap((m) => m.roles))).map((r) => L(ROLES[r].short)).join(", ")}</p></div></div>
+            <div className="mb-5"><p className="text-[16px] font-semibold text-ink-900">{L({ en: user.name, bn: user.nameBn })}</p><p className="text-[13px] text-ink-500">{user.email} · {tx("roles:", "ভূমিকা:")} {Array.from(new Set(memberships.flatMap((m) => m.roles))).map((r) => L(ROLES[r].short)).join(", ")}</p><div className="mt-4"><PhotoPicker user={user} /></div></div>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label={tx("Name (English)", "নাম (ইংরেজি)")} required><Input value={p.name} onChange={(e) => setP({ ...p, name: e.target.value })} /></Field>
               <Field label={tx("Name (Bangla)", "নাম (বাংলা)")}><Input value={p.nameBn} onChange={(e) => setP({ ...p, nameBn: e.target.value })} /></Field>

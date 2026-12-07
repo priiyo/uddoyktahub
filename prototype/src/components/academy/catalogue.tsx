@@ -217,7 +217,7 @@ function Trainers({ courses, users, cohortsLed }: { courses: Course[]; users: Us
           return (
             <motion.div key={u.id} initial={reduce ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1, duration: 0.6, ease: EASE }} whileHover={reduce ? undefined : { y: -4 }} className="min-w-0 rounded-[20px] border border-black/[0.06] bg-surface p-5">
               <div className="flex items-center gap-3">
-                <Avatar name={u.name} hue={u.avatarHue} size={52} />
+                <Avatar src={u.photo} name={u.name} hue={u.avatarHue} size={52} />
                 <div className="min-w-0">
                   <p className="truncate text-[16px] font-semibold text-ink-900">{lang === "bn" ? u.nameBn : u.name}</p>
                   <p className="truncate text-[12.5px] text-ink-500">{L(u.headline)} · {u.district}</p>

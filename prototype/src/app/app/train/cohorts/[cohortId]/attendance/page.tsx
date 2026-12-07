@@ -59,7 +59,7 @@ export default function Attendance() {
           const v = e.attendance[cur];
           return (
             <div key={e.id} className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center">
-              <div className="flex flex-1 items-center gap-3"><Avatar name={u.name} hue={u.avatarHue} size={32} /><div><p className="text-[13.5px] font-medium text-ink-900">{L({ en: u.name, bn: u.nameBn })}</p><p className="text-[12px] text-ink-500 tabular">{tx(`Overall ${attendanceRate(e.attendance)}%`, `মোট ${num(attendanceRate(e.attendance))}%`)}</p></div></div>
+              <div className="flex flex-1 items-center gap-3"><Avatar src={u.photo} name={u.name} hue={u.avatarHue} size={32} /><div><p className="text-[13.5px] font-medium text-ink-900">{L({ en: u.name, bn: u.nameBn })}</p><p className="text-[12px] text-ink-500 tabular">{tx(`Overall ${attendanceRate(e.attendance)}%`, `মোট ${num(attendanceRate(e.attendance))}%`)}</p></div></div>
               <div className="flex gap-1.5" role="radiogroup" aria-label={tx(`Attendance for ${u.name}`, `${u.nameBn}-এর উপস্থিতি`)}>
                 {OPTS.map((o) => (
                   <motion.button key={o.v} role="radio" aria-checked={v === o.v} disabled={ro} whileTap={{ scale: 0.92 }} onClick={() => { markAttendance(e.id, cur, o.v); audit("attendance.mark", "enrollment", e.id, { detail: `${cur}=${o.v}` }); }}

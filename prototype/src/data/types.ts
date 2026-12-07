@@ -10,6 +10,8 @@ export type User = {
   email: string;
   phone: string;
   avatarHue: number;
+  /** Profile photo (DEMO: small data URL kept in this browser). */
+  photo?: string;
   district: string;
   headline: Bi;
   mfaEnabled: boolean;
@@ -96,6 +98,8 @@ export type Programme = {
   endDate: string;
   status: "draft" | "active" | "closed";
   districts: string[];
+  /** Programme thumbnail. DEMO. */
+  cover?: string;
 };
 
 export type Cohort = {
@@ -187,6 +191,8 @@ export type Offer = {
   status: "draft" | "submitted" | "approved" | "changes" | "published";
   aiAssisted: boolean;
   updatedAt: string;
+  /** Offer thumbnail (FR-BIZ offer media). DEMO. */
+  cover?: string;
 };
 
 export type Pkg = { tier: "basic" | "standard" | "premium"; name: Bi; price: number; days: number; revisions: number; features: Bi[] };
@@ -212,6 +218,8 @@ export type Listing = {
   delivery: "online" | "onsite" | "both";
   createdAt: string;
   featured?: boolean;
+  /** Seller-uploaded thumbnail (FR-MKT-003 media). DEMO: data URL in this browser. */
+  cover?: string;
   stock?: number;
   responseHours: number;
 };
@@ -543,7 +551,7 @@ export type EntProfile = {
   updatedAt: string;
 };
 export type PlanTask = { id: string; userId: string; title: Bi; due: string; done: boolean; href?: string; source: "plan" | "mentor" | "custom" };
-export type PortfolioItem = { id: string; userId: string; kind: "skill" | "credential" | "project" | "sample"; title: string; detail: string; file?: string; scan?: "clean" | "pending"; createdAt: string };
+export type PortfolioItem = { id: string; userId: string; kind: "skill" | "credential" | "project" | "sample"; title: string; detail: string; file?: string; scan?: "clean" | "pending"; createdAt: string; cover?: string };
 export type LearningLog = { id: string; userId: string; day: string; minutes: number; lessons: number };
 export type CourseFeedback = { id: string; userId: string; courseId: string; rating: number; text: string; at: string };
 export type CourseVersion = { id: string; courseId: string; version: number; note: string; by: string; at: string; status: "published" | "draft" | "review"; lessons: number };

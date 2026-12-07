@@ -49,7 +49,7 @@ export default function MentorSessions() {
                   <motion.div key={r.id} layout initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: 40 }}>
                     <Card className="p-4">
                       <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
-                        <Avatar name={u.name} hue={u.avatarHue} size={38} />
+                        <Avatar src={u.photo} name={u.name} hue={u.avatarHue} size={38} />
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2"><p className="font-semibold text-ink-900">{r.topic}</p><StatusBadge status={r.status} /></div>
                           <p className="text-[12.5px] text-ink-500">{u.name} · {u.district} · {tx("requested", "অনুরোধ")} {rel(r.createdAt)}</p>
@@ -72,7 +72,7 @@ export default function MentorSessions() {
         </div>
         <Card className="h-fit p-4">
           <p className="mb-3 text-[13.5px] font-semibold text-ink-900">{tx("My mentees", "আমার মেন্টি")}</p>
-          <ul className="space-y-2.5">{mentees.map((id) => { const u = st.users.find((x) => x.id === id)!; const open = st.tasks.filter((t) => t.userId === id && t.source === "mentor" && !t.done).length; return <li key={id} className="flex items-center gap-2.5"><Avatar name={u.name} hue={u.avatarHue} size={28} /><div className="text-[12.5px]"><p className="font-medium text-ink-900">{u.name}</p><p className="text-ink-500">{tx(`${open} open follow-ups`, `${num(open)}টি খোলা ফলো-আপ`)}</p></div></li>; })}</ul>
+          <ul className="space-y-2.5">{mentees.map((id) => { const u = st.users.find((x) => x.id === id)!; const open = st.tasks.filter((t) => t.userId === id && t.source === "mentor" && !t.done).length; return <li key={id} className="flex items-center gap-2.5"><Avatar src={u.photo} name={u.name} hue={u.avatarHue} size={28} /><div className="text-[12.5px]"><p className="font-medium text-ink-900">{u.name}</p><p className="text-ink-500">{tx(`${open} open follow-ups`, `${num(open)}টি খোলা ফলো-আপ`)}</p></div></li>; })}</ul>
         </Card>
       </div>
       <Dialog open={!!noteFor} onOpenChange={(v) => !v && setNoteFor(null)} title={tx("Complete session", "সেশন সম্পন্ন")} footer={<Button disabled={notes.trim().length < 5} onClick={() => { completeSession(noteFor!.id, notes.trim(), follow.trim() || undefined); setNoteFor(null); toast.success(tx("Notes shared with mentee", "নোট মেন্টির সঙ্গে শেয়ার হয়েছে")); }}>{tx("Save & share", "সংরক্ষণ ও শেয়ার")}</Button>}>

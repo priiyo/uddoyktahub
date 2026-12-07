@@ -76,7 +76,7 @@ export default function OrgMembers() {
       <DataTable rows={rows} search={(m) => st.users.find((u) => u.id === m.userId)?.name ?? ""} onRowClick={admin ? (m) => { setEdit(m); setRoles(m.roles); setUnit(m.unit ?? ""); } : undefined}
         filters={[{ key: "r", label: tx("Role", "ভূমিকা"), options: ORG_ROLES.map((r) => ({ value: r, label: L(ROLES[r].name) })), test: (m, v) => m.roles.includes(v as RoleCode) }]}
         columns={[
-          { key: "n", header: tx("Member", "সদস্য"), cell: (m) => { const u = st.users.find((x) => x.id === m.userId)!; return <span className="flex items-center gap-2"><Avatar name={u.name} hue={u.avatarHue} size={28} /><span>{L({ en: u.name, bn: u.nameBn })}<span className="block text-[11.5px] text-ink-400">{maskEmail(u.email)}</span></span></span>; } },
+          { key: "n", header: tx("Member", "সদস্য"), cell: (m) => { const u = st.users.find((x) => x.id === m.userId)!; return <span className="flex items-center gap-2"><Avatar src={u.photo} name={u.name} hue={u.avatarHue} size={28} /><span>{L({ en: u.name, bn: u.nameBn })}<span className="block text-[11.5px] text-ink-400">{maskEmail(u.email)}</span></span></span>; } },
           { key: "r", header: tx("Roles", "ভূমিকা"), cell: (m) => <span className="flex flex-wrap gap-1">{m.roles.map((r) => <Badge key={r} tone="neutral">{L(ROLES[r].name)}</Badge>)}</span> },
           { key: "u", header: tx("Unit", "ইউনিট"), cell: (m) => m.unit ?? "—", hideOnMobile: true },
           { key: "s", header: tx("Status", "অবস্থা"), cell: (m) => st.users.find((u) => u.id === m.userId)?.status, hideOnMobile: true },

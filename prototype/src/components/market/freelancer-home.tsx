@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowRight, Award, BadgeCheck, Briefcase, Check, Clock, FileText, Plus, Sparkles, Star, X } from "lucide-react";
+import { ArrowRight, Award, BadgeCheck, Briefcase, Check, Clock, FileText, Plus, Star, Tag, X } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
@@ -16,8 +16,9 @@ import { isPaidOrder } from "@/services/metrics";
 import { sellerVerification } from "@/services/seller";
 import { EntHero, Panel, Ring, FnFooter, ghostOnDark, EASE } from "@/components/ent/kit";
 import { cn, uid } from "@/lib/utils";
+import { SKILL_GROUPS } from "@/data/skills";
 
-const KIND = { credential: [Award, "#c27a12"], project: [Briefcase, "#0f5c4d"], sample: [FileText, "#b04a1e"], skill: [Sparkles, "#3c4aa8"] } as const;
+const KIND = { credential: [Award, "#c27a12"], project: [Briefcase, "#0f5c4d"], sample: [FileText, "#b04a1e"], skill: [Tag, "#3c4aa8"] } as const;
 
 /** D07 Freelancer Dashboard: skills (A), portfolio (A), service packages (A), client opportunities (E, AP-15). */
 export function FreelancerHome() {
@@ -26,6 +27,7 @@ export function FreelancerHome() {
   const st = useApp();
   const reduce = useReducedMotion();
   const [skill, setSkill] = useState("");
+  const [grp, setGrp] = useState(SKILL_GROUPS[0].id);
   if (!user) return null;
   const items = st.portfolio.filter((p) => p.userId === user.id);
   const skills = items.filter((p) => p.kind === "skill");
@@ -49,8 +51,8 @@ export function FreelancerHome() {
     { l: tx("First review", "প্রথম রিভিউ"), ok: nRev > 0, href: "/app/orders" },
   ];
   const pct = Math.round((checks.filter((c) => c.ok).length / checks.length) * 100);
-  const addSkill = () => {
-    const t = skill.trim();
+  const addSkill = (v?: string) => {
+    const t = (v ?? skill).trim();
     if (!t) return;
     if (skills.some((s) => s.title.toLowerCase() === t.toLowerCase())) { toast.info(tx("Already listed", "আগেই আছে")); return; }
     st.add("portfolio", { id: uid("pf"), userId: user.id, kind: "skill", title: t, detail: "", createdAt: new Date().toISOString() });
@@ -88,7 +90,31 @@ export function FreelancerHome() {
               </AnimatePresence>
               {skills.length === 0 && <p className="text-[13px] text-ink-500">{tx("Add the skills clients search for.", "ক্লায়েন্ট যে দক্ষতা খোঁজে তা যোগ করুন।")}</p>}
             </div>
-            <form className="mt-4 flex gap-2" onSubmit={(e) => { e.preventDefault(); addSkill(); }}><Input value={skill} onChange={(e) => setSkill(e.target.value)} placeholder={tx("e.g. Packaging design", "যেমন প্যাকেজিং ডিজাইন")} aria-label={tx("New skill", "নতুন দক্ষতা")} /><Button type="submit" variant="secondary"><Plus className="h-4 w-4" />{tx("Add", "যোগ")}</Button></form>
+            <div className="mt-5 rounded-2xl border border-line bg-[#f7faf8] p-3.5">
+              <p className="mb-2.5 text-[12.5px] font-semibold text-ink-800">{tx("Pick from the list", "তালিকা থেকে বাছুন")}</p>
+              <div className="-mx-1 mb-3 flex gap-1 overflow-x-auto px-1 pb-1" role="tablist">
+                {SKILL_GROUPS.map((g) => (
+                  <button key={g.id} role="tab" aria-selected={grp === g.id} onClick={() => setGrp(g.id)} className={cn("shrink-0 rounded-full px-3 py-1.5 text-[12px] font-medium transition-colors", grp === g.id ? "bg-night-900 text-white" : "bg-white text-ink-600 ring-1 ring-line hover:text-ink-900")}>{L(g.name)}</button>
+                ))}
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {SKILL_GROUPS.find((g) => g.id === grp)!.skills.map((k) => {
+                  const label = L(k);
+                  const has = skills.some((s) => s.title.toLowerCase() === k.en.toLowerCase() || s.title === k.bn);
+                  return (
+                    <button key={k.en} disabled={has} onClick={() => addSkill(label)} className={cn("inline-flex items-center gap-1 rounded-full border px-2.5 py-1.5 text-[12.5px] font-medium transition-colors", has ? "border-transparent bg-[#eaf2ee] text-brand-700" : "border-dashed border-ink-200 bg-white text-ink-700 hover:border-brand-500 hover:text-brand-700")}>
+                      {has ? <Check className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}{label}
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="mt-4 mb-2 text-[12.5px] font-semibold text-ink-800">{tx("Or write your own", "অথবা নিজে লিখুন")}</p>
+              <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); addSkill(); }}>
+                <Input list="skill-list" value={skill} onChange={(e) => setSkill(e.target.value)} placeholder={tx("e.g. Packaging design", "যেমন প্যাকেজিং ডিজাইন")} aria-label={tx("New skill", "নতুন দক্ষতা")} />
+                <datalist id="skill-list">{SKILL_GROUPS.flatMap((g) => g.skills).map((k) => <option key={k.en} value={L(k)} />)}</datalist>
+                <Button type="submit" variant="secondary"><Plus className="h-4 w-4" />{tx("Add", "যোগ")}</Button>
+              </form>
+            </div>
           </Panel>
 
           <Panel icon="image" tone="#b04a1e" title={tx("Work samples", "কাজের নমুনা")} action={<Link href="/app/portfolio" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("Manage", "পরিচালনা")}</Link>} delay={0.05}>

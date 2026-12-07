@@ -23,7 +23,7 @@ export function TicketThread({ t, staff, readOnly }: { t: Ticket; staff?: boolea
       <ol className="space-y-3">
         {msgs.map((m, i) => { const u = users.find((x) => x.id === m.by); const mine = m.by === t.userId; return (
           <li key={i} className={cn("flex gap-2.5", !mine && "flex-row-reverse")}>
-            <Avatar name={u?.name ?? "?"} hue={u?.avatarHue} size={28} />
+            <Avatar src={u?.photo} name={u?.name ?? "?"} hue={u?.avatarHue} size={28} />
             <div className={cn("max-w-[80%] rounded-xl px-3.5 py-2.5 text-[13.5px]", m.internal ? "border border-dashed border-gold-400 bg-gold-50" : mine ? "bg-ink-100" : "bg-brand-50")}>
               {m.internal && <p className="mb-1 flex items-center gap-1 text-[11px] font-semibold text-gold-700"><Lock className="h-3 w-3" />{tx("Internal note", "অভ্যন্তরীণ নোট")}</p>}
               <p className="whitespace-pre-wrap text-ink-900">{m.text}</p>

@@ -1,4 +1,5 @@
 "use client";
+import { Cover } from "@/components/shared/cards";
 import { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -43,7 +44,7 @@ function Inner() {
         <DataTable rows={rows} onRowClick={(l) => router.push(`/app/sell/listings/${l.id}/edit`)} search={(l) => `${l.title.en} ${l.title.bn} ${l.category}`} exportName="my-listings"
           empty={{ title: tx("No listings here", "এখানে কোনো লিস্টিং নেই"), body: tx("Start from a Business Studio offer or create one from scratch.", "বিজনেস স্টুডিওর অফার থেকে শুরু করুন বা নতুন তৈরি করুন।"), action: <Link href="/app/studio/publish"><Button size="sm" variant="secondary">{tx("Publish from Studio", "স্টুডিও থেকে প্রকাশ")}</Button></Link> }}
           columns={[
-            { key: "t", header: tx("Listing", "লিস্টিং"), cell: (l) => <span><span className="font-medium text-ink-900">{L(l.title)}</span><span className="block text-[11.5px] text-ink-400">{L(st.categories.find((c) => c.id === l.category)?.name ?? { en: l.category, bn: l.category })} · {tx("updated", "হালনাগাদ")} {rel(l.createdAt)}</span></span> },
+            { key: "t", header: tx("Listing", "লিস্টিং"), cell: (l) => <span className="flex items-center gap-3"><span className="relative h-10 w-14 shrink-0 overflow-hidden rounded-lg"><Cover hue={l.hue} photoId={l.id} src={l.cover} width={120} className="h-full w-full" /></span><span className="min-w-0"><span className="font-medium text-ink-900">{L(l.title)}</span><span className="block text-[11.5px] text-ink-400">{L(st.categories.find((c) => c.id === l.category)?.name ?? { en: l.category, bn: l.category })} · {tx("updated", "হালনাগাদ")} {rel(l.createdAt)}</span></span></span> },
             { key: "p", header: tx("From", "শুরু"), cell: (l) => bdt(Math.min(...l.packages.map((p) => p.price))), sort: (l) => Math.min(...l.packages.map((p) => p.price)) },
             { key: "o", header: tx("Orders", "অর্ডার"), cell: (l) => num(l.orders), sort: (l) => l.orders, hideOnMobile: true },
             { key: "s", header: tx("Status", "অবস্থা"), cell: (l) => <StatusBadge status={l.status} /> },

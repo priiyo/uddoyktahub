@@ -142,7 +142,7 @@ function NextCohortCard({ h, c, trainer, seats }: { h: Cohort; c: Course; traine
             </div>
           </div>
           <div className="mt-4 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
-            {trainer && <span className="flex min-w-0 items-center gap-2 text-[12.5px] text-white/70"><Avatar name={trainer.name} hue={trainer.avatarHue} size={26} /><span className="truncate">{tx("with", "প্রশিক্ষক")} {lang === "bn" ? trainer.nameBn : trainer.name}</span></span>}
+            {trainer && <span className="flex min-w-0 items-center gap-2 text-[12.5px] text-white/70"><Avatar src={trainer.photo} name={trainer.name} hue={trainer.avatarHue} size={26} /><span className="truncate">{tx("with", "প্রশিক্ষক")} {lang === "bn" ? trainer.nameBn : trainer.name}</span></span>}
             <span className="flex shrink-0 items-center gap-1 text-[13px] font-semibold text-lime-300">{tx("See cohort", "ব্যাচ দেখুন")}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
           </div>
         </div>
@@ -179,7 +179,7 @@ export function RunningCohortCard({ h, c, joined, i }: { h: Cohort; c: Course; j
           <div className="flex items-center">
             {joined.slice(0, 4).map((u, k) => (
               <motion.span key={u.id} initial={reduce ? false : { opacity: 0, x: -6 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.4 + k * 0.08 }} className={cn("rounded-full ring-2 ring-night-900", k > 0 && "-ml-2")}>
-                <Avatar name={lang === "bn" ? u.nameBn : u.name} hue={u.avatarHue} size={28} />
+                <Avatar src={u.photo} name={lang === "bn" ? u.nameBn : u.name} hue={u.avatarHue} size={28} />
               </motion.span>
             ))}
             {joined.length > 4 && <span className="-ml-2 flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-[10.5px] font-semibold ring-2 ring-night-900">+{num(joined.length - 4)}</span>}

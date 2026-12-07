@@ -8,7 +8,7 @@ import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { KeyValue } from "@/components/shared/page-header";
-import { OrderTrack } from "@/components/market/order-track";
+import { OrderNow, OrderTrack } from "@/components/market/order-track";
 import { InvoiceDoc, orderReceipt } from "@/components/shared/payment-bits";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -78,6 +78,7 @@ function Detail() {
             </div>
           </div>
           <div className="mt-7"><OrderTrack o={o} dark /></div>
+          <OrderNow o={o} viewer={isBuyer ? "buyer" : isSeller ? "seller" : "other"} sellerName={seller.name} />
         </div>
       </section>
       {["cancelled", "disputed", "refunded"].includes(o.status) && <div className={cn("mb-5 flex items-center gap-3 rounded-lg px-4 py-3 text-[13.5px]", o.status === "disputed" ? "bg-warning-50 text-warning-700" : "bg-ink-100 text-ink-700")}><AlertTriangle className="h-4 w-4" />{o.status === "disputed" ? tx("This order is in dispute. Marketplace operations will contact both sides.", "এই অর্ডার বিরোধে আছে। মার্কেটপ্লেস অপারেশনস উভয় পক্ষের সঙ্গে যোগাযোগ করবে।") : o.status === "refunded" ? tx("This order was refunded.", "এই অর্ডারের রিফান্ড হয়েছে।") : tx("This order was cancelled.", "এই অর্ডার বাতিল হয়েছে।")}{dispute && <span className="ml-auto font-mono text-[12px]">{dispute.code} · <StatusBadge status={dispute.status} /></span>}</div>}
@@ -108,8 +109,8 @@ function Detail() {
         <div className="space-y-5">
           <Card className="p-5">
             <KeyValue cols={1} items={[
-              { k: tx("Buyer", "ক্রেতা"), v: <span className="flex items-center gap-2"><Avatar name={buyer.name} hue={buyer.avatarHue} size={22} />{buyer.name}</span> },
-              { k: tx("Seller", "বিক্রেতা"), v: <span className="flex items-center gap-2"><Avatar name={seller.name} hue={seller.avatarHue} size={22} />{seller.name}</span> },
+              { k: tx("Buyer", "ক্রেতা"), v: <span className="flex items-center gap-2"><Avatar src={buyer.photo} name={buyer.name} hue={buyer.avatarHue} size={22} />{buyer.name}</span> },
+              { k: tx("Seller", "বিক্রেতা"), v: <span className="flex items-center gap-2"><Avatar src={seller.photo} name={seller.name} hue={seller.avatarHue} size={22} />{seller.name}</span> },
               { k: tx("Package", "প্যাকেজ"), v: o.tier },
               { k: tx("Amount", "পরিমাণ"), v: bdt(o.amount) },
               ...(isSeller || ["FIN", "ADM", "OPS", "AUD"].includes(role ?? "") ? [{ k: tx(`Platform fee (${o.feePct}%)`, `প্ল্যাটফর্ম ফি (${num(o.feePct)}%)`), v: `− ${bdt(fee)}` }, { k: tx("Seller net (record only)", "বিক্রেতার নিট (শুধু রেকর্ড)"), v: bdt(o.amount - fee) }] : []),

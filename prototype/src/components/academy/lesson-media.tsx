@@ -139,7 +139,7 @@ export function LiveEditor({ value, onChange, disabled }: { value?: LessonLive; 
 }
 
 /** Course cover: upload an image, see it as learners will, and nudge the crop up or down. */
-export function CoverPicker({ value, onChange, hue, title, disabled }: { value?: string; onChange: (v: string | undefined) => void; hue: number; title: string; disabled?: boolean }) {
+export function CoverPicker({ value, onChange, hue, title, disabled, note }: { value?: string; onChange: (v: string | undefined) => void; hue: number; title: string; disabled?: boolean; note?: string }) {
   const { tx } = useI18n();
   const img = useRef<HTMLImageElement | null>(null);
   const [focus, setFocus] = useState(0.5);
@@ -170,7 +170,7 @@ export function CoverPicker({ value, onChange, hue, title, disabled }: { value?:
           <input ref={input} type="file" accept="image/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) load(f); e.target.value = ""; }} />
         </div>
       )}
-      <p className="mt-1.5 text-[11px] text-ink-400">{tx("16:9, cropped automatically. Shown on course cards. DEMO: stored in this browser only.", "১৬:৯, নিজে থেকে ক্রপ হয়। কোর্স কার্ডে দেখায়। ডেমো: শুধু এই ব্রাউজারে রাখা হয়।")}</p>
+      <p className="mt-1.5 text-[11px] text-ink-400">{note ?? tx("16:9, cropped automatically. Shown on course cards.", "১৬:৯, নিজে থেকে ক্রপ হয়। কোর্স কার্ডে দেখায়।")} {tx("DEMO: stored in this browser only.", "ডেমো: শুধু এই ব্রাউজারে রাখা হয়।")}</p>
     </div>
   );
 }

@@ -25,10 +25,10 @@ export default function SellerProfile() {
   const certs = st.certificates.filter((c) => c.userId === u.id && c.status === "valid");
   return (
     <div>
-      <Cover hue={ls[0].hue} seed={3} photoId={ls[0].id} width={1200} className="h-40 sm:h-52" />
+      <Cover hue={ls[0].hue} seed={3} photoId={ls[0].id} src={ls[0].cover} width={1200} className="h-40 sm:h-52" />
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="-mt-14 flex flex-col gap-4 sm:flex-row sm:items-end">
-          <Avatar name={u.name} hue={u.avatarHue} size={112} ring />
+          <Avatar src={u.photo} name={u.name} hue={u.avatarHue} size={112} ring />
           <div className="flex-1 pb-2"><h1 className="flex items-center gap-2 text-[26px] font-semibold tracking-[-0.03em]">{lang === "bn" ? u.nameBn : u.name}<BadgeCheck className="h-6 w-6 text-brand-600" /></h1><p className="text-ink-600">{L(u.headline)}</p></div>
         </motion.div>
         <div className="mt-6 grid gap-6 pb-16 lg:grid-cols-[300px_1fr]">

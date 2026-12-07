@@ -64,7 +64,7 @@ export function MarketHero({ q, setQ, listings }: { q: string; setQ: (v: string)
               <motion.div key={l.id} style={{ y: i === 1 ? y2 : y1 }} initial={reduce ? false : { opacity: 0, y: 40, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2 + i * 0.15, duration: 0.8, ease: EASE }} className={cn("absolute", pos)}>
                 <div className={cn(!reduce && "card-bob")} style={{ animationDelay: `${-i * 2}s` }}>
                   <div className="overflow-hidden rounded-2xl bg-white text-ink-900 shadow-[0_30px_60px_-24px_rgba(0,0,0,0.7)]">
-                    <Cover hue={150} photoId={l.id} width={420} className="h-28" />
+                    <Cover hue={150} photoId={l.id} src={l.cover} width={420} className="h-28" />
                     <div className="p-3">
                       <p className="line-clamp-1 text-[13px] font-semibold">{L(l.title)}</p>
                       <div className="mt-1 flex items-center justify-between text-[12px]">
@@ -123,7 +123,7 @@ export function CategoryTiles({ cats, listings, active, onPick }: { cats: Catego
               className={cn("group relative aspect-[4/3] min-w-0 overflow-hidden rounded-2xl text-left ring-offset-2 ring-offset-canvas", on && "ring-2 ring-lime-300", i === 0 && "md:col-span-2 md:row-span-2 md:aspect-auto")}
             >
               <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.06]">
-                <Cover hue={150 + i * 20} photoId={l?.id} width={i === 0 ? 800 : 420} className="h-full w-full" />
+                <Cover hue={150 + i * 20} photoId={l?.id} src={l?.cover} width={i === 0 ? 800 : 420} className="h-full w-full" />
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-[#0c2620]/85 via-[#0c2620]/20 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-4 text-white">
@@ -169,7 +169,7 @@ export function FeaturedSellers({ listings, users }: { listings: Listing[]; user
               <motion.div key={u.id} initial={reduce ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1, duration: 0.6, ease: EASE }} whileHover={reduce ? undefined : { y: -6 }} className="w-[260px] shrink-0 md:w-auto">
                 <Link href={`/marketplace/${top.slug}`} className="group block overflow-hidden rounded-2xl border border-black/[0.06] bg-white transition-shadow hover:shadow-[0_24px_48px_-28px_rgba(16,48,42,0.55)]">
                   <div className="relative h-24 overflow-hidden">
-                    <Cover hue={u.avatarHue} photoId={top.id} width={420} className="h-full w-full transition-transform duration-700 group-hover:scale-110" />
+                    <Cover hue={u.avatarHue} photoId={top.id} src={top.cover} width={420} className="h-full w-full transition-transform duration-700 group-hover:scale-110" />
                     <div className="absolute inset-0 bg-gradient-to-t from-white/60 to-transparent" />
                   </div>
                   <div className="relative px-4 pb-4">

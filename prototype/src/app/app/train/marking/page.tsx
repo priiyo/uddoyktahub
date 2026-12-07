@@ -49,7 +49,7 @@ function Marking() {
         <DataTable rows={rows.filter((r) => r.status === tab)} search={(r) => st.users.find((u) => u.id === r.userId)?.name ?? ""} onRowClick={(r) => (r.kind === "capstone" ? (window.location.href = `/app/train/capstones/${r.id}`) : setOpen(r))}
           empty={{ title: tx("Nothing here", "এখানে কিছু নেই") }} initialSort={{ key: "at", dir: "desc" }}
           columns={[
-            { key: "who", header: tx("Learner", "শিক্ষার্থী"), cell: (r) => { const u = st.users.find((x) => x.id === r.userId)!; return <span className="flex items-center gap-2"><Avatar name={u.name} hue={u.avatarHue} size={26} />{u.name}</span>; } },
+            { key: "who", header: tx("Learner", "শিক্ষার্থী"), cell: (r) => { const u = st.users.find((x) => x.id === r.userId)!; return <span className="flex items-center gap-2"><Avatar src={u.photo} name={u.name} hue={u.avatarHue} size={26} />{u.name}</span>; } },
             { key: "what", header: tx("Work", "কাজ"), cell: (r) => <span>{lessonTitle(r)}<span className="block text-[11.5px] text-ink-400">{L(st.courses.find((c) => c.id === r.courseId)!.title)}</span></span> },
             { key: "kind", header: tx("Type", "ধরন"), cell: (r) => (r.kind === "capstone" ? tx("Capstone", "ক্যাপস্টোন") : tx("Assignment", "অ্যাসাইনমেন্ট")), hideOnMobile: true },
             { key: "at", header: tx("Submitted", "জমা"), cell: (r) => rel(r.submittedAt), sort: (r) => r.submittedAt },

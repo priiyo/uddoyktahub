@@ -261,7 +261,7 @@ export function InstitutionsPage() {
           <div className="grid gap-4 sm:grid-cols-2">
             {active.map((p, k) => (
               <motion.div key={p.id} initial={reduce ? false : { opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: k * 0.08 }} whileHover={reduce ? undefined : { y: -4 }} className="min-w-0 overflow-hidden rounded-2xl border border-black/[0.06] bg-white">
-                <Cover hue={150} photoId={p.id} width={600} className="h-36" />
+                <Cover hue={150} photoId={p.id} src={p.cover} width={600} className="h-36" />
                 <div className="p-4">
                   <p className="text-[12px] font-medium text-[#7a3670]">{L(p.sponsor)}</p>
                   <p className="mt-0.5 font-semibold text-ink-900">{L(p.name)}</p>

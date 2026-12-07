@@ -59,7 +59,7 @@ export default function OrdersList() {
           columns={[
             { key: "code", header: tx("Order", "অর্ডার"), cell: (o) => <span className="font-mono text-[12.5px]">{o.code}</span> },
             { key: "t", header: tx("Item", "আইটেম"), cell: (o) => <span className="font-medium text-ink-900">{L(o.title)}</span> },
-            { key: "p", header: backOffice ? tx("Buyer → seller", "ক্রেতা → বিক্রেতা") : role === "SEL" ? tx("Buyer", "ক্রেতা") : tx("Seller", "বিক্রেতা"), cell: (o) => backOffice ? <span className="text-[12.5px]">{st.users.find((u) => u.id === o.buyerId)?.name} → {st.users.find((u) => u.id === o.sellerId)?.name}</span> : (() => { const u = counter(o); return u ? <span className="flex items-center gap-2"><Avatar name={u.name} hue={u.avatarHue} size={22} />{u.name}</span> : null; })(), hideOnMobile: true },
+            { key: "p", header: backOffice ? tx("Buyer → seller", "ক্রেতা → বিক্রেতা") : role === "SEL" ? tx("Buyer", "ক্রেতা") : tx("Seller", "বিক্রেতা"), cell: (o) => backOffice ? <span className="text-[12.5px]">{st.users.find((u) => u.id === o.buyerId)?.name} → {st.users.find((u) => u.id === o.sellerId)?.name}</span> : (() => { const u = counter(o); return u ? <span className="flex items-center gap-2"><Avatar src={u.photo} name={u.name} hue={u.avatarHue} size={22} />{u.name}</span> : null; })(), hideOnMobile: true },
             { key: "a", header: tx("Amount", "পরিমাণ"), cell: (o) => bdt(o.amount), sort: (o) => o.amount, align: "right" },
             { key: "c", header: tx("Created", "তৈরি"), cell: (o) => date(o.createdAt), sort: (o) => o.createdAt, hideOnMobile: true },
             { key: "tr", header: tx("Progress", "অগ্রগতি"), cell: (o) => <div className="w-[200px]"><OrderTrackMini o={o} /></div> },

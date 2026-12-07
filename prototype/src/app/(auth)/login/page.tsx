@@ -214,7 +214,7 @@ function LoginInner() {
                       }}
                       className={cn("flex min-w-0 items-center gap-2 rounded-xl border p-2 text-left transition-all duration-150", on ? "border-brand-500 bg-brand-50/70 shadow-[0_0_0_3px_rgba(29,122,101,0.12)]" : "border-line bg-surface hover:border-line-strong")}
                     >
-                      <Avatar name={u.name} hue={u.avatarHue} size={28} />
+                      <Avatar src={u.photo} name={u.name} hue={u.avatarHue} size={28} />
                       <span className="min-w-0">
                         <span className="block truncate text-[13px] font-medium">{lang === "bn" ? u.nameBn : u.name}</span>
                         <span className="block truncate text-[11.5px] text-ink-500">

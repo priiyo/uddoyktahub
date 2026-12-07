@@ -71,7 +71,7 @@ export default function CourseDetail() {
             </div>
             {trainer && (
               <div className="mt-6 flex items-center gap-3">
-                <Avatar name={trainer.name} hue={trainer.avatarHue} size={40} />
+                <Avatar src={trainer.photo} name={trainer.name} hue={trainer.avatarHue} size={40} />
                 <div><p className="text-[13.5px] font-semibold">{lang === "bn" ? trainer.nameBn : trainer.name}</p><p className="text-[12.5px] text-ink-500">{L(trainer.headline)}</p></div>
               </div>
             )}

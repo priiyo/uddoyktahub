@@ -51,7 +51,7 @@ export default function CapstoneReview() {
         <Card>
           <CardHeader title={tx("Submission", "জমা")} icon={<FileText className="h-4 w-4" />} />
           <div className="space-y-4 px-5 pb-5">
-            <div className="flex items-center gap-3"><Avatar name={u.name} hue={u.avatarHue} /><div className="text-[13px]"><p className="font-medium">{u.name}</p><p className="text-ink-500">{L(c.title)} · {dateTime(s.submittedAt)}</p></div></div>
+            <div className="flex items-center gap-3"><Avatar src={u.photo} name={u.name} hue={u.avatarHue} /><div className="text-[13px]"><p className="font-medium">{u.name}</p><p className="text-ink-500">{L(c.title)} · {dateTime(s.submittedAt)}</p></div></div>
             <p className="rounded-md bg-ink-50 p-4 text-[14px] leading-relaxed text-ink-800">{s.text}</p>
             {s.fileName && <div className="flex items-center gap-3 rounded-md border border-line p-3"><FileText className="h-8 w-8 text-danger-600" /><div className="flex-1 text-[13px]"><p className="font-medium">{s.fileName}</p><p className="text-ink-500">{tx("Scanned: clean (DEMO)", "স্ক্যান: নিরাপদ (DEMO)")}</p></div><Button size="sm" variant="secondary" onClick={() => toast.info(tx("Preview not available", "প্রিভিউ নেই"), tx("Sample files have no content in the prototype.", "প্রোটোটাইপে নমুনা ফাইলে কনটেন্ট নেই।"), true)}>{tx("Preview", "প্রিভিউ")}</Button></div>}
             <KeyValue items={[{ k: tx("Course", "কোর্স"), v: L(c.title) }, { k: tx("Previous score", "আগের স্কোর"), v: s.score !== undefined ? num(s.score) : "—" }]} />

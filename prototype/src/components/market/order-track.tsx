@@ -81,3 +81,54 @@ export function OrderTrackMini({ o }: { o: Order }) {
     </div>
   );
 }
+
+/** "Where is my order" strip: who has the ball now, what comes next, and time left to the due date. */
+export function OrderNow({ o, viewer, sellerName }: { o: Order; viewer: "buyer" | "seller" | "other"; sellerName: string }) {
+  const { tx, num, date } = useI18n();
+  const reduce = useReducedMotion();
+  const paidAt = o.timeline.find((t) => t.status === "paid")?.at;
+  const start = new Date(paidAt ?? o.createdAt).getTime();
+  const due = new Date(o.dueAt).getTime();
+  const now = Date.now();
+  const daysLeft = Math.ceil((due - now) / 86400000);
+  const pct = Math.max(0, Math.min(1, (now - start) / Math.max(1, due - start)));
+  const late = daysLeft < 0 && ["paid", "in_progress", "revision"].includes(o.status);
+  const me = viewer === "buyer";
+  const M: Partial<Record<Order["status"], { who: string; now: string; next: string }>> = {
+    pending_payment: { who: me ? tx("You", "আপনি") : tx("Buyer", "ক্রেতা"), now: tx("Payment not received yet", "পেমেন্ট এখনো আসেনি"), next: tx("Work starts once the payment provider confirms", "পেমেন্ট নিশ্চিত হলে কাজ শুরু") },
+    paid: { who: sellerName, now: tx("Paid. Seller is getting ready to start", "পরিশোধিত। বিক্রেতা শুরুর প্রস্তুতি নিচ্ছেন"), next: tx("Seller marks the order as started", "বিক্রেতা অর্ডার শুরু করবেন") },
+    in_progress: { who: sellerName, now: tx("Seller is working on your order", "বিক্রেতা আপনার অর্ডারে কাজ করছেন"), next: tx("Seller uploads the delivery", "বিক্রেতা ডেলিভারি আপলোড করবেন") },
+    revision: { who: sellerName, now: tx("Seller is making the revision you asked for", "আপনার চাওয়া সংশোধন চলছে"), next: tx("Updated delivery comes back to you", "সংশোধিত ডেলিভারি আপনার কাছে আসবে") },
+    delivered: { who: me ? tx("You", "আপনি") : tx("Buyer", "ক্রেতা"), now: tx("Delivered. Waiting for acceptance", "ডেলিভারড। গ্রহণের অপেক্ষা"), next: tx("Accept to complete, or ask for a revision", "গ্রহণ করে সম্পন্ন করুন, বা সংশোধন চান") },
+    completed: { who: "—", now: tx("Order completed", "অর্ডার সম্পন্ন"), next: o.reviewed ? tx("Thanks for the review", "রিভিউর জন্য ধন্যবাদ") : tx("Leave a review for the seller", "বিক্রেতার জন্য রিভিউ দিন") },
+  };
+  const m = M[o.status];
+  if (!m) return null;
+  const R = 22, C = 2 * Math.PI * R;
+  const showClock = ["paid", "in_progress", "revision"].includes(o.status);
+  return (
+    <div className="mt-6 grid gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4 sm:grid-cols-[1fr_1fr_auto] sm:items-center">
+      <div className="min-w-0">
+        <p className="text-[11px] font-semibold tracking-wide text-lime-300 uppercase">{tx("Now", "এখন")}</p>
+        <p className="mt-0.5 text-[14px] font-semibold text-white">{m.now}</p>
+        {m.who !== "—" && <p className="text-[12px] text-white/50">{tx("With", "দায়িত্বে")}: {m.who}</p>}
+      </div>
+      <div className="min-w-0 border-white/10 sm:border-l sm:pl-4">
+        <p className="text-[11px] font-semibold tracking-wide text-white/45 uppercase">{tx("Next", "এরপর")}</p>
+        <p className="mt-0.5 text-[13.5px] text-white/85">{m.next}</p>
+      </div>
+      {showClock && (
+        <div className="flex items-center gap-3 border-white/10 sm:border-l sm:pl-4">
+          <svg width="56" height="56" viewBox="0 0 56 56" className="-rotate-90" aria-hidden>
+            <circle cx="28" cy="28" r={R} fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="5" />
+            <motion.circle cx="28" cy="28" r={R} fill="none" stroke={late ? "#f97066" : "#c8f169"} strokeWidth="5" strokeLinecap="round" strokeDasharray={C} initial={reduce ? false : { strokeDashoffset: C }} animate={{ strokeDashoffset: C * (1 - pct) }} transition={{ duration: 1.2, ease: EASE }} />
+          </svg>
+          <div>
+            <p className={cn("text-[20px] leading-none font-semibold tabular", late ? "text-[#f97066]" : "text-white")}>{late ? num(-daysLeft) : num(Math.max(0, daysLeft))}</p>
+            <p className="text-[11.5px] text-white/55">{late ? tx("days late", "দিন দেরি") : tx("days left", "দিন বাকি")} · {date(o.dueAt, "short")}</p>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

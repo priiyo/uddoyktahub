@@ -21,6 +21,8 @@ import { programmeMetrics } from "@/services/outcomes";
 import { DISTRICTS } from "@/data/seed/people";
 import { uid, daysFromNow } from "@/lib/utils";
 import type { Programme } from "@/data/types";
+import { CoverPicker } from "@/components/academy/lesson-media";
+import { Cover } from "@/components/shared/cards";
 
 function Programmes() {
   const { tx, L, num, bdt, date } = useI18n();
@@ -31,7 +33,7 @@ function Programmes() {
   const [openId, setOpenId] = useState<string | null>(sp.get("open"));
   const [creating, setCreating] = useState(sp.get("new") === "1");
   const [cohortFor, setCohortFor] = useState<string | null>(null);
-  const [f, setF] = useState({ name: "", nameBn: "", sponsor: "", budget: "500000", target: "50", district: "Dhaka" });
+  const [f, setF] = useState<{ name: string; nameBn: string; sponsor: string; budget: string; target: string; district: string; cover?: string }>({ name: "", nameBn: "", sponsor: "", budget: "500000", target: "50", district: "Dhaka" });
   const [cf, setCf] = useState({ name: "", courseId: st.courses[0]?.id ?? "", trainerId: "u_tanvir", capacity: "40", start: "14" });
   const [err, setErr] = useState<Record<string, string>>({});
   const open = progs.find((p) => p.id === openId);
@@ -43,7 +45,7 @@ function Programmes() {
     if (!Number(f.target)) e.target = tx("Enter a beneficiary target", "উপকারভোগীর লক্ষ্য লিখুন");
     setErr(e);
     if (Object.keys(e).length) return;
-    const p: Programme = { id: uid("p"), orgId: org!.id, name: { en: f.name.trim(), bn: f.nameBn.trim() || f.name.trim() }, sponsor: { en: f.sponsor || L(org!.name), bn: f.sponsor || L(org!.name) }, budget: Number(f.budget), spent: 0, target: Number(f.target), startDate: daysFromNow(14), endDate: daysFromNow(180), status: "draft", districts: [f.district] };
+    const p: Programme = { id: uid("p"), orgId: org!.id, name: { en: f.name.trim(), bn: f.nameBn.trim() || f.name.trim() }, sponsor: { en: f.sponsor || L(org!.name), bn: f.sponsor || L(org!.name) }, budget: Number(f.budget), spent: 0, target: Number(f.target), startDate: daysFromNow(14), endDate: daysFromNow(180), status: "draft", districts: [f.district], cover: f.cover };
     st.add("programmes", p);
     audit("programme.create", "programme", p.id);
     toast.success(tx("Programme created as draft", "কর্মসূচি খসড়া হিসেবে তৈরি"));
@@ -68,7 +70,7 @@ function Programmes() {
           return (
             <motion.button key={p.id} layout whileHover={{ y: -2 }} onClick={() => setOpenId(p.id)} className="block w-full text-left">
               <Card className="grid gap-3 p-4 transition-shadow hover:shadow-raised md:grid-cols-[1.5fr_1fr_1fr_auto] md:items-center">
-                <div><div className="flex items-center gap-2"><p className="font-semibold text-ink-900">{L(p.name)}</p><StatusBadge status={p.status} /></div><p className="text-[12.5px] text-ink-500">{L(p.sponsor)}</p></div>
+                <div className="flex min-w-0 items-center gap-3"><span className="relative h-14 w-20 shrink-0 overflow-hidden rounded-xl"><Cover hue={290} photoId={p.id} src={p.cover} width={200} className="h-full w-full" /></span><div className="min-w-0"><div className="flex items-center gap-2"><p className="font-semibold text-ink-900">{L(p.name)}</p><StatusBadge status={p.status} /></div><p className="text-[12.5px] text-ink-500">{L(p.sponsor)}</p></div></div>
                 <div className="text-[12.5px]"><p className="text-ink-500">{tx("Cohorts / learners", "ব্যাচ / শিক্ষার্থী")}</p><p className="font-medium tabular">{num(m.cohorts.length)} / {num(m.enrolled)}</p></div>
                 <div><ProgressBar value={(m.enrolled / p.target) * 100} size="sm" label={tx("Target", "লক্ষ্য")} /><p className="mt-1 text-[11.5px] text-ink-500 tabular">{tx(`${m.enrolled} of ${p.target} target`, `লক্ষ্য ${num(p.target)}-এর ${num(m.enrolled)}`)}</p></div>
                 <ChevronRight className="hidden h-5 w-5 text-ink-300 md:block" />
@@ -84,6 +86,7 @@ function Programmes() {
           const m = programmeMetrics(st, [open.id]);
           return (
             <div className="space-y-5 p-5">
+              {role === "INS" ? <CoverPicker hue={290} title={L(open.name)} value={open.cover} onChange={(v) => { st.patch("programmes", open.id, { cover: v }); audit("programme.cover", "programme", open.id); }} note={tx("Shown on programme cards and the institutions page.", "কর্মসূচি কার্ড ও প্রতিষ্ঠান পেজে দেখায়।")} /> : open.cover && <Cover hue={290} src={open.cover} className="aspect-video w-full rounded-xl" />}
               <div><div className="flex items-center gap-2"><h2 className="text-[18px] font-semibold text-ink-900">{L(open.name)}</h2><StatusBadge status={open.status} /></div><p className="text-[13px] text-ink-500">{L(open.sponsor)}</p></div>
               <KeyValue items={[{ k: tx("Dates", "তারিখ"), v: `${date(open.startDate)} – ${date(open.endDate)}` }, { k: tx("Districts", "জেলা"), v: open.districts.join(", ") }, { k: tx("Budget (sample)", "বাজেট (নমুনা)"), v: bdt(open.budget) }, { k: tx("Target", "লক্ষ্য"), v: num(open.target) }]} />
               {open.status === "draft" && role === "INS" && <Button onClick={() => { st.patch("programmes", open.id, { status: "active" }); audit("programme.activate", "programme", open.id); toast.success(tx("Programme activated", "কর্মসূচি সক্রিয়")); }}>{tx("Activate programme", "কর্মসূচি সক্রিয় করুন")}</Button>}
@@ -119,6 +122,7 @@ function Programmes() {
           <Field label={tx("District", "জেলা")}><Select value={f.district} onChange={(e) => setF({ ...f, district: e.target.value })}>{DISTRICTS.map((d) => <option key={d}>{d}</option>)}</Select></Field>
           <Field label={tx("Budget (BDT)", "বাজেট (টাকা)")} error={err.budget} hint={tx("FS cohort range ৳3–15 lakh (sample)", "FS ব্যাচ সীমা ৳৩–১৫ লাখ (নমুনা)")}><Input inputMode="numeric" value={f.budget} onChange={(e) => setF({ ...f, budget: e.target.value })} /></Field>
           <Field label={tx("Beneficiary target", "উপকারভোগী লক্ষ্য")} error={err.target}><Input inputMode="numeric" value={f.target} onChange={(e) => setF({ ...f, target: e.target.value })} /></Field>
+          <div className="sm:col-span-2"><p className="mb-2 text-[13px] font-medium text-ink-800">{tx("Thumbnail", "থাম্বনেইল")} <span className="font-normal text-ink-400">{tx("(optional)", "(ঐচ্ছিক)")}</span></p><div className="max-w-[320px]"><CoverPicker hue={290} title={f.name || tx("New programme", "নতুন কর্মসূচি")} value={f.cover} onChange={(v) => setF({ ...f, cover: v })} note={tx("Shown on programme cards.", "কর্মসূচি কার্ডে দেখায়।")} /></div></div>
         </div>
       </Dialog>
       <Dialog open={!!cohortFor} onOpenChange={(v) => !v && setCohortFor(null)} title={tx("Add cohort", "ব্যাচ যোগ")} footer={<Button onClick={addCohort}>{tx("Add cohort", "ব্যাচ যোগ")}</Button>}>

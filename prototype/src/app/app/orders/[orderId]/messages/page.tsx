@@ -52,7 +52,7 @@ export default function OrderMessages() {
           <AnimatePresence initial={false}>
             {th?.messages.map((m) => { const mine = m.by === user.id; const u = st.users.find((x) => x.id === m.by); return (
               <motion.div key={m.id} initial={{ opacity: 0, y: 8, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} className={cn("flex items-end gap-2", mine && "flex-row-reverse")}>
-                {!mine && u && <Avatar name={u.name} hue={u.avatarHue} size={26} />}
+                {!mine && u && <Avatar src={u.photo} name={u.name} hue={u.avatarHue} size={26} />}
                 <div className={cn("max-w-[75%] rounded-2xl px-3.5 py-2 text-[13.5px]", mine ? "rounded-br-sm bg-brand-600 text-white" : "rounded-bl-sm bg-ink-100 text-ink-900")}>{m.text}{m.file && <p className={cn("mt-1 text-[12px]", mine ? "text-white/80" : "text-ink-500")}>📎 {m.file}</p>}<p className={cn("mt-0.5 text-[10.5px]", mine ? "text-white/60" : "text-ink-400")}>{dateTime(m.at)}</p></div>
               </motion.div>
             ); })}

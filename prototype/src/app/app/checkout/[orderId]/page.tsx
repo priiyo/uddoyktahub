@@ -50,7 +50,7 @@ export default function Checkout() {
           <p className="text-[12px] font-semibold tracking-wide text-ink-500 uppercase">{tx("Order summary", "অর্ডারের সারাংশ")}</p>
           <p className="mt-2 font-semibold text-ink-900">{L(o.title)}</p>
           <p className="text-[12.5px] text-ink-500">{o.code} · {o.tier}</p>
-          <div className="mt-3 flex items-center gap-2 text-[13px]"><Avatar name={seller.name} hue={seller.avatarHue} size={24} />{seller.name}</div>
+          <div className="mt-3 flex items-center gap-2 text-[13px]"><Avatar src={seller.photo} name={seller.name} hue={seller.avatarHue} size={24} />{seller.name}</div>
           <div className="mt-4 space-y-1.5 border-t border-line pt-4 text-[13px]"><div className="flex justify-between"><span className="text-ink-500">{tx("Package", "প্যাকেজ")}</span><span className="tabular">{bdt(o.amount)}</span></div><div className="flex justify-between"><span className="text-ink-500">{tx("Service fee", "সার্ভিস ফি")}</span><span>{tx("Paid by seller", "বিক্রেতা দেন")}</span></div><div className="flex justify-between border-t border-line pt-2 text-[15px] font-semibold"><span>{tx("Total", "মোট")}</span><span className="tabular">{bdt(o.amount)}</span></div></div>
           <p className="mt-4 flex items-start gap-1.5 text-[12px] text-ink-500"><ShieldCheck className="mt-0.5 h-3.5 w-3.5 text-brand-600" />{tx("UddoyktaHub never stores card or wallet details and holds no balance.", "উদ্যোক্তাহাব কার্ড বা ওয়ালেটের তথ্য সংরক্ষণ করে না এবং কোনো ব্যালান্স রাখে না।")}</p>
           <p className="mt-1 flex items-start gap-1.5 text-[12px] text-ink-500"><Lock className="mt-0.5 h-3.5 w-3.5" />{tx("Simulated checkout. No money moves.", "সিমুলেটেড চেকআউট। কোনো টাকা লেনদেন হয় না।")}</p>

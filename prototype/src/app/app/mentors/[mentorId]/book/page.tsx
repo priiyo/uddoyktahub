@@ -37,7 +37,7 @@ export default function BookMentor() {
     <div className="mx-auto max-w-2xl">
       <PageHeader crumbs={[{ label: tx("Mentors", "মেন্টর"), href: "/app/mentors" }, { label: u.name }]} title={tx("Book a session", "সেশন বুক করুন")} />
       <Card className="p-5">
-        <div className="flex items-center gap-3"><Avatar name={u.name} hue={u.avatarHue} size={44} /><div><p className="font-semibold text-ink-900">{L({ en: u.name, bn: u.nameBn })}</p><p className="text-[12.5px] text-ink-500">{m.expertise.join(" · ")}</p></div></div>
+        <div className="flex items-center gap-3"><Avatar src={u.photo} name={u.name} hue={u.avatarHue} size={44} /><div><p className="font-semibold text-ink-900">{L({ en: u.name, bn: u.nameBn })}</p><p className="text-[12.5px] text-ink-500">{m.expertise.join(" · ")}</p></div></div>
         <p className="mt-5 text-[13px] font-medium text-ink-800">{tx("Pick a time (30 minutes, online)", "সময় বাছুন (৩০ মিনিট, অনলাইন)")}</p>
         <div role="radiogroup" className="mt-2 grid gap-2 sm:grid-cols-3">{m.slots.map((s) => { const busySlot = taken.has(s); return <button key={s} role="radio" aria-checked={slot === s} disabled={busySlot} onClick={() => setSlot(s)} className={cn("rounded-lg border px-3 py-2.5 text-left text-[13px] transition-colors", slot === s ? "border-brand-600 bg-brand-50" : "border-line hover:bg-ink-50", busySlot && "cursor-not-allowed opacity-40")}>{dateTime(s)}{busySlot && <span className="block text-[11px]">{tx("booked", "বুকড")}</span>}{slot === s && <Check className="float-right h-4 w-4 text-brand-700" />}</button>; })}</div>
         <div className="mt-5 space-y-4">
