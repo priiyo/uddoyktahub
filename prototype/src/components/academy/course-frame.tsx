@@ -117,7 +117,7 @@ export function CourseFrame({ courseId, active, children }: { courseId: string; 
     <div>
       {/* Course header: where you are in the five steps */}
       <section className="relative mb-6 overflow-hidden rounded-[24px] bg-night-900 text-white">
-        <div className="absolute inset-0 opacity-25"><Cover hue={c.hue} photoId={c.id} width={1200} className="h-full w-full" /></div>
+        <div className="absolute inset-0 opacity-25"><Cover hue={c.hue} photoId={c.id} src={c.cover} width={1200} className="h-full w-full" /></div>
         <div className="absolute inset-0 bg-gradient-to-r from-night-900 via-night-900/95 to-night-900/70" />
         <div className="spot-dots pointer-events-none absolute inset-0 opacity-50" aria-hidden />
         <div className="relative grid gap-5 p-5 sm:p-6 lg:grid-cols-[1fr_1.15fr] lg:items-center">

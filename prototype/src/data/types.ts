@@ -59,6 +59,8 @@ export type Course = {
   status: "published" | "draft" | "review" | "changes";
   version: number;
   updatedAt: string;
+  /** Trainer-uploaded cover image (DEMO: small data URL kept in the browser). */
+  cover?: string;
   /** Set when a trainer submits for review. */
   submittedAt?: string;
   /** Admin's note when changes are requested. */
@@ -74,7 +76,13 @@ export type Lesson = {
   kind: "video" | "reading" | "quiz" | "assignment" | "live";
   minutes: number;
   body?: Bi;
+  /** DEMO video: file name or link kept; the file itself never leaves the browser. */
+  video?: LessonVideo;
+  /** Live class schedule; a recording turns the lesson into a video lesson. */
+  live?: LessonLive;
 };
+export type LessonVideo = { source: "upload" | "link"; name: string; url?: string; seconds: number; thumb?: string; fromLive?: boolean };
+export type LessonLive = { at: string; minutes: number; provider: "meet" | "zoom" | "jitsi" | "other"; link: string; status: "scheduled" | "live" | "ended"; startedAt?: string; endedAt?: string };
 
 export type Programme = {
   id: string;

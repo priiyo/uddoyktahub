@@ -1,4 +1,5 @@
 "use client";
+import { ensureLiveSchedule } from "@/services/live";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -166,6 +167,8 @@ function Suspended() {
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const hydrated = useHydrated();
+  // Give sample live lessons a stored schedule once, before any page clones course data (DEMO).
+  useEffect(() => { if (hydrated) ensureLiveSchedule(); }, [hydrated]);
   const { session, user, role } = useSession();
   const pathname = usePathname();
   const router = useRouter();

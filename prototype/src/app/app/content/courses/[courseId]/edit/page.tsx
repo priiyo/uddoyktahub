@@ -5,6 +5,8 @@ import { useParams } from "next/navigation";
 import { AnimatePresence, Reorder, motion } from "motion/react";
 import { ArrowDown, ArrowUp, ArrowUpRight, Check, CircleCheckBig, PencilLine, Users, X, Clock, GripVertical, History, Lock, MessageSquareWarning, Plus, Save, Send, Trash2, Undo2, UploadCloud } from "lucide-react";
 import { Dialog } from "@/components/ui/dialog";
+import { CoverPicker, LiveEditor, VideoPicker, fmtDur } from "@/components/academy/lesson-media";
+import { ChevronDown, Radio, Video as VideoIcon } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
@@ -23,7 +25,7 @@ import type { Course, Lesson } from "@/data/types";
 /** L-20 Course editor: bilingual metadata, modules and lessons, draft → review → publish with versioning (FR-LMS-001/002/003). */
 export default function CourseEditor() {
   const { courseId } = useParams<{ courseId: string }>();
-  const { tx, L, num } = useI18n();
+  const { tx, L, num, date } = useI18n();
   const { role } = useSession();
   const st = useApp();
   const c = st.courses.find((x) => x.id === courseId);
@@ -31,6 +33,7 @@ export default function CourseEditor() {
   const [dirty, setDirty] = useState(false);
   const [askChanges, setAskChanges] = useState(false);
   const [editing, setEditing] = useState(false);
+  const [openL, setOpenL] = useState<string | null>(null);
   const [note, setNote] = useState("");
   useEffect(() => { if (c && !d) setD(structuredClone(c)); }, [c, d]);
   if (!c || !d) return <EmptyState title={tx("Course not found", "কোর্স পাওয়া যায়নি")} />;
@@ -121,11 +124,34 @@ export default function CourseEditor() {
                           <Input aria-label={tx("Lesson title", "পাঠের শিরোনাম")} disabled={ro} className="h-8 min-w-[160px] flex-1" value={L(l.title)} onChange={(e) => setLesson(mi, li, { title: { ...l.title, [st.lang]: e.target.value } })} />
                           <Select aria-label={tx("Lesson type", "পাঠের ধরন")} disabled={ro} className="h-8 w-32" value={l.kind} onChange={(e) => setLesson(mi, li, { kind: e.target.value as Lesson["kind"] })}>{(["video", "reading", "quiz", "assignment", "live"] as const).map((k) => <option key={k} value={k}>{k}</option>)}</Select>
                           <Input aria-label={tx("Minutes", "মিনিট")} disabled={ro} className="h-8 w-16" inputMode="numeric" value={l.minutes} onChange={(e) => setLesson(mi, li, { minutes: Number(e.target.value) || 0 })} />
+                          {(l.kind === "video" || l.kind === "live") && (
+                            <button type="button" onClick={() => setOpenL(openL === l.id ? null : l.id)} aria-expanded={openL === l.id}
+                              className={`flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12px] font-medium transition-colors ${l.kind === "video" ? (l.video ? "bg-success-50 text-success-700" : "bg-gold-50 text-gold-700") : l.live?.link ? "bg-[#fdecea] text-[#b4412f]" : "bg-gold-50 text-gold-700"}`}>
+                              {l.kind === "video" ? <VideoIcon className="h-3.5 w-3.5" /> : <Radio className="h-3.5 w-3.5" />}
+                              {l.kind === "video" ? (l.video ? fmtDur(l.video.seconds) : tx("Add video", "ভিডিও দিন")) : l.live?.link ? date(l.live.at, "short") : tx("Schedule", "সময় দিন")}
+                              <ChevronDown className={`h-3 w-3 transition-transform ${openL === l.id ? "rotate-180" : ""}`} />
+                            </button>
+                          )}
                           {!ro && <span className="flex">
                             <Button size="icon-sm" variant="ghost" aria-label={tx("Move up", "উপরে")} disabled={li === 0} onClick={() => { const ls = [...m.lessons]; [ls[li - 1], ls[li]] = [ls[li], ls[li - 1]]; setMod(mi, { lessons: ls }); }}><ArrowUp className="h-3.5 w-3.5" /></Button>
                             <Button size="icon-sm" variant="ghost" aria-label={tx("Move down", "নিচে")} disabled={li === m.lessons.length - 1} onClick={() => { const ls = [...m.lessons]; [ls[li + 1], ls[li]] = [ls[li], ls[li + 1]]; setMod(mi, { lessons: ls }); }}><ArrowDown className="h-3.5 w-3.5" /></Button>
                             <Button size="icon-sm" variant="danger-ghost" aria-label={tx("Delete lesson", "পাঠ মুছুন")} onClick={() => setMod(mi, { lessons: m.lessons.filter((_, i) => i !== li) })}><Trash2 className="h-3.5 w-3.5" /></Button>
                           </span>}
+                          {openL === l.id && (l.kind === "video" || l.kind === "live") && (
+                            <div className="w-full pt-1 pb-1">
+                              {l.kind === "video"
+                                ? <VideoPicker hue={d.hue} disabled={ro} value={l.video} onChange={(v) => setLesson(mi, li, { video: v, ...(v ? { minutes: Math.max(1, Math.round(v.seconds / 60)) } : {}) })} />
+                                : <div className="space-y-2">
+                                    <LiveEditor disabled={ro} value={l.live} onChange={(v) => setLesson(mi, li, { live: v, minutes: v.minutes })} />
+                                    {l.live && new Date(l.live.at).getTime() < Date.now() && !ro && (
+                                      <div className="rounded-xl border border-dashed border-line p-3">
+                                        <p className="mb-2 text-[12.5px] font-medium text-ink-800">{tx("Class is over? Attach the recording and this becomes a video lesson.", "ক্লাস শেষ? রেকর্ডিং দিন, এটি ভিডিও পাঠ হয়ে যাবে।")}</p>
+                                        <VideoPicker hue={d.hue} onChange={(v) => v && setLesson(mi, li, { kind: "video", video: { ...v, fromLive: true }, minutes: Math.max(1, Math.round(v.seconds / 60)) })} />
+                                      </div>
+                                    )}
+                                  </div>}
+                            </div>
+                          )}
                         </motion.li>
                       ))}
                     </AnimatePresence>
@@ -137,6 +163,10 @@ export default function CourseEditor() {
           </Card>
         </div>
         <div className="space-y-5">
+          <Card className="p-5">
+            <p className="mb-3 text-[13.5px] font-semibold text-ink-900">{tx("Course cover", "কোর্স কভার")}</p>
+            <CoverPicker hue={d.hue} title={L(d.title)} value={d.cover} disabled={ro} onChange={(v) => up({ cover: v })} />
+          </Card>
           <Card className="p-5">
             <p className="mb-3 text-[13.5px] font-semibold text-ink-900">{tx("Settings", "সেটিংস")}</p>
             <div className="space-y-3">

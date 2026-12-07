@@ -175,7 +175,7 @@ function LearningPath({ courses }: { courses: Course[] }) {
                 <div className="mt-4 grid gap-2 text-left">
                   {s.list.map((c) => (
                     <Link key={c.id} href={`/programmes/${c.slug}`} className="group flex items-center gap-3 rounded-xl bg-surface p-2 pr-3 ring-1 ring-black/[0.05] transition hover:ring-academy-600/40">
-                      <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg"><Cover hue={c.hue} photoId={c.id} width={120} className="h-full w-full" /></span>
+                      <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg"><Cover hue={c.hue} photoId={c.id} src={c.cover} width={120} className="h-full w-full" /></span>
                       <span className="min-w-0 flex-1">
                         <span className="line-clamp-1 text-[13.5px] font-semibold text-ink-900">{L(c.title)}</span>
                         <span className="text-[12px] text-ink-500">{num(c.hours)} {tx("hrs", "ঘণ্টা")}</span>

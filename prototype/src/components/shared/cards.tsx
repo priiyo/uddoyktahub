@@ -16,13 +16,19 @@ import { photoFor, photoUrl, type Photo } from "@/data/photos";
  * Card cover. Shows a free-licence photo when one is mapped to the entity (photoId or photo),
  * otherwise (or if the image fails) the generated kantha-motif pattern.
  */
-export function Cover({ hue, seed = 1, className, label, children, photoId, photo, width = 800, priority }: { hue: number; seed?: number; className?: string; label?: string; children?: React.ReactNode; photoId?: string; photo?: Photo; width?: number; priority?: boolean }) {
+export function Cover({ hue, seed = 1, className, label, children, photoId, photo, width = 800, priority, src }: { src?: string; hue: number; seed?: number; className?: string; label?: string; children?: React.ReactNode; photoId?: string; photo?: Photo; width?: number; priority?: boolean }) {
   const ph = photo ?? photoFor(photoId);
   const [failed, setFailed] = useState(false);
   const r = (n: number) => ((Math.sin(seed * 9301 + n * 49297) + 1) / 2) % 1;
   return (
     <div className={cn("relative overflow-hidden", className)} style={{ background: `linear-gradient(145deg, hsl(${hue} 42% 93%), hsl(${(hue + 25) % 360} 38% 86%))` }} aria-label={ph && !failed ? undefined : label} role={label && !(ph && !failed) ? "img" : undefined}>
-      {ph && !failed ? (
+      {src ? (
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={src} alt={label ?? ""} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-900/25 via-transparent to-transparent" aria-hidden />
+        </>
+      ) : ph && !failed ? (
         <>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={photoUrl(ph, width)} srcSet={`${photoUrl(ph, Math.round(width / 2))} ${Math.round(width / 2)}w, ${photoUrl(ph, width)} ${width}w, ${photoUrl(ph, width * 2)} ${width * 2}w`} sizes="(max-width: 640px) 100vw, 50vw" alt={label ?? ph.alt} loading={priority ? "eager" : "lazy"} decoding="async" onError={() => setFailed(true)} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
@@ -125,7 +131,7 @@ export function CourseCard({ c, href, progress }: { c: Course; href?: string; pr
   return (
     <motion.div whileHover={{ y: -3 }} transition={{ type: "spring", stiffness: 400, damping: 28 }} className="group h-full">
       <Link href={href ?? `/programmes/${c.slug}`} className="flex h-full flex-col overflow-hidden rounded-[18px] border border-black/[0.06] bg-surface shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition-shadow duration-300 group-hover:shadow-[0_24px_48px_-24px_rgba(16,24,40,0.25)]">
-        <Cover hue={c.hue} seed={c.id.length * 3} photoId={c.id} width={600} className="h-40">
+        <Cover hue={c.hue} seed={c.id.length * 3} photoId={c.id} src={c.cover} width={600} className="h-40">
           <div className="absolute top-2.5 left-2.5 flex gap-1.5">
             <span className="rounded-full bg-academy-50/95 px-2 py-0.5 text-[10.5px] font-semibold text-academy-600 backdrop-blur">
               {c.level === "beginner" ? tx("Beginner", "প্রাথমিক") : c.level === "intermediate" ? tx("Intermediate", "মধ্যম") : tx("Advanced", "উচ্চতর")}

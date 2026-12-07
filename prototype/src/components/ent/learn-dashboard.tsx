@@ -1,4 +1,5 @@
 "use client";
+import { LiveAlert } from "@/components/academy/live-classes";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, Award, BookOpen, ClipboardCheck, Flame, GraduationCap, Lock, Target, Trophy } from "lucide-react";
@@ -97,6 +98,7 @@ export function LearnDashboard() {
 
   return (
     <div>
+      <LiveAlert userId={user!.id} className="mb-4" />
       <EntHero
         eyebrow={<><span className="rounded bg-white/10 px-1.5 py-px text-[10.5px] font-bold text-white/80">D05</span> {tx("Learning dashboard", "শিক্ষা ড্যাশবোর্ড")}</>}
         title={tx("Your learning", "আপনার শেখা")}
@@ -126,7 +128,7 @@ export function LearnDashboard() {
               return (
                 <motion.li key={e.id} initial={reduce ? false : { opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}>
                   <Link href={`/app/learn/${c.id}/${n.id}`} className="group flex items-center gap-4 rounded-2xl border border-black/[0.05] p-3 transition hover:border-academy-600/30 hover:bg-ink-50/40">
-                    <div className="relative h-14 w-16 shrink-0 overflow-hidden rounded-xl"><div className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.06]"><Cover hue={c.hue} photoId={c.id} width={160} className="h-full w-full" /></div></div>
+                    <div className="relative h-14 w-16 shrink-0 overflow-hidden rounded-xl"><div className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.06]"><Cover hue={c.hue} photoId={c.id} src={c.cover} width={160} className="h-full w-full" /></div></div>
                     <div className="min-w-0 flex-1">
                       <p className="line-clamp-1 text-[14px] font-semibold text-ink-900">{L(c.title)}</p>
                       <p className="mt-0.5 text-[12px] text-ink-500">{pct === 100 ? tx("Finished", "সম্পন্ন") : tx(`${total - e.completedLessons.length} lessons left`, `আর ${num(total - e.completedLessons.length)}টি পাঠ`)}</p>

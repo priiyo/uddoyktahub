@@ -36,15 +36,16 @@ function FakeVideo({ c, l, onEnd }: { c: Course; l: Lesson; onEnd: () => void })
   }, [playing, dur]);
   useEffect(() => { if (t >= dur && playing) { setPlaying(false); onEnd(); } }, [t, dur, playing, onEnd]);
   const pct = (t / dur) * 100;
-  const mm = (s: number) => `${Math.floor((s * l.minutes * 60) / dur / 60)}:${String(Math.floor(((s * l.minutes * 60) / dur) % 60)).padStart(2, "0")}`;
+  const total = l.video?.seconds ?? l.minutes * 60;
+  const mm = (s: number) => `${Math.floor((s * total) / dur / 60)}:${String(Math.floor(((s * total) / dur) % 60)).padStart(2, "0")}`;
   return (
     <div className="overflow-hidden rounded-[20px] bg-night-900">
-      <Cover hue={c.hue} seed={l.id.length} photoId={c.id} width={1000} className="relative aspect-video w-full">
+      <Cover hue={c.hue} seed={l.id.length} photoId={c.id} src={l.video?.thumb ?? c.cover} width={1000} className="relative aspect-video w-full">
         <div className="absolute inset-0 bg-ink-900/35" />
         <motion.button whileHover={{ scale: 1.06 }} whileTap={{ scale: 0.95 }} onClick={() => setPlaying(!playing)} aria-label={playing ? tx("Pause", "বিরতি") : tx("Play", "চালান")} className="absolute top-1/2 left-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-ink-900 shadow-raised">
           {playing ? <Pause className="h-6 w-6" /> : <Play className="ml-1 h-6 w-6" />}
         </motion.button>
-        <span className="absolute top-3 left-3 rounded-full bg-night-900/80 px-2.5 py-1 text-[10.5px] font-bold text-lime-300">DEMO {tx("video placeholder", "ভিডিও প্লেসহোল্ডার")}</span>
+        <span className="absolute top-3 left-3 rounded-full bg-night-900/80 px-2.5 py-1 text-[10.5px] font-bold text-lime-300">DEMO {l.video ? (l.video.fromLive ? tx("class recording (preview only)", "ক্লাস রেকর্ডিং (শুধু প্রিভিউ)") : tx("trainer video (preview only)", "প্রশিক্ষকের ভিডিও (শুধু প্রিভিউ)")) : tx("video placeholder", "ভিডিও প্লেসহোল্ডার")}</span>
       </Cover>
       <div className="flex items-center gap-3 px-4 py-2.5 text-[12px] text-white/80">
         <span className="tabular">{mm(t)}</span>
@@ -79,7 +80,7 @@ function Notes({ id }: { id: string }) {
 /** L-02 Lesson player (FR-LMS-006/008/009, SIM-14 assistant). */
 export default function LessonPlayer() {
   const { courseId, lessonId } = useParams<{ courseId: string; lessonId: string }>();
-  const { tx, L, num } = useI18n();
+  const { tx, L, num, dateTime } = useI18n();
   const { user } = useSession();
   const router = useRouter();
   const [party, setParty] = useState<string | null>(null);
@@ -128,14 +129,23 @@ export default function LessonPlayer() {
                 <div className="relative flex items-center gap-4"><span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10"><BookOpen className="h-6 w-6 text-lime-300" /></span><div><p className="text-[12px] text-white/55">{tx("Reading", "পাঠ্য")} · {tx(`${l.minutes} min`, `${num(l.minutes)} মিনিট`)}</p><p className="text-[18px] font-semibold">{tx("Read the overview below, then mark it complete", "নিচের সারসংক্ষেপ পড়ুন, তারপর সম্পন্ন চিহ্নিত করুন")}</p></div></div>
               </div>
             )}
-            {l.kind === "live" && (
-              <div className="relative flex flex-col items-start gap-4 overflow-hidden rounded-[20px] bg-night-900 p-6 text-white sm:flex-row sm:items-center sm:p-8">
-                <div className="spot-dots pointer-events-none absolute inset-0 opacity-50" aria-hidden />
-                <span className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-[#ff8a7a]/15"><Video className="h-6 w-6 text-[#ff8a7a]" /></span>
-                <div className="relative flex-1"><p className="text-[18px] font-semibold">{tx("Live class with your trainer", "প্রশিক্ষকের সঙ্গে লাইভ ক্লাস")}</p><p className="mt-0.5 flex items-center gap-1 text-[13px] text-white/60"><CalendarClock className="h-3.5 w-3.5" />{tx("Thursdays 7:00 PM (Asia/Dhaka) · attendance is recorded by the trainer", "বৃহস্পতিবার সন্ধ্যা ৭টা · উপস্থিতি প্রশিক্ষক রেকর্ড করেন")}</p></div>
-                <Button variant="lime" className="relative" onClick={() => toast.info(tx("Meeting link opened", "মিটিং লিংক খোলা হয়েছে"), tx("No real video call starts in this prototype.", "এই প্রোটোটাইপে আসল ভিডিও কল শুরু হয় না।"), true)}>{tx("Join (DEMO)", "যোগ দিন (DEMO)")}</Button>
-              </div>
-            )}
+            {l.kind === "live" && (() => {
+              const lv = l.live;
+              const isOn = lv?.status === "live";
+              const mins = lv ? Math.round((new Date(lv.at).getTime() - Date.now()) / 60000) : 0;
+              return (
+                <div className="relative flex flex-col items-start gap-4 overflow-hidden rounded-[20px] bg-night-900 p-6 text-white sm:flex-row sm:items-center sm:p-8">
+                  <div className="spot-dots pointer-events-none absolute inset-0 opacity-50" aria-hidden />
+                  <span className={`relative flex h-14 w-14 items-center justify-center rounded-2xl ${isOn ? "bg-[#e5484d]" : "bg-[#ff8a7a]/15"}`}><Video className={`h-6 w-6 ${isOn ? "text-white" : "text-[#ff8a7a]"}`} /></span>
+                  <div className="relative flex-1">
+                    <p className="text-[18px] font-semibold">{isOn ? tx("Live now with your trainer", "প্রশিক্ষকের সঙ্গে এখন লাইভ") : lv?.status === "ended" ? tx("This live class has ended", "এই লাইভ ক্লাস শেষ") : tx("Live class with your trainer", "প্রশিক্ষকের সঙ্গে লাইভ ক্লাস")}</p>
+                    <p className="mt-0.5 flex items-center gap-1 text-[13px] text-white/60"><CalendarClock className="h-3.5 w-3.5" />{lv ? `${dateTime(lv.at)} · ${l.minutes} min${!isOn && lv.status === "scheduled" && mins > 0 && mins < 180 ? ` · ${tx(`starts in ${mins} min`, `${mins} মিনিট পরে`)}` : ""}` : tx("Time to be announced", "সময় পরে জানানো হবে")}</p>
+                    {lv?.status === "ended" && <p className="mt-1 text-[12.5px] text-white/50">{tx("The recording will appear here once the trainer adds it.", "প্রশিক্ষক রেকর্ডিং দিলে এখানে দেখাবে।")}</p>}
+                  </div>
+                  {lv && lv.status !== "ended" && <Link href={`/app/live/${c.id}/${l.id}`} className="relative"><Button variant="lime">{isOn ? tx("Join now", "এখনই যোগ দিন") : tx("Open class", "ক্লাস খুলুন")}</Button></Link>}
+                </div>
+              );
+            })()}
             {(l.kind === "quiz" || l.kind === "assignment") && (
               <Card className="p-5"><p className="text-ink-700">{tx("This is an assessed lesson.", "এটি মূল্যায়িত পাঠ।")}</p><Link href={lessonHref(c, l)}><Button className="mt-3">{tx("Open", "খুলুন")} <ArrowRight className="h-4 w-4" /></Button></Link></Card>
             )}
