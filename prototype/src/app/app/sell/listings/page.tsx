@@ -6,7 +6,7 @@ import { Pause, Pencil, Play, Plus } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
-import { PageHeader } from "@/components/shared/page-header";
+import { EntHero, HeroStats } from "@/components/ent/kit";
 import { DataTable } from "@/components/shared/data-table";
 import { StatusBadge } from "@/components/shared/status";
 import { Tabs } from "@/components/ui/tabs";
@@ -31,7 +31,13 @@ function Inner() {
   const count = (s: string) => mine.filter((l) => l.status === s).length;
   return (
     <div>
-      <PageHeader title={tx("Listings", "লিস্টিং")} subtitle={tx("Create, edit, pause and track the services you sell. New and edited listings are reviewed before going live.", "আপনার সেবা তৈরি, সম্পাদনা, বিরতি ও ট্র্যাক করুন। নতুন ও সম্পাদিত লিস্টিং প্রকাশের আগে পর্যালোচনা হয়।")} actions={<Button onClick={create}><Plus className="h-4 w-4" />{tx("New listing", "নতুন লিস্টিং")}</Button>} />
+      <EntHero
+        eyebrow={tx("Listings", "লিস্টিং")}
+        title={tx(`${count("published")} live, ${count("pending")} in review`, `${num(count("published"))}টি সক্রিয়, ${num(count("pending"))}টি পর্যালোচনায়`)}
+        sub={tx("Create, edit, pause and track the services you sell. New and edited listings are reviewed before going live.", "আপনার সেবা তৈরি, সম্পাদনা, বিরতি ও ট্র্যাক করুন। নতুন ও সম্পাদিত লিস্টিং প্রকাশের আগে পর্যালোচনা হয়।")}
+        actions={<Button variant="lime" onClick={create}><Plus className="h-4 w-4" />{tx("New listing", "নতুন লিস্টিং")}</Button>}
+        art={<HeroStats items={[{ l: tx("Live", "সক্রিয়"), v: num(count("published")), accent: true }, { l: tx("Orders so far", "এ পর্যন্ত অর্ডার"), v: num(mine.reduce((a, l) => a + l.orders, 0)) }, { l: tx("From", "শুরু"), v: mine.length ? bdt(Math.min(...mine.flatMap((l) => l.packages.map((p) => p.price)))) : "—" }]} />}
+      />
       <Tabs id="lst" value={tab} onChange={setTab} tabs={[{ value: "all", label: tx("All", "সব"), count: mine.length }, { value: "published", label: tx("Live", "সক্রিয়"), count: count("published") }, { value: "pending", label: tx("In review", "পর্যালোচনায়"), count: count("pending") }, { value: "changes", label: tx("Changes asked", "পরিবর্তন চাওয়া"), count: count("changes") }, { value: "draft", label: tx("Drafts", "খসড়া"), count: count("draft") }, { value: "suspended", label: tx("Paused", "বিরতিতে"), count: count("suspended") }]} />
       <div className="mt-4">
         <DataTable rows={rows} onRowClick={(l) => router.push(`/app/sell/listings/${l.id}/edit`)} search={(l) => `${l.title.en} ${l.title.bn} ${l.category}`} exportName="my-listings"

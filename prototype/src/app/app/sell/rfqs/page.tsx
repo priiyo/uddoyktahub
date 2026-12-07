@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
-import { PageHeader } from "@/components/shared/page-header";
+import { EntHero, HeroStats } from "@/components/ent/kit";
 import { DataTable } from "@/components/shared/data-table";
 import { StatusBadge } from "@/components/shared/status";
 import { Tabs } from "@/components/ui/tabs";
@@ -24,7 +24,12 @@ export default function SellerRfqInbox() {
   const groups = { new: visible.filter((r) => ["open", "quoted"].includes(r.status) && !myQ(r.id)), quoted: visible.filter((r) => myQ(r.id)), closed: visible.filter((r) => !["open", "quoted"].includes(r.status) && !myQ(r.id)) };
   return (
     <div>
-      <PageHeader title={tx("RFQ inbox", "আরএফকিউ ইনবক্স")} subtitle={tx("Buyers looking for what you offer.", "যে ক্রেতারা আপনার সেবা খুঁজছেন।")} />
+      <EntHero
+        eyebrow={tx("RFQ inbox", "আরএফকিউ ইনবক্স")}
+        title={groups.new.length ? tx(`${groups.new.length} buyer${groups.new.length === 1 ? "" : "s"} waiting for a quote`, `${groups.new.length}জন ক্রেতা কোটেশনের অপেক্ষায়`) : tx("No new requests right now", "এখন নতুন অনুরোধ নেই")}
+        sub={tx("Buyers looking for what you offer. Quote with a price and delivery time.", "যে ক্রেতারা আপনার সেবা খুঁজছেন। দাম ও ডেলিভারি সময়সহ কোটেশন দিন।")}
+        art={<HeroStats items={[{ l: tx("New", "নতুন"), v: groups.new.length, accent: true }, { l: tx("Quoted", "কোট দেওয়া"), v: groups.quoted.length }, { l: tx("Closed", "বন্ধ"), v: groups.closed.length }]} />}
+      />
       <SimNotice tone="info" className="mb-4">{tx("Enquiries/RFQs are pending decision AP-15; shown as a working assumption.", "এনকোয়ারি/আরএফকিউ AP-15 সিদ্ধান্তের অপেক্ষায়; কার্যকর অনুমান হিসেবে দেখানো।")}</SimNotice>
       <Tabs id="srfq" value={tab} onChange={setTab} tabs={[{ value: "new", label: tx("New", "নতুন"), count: groups.new.length }, { value: "quoted", label: tx("My quotes", "আমার কোটেশন"), count: groups.quoted.length }, { value: "closed", label: tx("Closed", "বন্ধ"), count: groups.closed.length }]} />
       <div className="mt-4">

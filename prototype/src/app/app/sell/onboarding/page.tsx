@@ -6,6 +6,7 @@ import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { PageHeader } from "@/components/shared/page-header";
+import { EntHero, Panel } from "@/components/ent/kit";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Checkbox, Field, Input, Select } from "@/components/ui/form";
@@ -32,16 +33,32 @@ export default function SellerOnboarding() {
   const needed = kind === "business" ? 2 : 1;
   if (v && (v.status === "pending" || v.status === "approved")) {
     return (
-      <div className="mx-auto max-w-xl">
-        <PageHeader title={tx("Seller verification", "বিক্রেতা যাচাই")} />
-        <Card className="p-6 text-center">
-          <span className={`mx-auto flex h-14 w-14 items-center justify-center rounded-full ${v.status === "approved" ? "bg-success-50 text-success-600" : "bg-info-50 text-info-600"}`}><BadgeCheck className="h-7 w-7" /></span>
-          <p className="mt-3 text-[16px] font-semibold text-ink-900">{v.status === "approved" ? tx("You are a verified seller", "আপনি যাচাইকৃত বিক্রেতা") : tx("Verification submitted", "যাচাই জমা হয়েছে")}</p>
-          <p className="mt-1 text-[13px] text-ink-500">{v.status === "approved" ? tx("Buyers see the verified badge on your listings and profile.", "ক্রেতারা আপনার লিস্টিং ও প্রোফাইলে যাচাইকৃত ব্যাজ দেখেন।") : tx(`Submitted ${date(v.submittedAt)}. Marketplace Ops reviews within 2 working days (DEMO target).`, `${date(v.submittedAt)} জমা। মার্কেটপ্লেস অপস ২ কর্মদিবসে পর্যালোচনা করে (ডেমো লক্ষ্য)।`)}</p>
-          <div className="mt-3 flex justify-center"><StatusBadge status={v.status} /></div>
-          <ul className="mx-auto mt-4 max-w-xs space-y-1 text-left text-[12.5px] text-ink-600">{v.docs.map((d) => <li key={d} className="flex items-center gap-2"><FileText className="h-3.5 w-3.5" />{d}</li>)}</ul>
-          <Link href="/app/sell/listings"><Button className="mt-5">{tx("Go to listings", "লিস্টিংয়ে যান")}</Button></Link>
-        </Card>
+      <div className="mx-auto max-w-4xl">
+        <EntHero
+          eyebrow={tx("Seller verification", "বিক্রেতা যাচাই")}
+          title={v.status === "approved" ? tx("You are a verified seller", "আপনি যাচাইকৃত বিক্রেতা") : tx("Verification submitted", "যাচাই জমা হয়েছে")}
+          sub={v.status === "approved" ? tx("Buyers see the verified badge on your listings and profile.", "ক্রেতারা আপনার লিস্টিং ও প্রোফাইলে যাচাইকৃত ব্যাজ দেখেন।") : tx(`Submitted ${date(v.submittedAt)}. Marketplace Ops reviews within 2 working days (DEMO target).`, `${date(v.submittedAt)} জমা। মার্কেটপ্লেস অপস ২ কর্মদিবসে পর্যালোচনা করে (ডেমো লক্ষ্য)।`)}
+          actions={<Link href="/app/sell/listings"><Button variant="lime">{tx("Go to listings", "লিস্টিংয়ে যান")}</Button></Link>}
+          art={
+            <div className="card-bob mx-auto flex max-w-[300px] items-center gap-3 rounded-2xl bg-white p-4 text-ink-900 lg:mr-0">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-studio-600 text-[14px] font-semibold text-white">{user.name.split(" ").map((x) => x[0]).slice(0, 2).join("")}</span>
+              <div className="min-w-0"><p className="flex items-center gap-1 truncate text-[14px] font-semibold">{user.name}{v.status === "approved" && <BadgeCheck className="h-4 w-4 text-brand-600" />}</p><p className="text-[12px] text-ink-500">{v.status === "approved" ? tx("Verified seller", "যাচাইকৃত বিক্রেতা") : tx("Verification in review", "যাচাই পর্যালোচনায়")}</p></div>
+            </div>
+          }
+        />
+        <div className="grid gap-5 md:grid-cols-2">
+          <Panel title={tx("Where you are", "আপনি কোথায়")}>
+            <ol className="space-y-3">
+              {[[tx("Documents sent", "ডকুমেন্ট পাঠানো"), true], [tx("Reviewed by Marketplace Ops", "মার্কেটপ্লেস অপস পর্যালোচনা"), v.status === "approved"], [tx("Verified badge live", "যাচাইকৃত ব্যাজ চালু"), v.status === "approved"]].map(([l, on], i) => (
+                <li key={i} className="flex items-center gap-3 text-[13.5px]"><span className={`flex h-7 w-7 items-center justify-center rounded-full ${on ? "bg-brand-600 text-white" : i === 1 ? "bg-white text-brand-700 ring-2 ring-brand-600" : "ring-1 ring-ink-200"}`}>{on ? <BadgeCheck className="h-4 w-4" /> : i + 1}</span><span className={on ? "text-ink-900" : "text-ink-500"}>{l as string}</span></li>
+              ))}
+            </ol>
+            <div className="mt-4"><StatusBadge status={v.status} /></div>
+          </Panel>
+          <Panel title={tx("Documents", "ডকুমেন্ট")} delay={0.05}>
+            <ul className="space-y-2">{v.docs.map((d) => <li key={d} className="flex items-center gap-2.5 rounded-xl bg-[#f3f7f4] px-3 py-2 text-[13px] text-ink-700"><FileText className="h-4 w-4 text-brand-700" />{d}<span className="ml-auto text-[11px] text-ink-400">DEMO</span></li>)}</ul>
+          </Panel>
+        </div>
       </div>
     );
   }

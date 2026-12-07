@@ -82,3 +82,18 @@ export function useCount(to: number, ms = 1000) {
 export function FnFooter({ id }: { id: string }) {
   return <div className="mt-8 opacity-90">{/* SRS Appendix F mapping for reviewers */}<FunctionPanel id={id} /></div>;
 }
+
+/** Small figure tiles for the right side of a dark hero. Values animate in one after another. */
+export function HeroStats({ items }: { items: { l: React.ReactNode; v: React.ReactNode; accent?: boolean }[] }) {
+  const reduce = useReducedMotion();
+  return (
+    <div className={cn("grid gap-2.5", items.length >= 3 ? "grid-cols-3" : "grid-cols-2")}>
+      {items.map((it, i) => (
+        <motion.div key={i} initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.08, duration: 0.5, ease: EASE }} className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.05] p-3.5">
+          <p className={cn("truncate text-[20px] leading-none font-semibold tabular sm:text-[22px]", it.accent ? "text-lime-300" : "text-white")}>{it.v}</p>
+          <p className="mt-1.5 text-[11.5px] leading-tight text-white/55">{it.l}</p>
+        </motion.div>
+      ))}
+    </div>
+  );
+}

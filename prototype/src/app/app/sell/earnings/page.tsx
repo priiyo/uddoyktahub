@@ -2,15 +2,12 @@
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
-import { PageHeader } from "@/components/shared/page-header";
-import { StatCard } from "@/components/shared/stat";
-import { Stagger } from "@/components/shared/motion";
+import { EntHero } from "@/components/ent/kit";
 import { Card, CardHeader } from "@/components/ui/card";
 import { DataTable } from "@/components/shared/data-table";
 import { StatusBadge } from "@/components/shared/status";
 import { PlaceholderPanel } from "@/components/shared/dashboard";
 import { SimNotice } from "@/components/ui/demo";
-import { Receipt, Percent, Wallet, Clock } from "lucide-react";
 import { isPaidOrder } from "@/services/metrics";
 
 /** F-02 Seller earnings: records of verified paid orders, fees and settlement statements. No wallet, no payouts (BR-012, AP-02). */
@@ -27,14 +24,25 @@ export default function Earnings() {
   const stmts = st.settlements.filter((s) => s.sellerId === user.id);
   return (
     <div>
-      <PageHeader title={tx("Earnings", "আয়")} subtitle={tx("What you earned through verified paid orders, and the platform fee on each.", "যাচাইকৃত পরিশোধিত অর্ডার থেকে আপনার আয় এবং প্রতিটিতে প্ল্যাটফর্ম ফি।")} />
+      <EntHero
+        eyebrow={tx("Earnings", "আয়")}
+        title={<>{tx("Net earned ", "নিট আয় ")}<span className="text-lime-300">{bdt(gross - fees)}</span></>}
+        sub={tx("What you earned through verified paid orders, and the platform fee on each.", "যাচাইকৃত পরিশোধিত অর্ডার থেকে আপনার আয় ও প্রতিটিতে প্ল্যাটফর্ম ফি।")}
+        art={
+          <div>
+            <div className="flex h-4 overflow-hidden rounded-full bg-white/10">
+              <span className="bg-lime-300 transition-all" style={{ width: `${gross ? ((gross - fees) / gross) * 100 : 0}%` }} />
+              <span className="bg-gold-300" style={{ width: `${gross ? (fees / gross) * 100 : 0}%` }} />
+            </div>
+            <div className="mt-3 grid grid-cols-3 gap-2 text-[12px]">
+              <p><span className="block text-white/50">{tx("Gross", "মোট")}</span><b className="text-[16px] font-semibold tabular">{bdt(gross)}</b></p>
+              <p><span className="flex items-center gap-1 text-white/50"><span className="h-2 w-2 rounded-full bg-gold-300" />{tx("Platform fee", "প্ল্যাটফর্ম ফি")}</span><b className="text-[16px] font-semibold tabular">{bdt(fees)}</b></p>
+              <p><span className="block text-white/50">{tx("Still in progress", "এখনো চলমান")}</span><b className="text-[16px] font-semibold tabular">{bdt(open)}</b></p>
+            </div>
+          </div>
+        }
+      />
       <SimNotice className="mb-4">{tx("Records only. UddoyktaHub holds no wallet or balance and does not pay out in this release (BR-012; payouts pending AP-02).", "শুধু রেকর্ড। এই রিলিজে উদ্যোক্তাহাব কোনো ওয়ালেট বা ব্যালান্স রাখে না এবং পেআউট করে না (BR-012; পেআউট AP-02-এর অপেক্ষায়)।")}</SimNotice>
-      <Stagger className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard label={tx("Gross from paid orders", "পরিশোধিত অর্ডার থেকে মোট")} value={gross} format={bdt} icon={<Receipt />} />
-        <StatCard label={tx("Platform fees", "প্ল্যাটফর্ম ফি")} value={fees} format={bdt} icon={<Percent />} tone="#9a5b00" />
-        <StatCard label={tx("Net earned", "নিট আয়")} value={gross - fees} format={bdt} icon={<Wallet />} tone="#16794a" />
-        <StatCard label={tx("In orders not yet completed", "অসম্পন্ন অর্ডারে")} value={open} format={bdt} icon={<Clock />} tone="#2563a8" />
-      </Stagger>
       <Card className="mt-5">
         <CardHeader title={tx("Order earnings", "অর্ডারভিত্তিক আয়")} />
         <div className="px-1 pb-2">

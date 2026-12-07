@@ -4,7 +4,7 @@ import { UserPlus } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
-import { PageHeader } from "@/components/shared/page-header";
+import { EntHero } from "@/components/ent/kit";
 import { DataTable } from "@/components/shared/data-table";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -58,7 +58,20 @@ export default function OrgMembers() {
   }
   return (
     <div>
-      <PageHeader title={tx("Members & roles", "সদস্য ও ভূমিকা")} subtitle={L(org.name)} actions={admin && <Button onClick={() => { setRoles(["ENT"]); setInv(true); }}><UserPlus className="h-4 w-4" />{tx("Invite member", "সদস্য আমন্ত্রণ")}</Button>} />
+      <EntHero
+        eyebrow={tx("Members & roles", "সদস্য ও ভূমিকা")}
+        title={L(org.name)}
+        sub={tx(`${rows.length} member${rows.length === 1 ? "" : "s"}. One account can hold several roles.`, `${rows.length} জন সদস্য। এক অ্যাকাউন্টে একাধিক ভূমিকা থাকতে পারে।`)}
+        actions={admin && <Button variant="lime" onClick={() => { setRoles(["ENT"]); setInv(true); }}><UserPlus className="h-4 w-4" />{tx("Invite member", "সদস্য আমন্ত্রণ")}</Button>}
+        art={
+          <div className="flex flex-wrap items-center justify-center gap-2 lg:justify-end">
+            {rows.slice(0, 8).map((m, i) => { const u = st.users.find((x) => x.id === m.userId); return (
+              <span key={m.id} className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] py-1 pr-3 pl-1 text-[12px] text-white/80" style={{ animation: `page-in .5s ${0.1 + i * 0.06}s both` }}>
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-lime-300 text-[10.5px] font-semibold text-night-900">{(u?.name ?? "?").split(" ").map((x) => x[0]).slice(0, 2).join("")}</span>{u?.name.split(" ")[0]} · {m.roles.join("/")}
+              </span>); })}
+          </div>
+        }
+      />
       <SimNotice tone="info" className="mb-4">{tx("Which roles an organization admin may assign is a PROPOSED rule (pending AP-08), not an approved permission.", "প্রতিষ্ঠান অ্যাডমিন কোন ভূমিকা দিতে পারবেন তা প্রস্তাবিত নিয়ম (AP-08 বাকি), অনুমোদিত অনুমতি নয়।")}</SimNotice>
       <DataTable rows={rows} search={(m) => st.users.find((u) => u.id === m.userId)?.name ?? ""} onRowClick={admin ? (m) => { setEdit(m); setRoles(m.roles); setUnit(m.unit ?? ""); } : undefined}
         filters={[{ key: "r", label: tx("Role", "ভূমিকা"), options: ORG_ROLES.map((r) => ({ value: r, label: L(ROLES[r].name) })), test: (m, v) => m.roles.includes(v as RoleCode) }]}
