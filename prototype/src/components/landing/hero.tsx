@@ -107,7 +107,7 @@ function CountUp({ to, run, fmt }: { to: number; run: number; fmt: (n: number) =
 }
 
 /** Dark hero with grid, glow, split headline and floating product cards that drift at different speeds on scroll. */
-export function LandingHero() {
+export function LandingHero({ calm = false }: { calm?: boolean } = {}) {
   const { tx, bdt, num } = useI18n();
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
@@ -133,9 +133,9 @@ export function LandingHero() {
   return (
     <section ref={ref} className="relative overflow-hidden rounded-b-[28px] bg-night-900 text-white sm:rounded-b-[48px]">
       <div className="spot-dots pointer-events-none absolute inset-0" aria-hidden />
-      <DataLines />
-      <div className="glow-pulse pointer-events-none absolute top-[-18%] left-1/2 h-[620px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(63,209,161,0.28),rgba(63,209,161,0.06)_60%,transparent)]" aria-hidden />
-      <div className="pointer-events-none absolute right-[-10%] bottom-[-30%] h-[420px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(200,241,105,0.14),transparent)]" aria-hidden />
+      {!calm && <DataLines />}
+      {!calm && <div className="glow-pulse pointer-events-none absolute top-[-18%] left-1/2 h-[620px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(63,209,161,0.28),rgba(63,209,161,0.06)_60%,transparent)]" aria-hidden />}
+      {!calm && <div className="pointer-events-none absolute right-[-10%] bottom-[-30%] h-[420px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(200,241,105,0.14),transparent)]" aria-hidden />}
 
       <div className="relative mx-auto grid max-w-[1240px] gap-12 px-4 pt-14 pb-20 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:pt-24 lg:pb-28">
         <div>
@@ -170,26 +170,52 @@ export function LandingHero() {
               </Button>
             </Link>
           </motion.div>
+          {calm ? (
+            <>
+              <motion.p initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.8 }} className="mt-4 text-[14px] text-white/65">
+                {tx("Free when a sponsor funds your batch. Self-paced courses from ৳1,800, and one is free.", "স্পনসর ব্যাচের খরচ দিলে বিনামূল্যে। নিজের গতিতে কোর্স ৳১,৮০০ থেকে, একটি একদম ফ্রি।")}{" "}
+                <Link href="/plans" className="font-medium text-lime-300 underline-offset-4 hover:underline">{tx("See pricing", "মূল্য দেখুন")}</Link>
+              </motion.p>
+              <motion.dl initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.9 }} className="mt-9 max-w-md border-t border-white/10 pt-5">
+                <div className="grid grid-cols-3 gap-4">
+                  {[
+                    [`${num(48)}%`, tx("sold something within 12 weeks", "১২ সপ্তাহে কিছু বিক্রি করেছেন")],
+                    [bdt(2200), tx("typical first order", "সাধারণ প্রথম অর্ডার")],
+                    [`${num(33)}/${num(40)}`, tx("finished the course", "কোর্স শেষ করেছেন")],
+                  ].map(([v, l]) => (
+                    <div key={String(l)}>
+                      <dt className="text-[24px] font-semibold tracking-tight text-white tabular">{v}</dt>
+                      <dd className="mt-0.5 text-[12px] leading-snug text-white/55">{l}</dd>
+                    </div>
+                  ))}
+                </div>
+                <p className="mt-3 text-[11px] text-white/40">{tx("One sample cohort · DEMO figures, not results", "একটি নমুনা ব্যাচ · ডেমো সংখ্যা, প্রকৃত ফল নয়")}</p>
+              </motion.dl>
+            </>
+          ) : (
           <motion.dl initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.9 }} className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-white/10 pt-6">
-            {[
-              [num(12), tx("user roles", "ব্যবহারকারী ভূমিকা")],
-              [num(20), tx("dashboards", "ড্যাশবোর্ড")],
-              ["0", tx("wallets. Paid via PSP", "ওয়ালেট। PSP-তে পেমেন্ট")],
-            ].map(([v, l]) => (
-              <div key={String(l)}>
-                <dt className="text-[26px] font-semibold tracking-tight text-white tabular">{v}</dt>
-                <dd className="mt-0.5 text-[12px] leading-snug text-white/55">{l}</dd>
-              </div>
-            ))}
-          </motion.dl>
+              {[
+                [num(12), tx("user roles", "ব্যবহারকারী ভূমিকা")],
+                [num(20), tx("dashboards", "ড্যাশবোর্ড")],
+                ["0", tx("wallets. Paid via PSP", "ওয়ালেট। PSP-তে পেমেন্ট")],
+              ].map(([v, l]) => (
+                <div key={String(l)}>
+                  <dt className="text-[26px] font-semibold tracking-tight text-white tabular">{v}</dt>
+                  <dd className="mt-0.5 text-[12px] leading-snug text-white/55">{l}</dd>
+                </div>
+              ))}
+            </motion.dl>
+          )}
         </div>
 
         {/* Floating product cards (sample data) */}
-        <div className="relative h-[660px] sm:h-[720px] min-[1600px]:h-[470px]" aria-label={tx("Sample screens from the platform", "প্ল্যাটফর্মের নমুনা স্ক্রিন")} role="img">
+        <div className={cn("relative", calm ? "h-[440px] sm:h-[420px]" : "h-[660px] sm:h-[720px] min-[1600px]:h-[470px]")} aria-label={tx("Sample screens from the platform", "প্ল্যাটফর্মের নমুনা স্ক্রিন")} role="img">
           {/* module orbit behind the cards */}
-          <div className="absolute top-[455px] left-1/2 w-[190px] -translate-x-1/2 opacity-75 sm:top-[480px] sm:w-[220px] sm:opacity-85 min-[1600px]:hidden">
-            <OrbitSystem dark compact />
-          </div>
+          {!calm && (
+            <div className="absolute top-[455px] left-1/2 w-[190px] -translate-x-1/2 opacity-75 sm:top-[480px] sm:w-[220px] sm:opacity-85 min-[1600px]:hidden">
+              <OrbitSystem dark compact />
+            </div>
+          )}
           <Float y={y1} delay={0.35} rotate={-2} bob={0} className="top-0 left-0 w-[78%] sm:w-[55%]">
             <div className="flex items-center gap-2 text-[11.5px] text-white/60">
               <GraduationCap className="h-3.5 w-3.5 text-[#9aa6ff]" /> {tx("Academy · Rajshahi Cohort 1", "একাডেমি · রাজশাহী ব্যাচ ১")}
@@ -252,24 +278,24 @@ export function LandingHero() {
             </div>
           </Float>
 
-          <Float y={y4} delay={0.95} rotate={1.5} bob={3} className="top-[330px] right-[1%] hidden w-[43%] sm:block">
+          {!calm && <Float y={y4} delay={0.95} rotate={1.5} bob={3} className="top-[330px] right-[1%] hidden w-[43%] sm:block">
             <p className="text-[11.5px] text-white/60">{tx("Sponsor report · first sales", "স্পনসর রিপোর্ট · প্রথম বিক্রি")}</p>
             <div className="mt-3 flex h-16 items-end gap-1.5">
               {bars.map((h, i) => (
                 <motion.span key={i} className="flex-1 rounded-t-sm bg-[#d79ccd]" initial={{ height: reduce ? `${h}%` : 0 }} animate={{ height: `${h}%` }} transition={{ duration: 0.9, delay: i * 0.06, ease: EASE }} />
               ))}
             </div>
-          </Float>
+          </Float>}
         </div>
       </div>
 
       {/* wide screens: orbit gets its own zone in the right margin, peeking from the edge */}
-      <div className="absolute top-[45%] hidden -translate-y-1/2 opacity-60 min-[1600px]:block" style={{ width: "min(460px, calc((100vw - 1240px) * 0.55))", right: "calc((100vw - 1240px) * -0.15)" }}>
+      {!calm && <div className="absolute top-[45%] hidden -translate-y-1/2 opacity-60 min-[1600px]:block" style={{ width: "min(460px, calc((100vw - 1240px) * 0.55))", right: "calc((100vw - 1240px) * -0.15)" }}>
         <OrbitSystem dark />
-      </div>
+      </div>}
 
       {/* Marquee of what's on the platform (not partner logos) */}
-      <div className="relative border-y border-white/8 bg-night-950/60 py-4" aria-hidden>
+      {!calm && <div className="relative border-y border-white/8 bg-night-950/60 py-4" aria-hidden>
         <div className="marquee gap-10 text-[14px] text-white/45">
           {[0, 1].map((k) => (
             <div key={k} className="flex shrink-0 gap-10 pr-10">
@@ -285,7 +311,7 @@ export function LandingHero() {
             </div>
           ))}
         </div>
-      </div>
+      </div>}
       <div className="h-16 sm:h-20" aria-hidden />
     </section>
   );
