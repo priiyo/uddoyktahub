@@ -116,7 +116,7 @@ export function LearnDashboard() {
       </div>
 
       <div className="grid gap-5 lg:grid-cols-[1.5fr_1fr]">
-        <Panel title={tx("Your courses", "আপনার কোর্স")} action={<Link href="/app/learn" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("All", "সব")}</Link>}>
+        <Panel icon="book" tone="#3c4aa8" title={tx("Your courses", "আপনার কোর্স")} action={<Link href="/app/learn" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("All", "সব")}</Link>}>
           <ul className="space-y-3">
             {enr.map((e, i) => {
               const c = st.courses.find((x) => x.id === e.courseId)!;
@@ -140,7 +140,7 @@ export function LearnDashboard() {
           </ul>
         </Panel>
 
-        <Panel delay={0.06} title={tx("Badges", "ব্যাজ")} sub={tx(`${badges.filter((b) => b.ok).length} of ${badges.length} earned`, `${num(badges.length)}টির মধ্যে ${num(badges.filter((b) => b.ok).length)}টি অর্জিত`)}>
+        <Panel delay={0.06} icon="flag" tone="#c27a12" title={tx("Badges", "ব্যাজ")} sub={tx(`${badges.filter((b) => b.ok).length} of ${badges.length} earned`, `${num(badges.length)}টির মধ্যে ${num(badges.filter((b) => b.ok).length)}টি অর্জিত`)}>
           <div className="grid grid-cols-3 gap-3">
             {badges.map((b, i) => (
               <motion.div key={b.t} initial={reduce ? false : { opacity: 0, scale: 0.6 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.15 + i * 0.07, type: "spring", stiffness: 300, damping: 16 }} whileHover={reduce || !b.ok ? undefined : { rotate: [0, -8, 8, 0], transition: { duration: 0.5 } }} className="flex flex-col items-center text-center">
@@ -154,7 +154,7 @@ export function LearnDashboard() {
           </div>
         </Panel>
 
-        <Panel title={tx("Time spent learning", "শেখার সময়")} sub={tx("Last 5 weeks, minutes", "শেষ ৫ সপ্তাহ, মিনিট")}>
+        <Panel icon="clock" tone="#3c4aa8" title={tx("Time spent learning", "শেখার সময়")} sub={tx("Last 5 weeks, minutes", "শেষ ৫ সপ্তাহ, মিনিট")}>
           <div className="grid gap-6 md:grid-cols-[auto_1fr] md:items-center">
             <div>
               <div className="grid grid-flow-col grid-rows-7 gap-1.5" role="img" aria-label={tx("Daily activity", "দৈনিক কার্যকলাপ")}>
@@ -168,7 +168,7 @@ export function LearnDashboard() {
           </div>
         </Panel>
 
-        <Panel delay={0.06} title={tx("Marked work", "মূল্যায়িত কাজ")}>
+        <Panel delay={0.06} icon="check" tone="#3c4aa8" title={tx("Marked work", "মূল্যায়িত কাজ")}>
           <ul className="divide-y divide-line">
             {subs.slice(0, 5).map((s) => (
               <li key={s.id} className="flex items-center gap-3 py-2.5 text-[13px]">

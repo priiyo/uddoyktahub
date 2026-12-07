@@ -39,7 +39,7 @@ export function AuditHome() {
       />
 
       <div className="grid items-start gap-5 lg:grid-cols-[1fr_340px]">
-        <Panel title={<span className="flex items-center gap-2">{tx("Suspicious activity", "সন্দেহজনক কার্যক্রম")}<StatusTag status="B" refs="FR-GOV-005" /></span>} sub={tx("DEMO alerts. Only the bulk-export rule comes from the SRS; the others are suggestions.", "ডেমো সতর্কতা। শুধু বাল্ক-রপ্তানি নিয়মটি SRS থেকে; বাকিগুলো পরামর্শ।")} action={<Link href="/app/audit/security" className={linkCls}>{tx("All", "সব")}</Link>}>
+        <Panel icon="alert" tone="#b42318" title={<span className="flex items-center gap-2">{tx("Suspicious activity", "সন্দেহজনক কার্যক্রম")}<StatusTag status="B" refs="FR-GOV-005" /></span>} sub={tx("DEMO alerts. Only the bulk-export rule comes from the SRS; the others are suggestions.", "ডেমো সতর্কতা। শুধু বাল্ক-রপ্তানি নিয়মটি SRS থেকে; বাকিগুলো পরামর্শ।")} action={<Link href="/app/audit/security" className={linkCls}>{tx("All", "সব")}</Link>}>
           <ul className="space-y-2">{alerts.length ? alerts.slice(0, 6).map((a) => (
             <li key={a.id} className={`flex items-start gap-3 rounded-xl border-l-[3px] bg-ink-50/70 px-3 py-2.5 ${a.severity === "critical" ? "border-danger-600" : "border-gold-400"}`}>
               <ShieldAlert className={a.severity === "critical" ? "mt-0.5 h-4 w-4 text-danger-600" : "mt-0.5 h-4 w-4 text-warning-600"} />
@@ -48,10 +48,10 @@ export function AuditHome() {
             </li>)) : <li className="py-6 text-center text-[13px] text-ink-500">{tx("Nothing unusual right now.", "এই মুহূর্তে অস্বাভাবিক কিছু নেই।")}</li>}</ul>
         </Panel>
         <div className="space-y-5">
-          <Panel title={tx("Two-step sign-in (MFA)", "দুই-ধাপ সাইন-ইন (MFA)")} delay={0.05}>
+          <Panel icon="shield" tone="#0f5c4d" title={tx("Two-step sign-in (MFA)", "দুই-ধাপ সাইন-ইন (MFA)")} delay={0.05}>
             <div className="flex items-center gap-4"><Ring value={mfaPct} size={84} stroke={8} color="#1d7a65"><b className="text-[16px] font-semibold tabular">{num(mfaPct)}%</b></Ring><p className="text-[12.5px] text-ink-600"><ShieldCheck className="mr-1 inline h-4 w-4 text-brand-600" />{tx(`${mfa} of ${st.users.length} people have MFA on`, `${num(st.users.length)} জনের মধ্যে ${num(mfa)} জনের MFA চালু`)}</p></div>
           </Panel>
-          <Panel title={<span className="flex items-center gap-2">{tx("Audit trail by area", "এলাকা অনুযায়ী অডিট ট্রেইল")}<StatusTag status="A" refs="FR-ADM-005" /></span>} delay={0.1}>
+          <Panel icon="chart" tone="#3c4aa8" title={<span className="flex items-center gap-2">{tx("Audit trail by area", "এলাকা অনুযায়ী অডিট ট্রেইল")}<StatusTag status="A" refs="FR-ADM-005" /></span>} delay={0.1}>
             <Bars items={byAction.map(([k, v]) => ({ label: k, value: v }))} color="#3c4aa8" format={num} />
           </Panel>
         </div>

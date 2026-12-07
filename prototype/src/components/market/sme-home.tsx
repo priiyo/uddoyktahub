@@ -43,7 +43,7 @@ export function SmeHome() {
       {sub?.status === "past_due" && <Link href="/app/billing/subscription" className="mb-5 flex items-center gap-3 rounded-2xl border border-warning-600/30 bg-warning-50 px-4 py-3 text-[13px] text-warning-700"><Wallet className="h-4 w-4" />{tx("Your Growth plan payment is overdue. Update payment to keep premium tools.", "গ্রোথ প্ল্যানের পেমেন্ট বকেয়া। প্রিমিয়াম টুল রাখতে পেমেন্ট হালনাগাদ করুন।")}<ArrowRight className="ml-auto h-4 w-4" /></Link>}
 
       <div className="grid gap-5 lg:grid-cols-[1fr_330px]">
-        <Panel title={tx("Orders", "অর্ডার")} action={<Link href="/app/orders" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("All orders", "সব অর্ডার")}</Link>}>
+        <Panel icon="box" tone="#1d7340" title={tx("Orders", "অর্ডার")} action={<Link href="/app/orders" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("All orders", "সব অর্ডার")}</Link>}>
           <ul className="space-y-2.5">
             {orders.slice(0, 5).map((o) => { const s = st.users.find((u) => u.id === o.sellerId); return (
               <li key={o.id}><Link href={o.status === "pending_payment" ? `/app/checkout/${o.id}` : `/app/orders/${o.id}`} className="block rounded-2xl border border-black/[0.06] p-3.5 transition hover:bg-[#f3f7f4]">
@@ -54,7 +54,7 @@ export function SmeHome() {
           </ul>
         </Panel>
         <div className="min-w-0 space-y-5">
-          <Panel title={tx("Growth", "প্রবৃদ্ধি")} delay={0.05}>
+          <Panel icon="chart" tone="#1d7340" title={tx("Growth", "প্রবৃদ্ধি")} delay={0.05}>
             <div className="flex items-center gap-4">
               <Ring value={(readiness / 12) * 100} size={92} stroke={8}><div className="text-center"><p className="text-[20px] leading-none font-semibold tabular">{num(readiness)}</p><p className="text-[10.5px] text-ink-500">/ {num(12)}</p></div></Ring>
               <div><p className="text-[13.5px] font-semibold text-ink-900">{tx("SME readiness", "এসএমই প্রস্তুতি")}</p><p className="text-[12.5px] text-ink-500">{tx("Self-assess, then get matched services.", "স্ব-মূল্যায়ন করে মানানসই সেবা পান।")}</p></div>
@@ -71,7 +71,7 @@ export function SmeHome() {
         </div>
       </div>
 
-      <Panel className="mt-5" title={tx("Recommended for your business", "আপনার ব্যবসার জন্য প্রস্তাবিত")} delay={0.05}>
+      <Panel className="mt-5" icon="store" tone="#1d7340" title={tx("Recommended for your business", "আপনার ব্যবসার জন্য প্রস্তাবিত")} delay={0.05}>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{recs.map((l) => <ListingCard key={l.id} l={l} />)}</div>
       </Panel>
       <div className="mt-5 grid gap-5 md:grid-cols-2">

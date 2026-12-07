@@ -80,7 +80,7 @@ export default function OrgProfile() {
       />
       <div className="grid gap-5 lg:grid-cols-[1fr_340px]">
         <div className="min-w-0 space-y-5">
-        <Panel title={tx("Details", "বিবরণ")} sub={tx("Shown to sellers on quotes and invoices.", "কোটেশন ও ইনভয়েসে বিক্রেতারা দেখেন।")}>
+        <Panel icon="file" tone="#0f5c4d" title={tx("Details", "বিবরণ")} sub={tx("Shown to sellers on quotes and invoices.", "কোটেশন ও ইনভয়েসে বিক্রেতারা দেখেন।")}>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label={tx("Legal name (English)", "আইনি নাম (ইংরেজি)")} required error={err.en}><Input value={f.en} onChange={(e) => setF({ ...f, en: e.target.value })} /></Field>
             <Field label={tx("Name (Bangla)", "নাম (বাংলা)")}><Input lang="bn" value={f.bn} onChange={(e) => setF({ ...f, bn: e.target.value })} /></Field>
@@ -90,7 +90,7 @@ export default function OrgProfile() {
             <Field label={tx("e-TIN", "ই-টিআইএন")} error={err.tin} optional={tx("optional", "ঐচ্ছিক")}><Input inputMode="numeric" value={f.tin} onChange={(e) => setF({ ...f, tin: e.target.value })} placeholder="123456789012" /></Field>
           </div>
         </Panel>
-        <Panel title={tx("At a glance", "এক নজরে")} delay={0.05} action={<Link href="/app/org/members" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("Team", "টিম")}</Link>}>
+        <Panel icon="eye" tone="#0f5c4d" title={tx("At a glance", "এক নজরে")} delay={0.05} action={<Link href="/app/org/members" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("Team", "টিম")}</Link>}>
           <div className="grid grid-cols-3 gap-3">
             {[[tx("Team members", "টিম সদস্য"), members.length], [tx("Orders placed", "দেওয়া অর্ডার"), orgOrders.length], [tx("Completed", "সম্পন্ন"), orgOrders.filter((o) => o.status === "completed").length]].map(([l, n], i) => (
               <div key={i} className="rounded-2xl bg-[#f3f7f4] p-3.5"><p className="text-[24px] leading-none font-semibold text-ink-900 tabular">{n as number}</p><p className="mt-1 text-[12px] text-ink-500">{l as string}</p></div>

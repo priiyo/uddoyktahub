@@ -116,7 +116,7 @@ export function SupportCentre() {
     <div className="mx-auto max-w-3xl">
       <button onClick={() => go("home")} className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-3 py-1.5 text-[13px] font-medium text-ink-700 hover:text-ink-900"><ArrowLeft className="h-4 w-4" />{tx("Back to support", "সহায়তায় ফিরুন")}</button>
       <EntHero eyebrow={<span className="flex items-center gap-2">{open.code} · {rel(open.createdAt)} <StatusBadge status={open.status} /></span>} title={open.subject} sub={<div className="mt-3 max-w-md"><TicketTrack t={open} dark /></div>} />
-      <Panel title={tx("Conversation", "কথোপকথন")}><TicketThread t={open} /></Panel>
+      <Panel icon="life" tone="#2563a8" title={tx("Conversation", "কথোপকথন")}><TicketThread t={open} /></Panel>
     </div>
   );
 
@@ -125,7 +125,7 @@ export function SupportCentre() {
     <div className="mx-auto max-w-5xl">
       <button onClick={() => go("home")} className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-3 py-1.5 text-[13px] font-medium text-ink-700 hover:text-ink-900"><ArrowLeft className="h-4 w-4" />{tx("Back to support", "সহায়তায় ফিরুন")}</button>
       <div className="grid gap-5 lg:grid-cols-[1fr_300px]">
-        <Panel title={tx("Open a ticket", "টিকিট খুলুন")} sub={tx("Tell us what happened. We reply in this page.", "কী হয়েছে লিখুন। আমরা এই পাতাতেই উত্তর দেব।")}>
+        <Panel icon="life" tone="#2563a8" title={tx("Open a ticket", "টিকিট খুলুন")} sub={tx("Tell us what happened. We reply in this page.", "কী হয়েছে লিখুন। আমরা এই পাতাতেই উত্তর দেব।")}>
           <div className="space-y-5">
             <div>
               <p className="mb-2 text-[13px] font-medium text-ink-800">{tx("What is it about?", "কী বিষয়ে?")}</p>
@@ -148,7 +148,7 @@ export function SupportCentre() {
             <div className="flex justify-end gap-2"><Button variant="ghost" onClick={() => go("home")}>{tx("Cancel", "বাতিল")}</Button><Button loading={busy} disabled={f.subject.trim().length < 5 || f.text.trim().length < 10} onClick={async () => { setBusy(true); const t = await createTicket(f); setBusy(false); toast.success(tx(`Ticket ${t.code} created`, `টিকিট ${t.code} তৈরি হয়েছে`)); go(t.id); }}>{tx("Submit ticket", "টিকিট জমা দিন")}</Button></div>
           </div>
         </Panel>
-        <Panel title={tx("Get a faster answer", "দ্রুত উত্তর পেতে")} delay={0.1} className="h-fit bg-[#eaf2ee]">
+        <Panel icon="book" tone="#0f5c4d" title={tx("Get a faster answer", "দ্রুত উত্তর পেতে")} delay={0.1} className="h-fit bg-[#eaf2ee]">
           <ol className="space-y-3 text-[13px] text-ink-700">
             {[tx("Add the order, payment or course code.", "অর্ডার, পেমেন্ট বা কোর্স কোড দিন।"), tx("Say what you expected and what you saw.", "কী আশা করেছিলেন আর কী দেখলেন লিখুন।"), tx("A screenshot helps a lot.", "একটি স্ক্রিনশট অনেক সাহায্য করে।")].map((s, i) => (
               <li key={i} className="flex gap-2.5"><span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-night-900 text-[11px] font-semibold text-lime-300">{num(i + 1)}</span>{s}</li>
@@ -243,7 +243,7 @@ export function SupportCentre() {
 
         {/* tickets */}
         <div className="min-w-0 space-y-4">
-          <Panel title={tx("My tickets", "আমার টিকিট")} sub={active.length ? tx(`${active.length} open`, `${num(active.length)}টি খোলা`) : undefined} action={<Button size="sm" onClick={() => go("new")}><Plus className="h-4 w-4" />{tx("New ticket", "নতুন টিকিট")}</Button>} className="p-0 [&>div:first-child]:px-5 [&>div:first-child]:pt-5">
+          <Panel icon="life" tone="#2563a8" title={tx("My tickets", "আমার টিকিট")} sub={active.length ? tx(`${active.length} open`, `${num(active.length)}টি খোলা`) : undefined} action={<Button size="sm" onClick={() => go("new")}><Plus className="h-4 w-4" />{tx("New ticket", "নতুন টিকিট")}</Button>} className="p-0 [&>div:first-child]:px-5 [&>div:first-child]:pt-5">
             {mine.length === 0 ? (
               <div className="px-5 pb-5 text-center">
                 <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#eaf2ee] text-brand-700"><LifeBuoy className="h-6 w-6" /></span>

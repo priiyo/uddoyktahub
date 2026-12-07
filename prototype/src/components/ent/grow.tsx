@@ -77,7 +77,7 @@ export function MentorsPage() {
             </motion.div>); })}
           {list.length === 0 && <p className="rounded-2xl border border-dashed border-ink-200 p-6 text-center text-[13px] text-ink-500 sm:col-span-2">{tx("No mentor matches that skill.", "এই দক্ষতায় কোনো মেন্টর নেই।")}</p>}
         </div>
-        <Panel title={tx("My sessions", "আমার সেশন")} className="h-fit">
+        <Panel icon="cal" tone="#3c4aa8" title={tx("My sessions", "আমার সেশন")} className="h-fit">
           {mine.length === 0 ? <p className="text-[13px] text-ink-500">{tx("No sessions yet. Pick a mentor to book one.", "এখনো সেশন নেই। বুক করতে একজন মেন্টর বাছুন।")}</p> : (
             <ol className="relative space-y-4 pl-5">
               <span className="absolute top-1 bottom-1 left-[5px] w-px bg-ink-100" aria-hidden />
@@ -130,7 +130,7 @@ export function IncubationPage() {
       />
       <div className="grid gap-5 lg:grid-cols-[1fr_1fr]">
         {my && (
-          <Panel title={tx("My programme milestones", "আমার কর্মসূচির মাইলফলক")}>
+          <Panel icon="flag" tone="#7a3670" title={tx("My programme milestones", "আমার কর্মসূচির মাইলফলক")}>
             <ul className="space-y-2.5">
               {my.milestones.map((m, i) => (
                 <motion.li key={m.id} initial={reduce ? false : { opacity: 0, x: -8 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.07, ease: EASE }} className={cn("flex items-center gap-3 rounded-xl border p-3", m.done ? "border-black/[0.05] bg-[#eaf2ee]/60" : "border-black/[0.07] bg-white")}>
@@ -142,7 +142,7 @@ export function IncubationPage() {
             </ul>
           </Panel>
         )}
-        <Panel title={tx("Applicants (sample)", "আবেদনকারী (নমুনা)")} delay={0.05} className={my ? "" : "lg:col-span-2"}>
+        <Panel icon="users" tone="#7a3670" title={tx("Applicants (sample)", "আবেদনকারী (নমুনা)")} delay={0.05} className={my ? "" : "lg:col-span-2"}>
           <ul className="space-y-3">{st.incubation.map((a, i) => { const u = st.users.find((x) => x.id === a.userId); const dn = a.milestones.filter((m) => m.done).length; const p = (dn / Math.max(1, a.milestones.length)) * 100; return (
             <li key={a.id} className="flex items-center gap-3">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[13px] font-semibold text-white" style={{ background: HUES[i % HUES.length] }}>{initials(u?.name ?? "?")}</span>

@@ -78,7 +78,7 @@ function GettingStarted({ hasProfile, hasCourse, hasStudio }: { hasProfile: bool
   const done = steps.filter((s) => s.ok).length;
   return (
     <div className="mb-6 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
-      <Panel title={tx("Get started in three steps", "তিন ধাপে শুরু করুন")} sub={tx(`${done} of 3 done`, `৩টির মধ্যে ${done}টি সম্পন্ন`)}>
+      <Panel icon="flag" tone="#0f5c4d" title={tx("Get started in three steps", "তিন ধাপে শুরু করুন")} sub={tx(`${done} of 3 done`, `৩টির মধ্যে ${done}টি সম্পন্ন`)}>
         <ol className="space-y-2.5">
           {steps.map((s, i) => (
             <motion.li key={s.href} initial={reduce ? false : { opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15 + i * 0.1, duration: 0.5, ease: EASE }}>
@@ -188,7 +188,7 @@ export function EntHome() {
         <div className="mb-5 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {/* Up next */}
           {cc && nextLesson && current ? (
-            <Panel title={tx("Pick up where you left off", "যেখানে থেমেছিলেন")} className="overflow-hidden">
+            <Panel icon="play" tone="#3c4aa8" title={tx("Pick up where you left off", "যেখানে থেমেছিলেন")} className="overflow-hidden">
               <Link href={`/app/learn/${cc.id}/${nextLesson.id}`} className="group flex gap-4">
                 <div className="relative h-20 w-24 shrink-0 overflow-hidden rounded-xl"><div className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.06]"><Cover hue={cc.hue} photoId={cc.id} width={240} className="h-full w-full" /></div></div>
                 <div className="min-w-0 flex-1">
@@ -203,11 +203,11 @@ export function EntHome() {
               </div>
             </Panel>
           ) : (
-            <Panel title={tx("Learning", "শেখা")}><p className="text-[13px] text-ink-500">{tx("No course in progress.", "কোনো কোর্স চলছে না।")}</p><Link href="/programmes"><Button size="sm" className="mt-3">{tx("Find a course", "কোর্স খুঁজুন")}</Button></Link></Panel>
+            <Panel icon="book" tone="#3c4aa8" title={tx("Learning", "শেখা")}><p className="text-[13px] text-ink-500">{tx("No course in progress.", "কোনো কোর্স চলছে না।")}</p><Link href="/programmes"><Button size="sm" className="mt-3">{tx("Find a course", "কোর্স খুঁজুন")}</Button></Link></Panel>
           )}
 
           {/* Readiness */}
-          <Panel delay={0.06} title={tx("Business readiness", "ব্যবসায়িক প্রস্তুতি")} action={<Link href="/app/start/readiness" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("Action plan", "কর্মপরিকল্পনা")}</Link>}>
+          <Panel delay={0.06} icon="gauge" tone="#b04a1e" title={tx("Business readiness", "ব্যবসায়িক প্রস্তুতি")} action={<Link href="/app/start/readiness" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("Action plan", "কর্মপরিকল্পনা")}</Link>}>
               <div className="flex items-center gap-4">
                 <Ring value={r.score} size={92} stroke={8}><span className="text-center"><span className="block text-[22px] leading-none font-semibold text-ink-900 tabular">{num(rScore)}</span><span className="text-[10.5px] text-ink-500">/ {num(100)}</span></span></Ring>
                 <ul className="min-w-0 flex-1 space-y-1.5">
@@ -220,7 +220,7 @@ export function EntHome() {
           </Panel>
 
           {/* Mentor */}
-          <Panel delay={0.12} title={tx("Next mentor session", "পরের মেন্টর সেশন")} action={<Link href="/app/mentors" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("Mentors", "মেন্টর")}</Link>} className="md:col-span-2 xl:col-span-1">
+          <Panel delay={0.12} icon="cal" tone="#3c4aa8" title={tx("Next mentor session", "পরের মেন্টর সেশন")} action={<Link href="/app/mentors" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("Mentors", "মেন্টর")}</Link>} className="md:col-span-2 xl:col-span-1">
             {upcoming ? (() => {
               const m = state.mentors.find((x) => x.id === upcoming.mentorId);
               const mu = m && state.users.find((u) => u.id === m.userId);
@@ -243,7 +243,7 @@ export function EntHome() {
 
       <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">
         {/* Tasks */}
-        <Panel title={tx("This week's tasks", "এই সপ্তাহের কাজ")} sub={tx(`${openTasks} open`, `${num(openTasks)}টি বাকি`)}>
+        <Panel icon="check" tone="#0f5c4d" title={tx("This week's tasks", "এই সপ্তাহের কাজ")} sub={tx(`${openTasks} open`, `${num(openTasks)}টি বাকি`)}>
           <ul className="divide-y divide-line">
             <AnimatePresence initial={false}>
               {myTasks.map((t) => {
@@ -269,7 +269,7 @@ export function EntHome() {
         </Panel>
 
         {/* Milestones */}
-        <Panel delay={0.08} title={tx("Milestones", "মাইলফলক")} action={<Link href="/app/milestones" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("All", "সব")}</Link>}>
+        <Panel delay={0.08} icon="flag" tone="#0f5c4d" title={tx("Milestones", "মাইলফলক")} action={<Link href="/app/milestones" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("All", "সব")}</Link>}>
           <ol className="relative">
             <span className="absolute top-3 bottom-3 left-[11px] w-[2px] bg-ink-100" aria-hidden />
             <motion.span className="absolute top-3 left-[11px] w-[2px] origin-top bg-mint-400" style={{ height: `calc(${(ms.filter((m) => m.at).length / ms.length) * 100}% - 12px)` }} initial={{ scaleY: reduce ? 1 : 0 }} whileInView={{ scaleY: 1 }} viewport={{ once: true }} transition={{ duration: 1.2, ease: EASE }} aria-hidden />

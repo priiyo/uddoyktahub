@@ -62,7 +62,7 @@ export function FinanceHome() {
       />
 
       <div className="grid items-start gap-5 lg:grid-cols-[1fr_340px]">
-        <Panel title={tx("Needs attention", "মনোযোগ প্রয়োজন")}>
+        <Panel icon="alert" tone="#c27a12" title={tx("Needs attention", "মনোযোগ প্রয়োজন")}>
           <ul className="grid gap-3 sm:grid-cols-2">
             {tasks.map((t) => (
               <li key={t.href}><Link href={t.href} className="group flex items-center gap-3 rounded-2xl border border-black/[0.06] p-3.5 hover:border-black/15">
@@ -74,13 +74,13 @@ export function FinanceHome() {
           </ul>
           {st.config.pendingFeeChange && <Link href="/app/admin/approvals" className="mt-3 flex items-center gap-2 rounded-xl bg-gold-50 px-3.5 py-2.5 text-[12.5px] text-gold-700"><Percent className="h-4 w-4" />{tx(`Fee change to ${st.config.pendingFeeChange.value}% awaiting second approver`, `${num(st.config.pendingFeeChange.value)}% ফি পরিবর্তন দ্বিতীয় অনুমোদনের অপেক্ষায়`)}</Link>}
         </Panel>
-        <Panel title={tx("Paid by method", "পদ্ধতি অনুযায়ী পরিশোধ")} sub={tx(`${ok.length} verified payments`, `${num(ok.length)}টি যাচাইকৃত পেমেন্ট`)} delay={0.05}>
+        <Panel icon="card" tone="#0f5c4d" title={tx("Paid by method", "পদ্ধতি অনুযায়ী পরিশোধ")} sub={tx(`${ok.length} verified payments`, `${num(ok.length)}টি যাচাইকৃত পেমেন্ট`)} delay={0.05}>
           <Stack items={byMethod.map(([m, v], i) => ({ label: L(METHOD_LABEL[m as keyof typeof METHOD_LABEL]), value: v, color: COLORS[i % COLORS.length] }))} format={bdt} />
         </Panel>
       </div>
 
       <div className="mt-5 grid items-start gap-5 lg:grid-cols-[1fr_340px]">
-        <Panel title={tx("Latest payments", "সাম্প্রতিক পেমেন্ট")} action={<Link href="/app/finance/transactions" className={linkCls}>{tx("All transactions", "সব লেনদেন")}</Link>}>
+        <Panel icon="card" tone="#0f5c4d" title={tx("Latest payments", "সাম্প্রতিক পেমেন্ট")} action={<Link href="/app/finance/transactions" className={linkCls}>{tx("All transactions", "সব লেনদেন")}</Link>}>
           <ul className="-mx-2 space-y-1">{[...st.payments].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 6).map((p) => (
             <li key={p.id}><Link href={`/app/payments/${p.id}`} className="flex items-center gap-3 rounded-xl px-2 py-2.5 text-[13px] hover:bg-ink-50">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-ink-50 text-[10px] font-bold text-ink-600">{L(METHOD_LABEL[p.method]).slice(0, 2).toUpperCase()}</span>

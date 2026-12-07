@@ -62,7 +62,7 @@ export default function Invoices() {
       />
       {mine.length > 0 && (
         <div className="mb-5 grid gap-5 md:grid-cols-2">
-          <Panel title={tx("Paid by month", "মাস অনুযায়ী পরিশোধ")} sub={tx("Last six months", "গত ছয় মাস")}>
+          <Panel icon="chart" tone="#0f5c4d" title={tx("Paid by month", "মাস অনুযায়ী পরিশোধ")} sub={tx("Last six months", "গত ছয় মাস")}>
             <div className="flex h-28 items-end gap-2">
               {byMonth.map((v, i) => (
                 <div key={months[i]} className="flex flex-1 flex-col items-center gap-1.5">
@@ -74,7 +74,7 @@ export default function Invoices() {
               ))}
             </div>
           </Panel>
-          <Panel title={tx("Where it goes", "কোথায় খরচ")} sub={tx("All invoices by type", "ধরন অনুযায়ী সব ইনভয়েস")} delay={0.05}>
+          <Panel icon="pie" tone="#7a3670" title={tx("Where it goes", "কোথায় খরচ")} sub={tx("All invoices by type", "ধরন অনুযায়ী সব ইনভয়েস")} delay={0.05}>
             <div className="flex h-3 overflow-hidden rounded-full bg-ink-100">
               {KINDS.map(([k, , c], i) => byKind[i] > 0 && <motion.span key={k} initial={{ width: 0 }} whileInView={{ width: `${(byKind[i] / allSum) * 100}%` }} viewport={{ once: true }} transition={{ delay: 0.1 + i * 0.1, duration: 0.7, ease: EASE }} style={{ background: c }} />)}
             </div>

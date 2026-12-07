@@ -101,7 +101,7 @@ export function SellerHome() {
       </div>
 
       <div className="grid gap-5 lg:grid-cols-[1.25fr_1fr]">
-        <Panel title={tx("Orders", "অর্ডার")} sub={tx("The ones that need you come first", "যেগুলোতে আপনার কাজ, সেগুলো আগে")} action={<Link href="/app/orders" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("All orders", "সব অর্ডার")}</Link>}>
+        <Panel icon="box" tone="#1d7340" title={tx("Orders", "অর্ডার")} sub={tx("The ones that need you come first", "যেগুলোতে আপনার কাজ, সেগুলো আগে")} action={<Link href="/app/orders" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("All orders", "সব অর্ডার")}</Link>}>
           {orders.length === 0 ? <p className="text-[13px] text-ink-500">{tx("No orders yet. Share your listing link to get the first one.", "এখনো অর্ডার নেই। প্রথম অর্ডার পেতে লিস্টিং লিংক শেয়ার করুন।")}</p> : (
             <ul className="space-y-2.5">
               {list.map((o) => { const b = st.users.find((u) => u.id === o.buyerId); const mine = todo.includes(o); return (
@@ -112,7 +112,7 @@ export function SellerHome() {
             </ul>
           )}
         </Panel>
-        <Panel title={tx("Your listings", "আপনার লিস্টিং")} action={<Link href="/app/sell/listings" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("Manage", "পরিচালনা")}</Link>} delay={0.05}>
+        <Panel icon="tag" tone="#1d7340" title={tx("Your listings", "আপনার লিস্টিং")} action={<Link href="/app/sell/listings" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("Manage", "পরিচালনা")}</Link>} delay={0.05}>
           <ul className="space-y-3">
             {listings.map((l, i) => (
               <li key={l.id} className="rounded-2xl border border-black/[0.06] p-3.5">

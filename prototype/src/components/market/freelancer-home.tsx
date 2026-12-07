@@ -79,7 +79,7 @@ export function FreelancerHome() {
 
       <div className="grid gap-5 lg:grid-cols-[1fr_340px]">
         <div className="min-w-0 space-y-5">
-          <Panel title={tx("Skills", "দক্ষতা")} sub={tx("Clients search by these words.", "ক্লায়েন্ট এই শব্দ দিয়ে খোঁজেন।")}>
+          <Panel icon="spark" tone="#b04a1e" title={tx("Skills", "দক্ষতা")} sub={tx("Clients search by these words.", "ক্লায়েন্ট এই শব্দ দিয়ে খোঁজেন।")}>
             <div id="skills" className="flex flex-wrap gap-2">
               <AnimatePresence initial={false}>
                 {skills.map((s) => (
@@ -91,7 +91,7 @@ export function FreelancerHome() {
             <form className="mt-4 flex gap-2" onSubmit={(e) => { e.preventDefault(); addSkill(); }}><Input value={skill} onChange={(e) => setSkill(e.target.value)} placeholder={tx("e.g. Packaging design", "যেমন প্যাকেজিং ডিজাইন")} aria-label={tx("New skill", "নতুন দক্ষতা")} /><Button type="submit" variant="secondary"><Plus className="h-4 w-4" />{tx("Add", "যোগ")}</Button></form>
           </Panel>
 
-          <Panel title={tx("Work samples", "কাজের নমুনা")} action={<Link href="/app/portfolio" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("Manage", "পরিচালনা")}</Link>} delay={0.05}>
+          <Panel icon="image" tone="#b04a1e" title={tx("Work samples", "কাজের নমুনা")} action={<Link href="/app/portfolio" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("Manage", "পরিচালনা")}</Link>} delay={0.05}>
             {work.length === 0 ? <p className="text-[13px] text-ink-500">{tx("No samples yet. Add a past project or work sample.", "এখনো কোনো নমুনা নেই। আগের প্রজেক্ট বা কাজের নমুনা যোগ করুন।")}</p> : (
               <div className="grid gap-3 sm:grid-cols-2">
                 {work.slice(0, 4).map((p, i) => { const [I, c] = KIND[p.kind]; return (
@@ -105,7 +105,7 @@ export function FreelancerHome() {
             )}
           </Panel>
 
-          <Panel title={tx("Service packages", "সেবা প্যাকেজ")} action={<Link href="/app/sell/listings" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("Edit listings", "লিস্টিং সম্পাদনা")}</Link>} delay={0.08}>
+          <Panel icon="layers" tone="#b04a1e" title={tx("Service packages", "সেবা প্যাকেজ")} action={<Link href="/app/sell/listings" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("Edit listings", "লিস্টিং সম্পাদনা")}</Link>} delay={0.08}>
             <div className="space-y-4">
               {listings.length === 0 && <p className="text-[13px] text-ink-500">{tx("No services yet.", "এখনো কোনো সেবা নেই।")}</p>}
               {listings.map((l) => { const max = Math.max(...l.packages.map((p) => p.price)); return (
@@ -127,7 +127,7 @@ export function FreelancerHome() {
         </div>
 
         <div className="min-w-0 space-y-5">
-          <Panel title={tx("Profile strength", "প্রোফাইলের শক্তি")} delay={0.05}>
+          <Panel icon="gauge" tone="#0f5c4d" title={tx("Profile strength", "প্রোফাইলের শক্তি")} delay={0.05}>
             <div className="flex items-center gap-4">
               <Ring value={pct} size={88} stroke={8}><span className="text-[20px] font-semibold tabular">{num(pct)}%</span></Ring>
               <p className="text-[12.5px] text-ink-500">{tx("Complete profiles appear higher in search (working assumption).", "সম্পূর্ণ প্রোফাইল খোঁজে ওপরে আসে (কার্যকর অনুমান)।")}</p>

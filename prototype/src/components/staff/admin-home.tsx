@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
-import { Activity, KeyRound, ListChecks, Settings2, ShieldAlert, Tags, Users } from "lucide-react";
+import { KeyRound, ListChecks, Settings2, ShieldAlert, Tags, Users } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { Button } from "@/components/ui/button";
@@ -60,20 +60,20 @@ export function AdminHome() {
       />
 
       <div className="grid items-start gap-5 lg:grid-cols-3">
-        <Panel title={<span className="flex flex-wrap items-center gap-2"><Activity className="h-4 w-4 text-ink-500" />{tx("System health", "সিস্টেমের অবস্থা")}<StatusTag status="C" /></span>} sub={tx("Blueprint addition. Simulated provider status; real monitoring needs infrastructure (NFR-AVL-001).", "ব্লুপ্রিন্ট সংযোজন। সিমুলেটেড প্রোভাইডার অবস্থা; আসল পর্যবেক্ষণে অবকাঠামো দরকার (NFR-AVL-001)।")}>
+        <Panel icon="heart" tone="#1d7340" title={<span className="flex flex-wrap items-center gap-2">{tx("System health", "সিস্টেমের অবস্থা")}<StatusTag status="C" /></span>} sub={tx("Blueprint addition. Simulated provider status; real monitoring needs infrastructure (NFR-AVL-001).", "ব্লুপ্রিন্ট সংযোজন। সিমুলেটেড প্রোভাইডার অবস্থা; আসল পর্যবেক্ষণে অবকাঠামো দরকার (NFR-AVL-001)।")}>
           <ul className="grid grid-cols-2 gap-2">{st.apiServices.map((s) => <li key={s.id} className={`rounded-xl border p-2.5 ${s.status === "operational" ? "border-black/[0.06]" : "border-warning-600/30 bg-warning-50"}`}><span className="flex items-center gap-1.5"><span className="relative flex h-2 w-2">{s.status === "operational" && !reduce && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success-600 opacity-40" />}<span className={`relative h-2 w-2 rounded-full ${s.status === "operational" ? "bg-success-600" : s.status === "degraded" ? "bg-warning-600" : "bg-danger-600"}`} /></span><span className="truncate text-[12px] font-medium text-ink-900">{s.name}</span></span><span className="mt-1 block"><StatusBadge status={s.status} /></span></li>)}</ul>
           <Link href="/app/admin/integrations/dashboard" className={`mt-3 inline-block ${linkCls}`}>{degraded.length ? tx(`${degraded.length} need attention`, `${num(degraded.length)}টিতে মনোযোগ দরকার`) : tx("Integrations", "ইন্টিগ্রেশন")}</Link>
         </Panel>
-        <Panel title={tx("People by role", "ভূমিকা অনুযায়ী মানুষ")} action={<Link href="/app/admin/roles" className={`inline-flex items-center gap-1 ${linkCls}`}><KeyRound className="h-3.5 w-3.5" />{tx("Matrix", "ম্যাট্রিক্স")}</Link>} sub={tx("Permission matrix is proposed (AP-08)", "অনুমতি ম্যাট্রিক্স প্রস্তাবিত (AP-08)")} delay={0.05}>
+        <Panel icon="users" tone="#7a3670" title={tx("People by role", "ভূমিকা অনুযায়ী মানুষ")} action={<Link href="/app/admin/roles" className={`inline-flex items-center gap-1 ${linkCls}`}><KeyRound className="h-3.5 w-3.5" />{tx("Matrix", "ম্যাট্রিক্স")}</Link>} sub={tx("Permission matrix is proposed (AP-08)", "অনুমতি ম্যাট্রিক্স প্রস্তাবিত (AP-08)")} delay={0.05}>
           <Bars items={roleCounts} color="#7a3670" format={num} />
         </Panel>
-        <Panel title={tx("Configuration", "কনফিগারেশন")} delay={0.1}>
+        <Panel icon="gear" tone="#434a60" title={tx("Configuration", "কনফিগারেশন")} delay={0.1}>
           <ul className="divide-y divide-line text-[13px]">{cfg.map((c) => <li key={c.l} className="flex justify-between py-2"><span className="text-ink-600">{c.l}</span><b className="font-semibold tabular text-ink-900">{c.v}</b></li>)}</ul>
           <div className="mt-3 flex flex-wrap gap-3"><Link href="/app/admin/configuration" className={linkCls}>{tx("Edit settings", "সেটিং সম্পাদনা")}</Link><Link href="/app/admin/taxonomy" className={`inline-flex items-center gap-1 ${linkCls}`}><Tags className="h-3.5 w-3.5" />{tx("Categories", "ক্যাটাগরি")}</Link></div>
         </Panel>
       </div>
 
-      <Panel className="mt-5" title={tx("Governance: recent sensitive actions", "শাসন: সাম্প্রতিক সংবেদনশীল কাজ")} action={<Link href="/app/audit/log" className={linkCls}>{tx("Audit log", "অডিট লগ")}</Link>}>
+      <Panel className="mt-5" icon="shield" tone="#b42318" title={tx("Governance: recent sensitive actions", "শাসন: সাম্প্রতিক সংবেদনশীল কাজ")} action={<Link href="/app/audit/log" className={linkCls}>{tx("Audit log", "অডিট লগ")}</Link>}>
         <ol className="relative ml-2 space-y-4 border-l border-line pl-5">{sensitive.map((a) => (
           <li key={a.id} className="relative">
             <span className={`absolute top-1 -left-[27px] flex h-3.5 w-3.5 items-center justify-center rounded-full ring-4 ring-white ${a.severity === "critical" ? "bg-danger-600" : "bg-gold-400"}`} />

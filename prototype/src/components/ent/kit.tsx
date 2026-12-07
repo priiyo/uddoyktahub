@@ -3,6 +3,10 @@ import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { FunctionPanel } from "@/components/shared/dashboard";
 import { cn } from "@/lib/utils";
+import { AlertTriangle, BookOpen, Box, Calendar, ChartColumn, CheckCheck, Clock, CreditCard, Eye, FileText, Flag, Gauge, HeartPulse, Image, Layers, LifeBuoy, Lightbulb, ListTodo, Map, PieChart, Play, Scale, Settings2, ShieldCheck, Store, Tag, Truck, Users } from "lucide-react";
+
+const PANEL_ICONS = { alert: AlertTriangle, book: BookOpen, box: Box, cal: Calendar, chart: ChartColumn, check: CheckCheck, clock: Clock, card: CreditCard, eye: Eye, file: FileText, flag: Flag, gauge: Gauge, heart: HeartPulse, image: Image, layers: Layers, life: LifeBuoy, list: ListTodo, map: Map, pie: PieChart, play: Play, scale: Scale, gear: Settings2, shield: ShieldCheck, spark: Lightbulb, store: Store, tag: Tag, truck: Truck, users: Users } as const;
+export type PanelIcon = keyof typeof PANEL_ICONS;
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -29,17 +33,21 @@ export function EntHero({ eyebrow, title, sub, actions, art, className }: { eyeb
 export const ghostOnDark = "border border-white/15 bg-white/[0.04] text-white hover:bg-white/10 hover:text-white";
 
 /** White rounded panel used across the entrepreneur workspace. */
-export function Panel({ children, className, title, action, sub, delay = 0 }: { children: React.ReactNode; className?: string; title?: React.ReactNode; action?: React.ReactNode; sub?: React.ReactNode; delay?: number }) {
+export function Panel({ children, className, title, action, sub, delay = 0, icon, tone = "#0f5c4d" }: { children: React.ReactNode; className?: string; title?: React.ReactNode; action?: React.ReactNode; sub?: React.ReactNode; delay?: number; icon?: PanelIcon; tone?: string }) {
   const reduce = useReducedMotion();
+  const Icon = icon ? PANEL_ICONS[icon] : null;
   return (
     <motion.section initial={reduce ? false : { opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ delay, duration: 0.55, ease: EASE }} className={cn("min-w-0 rounded-[20px] border border-black/[0.05] bg-surface p-5 shadow-[0_1px_2px_rgba(16,48,42,0.04),0_12px_28px_-16px_rgba(16,48,42,0.14)]", className)}>
       {(title || action) && (
         <div className="mb-4 flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            {title && <h2 className="text-[15.5px] font-semibold text-ink-900">{title}</h2>}
-            {sub && <p className="mt-0.5 text-[12.5px] text-ink-500">{sub}</p>}
+          <div className="flex min-w-0 items-start gap-3">
+            {Icon && <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{ background: `${tone}14`, color: tone, boxShadow: `inset 0 0 0 1px ${tone}1f` }}><Icon className="h-[17px] w-[17px]" strokeWidth={2} /></span>}
+            <div className="min-w-0">
+              {title && <h2 className={cn("text-[15.5px] font-semibold text-ink-900", Icon && !sub && "leading-9")}>{title}</h2>}
+              {sub && <p className="mt-0.5 text-[12.5px] text-ink-500">{sub}</p>}
+            </div>
           </div>
-          {action && <div className="shrink-0">{action}</div>}
+          {action && <div className={cn("shrink-0", Icon && "pt-2")}>{action}</div>}
         </div>
       )}
       {children}

@@ -53,7 +53,7 @@ export function InstitutionHome() {
 
       <div className="grid items-start gap-5 lg:grid-cols-[1fr_340px]">
         <div className="min-w-0 space-y-5">
-        <Panel title={tx("Programmes", "কর্মসূচি")} action={<Link href="/app/institution/programmes" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("Manage", "পরিচালনা")}</Link>}>
+        <Panel icon="layers" tone="#7a3670" title={tx("Programmes", "কর্মসূচি")} action={<Link href="/app/institution/programmes" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("Manage", "পরিচালনা")}</Link>}>
           {progs.length === 0 ? <EmptyState kind="growth" title={tx("No programmes yet", "এখনো কোনো কর্মসূচি নেই")} /> : (
             <ul className="space-y-3">
               {progs.map((p, i) => {
@@ -83,13 +83,13 @@ export function InstitutionHome() {
           </Link>
         </div>
         <div className="min-w-0 space-y-5">
-          <Panel title={tx("Learning health", "শেখার অবস্থা")} delay={0.05}>
+          <Panel icon="heart" tone="#3c4aa8" title={tx("Learning health", "শেখার অবস্থা")} delay={0.05}>
             <div className="flex justify-around">
               <div className="text-center"><Ring value={m.progress} size={84} stroke={8}><span className="text-[16px] font-semibold tabular">{num(m.progress)}%</span></Ring><p className="mt-1.5 text-[12px] text-ink-500">{tx("Avg progress", "গড় অগ্রগতি")}</p></div>
               <div className="text-center"><Ring value={m.attendance} size={84} stroke={8} color="#3c4aa8" track="#e6e8f5"><span className="text-[16px] font-semibold tabular">{num(m.attendance)}%</span></Ring><p className="mt-1.5 text-[12px] text-ink-500">{tx("Avg attendance", "গড় উপস্থিতি")}</p></div>
             </div>
           </Panel>
-          <Panel title={tx("Beneficiaries by district", "জেলাভিত্তিক উপকারভোগী")} delay={0.08}>
+          <Panel icon="map" tone="#7a3670" title={tx("Beneficiaries by district", "জেলাভিত্তিক উপকারভোগী")} delay={0.08}>
             <ul className="space-y-2.5">
               {districts.map(([d, v], i) => (
                 <li key={d} className="flex items-center gap-3 text-[12.5px]">

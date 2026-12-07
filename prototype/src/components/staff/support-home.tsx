@@ -48,7 +48,7 @@ export function SupportHome() {
       />
 
       <div className="grid items-start gap-5 lg:grid-cols-[1fr_340px]">
-        <Panel title={tx("Tickets needing a reply", "উত্তর বাকি টিকিট")} sub={tx("Bar = share of the response time used (targets are assumptions)", "বার = সাড়ার সময়ের কতটা গেছে (লক্ষ্যমাত্রা অনুমান)")} action={<Link href="/app/support/console" className={linkCls}>{tx("Console", "কনসোল")}</Link>}>
+        <Panel icon="life" tone="#2563a8" title={tx("Tickets needing a reply", "উত্তর বাকি টিকিট")} sub={tx("Bar = share of the response time used (targets are assumptions)", "বার = সাড়ার সময়ের কতটা গেছে (লক্ষ্যমাত্রা অনুমান)")} action={<Link href="/app/support/console" className={linkCls}>{tx("Console", "কনসোল")}</Link>}>
           {active.length === 0 ? <p className="text-[13px] text-ink-500">{tx("All replied.", "সবগুলোর উত্তর দেওয়া হয়েছে।")}</p> : (
             <ul className="-mx-2 space-y-1">{active.map((t) => { const u = used(t); const late = u >= 1; return (
               <li key={t.id}><Link href={`/app/support/console?t=${t.id}`} className="block rounded-xl px-2 py-2.5 hover:bg-ink-50">
@@ -57,16 +57,16 @@ export function SupportHome() {
               </Link></li>); })}</ul>
           )}
         </Panel>
-        <Panel title={tx("Tickets by topic", "বিষয় অনুযায়ী টিকিট")} sub={tx(`${st.tickets.length} tickets in total`, `মোট ${num(st.tickets.length)}টি টিকিট`)} delay={0.05}>
+        <Panel icon="pie" tone="#2563a8" title={tx("Tickets by topic", "বিষয় অনুযায়ী টিকিট")} sub={tx(`${st.tickets.length} tickets in total`, `মোট ${num(st.tickets.length)}টি টিকিট`)} delay={0.05}>
           <Stack items={data} format={num} />
         </Panel>
       </div>
 
       <div className="mt-5 grid items-start gap-5 md:grid-cols-3">
-        <Panel title={tx("Disputes", "বিরোধ")} action={<Link href="/app/ops/disputes" className={linkCls}>{tx("Open", "খুলুন")}</Link>}>
+        <Panel icon="scale" tone="#9a5b00" title={tx("Disputes", "বিরোধ")} action={<Link href="/app/ops/disputes" className={linkCls}>{tx("Open", "খুলুন")}</Link>}>
           <ul className="space-y-2">{disputes.map((d) => <li key={d.id} className="flex items-center gap-2 text-[13px]"><Scale className="h-3.5 w-3.5 text-gold-600" /><span className="min-w-0 flex-1 truncate">{d.code} · {d.reason}</span><StatusBadge status={d.status} /></li>)}{disputes.length === 0 && <li className="text-[13px] text-ink-500">{tx("None open", "খোলা নেই")}</li>}</ul>
         </Panel>
-        <Panel title={tx("Complaints", "অভিযোগ")} action={<Link href="/app/ops/reports" className={linkCls}>{tx("Open", "খুলুন")}</Link>} delay={0.05}>
+        <Panel icon="flag" tone="#b42318" title={tx("Complaints", "অভিযোগ")} action={<Link href="/app/ops/reports" className={linkCls}>{tx("Open", "খুলুন")}</Link>} delay={0.05}>
           <ul className="space-y-2">{complaints.map((m) => <li key={m.id} className="flex items-center gap-2 text-[13px]"><Flag className="h-3.5 w-3.5 text-danger-600" /><span className="min-w-0 flex-1 truncate">{m.title}</span><ArrowRight className="h-3.5 w-3.5 text-ink-300" /></li>)}{complaints.length === 0 && <li className="text-[13px] text-ink-500">{tx("None open", "খোলা নেই")}</li>}</ul>
         </Panel>
         <PlaceholderPanel status="C" title={tx("SLA policy", "SLA নীতি")} note={tx(`Response targets are not set in the SRS (TBD-08). Working assumption: urgent ${SLA_HOURS.urgent}h, high ${SLA_HOURS.high}h, normal ${SLA_HOURS.normal}h, low ${SLA_HOURS.low}h.`, `SRS-এ সাড়ার লক্ষ্যমাত্রা নেই (TBD-08)। কার্যকর অনুমান: জরুরি ${num(SLA_HOURS.urgent)}ঘ, বেশি ${num(SLA_HOURS.high)}ঘ, সাধারণ ${num(SLA_HOURS.normal)}ঘ, কম ${num(SLA_HOURS.low)}ঘ।`)} />

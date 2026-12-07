@@ -65,7 +65,7 @@ export function OpsHome() {
       />
 
       <div className="grid items-start gap-5 lg:grid-cols-[1fr_340px]">
-        <Panel title={tx("Work queue, oldest first", "কাজের সারি, পুরোনো আগে")} sub={tx(`${queue.length} items`, `${num(queue.length)}টি কাজ`)}>
+        <Panel icon="list" tone="#0f5c4d" title={tx("Work queue, oldest first", "কাজের সারি, পুরোনো আগে")} sub={tx(`${queue.length} items`, `${num(queue.length)}টি কাজ`)}>
           {queue.length === 0 ? <p className="text-[13px] text-ink-500">{tx("All clear.", "সব পরিষ্কার।")}</p> : (
             <ul className="-mx-2 space-y-1">
               {queue.slice(0, 10).map((q) => (
@@ -79,7 +79,7 @@ export function OpsHome() {
           )}
         </Panel>
         <div className="space-y-5">
-          <Panel title={tx("Live listings by category", "ক্যাটাগরি অনুযায়ী সক্রিয় লিস্টিং")} delay={0.05}>
+          <Panel icon="tag" tone="#1d7340" title={tx("Live listings by category", "ক্যাটাগরি অনুযায়ী সক্রিয় লিস্টিং")} delay={0.05}>
             <Bars items={byCat} format={num} />
             <div className="mt-4 grid grid-cols-2 gap-2">
               <div className="rounded-xl bg-ink-50 p-3"><p className="text-[18px] font-semibold tabular text-ink-900">{num(paid)}</p><p className="text-[11.5px] text-ink-500">{tx("paid orders", "পরিশোধিত অর্ডার")}</p></div>

@@ -50,7 +50,7 @@ export function ReadinessPage() {
 
       <div className="grid gap-5 lg:grid-cols-[1fr_340px]">
         <div className="min-w-0 space-y-5">
-          <Panel title={tx("Still to do", "বাকি আছে")} sub={tx("Tap a step to go where you finish it.", "যেখানে শেষ করবেন সেখানে যেতে ধাপে চাপুন।")}>
+          <Panel icon="list" tone="#c27a12" title={tx("Still to do", "বাকি আছে")} sub={tx("Tap a step to go where you finish it.", "যেখানে শেষ করবেন সেখানে যেতে ধাপে চাপুন।")}>
             {left.length === 0 ? <p className="text-[13.5px] text-ink-500">{tx("Every step is done.", "সব ধাপ শেষ।")}</p> : (
               <ul className="grid gap-2.5 sm:grid-cols-2">
                 {left.map((c, i) => (
@@ -65,7 +65,7 @@ export function ReadinessPage() {
               </ul>
             )}
           </Panel>
-          <Panel title={tx("Done", "সম্পন্ন")} delay={0.05}>
+          <Panel icon="check" tone="#1d7340" title={tx("Done", "সম্পন্ন")} delay={0.05}>
             <ul className="flex flex-wrap gap-2">
               {done.map((c, i) => (
                 <motion.li key={c.key} initial={reduce ? false : { opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: i * 0.05, ease: EASE }} className="inline-flex items-center gap-1.5 rounded-full bg-[#eaf2ee] py-1.5 pr-3 pl-1.5 text-[12.5px] text-ink-700">
@@ -78,7 +78,7 @@ export function ReadinessPage() {
           </Panel>
         </div>
         <div className="min-w-0 space-y-5">
-          <Panel title={tx("Open tasks", "বাকি কাজ")} delay={0.08}>
+          <Panel icon="list" tone="#c27a12" title={tx("Open tasks", "বাকি কাজ")} delay={0.08}>
             {tasks.length === 0 ? <p className="text-[13px] text-ink-500">{tx("All tasks done.", "সব কাজ শেষ।")}</p> : (
               <ul className="space-y-2.5">{tasks.map((t) => <li key={t.id} className="flex items-start gap-2.5 text-[13px]"><span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-gold-400" /><span className="flex-1 text-ink-800">{L(t.title)}</span><span className="shrink-0 text-[11.5px] text-ink-400">{date(t.due, "short")}</span></li>)}</ul>
             )}

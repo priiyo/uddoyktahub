@@ -127,7 +127,7 @@ export function Certificates() {
       )}
 
       <div className="mt-6 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
-        <Panel title={tx("On the way", "পথে আছে")} sub={tx("Finish every lesson to unlock the certificate.", "সব পাঠ শেষ করলে সনদ খুলবে।")}>
+        <Panel icon="truck" tone="#1d7340" title={tx("On the way", "পথে আছে")} sub={tx("Finish every lesson to unlock the certificate.", "সব পাঠ শেষ করলে সনদ খুলবে।")}>
           <ul className="space-y-3">
             {onTheWay.map(({ e, c }, i) => {
               const pct = coursePct(c, e.completedLessons);
@@ -146,7 +146,7 @@ export function Certificates() {
             {onTheWay.length === 0 && <li className="text-[13px] text-ink-500">{tx("No course in progress.", "কোনো কোর্স চলছে না।")} <Link href="/programmes" className="font-semibold text-brand-700">{tx("Find one", "কোর্স খুঁজুন")}</Link></li>}
           </ul>
         </Panel>
-        <Panel delay={0.06} title={tx("How checking works", "যাচাই কীভাবে হয়")}>
+        <Panel delay={0.06} icon="shield" tone="#0f5c4d" title={tx("How checking works", "যাচাই কীভাবে হয়")}>
           <ol className="space-y-3">
             {[
               tx("Each certificate has its own code, like UH-CRT-2026-0412.", "প্রতিটি সনদের নিজস্ব কোড থাকে, যেমন UH-CRT-2026-0412।"),

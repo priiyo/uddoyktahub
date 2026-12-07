@@ -60,7 +60,7 @@ export function TrainerHome() {
       />
 
       <div className="grid gap-5 lg:grid-cols-[1fr_340px]">
-        <Panel title={tx("My cohorts", "আমার ব্যাচ")} action={<Link href="/app/train/cohorts" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("All cohorts", "সব ব্যাচ")}</Link>}>
+        <Panel icon="users" tone="#3c4aa8" title={tx("My cohorts", "আমার ব্যাচ")} action={<Link href="/app/train/cohorts" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("All cohorts", "সব ব্যাচ")}</Link>}>
           <ul className="grid gap-3 sm:grid-cols-2">
             {myCohorts.map((c) => {
               const es = st.enrollments.filter((e) => e.cohortId === c.id && e.status !== "withdrawn");
@@ -83,7 +83,7 @@ export function TrainerHome() {
           </ul>
         </Panel>
         <div className="min-w-0 space-y-5">
-          <Panel title={tx("Marking queue", "মূল্যায়ন সারি")} delay={0.05}>
+          <Panel icon="check" tone="#3c4aa8" title={tx("Marking queue", "মূল্যায়ন সারি")} delay={0.05}>
             {queue.length === 0 ? <p className="text-[13px] text-ink-500">{tx("All caught up.", "সব শেষ।")}</p> : (
               <ul className="space-y-2">
                 {queue.slice(0, 5).map((s, i) => { const u = st.users.find((x) => x.id === s.userId)!; return (
@@ -95,7 +95,7 @@ export function TrainerHome() {
               </ul>
             )}
           </Panel>
-          <Panel title={tx("Mentees & sessions", "মেন্টি ও সেশন")} action={<Link href="/app/mentoring/sessions" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("Open", "খুলুন")}</Link>} delay={0.08}>
+          <Panel icon="cal" tone="#3c4aa8" title={tx("Mentees & sessions", "মেন্টি ও সেশন")} action={<Link href="/app/mentoring/sessions" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("Open", "খুলুন")}</Link>} delay={0.08}>
             {pending.length > 0 && <p className="mb-3 rounded-xl bg-gold-50 px-3 py-2 text-[12.5px] text-gold-700">{tx(`${pending.length} new session request(s)`, `${num(pending.length)}টি নতুন সেশন অনুরোধ`)}</p>}
             <ul className="space-y-2.5">{upcoming.slice(0, 3).map((r) => { const u = st.users.find((x) => x.id === r.menteeId)!; return <li key={r.id} className="flex items-center gap-3 text-[12.5px]"><span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-600 text-[10.5px] font-semibold text-white">{ini(u.name)}</span><div><p className="font-semibold text-ink-900">{u.name} · {r.topic}</p><p className="text-ink-500">{dateTime(r.slot)}</p></div></li>; })}</ul>
             {upcoming.length === 0 && pending.length === 0 && <p className="text-[12.5px] text-ink-500">{tx("No upcoming sessions.", "আসন্ন কোনো সেশন নেই।")}</p>}

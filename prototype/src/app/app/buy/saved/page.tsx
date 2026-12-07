@@ -39,7 +39,7 @@ export default function SavedServices() {
         </>
       )}
       {more.length > 0 && (
-        <Panel className="mt-6" title={tx("You might also like", "আপনার ভালো লাগতে পারে")} sub={tx("Popular services you haven't saved yet", "জনপ্রিয় সেবা যা এখনো সংরক্ষণ করেননি")} action={<Link href="/marketplace" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("See all", "সব দেখুন")}</Link>}>
+        <Panel className="mt-6" icon="spark" tone="#c27a12" title={tx("You might also like", "আপনার ভালো লাগতে পারে")} sub={tx("Popular services you haven't saved yet", "জনপ্রিয় সেবা যা এখনো সংরক্ষণ করেননি")} action={<Link href="/marketplace" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("See all", "সব দেখুন")}</Link>}>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{more.map((l) => <ListingCard key={l.id} l={l} />)}</div>
         </Panel>
       )}

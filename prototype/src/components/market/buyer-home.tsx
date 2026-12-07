@@ -64,7 +64,7 @@ export function BuyerHome() {
 
       <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
         <div className="min-w-0 space-y-5">
-          <Panel title={tx("Live order tracking", "লাইভ অর্ডার ট্র্যাকিং")} action={<Link href="/app/orders" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("All orders", "সব অর্ডার")}</Link>}>
+          <Panel icon="truck" tone="#1d7340" title={tx("Live order tracking", "লাইভ অর্ডার ট্র্যাকিং")} action={<Link href="/app/orders" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("All orders", "সব অর্ডার")}</Link>}>
             {!lead ? (
               <div className="py-6 text-center"><Truck className="mx-auto h-8 w-8 text-ink-300" /><p className="mt-2 text-[13px] text-ink-500">{tx("No active orders. Place one from the marketplace.", "কোনো সক্রিয় অর্ডার নেই। মার্কেটপ্লেস থেকে অর্ডার দিন।")}</p></div>
             ) : (
@@ -91,7 +91,7 @@ export function BuyerHome() {
             )}
           </Panel>
 
-          <Panel title={<span className="flex items-center gap-2">{tx("RFQs and quotations", "আরএফকিউ ও কোটেশন")}<StatusTag status="E" refs="AP-15" /></span>} action={<Link href="/app/buy/rfqs" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("Open", "খুলুন")}</Link>} delay={0.05}>
+          <Panel icon="file" tone="#1d7340" title={<span className="flex items-center gap-2">{tx("RFQs and quotations", "আরএফকিউ ও কোটেশন")}<StatusTag status="E" refs="AP-15" /></span>} action={<Link href="/app/buy/rfqs" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("Open", "খুলুন")}</Link>} delay={0.05}>
             {rfqs.length === 0 ? <p className="text-[13px] text-ink-500">{tx("No RFQs yet. Describe a need and let verified sellers quote.", "এখনো আরএফকিউ নেই। প্রয়োজন লিখুন, যাচাইকৃত বিক্রেতারা কোট দেবেন।")}</p> : (
               <ul className="space-y-2.5">
                 {rfqs.slice(0, 4).map((r) => { const qs = st.quotes.filter((q) => q.rfqId === r.id && q.status !== "withdrawn"); return (
@@ -127,7 +127,7 @@ export function BuyerHome() {
       </div>
 
       {recs.length > 0 && (
-        <Panel className="mt-5" title={tx("Suppliers you may need", "আপনার প্রয়োজন হতে পারে")} sub={tx("Based on what you ordered before", "আগের অর্ডারের ভিত্তিতে")} delay={0.05}>
+        <Panel className="mt-5" icon="store" tone="#1d7340" title={tx("Suppliers you may need", "আপনার প্রয়োজন হতে পারে")} sub={tx("Based on what you ordered before", "আগের অর্ডারের ভিত্তিতে")} delay={0.05}>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{recs.map((l) => <ListingCard key={l.id} l={l} />)}</div>
         </Panel>
       )}
