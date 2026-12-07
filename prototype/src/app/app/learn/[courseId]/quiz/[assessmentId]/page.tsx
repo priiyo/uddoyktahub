@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, CheckCircle2, RotateCcw, XCircle } from "lucide-react";
+import { ArrowRight, CheckCircle2, FileQuestion, RotateCcw, XCircle } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
@@ -53,9 +53,23 @@ export default function QuizPage() {
         return (
           <div className="space-y-5">
             <Celebrate show={result !== null && result >= PASS} label={tx("Passed! 🎉", "উত্তীর্ণ! 🎉")} />
-            <div>
-              <p className="text-[12px] font-medium text-ink-500">{tx("Quiz", "কুইজ")} · {tx(`Pass mark ${PASS}%`, `পাস নম্বর ${num(PASS)}%`)} · {tx(`${attempts.length} previous attempts`, `আগের চেষ্টা ${num(attempts.length)}টি`)}</p>
-              <h1 className="mt-1 text-[22px] font-semibold tracking-[-0.02em] text-ink-900">{l ? L(l.title) : tx("Quiz", "কুইজ")}</h1>
+            <div className="relative overflow-hidden rounded-[20px] bg-night-900 p-5 text-white sm:p-7">
+              <div className="spot-dots pointer-events-none absolute inset-0 opacity-50" aria-hidden />
+              <div className="relative flex items-start gap-4">
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gold-400/15"><FileQuestion className="h-6 w-6 text-gold-300" /></span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-[12px] text-white/55">{tx("Quiz", "কুইজ")} · {tx(`Pass mark ${PASS}%`, `পাস নম্বর ${num(PASS)}%`)} · {tx(`${attempts.length} previous attempt${attempts.length === 1 ? "" : "s"}`, `আগের চেষ্টা ${num(attempts.length)}টি`)}</p>
+                  <h1 className="mt-1 text-[20px] leading-snug font-semibold sm:text-[23px]">{l ? L(l.title) : tx("Quiz", "কুইজ")}</h1>
+                </div>
+                {attempts.length > 0 && <span className="shrink-0 rounded-2xl bg-white/10 px-3 py-2 text-center"><b className="block text-[18px] leading-none tabular">{num(Math.max(...attempts.map((a) => a.score ?? 0)))}%</b><span className="text-[10.5px] text-white/55">{tx("best", "সেরা")}</span></span>}
+              </div>
+              <div className="relative mt-5 flex gap-2" aria-hidden>
+                {qs.map((qq, k) => {
+                  const answered = result !== null || k < i || (k === i && checked);
+                  const ok = answered && answers[k] === qq.answer;
+                  return <motion.span key={k} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 0.1 + k * 0.06, duration: 0.35 }} className={cn("h-2 flex-1 origin-left rounded-full transition-colors", answered ? (ok ? "bg-mint-400" : "bg-[#ff8a7a]") : k === i && result === null ? "bg-lime-300" : "bg-white/12")} />;
+                })}
+              </div>
             </div>
             <SimNotice tone="info">{tx("Pass mark 70% is a working assumption (not stated in the SRS). Sample questions.", "পাস নম্বর ৭০% একটি কার্যকর অনুমান (SRS-এ উল্লেখ নেই)। নমুনা প্রশ্ন।")}</SimNotice>
             {!e && <SimNotice>{tx("Preview mode: enrol to save your score.", "প্রিভিউ: স্কোর সংরক্ষণে ভর্তি হন।")}</SimNotice>}
