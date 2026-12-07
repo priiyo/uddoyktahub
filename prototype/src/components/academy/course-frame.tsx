@@ -6,11 +6,13 @@ import { BookOpen, CheckCircle2, ChevronDown, Circle, FileQuestion, ListTree, Me
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
-import { ProgressBar } from "@/components/ui/progress";
 import { Sheet } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { coursePct, lessonsOf } from "@/services/academy";
 import { cn } from "@/lib/utils";
+import { CourseSteps } from "@/components/ent/course-steps";
+import { Ring } from "@/components/ent/kit";
+import { Cover } from "@/components/shared/cards";
 import type { Course, Enrollment, Lesson } from "@/data/types";
 
 export const KIND_ICON = { video: PlayCircle, reading: BookOpen, quiz: FileQuestion, assignment: PenLine, live: Radio };
@@ -83,24 +85,39 @@ export function CourseFrame({ courseId, active, children }: { courseId: string; 
   const e = st.enrollments.find((x) => x.userId === user.id && x.courseId === c.id && x.status !== "withdrawn");
   const pct = coursePct(c, e?.completedLessons ?? []);
   return (
-    <div className="grid gap-6 lg:grid-cols-[300px_1fr]">
+    <div>
+      {/* Course header: where you are in the five steps */}
+      <section className="relative mb-6 overflow-hidden rounded-[24px] bg-night-900 text-white">
+        <div className="absolute inset-0 opacity-25"><Cover hue={c.hue} photoId={c.id} width={1200} className="h-full w-full" /></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-night-900 via-night-900/95 to-night-900/70" />
+        <div className="spot-dots pointer-events-none absolute inset-0 opacity-50" aria-hidden />
+        <div className="relative grid gap-5 p-5 sm:p-6 lg:grid-cols-[1fr_1.15fr] lg:items-center">
+          <div className="flex min-w-0 items-center gap-4">
+            <Ring value={pct} size={68} stroke={6} color="#c8f169" track="rgba(255,255,255,0.12)"><span className="text-[14px] font-semibold tabular">{num(pct)}%</span></Ring>
+            <div className="min-w-0">
+              <Link href="/app/learn" className="text-[12px] text-white/55 hover:text-white">← {tx("My courses", "আমার কোর্স")}</Link>
+              <p className="mt-0.5 line-clamp-2 text-[18px] leading-snug font-semibold sm:text-[20px]">{L(c.title)}</p>
+              <p className="mt-0.5 text-[12px] text-white/55 tabular">{tx(`${e?.completedLessons.length ?? 0} of ${lessonsOf(c).length} lessons done`, `${num(lessonsOf(c).length)}টির মধ্যে ${num(e?.completedLessons.length ?? 0)}টি পাঠ সম্পন্ন`)}</p>
+            </div>
+          </div>
+          <CourseSteps c={c} e={e} userId={user.id} dark />
+        </div>
+      </section>
+    <div className="grid gap-6 lg:grid-cols-[290px_1fr]">
       <aside className="hidden lg:block">
-        <div className="sticky top-20 rounded-lg border border-line bg-surface p-3 shadow-card">
-          <Link href="/app/learn" className="text-[12px] text-ink-500 hover:text-ink-900">← {tx("My courses", "আমার কোর্স")}</Link>
-          <p className="mt-2 px-1 text-[14px] leading-snug font-semibold text-ink-900">{L(c.title)}</p>
-          <div className="mt-2 px-1"><ProgressBar value={pct} size="sm" label={tx("Course progress", "কোর্সের অগ্রগতি")} /><p className="mt-1 text-[11.5px] text-ink-500 tabular">{tx(`${pct}% complete · ${lessonsOf(c).length} lessons`, `${num(pct)}% সম্পন্ন · ${num(lessonsOf(c).length)}টি পাঠ`)}</p></div>
-          <div className="scrollbar-thin mt-3 max-h-[calc(100vh-260px)] overflow-y-auto"><Outline c={c} e={e} active={active} /></div>
+        <div className="sticky top-20 rounded-[20px] border border-black/[0.06] bg-surface p-3">
+          <p className="px-2 pt-1 pb-2 text-[12px] font-semibold tracking-wide text-ink-500">{tx("Course outline", "কোর্সের রূপরেখা")}</p>
+          <div className="scrollbar-thin max-h-[calc(100vh-200px)] overflow-y-auto"><Outline c={c} e={e} active={active} /></div>
         </div>
       </aside>
       <div className="min-w-0">
-        <div className="mb-3 flex items-center gap-2 lg:hidden">
-          <Button variant="secondary" size="sm" onClick={() => setSheet(true)}><ListTree className="h-4 w-4" />{tx("Curriculum", "পাঠ্যক্রম")}</Button>
-          <div className="flex-1"><ProgressBar value={pct} size="sm" label={tx("Course progress", "কোর্সের অগ্রগতি")} /></div>
-          <span className="text-[12px] text-ink-500 tabular">{num(pct)}%</span>
+        <div className="mb-3 lg:hidden">
+          <Button variant="secondary" size="sm" onClick={() => setSheet(true)}><ListTree className="h-4 w-4" />{tx("Course outline", "কোর্সের রূপরেখা")}</Button>
         </div>
         <Sheet open={sheet} onOpenChange={setSheet} title={L(c.title)} widthClass="w-[320px]"><div className="p-3"><p className="px-2 pb-2 text-[14px] font-semibold text-ink-900">{L(c.title)}</p><Outline c={c} e={e} active={active} onNav={() => setSheet(false)} /></div></Sheet>
         {children({ c, e })}
       </div>
+    </div>
     </div>
   );
 }

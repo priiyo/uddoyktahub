@@ -36,18 +36,18 @@ function FakeVideo({ c, l, onEnd }: { c: Course; l: Lesson; onEnd: () => void })
   const pct = (t / dur) * 100;
   const mm = (s: number) => `${Math.floor((s * l.minutes * 60) / dur / 60)}:${String(Math.floor(((s * l.minutes * 60) / dur) % 60)).padStart(2, "0")}`;
   return (
-    <div className="overflow-hidden rounded-lg border border-line bg-ink-900">
+    <div className="overflow-hidden rounded-[20px] bg-night-900">
       <Cover hue={c.hue} seed={l.id.length} photoId={c.id} width={1000} className="relative aspect-video w-full">
         <div className="absolute inset-0 bg-ink-900/35" />
         <motion.button whileHover={{ scale: 1.06 }} whileTap={{ scale: 0.95 }} onClick={() => setPlaying(!playing)} aria-label={playing ? tx("Pause", "বিরতি") : tx("Play", "চালান")} className="absolute top-1/2 left-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-ink-900 shadow-raised">
           {playing ? <Pause className="h-6 w-6" /> : <Play className="ml-1 h-6 w-6" />}
         </motion.button>
-        <span className="absolute top-3 left-3 rounded bg-ink-900/70 px-2 py-0.5 text-[10.5px] font-bold text-gold-200">DEMO {tx("video placeholder", "ভিডিও প্লেসহোল্ডার")}</span>
+        <span className="absolute top-3 left-3 rounded-full bg-night-900/80 px-2.5 py-1 text-[10.5px] font-bold text-lime-300">DEMO {tx("video placeholder", "ভিডিও প্লেসহোল্ডার")}</span>
       </Cover>
       <div className="flex items-center gap-3 px-4 py-2.5 text-[12px] text-white/80">
         <span className="tabular">{mm(t)}</span>
         <div className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-white/15" role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100} aria-label={tx("Playback", "প্লেব্যাক")}>
-          <motion.div className="absolute inset-y-0 left-0 rounded-full bg-gold-400" animate={{ width: `${pct}%` }} transition={{ duration: 0.25, ease: "linear" }} />
+          <motion.div className="absolute inset-y-0 left-0 rounded-full bg-lime-300" animate={{ width: `${pct}%` }} transition={{ duration: 0.25, ease: "linear" }} />
         </div>
         <span className="tabular">{mm(dur)}</span>
         <button onClick={() => { setT(dur - 1); setPlaying(true); }} className="rounded px-1.5 py-0.5 text-[11px] text-white/60 hover:bg-white/10 hover:text-white">{tx("Skip to end", "শেষে যান")}</button>
@@ -67,7 +67,7 @@ function Notes({ id }: { id: string }) {
     return () => window.clearTimeout(h);
   }, [v, key]);
   return (
-    <Card className="p-4">
+    <Card className="rounded-[20px] p-4">
       <div className="mb-2 flex items-center gap-2"><StickyNote className="h-4 w-4 text-gold-500" /><p className="text-[13.5px] font-semibold text-ink-900">{tx("My notes", "আমার নোট")}</p><AnimatePresence>{saved && <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="ml-auto text-[11.5px] text-success-600">{tx("Saved", "সংরক্ষিত")}</motion.span>}</AnimatePresence></div>
       <Textarea rows={4} value={v} onChange={(e) => setV(e.target.value)} placeholder={tx("Notes save automatically on this device.", "নোট এই ডিভাইসে স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়।")} aria-label={tx("Lesson notes", "পাঠের নোট")} />
     </Card>
@@ -115,7 +115,14 @@ export default function LessonPlayer() {
                 <h1 className="mt-1 text-[22px] font-semibold tracking-[-0.02em] text-ink-900">{L(l.title)}</h1>
                 <div className="mt-2 flex flex-wrap gap-2"><Badge tone="neutral"><Icon className="mr-1 inline h-3 w-3" />{{ video: tx("Video", "ভিডিও"), reading: tx("Reading", "পাঠ্য"), live: tx("Live session", "লাইভ সেশন"), quiz: tx("Quiz", "কুইজ"), assignment: tx("Assignment", "অ্যাসাইনমেন্ট") }[l.kind]}</Badge><Badge tone="neutral">{tx(`${l.minutes} min`, `${num(l.minutes)} মিনিট`)}</Badge>{done && <Badge tone="success" dot>{tx("Completed", "সম্পন্ন")}</Badge>}</div>
               </div>
-              <Button variant="secondary" onClick={() => setTutor(true)}><Sparkles className="h-4 w-4 text-[#6b4ab0]" />{tx("Ask the assistant", "সহকারীকে জিজ্ঞেস করুন")}</Button>
+              <Button variant="secondary" className="rounded-full" onClick={() => setTutor(true)}><Sparkles className="h-4 w-4 text-[#6b4ab0]" />{tx("Ask the assistant", "সহকারীকে জিজ্ঞেস করুন")}</Button>
+            </div>
+
+            {/* one segment per lesson: done, current, still to come */}
+            <div className="flex gap-1" aria-hidden>
+              {all.map((x, k) => (
+                <motion.span key={x.id} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: k * 0.03, duration: 0.3 }} className={`h-1.5 flex-1 origin-left rounded-full ${x.id === l.id ? "bg-night-900" : e?.completedLessons.includes(x.id) ? "bg-mint-400" : "bg-ink-100"}`} />
+              ))}
             </div>
 
             {!e && (
@@ -134,7 +141,7 @@ export default function LessonPlayer() {
               <Card className="p-5"><p className="text-ink-700">{tx("This is an assessed lesson.", "এটি মূল্যায়িত পাঠ।")}</p><Link href={lessonHref(c, l)}><Button className="mt-3">{tx("Open", "খুলুন")} <ArrowRight className="h-4 w-4" /></Button></Link></Card>
             )}
 
-            <Card className="p-5 sm:p-6">
+            <Card className="rounded-[20px] p-5 sm:p-7">
               <article className="prose-uh max-w-none space-y-3 text-[14.5px] leading-[1.75] text-ink-700">
                 {l.body ? <p>{L(l.body)}</p> : (
                   <>
@@ -149,8 +156,8 @@ export default function LessonPlayer() {
 
             <Notes id={`${user?.id}-${l.id}`} />
 
-            <div className="sticky bottom-3 z-10 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-surface/95 p-2.5 shadow-raised backdrop-blur">
-              <Button variant="ghost" disabled={!prev} onClick={() => prev && router.push(lessonHref(c, prev))}><ArrowLeft className="h-4 w-4" />{tx("Previous", "আগের")}</Button>
+            <div className="sticky bottom-3 z-10 flex items-center justify-between gap-2 rounded-2xl border border-black/[0.06] bg-surface/95 p-2.5 shadow-[0_18px_40px_-20px_rgba(16,48,42,0.45)] backdrop-blur">
+              <Button variant="ghost" disabled={!prev} onClick={() => prev && router.push(lessonHref(c, prev))}><ArrowLeft className="h-4 w-4" /><span className="hidden sm:inline">{tx("Previous", "আগের")}</span></Button>
               {e && l.kind !== "quiz" && l.kind !== "assignment" && (
                 done ? <span className="flex items-center gap-1.5 text-[13px] font-medium text-success-600"><CheckCircle2 className="h-4 w-4" />{tx("Done", "সম্পন্ন")}</span>
                 : <Button variant="gold" onClick={markDone}><CheckCircle2 className="h-4 w-4" />{tx("Mark complete", "সম্পন্ন চিহ্নিত করুন")}</Button>
