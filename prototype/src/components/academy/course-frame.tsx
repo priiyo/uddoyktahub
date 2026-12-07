@@ -1,13 +1,11 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "motion/react";
-import { BookOpen, CheckCircle2, ChevronDown, Circle, FileQuestion, ListTree, MessageSquareHeart, PenLine, PlayCircle, Radio, Trophy } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { BookOpen, Check, CheckCircle2, ChevronDown, Circle, FileQuestion, MessageSquareHeart, PenLine, PlayCircle, Radio, Trophy } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
-import { Sheet } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
 import { coursePct, lessonsOf } from "@/services/academy";
 import { cn } from "@/lib/utils";
 import { CourseSteps } from "@/components/ent/course-steps";
@@ -24,38 +22,49 @@ export function lessonHref(c: Course, l: Lesson) {
   return `/app/learn/${c.id}/${l.id}`;
 }
 
+const KIND_TONE: Record<Lesson["kind"], string> = { video: "#0f5c4d", reading: "#3c4aa8", quiz: "#c27a12", assignment: "#b04a1e", live: "#b42318" };
+
 function Outline({ c, e, active, onNav }: { c: Course; e?: Enrollment; active?: string; onNav?: () => void }) {
   const { tx, L, num } = useI18n();
+  const reduce = useReducedMotion();
   const done = e?.completedLessons ?? [];
-  const [closed, setClosed] = useState<Record<string, boolean>>({});
+  const activeMod = c.modules.find((m) => m.lessons.some((l) => l.id === active))?.id;
+  const [open, setOpen] = useState<Record<string, boolean>>(() => Object.fromEntries(c.modules.map((m, i) => [m.id, m.id === activeMod || (!activeMod && i === 0)])));
   return (
-    <div className="space-y-1">
+    <div className="space-y-2.5">
       {c.modules.map((m, mi) => {
         const n = m.lessons.filter((l) => done.includes(l.id)).length;
-        const isClosed = closed[m.id];
+        const isOpen = !!open[m.id];
+        const full = n === m.lessons.length;
         return (
-          <div key={m.id}>
-            <button onClick={() => setClosed({ ...closed, [m.id]: !isClosed })} aria-expanded={!isClosed} className="flex w-full items-center gap-2 rounded-md px-2 py-2 text-left hover:bg-ink-50">
-              <span className="flex h-5 w-5 items-center justify-center rounded bg-ink-100 text-[10.5px] font-bold text-ink-600 tabular">{num(mi + 1)}</span>
-              <span className="flex-1 text-[12.5px] font-semibold text-ink-800">{L(m.title)}</span>
-              <span className="text-[11px] text-ink-400 tabular">{num(n)}/{num(m.lessons.length)}</span>
-              <ChevronDown className={cn("h-3.5 w-3.5 text-ink-400 transition-transform", isClosed && "-rotate-90")} />
+          <div key={m.id} className={cn("overflow-hidden rounded-2xl border transition-colors", isOpen ? "border-black/[0.08] bg-surface" : "border-black/[0.05] bg-[#f6f8f7]")}>
+            <button onClick={() => setOpen({ ...open, [m.id]: !isOpen })} aria-expanded={isOpen} className="flex w-full items-center gap-3 px-3.5 py-3 text-left">
+              <span className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-[12px] font-bold tabular", full ? "bg-mint-400/20 text-brand-700" : "bg-night-900 text-lime-300")}>{full ? <Check className="h-4 w-4" /> : num(mi + 1)}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[13.5px] font-semibold text-ink-900">{L(m.title)}</span>
+                <span className="mt-1 flex items-center gap-2"><span className="h-1 flex-1 overflow-hidden rounded-full bg-ink-100"><motion.span initial={reduce ? false : { width: 0 }} animate={{ width: `${(n / Math.max(1, m.lessons.length)) * 100}%` }} transition={{ duration: 0.7 }} className="block h-full rounded-full bg-mint-400" /></span><span className="text-[11px] font-medium text-ink-500 tabular">{num(n)}/{num(m.lessons.length)}</span></span>
+              </span>
+              <ChevronDown className={cn("h-4 w-4 shrink-0 text-ink-400 transition-transform", !isOpen && "-rotate-90")} />
             </button>
             <AnimatePresence initial={false}>
-              {!isClosed && (
-                <motion.ul initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.2 }} className="overflow-hidden">
+              {isOpen && (
+                <motion.ul initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.22 }} className="overflow-hidden px-1.5 pb-1.5">
                   {m.lessons.map((l) => {
                     const Icon = KIND_ICON[l.kind];
                     const isDone = done.includes(l.id);
                     const isActive = active === l.id;
+                    const tone = KIND_TONE[l.kind];
                     return (
                       <li key={l.id}>
-                        <Link href={lessonHref(c, l)} onClick={onNav} aria-current={isActive ? "page" : undefined} className={cn("relative ml-2 flex items-center gap-2 rounded-md py-1.5 pr-2 pl-3 text-[12.5px] transition-colors", isActive ? "text-brand-800" : "text-ink-600 hover:bg-ink-50 hover:text-ink-900")}>
-                          {isActive && <motion.span layoutId="lesson-active" className="absolute inset-0 rounded-md bg-brand-50" transition={{ type: "spring", stiffness: 500, damping: 40 }} />}
-                          <span className="relative">{isDone ? <CheckCircle2 className="h-4 w-4 text-success-600" /> : <Circle className="h-4 w-4 text-ink-300" />}</span>
-                          <Icon className="relative h-3.5 w-3.5 shrink-0 text-ink-400" />
-                          <span className="relative flex-1 truncate">{L(l.title)}</span>
-                          <span className="relative text-[11px] text-ink-400 tabular">{num(l.minutes)}′</span>
+                        <Link href={lessonHref(c, l)} onClick={onNav} aria-current={isActive ? "page" : undefined} className={cn("relative flex items-center gap-3 rounded-xl p-2 transition-colors", isActive ? "" : "hover:bg-ink-50")}>
+                          {isActive && <motion.span layoutId="lesson-active" className="absolute inset-0 rounded-xl bg-brand-50 ring-1 ring-brand-600/15" transition={{ type: "spring", stiffness: 500, damping: 40 }} />}
+                          <span className="relative flex h-11 w-16 shrink-0 flex-col justify-between overflow-hidden rounded-lg p-1.5 text-white" style={{ background: `linear-gradient(135deg, ${tone}, ${tone}cc)` }}>
+                            <Icon className="h-3.5 w-3.5 opacity-90" />
+                            {!isActive && <span className="self-end text-[9.5px] font-semibold tabular opacity-90">{num(l.minutes)} {tx("min", "মি")}</span>}
+                            {isActive && <span className="absolute inset-0 flex items-end justify-center gap-[3px] bg-night-900/45 pb-2.5" aria-hidden>{[0, 1, 2].map((k) => <motion.i key={k} className="w-[3px] rounded-full bg-lime-300" animate={reduce ? { height: 8 } : { height: [4, 12, 6, 10, 4] }} transition={{ duration: 1, repeat: Infinity, delay: k * 0.15 }} />)}</span>}
+                          </span>
+                          <span className={cn("relative min-w-0 flex-1 text-[13px] leading-snug", isActive ? "font-semibold text-brand-800" : isDone ? "text-ink-700" : "text-ink-600")}><span className="line-clamp-2">{L(l.title)}</span></span>
+                          <span className="relative shrink-0">{isDone ? <CheckCircle2 className="h-[18px] w-[18px] text-success-600" /> : <Circle className="h-[18px] w-[18px] text-ink-200" />}</span>
                         </Link>
                       </li>
                     );
@@ -66,9 +75,9 @@ function Outline({ c, e, active, onNav }: { c: Course; e?: Enrollment; active?: 
           </div>
         );
       })}
-      <div className="mt-2 space-y-0.5 border-t border-line pt-2">
-        <Link href={`/app/learn/${c.id}/capstone`} onClick={onNav} className={cn("flex items-center gap-2 rounded-md px-3 py-1.5 text-[12.5px] hover:bg-ink-50", active === "capstone" ? "bg-brand-50 text-brand-800" : "text-ink-700")}><Trophy className="h-4 w-4 text-gold-500" />{tx("Capstone project", "ক্যাপস্টোন প্রকল্প")}</Link>
-        <Link href={`/app/learn/${c.id}/feedback`} onClick={onNav} className={cn("flex items-center gap-2 rounded-md px-3 py-1.5 text-[12.5px] hover:bg-ink-50", active === "feedback" ? "bg-brand-50 text-brand-800" : "text-ink-700")}><MessageSquareHeart className="h-4 w-4 text-ink-400" />{tx("Course feedback", "কোর্স মতামত")}</Link>
+      <div className="grid grid-cols-2 gap-2 pt-1">
+        <Link href={`/app/learn/${c.id}/capstone`} onClick={onNav} className={cn("flex items-center gap-2 rounded-xl border px-3 py-2.5 text-[12.5px] font-medium", active === "capstone" ? "border-brand-600/20 bg-brand-50 text-brand-800" : "border-black/[0.06] text-ink-700 hover:bg-ink-50")}><Trophy className="h-4 w-4 text-gold-500" />{tx("Capstone", "ক্যাপস্টোন")}</Link>
+        <Link href={`/app/learn/${c.id}/feedback`} onClick={onNav} className={cn("flex items-center gap-2 rounded-xl border px-3 py-2.5 text-[12.5px] font-medium", active === "feedback" ? "border-brand-600/20 bg-brand-50 text-brand-800" : "border-black/[0.06] text-ink-700 hover:bg-ink-50")}><MessageSquareHeart className="h-4 w-4 text-ink-400" />{tx("Feedback", "মতামত")}</Link>
       </div>
     </div>
   );
@@ -79,7 +88,6 @@ export function CourseFrame({ courseId, active, children }: { courseId: string; 
   const { tx, L, num } = useI18n();
   const { user } = useSession();
   const st = useApp();
-  const [sheet, setSheet] = useState(false);
   const c = st.courses.find((x) => x.id === courseId);
   if (!c || !user) return <div className="py-20 text-center text-ink-500">{tx("Course not found.", "কোর্স পাওয়া যায়নি।")} <Link className="text-brand-700 underline" href="/app/learn">{tx("Back to my courses", "আমার কোর্সে ফিরুন")}</Link></div>;
   const e = st.enrollments.find((x) => x.userId === user.id && x.courseId === c.id && x.status !== "withdrawn");
@@ -103,20 +111,17 @@ export function CourseFrame({ courseId, active, children }: { courseId: string; 
           <CourseSteps c={c} e={e} userId={user.id} dark />
         </div>
       </section>
-    <div className="grid gap-6 lg:grid-cols-[290px_1fr]">
-      <aside className="hidden lg:block">
-        <div className="sticky top-20 rounded-[20px] border border-black/[0.06] bg-surface p-3">
-          <p className="px-2 pt-1 pb-2 text-[12px] font-semibold tracking-wide text-ink-500">{tx("Course outline", "কোর্সের রূপরেখা")}</p>
-          <div className="scrollbar-thin max-h-[calc(100vh-200px)] overflow-y-auto"><Outline c={c} e={e} active={active} /></div>
+    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="min-w-0">{children({ c, e })}</div>
+      <aside className="min-w-0 lg:sticky lg:top-20">
+        <div className="rounded-[20px] border border-black/[0.05] bg-surface p-3.5 shadow-[0_1px_2px_rgba(16,48,42,0.04),0_12px_28px_-16px_rgba(16,48,42,0.14)]">
+          <div className="flex items-center justify-between px-1 pt-0.5 pb-3">
+            <p className="text-[15px] font-semibold text-ink-900">{tx("Course syllabus", "কোর্স সিলেবাস")}</p>
+            <span className="rounded-full bg-night-900 px-2.5 py-0.5 text-[11px] font-semibold text-lime-300 tabular">{tx(`${e?.completedLessons.length ?? 0}/${lessonsOf(c).length} done`, `${num(e?.completedLessons.length ?? 0)}/${num(lessonsOf(c).length)} সম্পন্ন`)}</span>
+          </div>
+          <div className="scrollbar-thin lg:max-h-[calc(100vh-170px)] lg:overflow-y-auto"><Outline c={c} e={e} active={active} /></div>
         </div>
       </aside>
-      <div className="min-w-0">
-        <div className="mb-3 lg:hidden">
-          <Button variant="secondary" size="sm" onClick={() => setSheet(true)}><ListTree className="h-4 w-4" />{tx("Course outline", "কোর্সের রূপরেখা")}</Button>
-        </div>
-        <Sheet open={sheet} onOpenChange={setSheet} title={L(c.title)} widthClass="w-[320px]"><div className="p-3"><p className="px-2 pb-2 text-[14px] font-semibold text-ink-900">{L(c.title)}</p><Outline c={c} e={e} active={active} onNav={() => setSheet(false)} /></div></Sheet>
-        {children({ c, e })}
-      </div>
     </div>
     </div>
   );

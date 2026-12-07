@@ -58,7 +58,7 @@ export function CourseSteps({ c, e, userId, dark, compact }: { c: Course; e?: En
                   {s.state === "now" && !reduce && <span className={cn("absolute inset-0 animate-ping rounded-full", dark ? "bg-lime-300/40" : "bg-night-900/20")} />}
                   <Icon className={cn("relative", compact ? "h-3.5 w-3.5" : "h-4 w-4")} />
                 </motion.span>
-                <span className={cn("mt-1.5 font-medium", compact ? "text-[10.5px]" : "text-[11.5px]", dark ? (s.state === "next" ? "text-white/45" : "text-white/85") : s.state === "next" ? "text-ink-400" : "text-ink-800")}>{s.label}</span>
+                <span className={cn("mt-1.5 font-medium", compact ? "text-[10.5px]" : "text-[10px] sm:text-[11.5px]", dark ? (s.state === "next" ? "text-white/45" : "text-white/85") : s.state === "next" ? "text-ink-400" : "text-ink-800")}>{s.label}</span>
                 {!compact && <span className={cn("text-[10.5px] tabular", dark ? "text-white/45" : "text-ink-400")}>{s.detail}</span>}
               </Link>
             </li>
