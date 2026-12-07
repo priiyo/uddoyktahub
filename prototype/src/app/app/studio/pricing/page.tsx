@@ -8,6 +8,20 @@ import { Field, Input } from "@/components/ui/form";
 import { SimNotice } from "@/components/ui/demo";
 import { saveStudio } from "@/services/studio";
 
+function Donut({ parts, total, children }: { parts: { k: string; v: number; c: string }[]; total: number; children: React.ReactNode }) {
+  const R = 70, C = 2 * Math.PI * R;
+  let acc = 0;
+  return (
+    <div className="relative mx-auto h-[180px] w-[180px]">
+      <svg viewBox="0 0 180 180" className="-rotate-90" aria-hidden>
+        <circle cx="90" cy="90" r={R} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="20" />
+        {parts.map((x) => { const len = (x.v / total) * C; const off = acc; acc += len; return <motion.circle key={x.k} cx="90" cy="90" r={R} fill="none" stroke={x.c} strokeWidth="20" strokeDasharray={`${Math.max(0, len - 2)} ${C}`} animate={{ strokeDashoffset: -off }} initial={false} transition={{ type: "spring", stiffness: 120, damping: 24 }} />; })}
+      </svg>
+      <div className="absolute inset-0 flex flex-col items-center justify-center text-center">{children}</div>
+    </div>
+  );
+}
+
 const HOURLY = 150; // working assumption: owner's hourly labour value in BDT
 
 /** B-05 Pricing calculator (FR-BIZ-004). Commission rate is read from configuration (FS: 8–12%, 10% blended; pending approval). */
@@ -26,10 +40,10 @@ export default function PricingPage() {
         const profit = net - base;
         const vsComp = p.competitor ? Math.round(((price - p.competitor) / p.competitor) * 100) : 0;
         const parts = [
-          { k: tx("Materials & costs", "উপকরণ ও খরচ"), v: p.cost, c: "#9aa3b2" },
-          { k: tx("Your time", "আপনার সময়"), v: labour, c: "#2563a8" },
+          { k: tx("Materials & costs", "উপকরণ ও খরচ"), v: p.cost, c: "#8fa39a" },
+          { k: tx("Your time", "আপনার সময়"), v: labour, c: "#5b8def" },
           { k: tx("Platform fee (DEMO)", "প্ল্যাটফর্ম ফি (DEMO)"), v: fee, c: "#e8a33d" },
-          { k: tx("Profit", "মুনাফা"), v: Math.max(0, profit), c: "#16794a" },
+          { k: tx("Profit", "মুনাফা"), v: Math.max(0, profit), c: "#c8f169" },
         ];
         const total = parts.reduce((a, x) => a + x.v, 0) || 1;
         const set = (k: keyof typeof p, v: number) => saveStudio(w.id, (x) => ({ pricing: { ...x.pricing, [k]: v } }));
@@ -46,17 +60,31 @@ export default function PricingPage() {
               <Field label={`${tx("Margin", "মুনাফার হার")}: ${pct(p.margin)}`} htmlFor="mg"><input id="mg" type="range" min={0} max={150} step={5} value={p.margin} onChange={(e) => set("margin", Number(e.target.value))} className="w-full accent-[#0f5c4d]" /></Field>
               <SimNotice tone="info">{tx(`Platform commission ${commission}% comes from configuration. FS proposes 8–12% (10% blended); the rate is not yet approved. VAT treatment is not modelled here.`, `প্ল্যাটফর্ম কমিশন ${num(commission)}% কনফিগারেশন থেকে আসে। FS ৮–১২% (গড় ১০%) প্রস্তাব করে; হার এখনো অনুমোদিত নয়। এখানে ভ্যাট হিসাব নেই।`)}</SimNotice>
             </Card>
-            <Card className="p-5">
-              <p className="text-[13px] text-ink-500">{tx("Suggested price", "প্রস্তাবিত দাম")}</p>
-              <motion.p key={price} initial={{ y: 8, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="text-[40px] leading-tight font-semibold tracking-[-0.02em] text-ink-900 tabular">{bdt(price)}</motion.p>
-              <p className={`text-[13px] font-medium ${vsComp > 15 ? "text-warning-600" : vsComp < -15 ? "text-info-600" : "text-success-600"}`}>{p.competitor ? (vsComp >= 0 ? tx(`${vsComp}% above competitor`, `প্রতিযোগীর চেয়ে ${num(vsComp)}% বেশি`) : tx(`${-vsComp}% below competitor`, `প্রতিযোগীর চেয়ে ${num(-vsComp)}% কম`)) : ""}</p>
-              <div className="mt-6 flex h-4 overflow-hidden rounded-full" role="img" aria-label={tx("Price breakdown", "দামের ভাঙন")}>
-                {parts.map((x) => <motion.div key={x.k} style={{ background: x.c }} animate={{ width: `${(x.v / total) * 100}%` }} transition={{ type: "spring", stiffness: 200, damping: 30 }} />)}
+            <div className="relative overflow-hidden rounded-[22px] bg-night-900 p-6 text-white">
+              <div className="spot-dots pointer-events-none absolute inset-0 opacity-50" aria-hidden />
+              <div className="relative grid gap-6 sm:grid-cols-[180px_1fr] sm:items-center">
+                <Donut parts={parts} total={total}>
+                  <p className="text-[11px] text-white/50">{tx("Price", "দাম")}</p>
+                  <motion.p key={price} initial={{ y: 6, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="text-[24px] leading-none font-semibold text-lime-300 tabular">{bdt(price)}</motion.p>
+                </Donut>
+                <ul className="space-y-2.5">{parts.map((x) => <li key={x.k} className="flex items-center gap-2.5 text-[13px]"><span className="h-3 w-3 rounded-full" style={{ background: x.c }} /><span className="flex-1 text-white/70">{x.k}</span><span className="font-semibold tabular">{bdt(x.v)}</span></li>)}</ul>
               </div>
-              <ul className="mt-4 space-y-2">{parts.map((x) => <li key={x.k} className="flex items-center gap-2 text-[13px]"><span className="h-2.5 w-2.5 rounded-sm" style={{ background: x.c }} /><span className="flex-1 text-ink-600">{x.k}</span><span className="font-medium tabular">{bdt(x.v)}</span></li>)}</ul>
-              <div className="mt-5 grid grid-cols-2 gap-3 border-t border-line pt-4 text-[13px]"><div><p className="text-ink-500">{tx("You receive after fee", "ফি বাদে আপনি পাবেন")}</p><p className="text-[18px] font-semibold tabular">{bdt(net)}</p></div><div><p className="text-ink-500">{tx("Profit per unit", "প্রতি ইউনিটে মুনাফা")}</p><p className={`text-[18px] font-semibold tabular ${profit < 0 ? "text-danger-600" : "text-success-600"}`}>{bdt(profit)}</p></div></div>
-              {profit < 0 && <p className="mt-3 rounded-md bg-danger-50 px-3 py-2 text-[12.5px] text-danger-700">{tx("You lose money on each unit at this margin.", "এই হারে প্রতি ইউনিটে লোকসান।")}</p>}
-            </Card>
+              {p.competitor > 0 && (
+                <div className="relative mt-7">
+                  <div className="mb-2 flex justify-between text-[11px] text-white/45"><span>{tx("Cheaper", "সস্তা")}</span><span>{tx("Competitor", "প্রতিযোগী")} {bdt(p.competitor)}</span><span>{tx("Pricier", "দামি")}</span></div>
+                  <div className="relative h-2.5 rounded-full bg-[linear-gradient(90deg,#3fd1a1,#c8f169_45%,#c8f169_55%,#f5a35b)]">
+                    <span className="absolute top-1/2 left-1/2 h-5 w-0.5 -translate-x-1/2 -translate-y-1/2 bg-white/60" />
+                    <motion.span className="absolute top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-white bg-night-900 shadow-lg" animate={{ left: `${Math.max(2, Math.min(98, 50 + vsComp * 1.2))}%` }} transition={{ type: "spring", stiffness: 160, damping: 22 }} />
+                  </div>
+                  <p className={`mt-2.5 text-center text-[13px] font-semibold ${vsComp > 15 ? "text-[#f5a35b]" : vsComp < -15 ? "text-mint-400" : "text-lime-300"}`}>{vsComp >= 0 ? tx(`${vsComp}% above competitor`, `প্রতিযোগীর চেয়ে ${num(vsComp)}% বেশি`) : tx(`${-vsComp}% below competitor`, `প্রতিযোগীর চেয়ে ${num(-vsComp)}% কম`)}</p>
+                </div>
+              )}
+              <div className="relative mt-6 grid grid-cols-2 gap-3">
+                <div className="rounded-2xl bg-white/[0.06] p-3.5 ring-1 ring-white/10"><p className="text-[11.5px] text-white/50">{tx("You receive after fee", "ফি বাদে আপনি পাবেন")}</p><p className="text-[20px] font-semibold tabular">{bdt(net)}</p></div>
+                <div className="rounded-2xl bg-white/[0.06] p-3.5 ring-1 ring-white/10"><p className="text-[11.5px] text-white/50">{tx("Profit per unit", "প্রতি ইউনিটে মুনাফা")}</p><p className={`text-[20px] font-semibold tabular ${profit < 0 ? "text-[#f97066]" : "text-lime-300"}`}>{bdt(profit)}</p></div>
+              </div>
+              {profit < 0 && <p className="relative mt-3 rounded-xl bg-[#f97066]/15 px-3 py-2 text-[12.5px] text-[#ffb4ab]">{tx("You lose money on each unit at this margin.", "এই হারে প্রতি ইউনিটে লোকসান।")}</p>}
+            </div>
           </div>
         );
       }}
