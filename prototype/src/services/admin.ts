@@ -32,8 +32,17 @@ export function updateConfig(p: Partial<Omit<PlatformConfig, "commissionPct" | "
 export function toggleFlag(key: string, enabled: boolean) {
   const s = st();
   if (key === "wallet") throw new Error("locked");
-  s.setDb({ flags: s.flags.map((f) => (f.key === key ? { ...f, enabled } : f)) });
-  audit("flag.toggle", "flag", key, { detail: String(enabled), severity: "warning" });
+  s.setDb({ flags: s.flags.map((f) => (f.key === key ? { ...f, enabled, changedAt: new Date().toISOString(), changedBy: actor().id } : f)) });
+  audit("flag.toggle", "flag", key, { detail: enabled ? "on" : "off", severity: "warning" });
+}
+
+/** X-12: who a flag applies to: everyone, chosen roles, or chosen cohorts. */
+export function setFlagAudience(key: string, audience: import("@/data/types").FlagAudience) {
+  const s = st();
+  if (key === "wallet") throw new Error("locked");
+  s.setDb({ flags: s.flags.map((f) => (f.key === key ? { ...f, audience, scope: audience.mode === "all" ? "global" : "pilot", changedAt: new Date().toISOString(), changedBy: actor().id } : f)) });
+  const who = audience.mode === "all" ? "everyone" : audience.mode === "roles" ? `roles: ${(audience.roles ?? []).join(", ") || "none"}` : `cohorts: ${(audience.cohorts ?? []).join(", ") || "none"}`;
+  audit("flag.audience", "flag", key, { detail: who, severity: "warning" });
 }
 
 /** X-05: taxonomy. */

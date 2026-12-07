@@ -1,4 +1,5 @@
 import { useApp } from "@/store";
+import { renderTemplate } from "@/services/templates";
 import { audit, latency, notify, outbox } from "./core";
 import { daysFromNow, uid } from "@/lib/utils";
 
@@ -21,7 +22,7 @@ export function respondSession(id: string, accept: boolean) {
   audit(accept ? "mentor.accept" : "mentor.decline", "mentor_request", id);
   const mentee = st.users.find((u) => u.id === r.menteeId)!;
   notify(r.menteeId, accept ? { en: "Mentor session confirmed", bn: "মেন্টর সেশন নিশ্চিত" } : { en: "Mentor couldn't take this session", bn: "মেন্টর এই সেশন নিতে পারছেন না" }, { en: r.topic, bn: r.topic }, "mentor", "/app/mentors");
-  if (accept) outbox("sms", mentee.phone, "mentor_confirmed", "", `UddoyktaHub: your mentor session "${r.topic}" is confirmed. (DEMO, not sent)`);
+  if (accept) outbox("sms", mentee.phone, "mentor_confirmed", "", renderTemplate("mentor_confirmed", { topic: r.topic }).body);
 }
 
 export function completeSession(id: string, notes: string, followUp?: string) {

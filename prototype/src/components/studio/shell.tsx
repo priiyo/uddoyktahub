@@ -1,9 +1,12 @@
 "use client";
+import { AiButton } from "@/components/shared/ai-mark";
+import { useFlag } from "@/hooks/use-flag";
+import { AiMark } from "@/components/shared/ai-mark";
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { Check, Cloud, Lightbulb, Sparkles } from "lucide-react";
+import { Check, Cloud, Lightbulb } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
@@ -39,13 +42,14 @@ export function SavedPill({ at, dark }: { at: string; dark?: boolean }) {
 }
 
 /** Business Studio frame: workspace header, section tabs, AI assistant drawer. Shows the setup wizard (B-01) when no workspace exists. */
-export function StudioShell({ children, hideTabs }: { children: (ctx: { w: StudioWorkspace; offers: Offer[]; openAi: () => void }) => React.ReactNode; hideTabs?: boolean }) {
+export function StudioShell({ children, hideTabs }: { children: (ctx: { w: StudioWorkspace; offers: Offer[]; openAi: () => void; aiOn: boolean }) => React.ReactNode; hideTabs?: boolean }) {
   const { tx, L } = useI18n();
   const { user } = useSession();
   const pathname = usePathname();
   const studios = useApp((s) => s.studios);
   const allOffers = useApp((s) => s.offers);
   const [ai, setAi] = useState(false);
+  const aiOn = useFlag("ai.assistant");
   if (!user) return null;
   const w = studios.find((x) => x.ownerId === user.id);
   if (!w) return <SetupWizard />;
@@ -60,7 +64,7 @@ export function StudioShell({ children, hideTabs }: { children: (ctx: { w: Studi
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-studio-600 text-white"><Lightbulb className="h-5 w-5" /></span>
               <div className="min-w-0"><p className="text-[12px] font-medium text-white/55">{tx("Business Studio", "বিজনেস স্টুডিও")}</p><p className="truncate text-[18px] font-semibold tracking-[-0.01em]">{w.businessName}</p></div>
             </div>
-            <div className="flex items-center gap-3"><SavedPill at={w.savedAt} dark /><Button variant="ghost" className="border border-white/15 bg-white/[0.04] text-white hover:bg-white/10 hover:text-white" onClick={() => setAi(true)}><Sparkles className="h-4 w-4 text-lime-300" />{tx("AI assistant", "এআই সহকারী")}<DemoBadge label="DEMO" /></Button></div>
+            <div className="flex items-center gap-3"><SavedPill at={w.savedAt} dark />{aiOn && <AiButton size="sm" onClick={() => setAi(true)} />}</div>
           </div>
           <nav aria-label={tx("Studio sections", "স্টুডিও অংশ")} className="relative mt-3 flex gap-1 overflow-x-auto px-3 pb-3 [scrollbar-width:none] sm:px-4">
             {TABS.map((t) => {
@@ -75,8 +79,8 @@ export function StudioShell({ children, hideTabs }: { children: (ctx: { w: Studi
           </nav>
         </div>
       )}
-      <motion.div key={pathname} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>{children({ w, offers, openAi: () => setAi(true) })}</motion.div>
-      <Sheet open={ai} onOpenChange={setAi} side="right" title={tx("AI assistant", "এআই সহকারী")} widthClass="w-[400px]"><AiPanel w={w} /></Sheet>
+      <motion.div key={pathname} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>{children({ w, offers, openAi: () => setAi(true), aiOn })}</motion.div>
+      <Sheet open={ai && aiOn} onOpenChange={setAi} side="right" title={tx("AI assistant", "এআই সহকারী")} widthClass="w-[400px]"><AiPanel w={w} /></Sheet>
     </div>
   );
 }

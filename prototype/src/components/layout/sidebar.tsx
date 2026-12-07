@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { NAV, SHARED_NAV, type NavItem } from "@/lib/nav";
+import { useFlagFilter } from "@/hooks/use-flag";
 import { useSession } from "@/hooks/use-session";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
@@ -25,8 +26,10 @@ export function NavList({ collapsed, onNavigate, dark }: { collapsed?: boolean; 
   const notifications = useApp((s) => s.notifications);
   const userId = useApp((s) => s.session.userId);
   const unread = notifications.filter((n) => n.userId === userId && !n.read).length;
+  const show = useFlagFilter();
   if (!role || role === "VIS") return null;
-  const sections = NAV[role];
+  // Feature flags (FR-ADM-007): links for features that are off for this person are removed.
+  const sections = NAV[role].map((s) => ({ ...s, items: s.items.filter((it) => show(it.href)) })).filter((s) => s.items.length > 0);
   // Pick the single most specific active item so nested routes don't light up two entries.
   const all = [...sections.flatMap((s) => s.items), ...SHARED_NAV];
   const active = all.filter((it) => isActive(pathname, it)).sort((a, b) => b.href.length - a.href.length)[0];

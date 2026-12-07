@@ -1,4 +1,5 @@
 import { useApp } from "@/store";
+import { renderTemplate } from "@/services/templates";
 import { actor, audit, latency, nextCode, notify, outbox } from "./core";
 import { applyOrderPaid } from "./market";
 import { daysFromNow, uid } from "@/lib/utils";
@@ -38,7 +39,7 @@ export function applyInvoicePaid(pay: Payment) {
   if (inv.userId) {
     notify(inv.userId, { en: "Payment received", bn: "পেমেন্ট গৃহীত" }, { en: `${inv.code} is paid. Receipt ready.`, bn: `${inv.code} পরিশোধিত। রসিদ প্রস্তুত।` }, "payment", "/app/billing/invoices");
     const u = s.users.find((x) => x.id === inv.userId);
-    if (u) outbox("email", u.email, "invoice_receipt", `Receipt for ${inv.code}`, "Thank you. (DEMO, not sent)");
+    if (u) { const m = renderTemplate("invoice_receipt", { invoice: inv.code }); outbox("email", u.email, "invoice_receipt", m.subject, m.body); }
   }
 }
 

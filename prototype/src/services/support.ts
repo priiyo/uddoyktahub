@@ -1,4 +1,5 @@
 import { useApp } from "@/store";
+import { renderTemplate } from "@/services/templates";
 import { actor, audit, latency, nextCode, notify, outbox } from "./core";
 import { uid } from "@/lib/utils";
 import type { Ticket } from "@/data/types";
@@ -18,7 +19,7 @@ export async function createTicket(t: { subject: string; category: Ticket["categ
   audit("ticket.create", "ticket", code, { detail: t.category });
   s.memberships.filter((m) => m.roles.includes("SUP")).forEach((m) => notify(m.userId, { en: "New support ticket", bn: "নতুন সাপোর্ট টিকিট" }, { en: `${code} · ${t.subject}`, bn: `${code} · ${t.subject}` }, "system", "/app/support/console"));
   const u = s.users.find((x) => x.id === me);
-  if (u) outbox("email", u.email, "ticket_received", `We got your request ${code}`, "We'll reply in this ticket.");
+  if (u) { const m = renderTemplate("ticket_received", { ticket: code }); outbox("email", u.email, "ticket_received", m.subject, m.body); }
   return ticket;
 }
 

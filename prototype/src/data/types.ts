@@ -499,7 +499,8 @@ export type AuditEvent = {
 
 export type Announcement = { id: string; title: Bi; body: Bi; audience: "all" | RoleCode; createdAt: string; active: boolean };
 
-export type FeatureFlag = { key: string; label: Bi; enabled: boolean; scope: "global" | "pilot"; note: string };
+export type FlagAudience = { mode: "all" | "roles" | "cohorts"; roles?: RoleCode[]; cohorts?: string[] };
+export type FeatureFlag = { key: string; label: Bi; enabled: boolean; scope: "global" | "pilot"; note: string; audience?: FlagAudience; changedAt?: string; changedBy?: string };
 
 export type Category = { id: string; name: Bi; parent?: string; icon: string; active: boolean; listings: number };
 
@@ -512,6 +513,8 @@ export type PlatformConfig = {
   aiQuotaPerDay: number;
   pendingFeeChange?: { value: number; by: string; at: string };
   lastFeeDecision?: { value: number; from: number; by: string; at: string; approved: boolean; decidedBy: string; decidedAt: string };
+  /** Admin-edited message templates (FR-COM-002); defaults live in data/templates.ts. */
+  templates?: Record<string, { en: string; bn: string; subject?: string; v: number; at: string; by: string }>;
 };
 
 export type Campaign = {

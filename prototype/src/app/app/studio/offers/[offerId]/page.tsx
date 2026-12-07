@@ -1,7 +1,9 @@
 "use client";
+import { useFlag } from "@/hooks/use-flag";
+import { AiMark } from "@/components/shared/ai-mark";
 import { useParams, useRouter } from "next/navigation";
 import { motion } from "motion/react";
-import { Check, Plus, Send, Sparkles, Trash2, X } from "lucide-react";
+import { Check, Plus, Send, Trash2, X } from "lucide-react";
 import { useState } from "react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
@@ -24,6 +26,7 @@ import type { Offer, Pkg } from "@/data/types";
 
 /** B-04 Offer & packages editor (FR-BIZ-004). Locked while under review. */
 export default function OfferEditor() {
+  const aiOn = useFlag("ai.assistant");
   const { offerId } = useParams<{ offerId: string }>();
   const { tx, L, bdt, num, lang } = useI18n();
   const router = useRouter();
@@ -59,7 +62,7 @@ export default function OfferEditor() {
           <Card className="grid gap-4 p-5 sm:grid-cols-2">
             <Field label={tx("Offer title (English)", "অফারের শিরোনাম (ইংরেজি)")} required><Input disabled={locked} value={o.title.en} onChange={(e) => up({ title: { ...o.title, en: e.target.value } })} /></Field>
             <Field label={tx("Offer title (Bangla)", "অফারের শিরোনাম (বাংলা)")} required><Input lang="bn" disabled={locked} value={o.title.bn} onChange={(e) => up({ title: { ...o.title, bn: e.target.value } })} /></Field>
-            <Field label={tx("Description", "বিবরণ")} className="sm:col-span-2" hint={<button type="button" disabled={locked || busy} onClick={async () => { setBusy(true); const r = await aiSuggest(o.ownerId, "summary", o.title.en, lang); setBusy(false); up({ summary: { ...o.summary, [lang]: r.out }, aiAssisted: true }); toast.info(tx("AI draft inserted (DEMO). Edit before publishing.", "এআই খসড়া যোগ (DEMO)। প্রকাশের আগে সম্পাদনা করুন।")); }} className="inline-flex items-center gap-1 font-medium text-[#6b4ab0] hover:underline disabled:opacity-50"><Sparkles className="h-3 w-3" />{busy ? tx("Writing…", "লিখছে…") : tx("Draft with AI (DEMO)", "এআই দিয়ে খসড়া (DEMO)")}</button>}>
+            <Field label={tx("Description", "বিবরণ")} className="sm:col-span-2" hint={aiOn && <button type="button" disabled={locked || busy} onClick={async () => { setBusy(true); const r = await aiSuggest(o.ownerId, "summary", o.title.en, lang); setBusy(false); up({ summary: { ...o.summary, [lang]: r.out }, aiAssisted: true }); toast.info(tx("AI draft inserted (DEMO). Edit before publishing.", "এআই খসড়া যোগ (DEMO)। প্রকাশের আগে সম্পাদনা করুন।")); }} className="inline-flex items-center gap-1 font-medium text-[#6b4ab0] hover:underline disabled:opacity-50"><AiMark className="h-3 w-3" />{busy ? tx("Writing…", "লিখছে…") : tx("Draft with AI (DEMO)", "এআই দিয়ে খসড়া (DEMO)")}</button>}>
               <Textarea rows={3} disabled={locked} value={L(o.summary)} onChange={(e) => up({ summary: { ...o.summary, [lang]: e.target.value } })} />
             </Field>
             <Field label={tx("Category", "বিভাগ")}><Select disabled={locked} value={o.category} onChange={(e) => up({ category: e.target.value })}>{st.categories.filter((c) => c.active).map((c) => <option key={c.id} value={c.id}>{L(c.name)}</option>)}<option value={o.category}>{o.category}</option></Select></Field>

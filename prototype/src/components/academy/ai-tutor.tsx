@@ -1,7 +1,8 @@
 "use client";
+import { AiMark } from "@/components/shared/ai-mark";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Bot, Send, Sparkles, ThumbsDown, ThumbsUp } from "lucide-react";
+import { Bot, Send, ThumbsDown, ThumbsUp } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
@@ -46,7 +47,7 @@ export function AiTutor({ context }: { context: string }) {
   return (
     <div className="flex h-full flex-col">
       <div className="flex items-center gap-2 border-b border-line px-4 py-3">
-        <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#6b4ab0]/10 text-[#6b4ab0]"><Sparkles className="h-4 w-4" /></span>
+        <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#6b4ab0]/10 text-[#6b4ab0]"><AiMark className="h-4 w-4" /></span>
         <p className="text-[13.5px] font-semibold text-ink-900">{tx("Learning assistant", "শেখার সহকারী")}</p>
         <DemoBadge className="ml-auto" label="AI · DEMO" />
       </div>

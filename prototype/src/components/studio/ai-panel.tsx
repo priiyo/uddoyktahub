@@ -1,7 +1,8 @@
 "use client";
+import { AiMark } from "@/components/shared/ai-mark";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Copy, Sparkles, ThumbsDown, ThumbsUp } from "lucide-react";
+import { Copy, ThumbsDown, ThumbsUp } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { Button } from "@/components/ui/button";
@@ -27,7 +28,7 @@ export function AiPanel({ w }: { w: StudioWorkspace }) {
   }
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-center gap-2 border-b border-line px-4 py-3"><Sparkles className="h-4 w-4 text-[#6b4ab0]" /><p className="font-semibold text-ink-900">{tx("AI business assistant", "এআই ব্যবসা সহকারী")}</p><DemoBadge className="ml-auto" label="AI · DEMO" /></div>
+      <div className="flex items-center gap-2 border-b border-line px-4 py-3"><AiMark className="h-4 w-4 text-[#6b4ab0]" /><p className="font-semibold text-ink-900">{tx("AI business assistant", "এআই ব্যবসা সহকারী")}</p><DemoBadge className="ml-auto" label="AI · DEMO" /></div>
       <p className="border-b border-line bg-ink-50/60 px-4 py-2 text-[11.5px] text-ink-500">{tx("Simulated: returns fixed sample text. Suggestions are advice only. You decide what to copy into your studio. Every request is logged for AI governance.", "সিমুলেটেড: নির্দিষ্ট নমুনা লেখা দেয়। পরামর্শ মাত্র; কী কপি করবেন তা আপনি ঠিক করবেন। প্রতিটি অনুরোধ AI তদারকির জন্য লগ হয়।")}</p>
       <div className="space-y-3 p-4">
         <Select aria-label={tx("What do you need?", "কী দরকার?")} value={feature} onChange={(e) => setFeature(e.target.value)}>
@@ -37,7 +38,7 @@ export function AiPanel({ w }: { w: StudioWorkspace }) {
           <option value="plan">{tx("90-day plan idea", "৯০ দিনের পরিকল্পনা")}</option>
         </Select>
         <Textarea rows={3} value={prompt} onChange={(e) => setPrompt(e.target.value)} placeholder={tx(`Context about ${w.businessName} (optional)`, `${w.businessName} সম্পর্কে প্রসঙ্গ (ঐচ্ছিক)`)} aria-label={tx("Context", "প্রসঙ্গ")} />
-        <Button className="w-full" loading={busy} onClick={go}><Sparkles className="h-4 w-4" />{tx("Generate suggestion", "পরামর্শ তৈরি")}</Button>
+        <Button className="w-full" loading={busy} onClick={go}><AiMark className="h-4 w-4" />{tx("Generate suggestion", "পরামর্শ তৈরি")}</Button>
       </div>
       <div className="scrollbar-thin flex-1 space-y-3 overflow-y-auto px-4 pb-4">
         <AnimatePresence initial={false}>

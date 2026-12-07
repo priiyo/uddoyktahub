@@ -8,6 +8,7 @@ import { useHydrated, useSession } from "@/hooks/use-session";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { allowedRoles, canAccess, ROLES } from "@/lib/rbac";
+import { blockedBy } from "@/lib/flags";
 import { Sidebar } from "./sidebar";
 import { Topbar } from "./topbar";
 import { AnnouncementBar } from "./announcement-bar";
@@ -165,8 +166,18 @@ function Suspended() {
   );
 }
 
+function FeatureOff({ label }: { label: string }) {
+  const { tx } = useI18n();
+  return (
+    <Card className="mx-auto max-w-xl">
+      <EmptyState kind="lock" title={tx("This feature is turned off", "এই ফিচারটি বন্ধ আছে")} body={tx(`"${label}" is not available for your account right now.`, `"${label}" এখন আপনার অ্যাকাউন্টে নেই।`)} action={<Link href="/app"><Button variant="secondary">{tx("Go to my workspace", "আমার ওয়ার্কস্পেসে যান")}</Button></Link>} />
+    </Card>
+  );
+}
+
 export function AppShell({ children }: { children: React.ReactNode }) {
   const hydrated = useHydrated();
+  const db = useApp();
   // Give sample live lessons a stored schedule once, before any page clones course data (DEMO).
   useEffect(() => { if (hydrated) ensureLiveSchedule(); }, [hydrated]);
   const { session, user, role } = useSession();
@@ -182,6 +193,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const needsMfa = role && PRIVILEGED.includes(role) && !session.mfaVerified;
   const allowed = canAccess(pathname, role);
+  const offFlag = blockedBy(db, pathname, { role, userId: user.id });
 
   return (
     <div className="flex min-h-dvh">
@@ -191,7 +203,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <AnnouncementBar />
         <main id="main" className="flex-1 px-4 pt-6 pb-16 sm:px-6 lg:px-8">
           <div key={pathname + (role ?? "")} className="page-in mx-auto w-full max-w-[1240px]">
-            {needsMfa ? <MfaGate /> : allowed ? children : <Restricted path={pathname} />}
+            {needsMfa ? <MfaGate /> : !allowed ? <Restricted path={pathname} /> : offFlag ? <FeatureOff label={offFlag.label[db.lang] ?? offFlag.label.en} /> : children}
           </div>
         </main>
       </div>

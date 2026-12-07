@@ -1,4 +1,5 @@
 import { useApp } from "@/store";
+import { renderTemplate } from "@/services/templates";
 import { DEMO_OTP, DEMO_PASSWORD } from "@/data/seed/people";
 import { BD_PHONE, normalizeBdPhone, maskEmail, maskPhone, uid } from "@/lib/utils";
 import { audit, latency, outbox } from "./core";
@@ -38,7 +39,7 @@ export async function sendOtp(identifier: string, purpose: "login" | "register" 
   await latency(400);
   const isPhone = BD_PHONE.test(identifier.replace(/[\s-]/g, ""));
   const to = isPhone ? maskPhone(identifier) : maskEmail(identifier);
-  outbox(isPhone ? "sms" : "email", to, `otp.${purpose}`, isPhone ? "" : "Your UddoyktaHub verification code", `Your UddoyktaHub code is ${DEMO_OTP}. It expires in 5 minutes.`);
+  outbox(isPhone ? "sms" : "email", to, `otp.${purpose}`, isPhone ? "" : "Your UddoyktaHub verification code", renderTemplate("otp", { code: DEMO_OTP, minutes: 5 }).body);
   return { to, channel: isPhone ? ("sms" as const) : ("email" as const), expiresAt: Date.now() + 5 * 60_000 };
 }
 

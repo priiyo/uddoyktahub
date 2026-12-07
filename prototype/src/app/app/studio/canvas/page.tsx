@@ -1,7 +1,7 @@
 "use client";
+import { AiMark } from "@/components/shared/ai-mark";
 import { useState } from "react";
 import { motion } from "motion/react";
-import { Sparkles } from "lucide-react";
 import { useI18n } from "@/i18n";
 import { StudioShell } from "@/components/studio/shell";
 import { Textarea } from "@/components/ui/form";
@@ -28,7 +28,7 @@ export default function CanvasPage() {
   const [busy, setBusy] = useState<string | null>(null);
   return (
     <StudioShell>
-      {({ w }) => {
+      {({ w, aiOn }) => {
         const filled = BLOCKS.filter((b) => w.canvas[b.k]?.trim()).length;
         return (
           <div>
@@ -39,7 +39,7 @@ export default function CanvasPage() {
                 return (
                   <motion.div key={b.k} initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: i * 0.03 }} className={cn("group flex flex-col rounded-lg border bg-surface p-3 shadow-card transition-colors focus-within:border-brand-400 focus-within:ring-2 focus-within:ring-brand-100", v.trim() ? "border-line" : "border-dashed border-line-strong", b.area)}>
                     <div className="mb-1.5 flex items-center justify-between gap-2"><label htmlFor={`cv-${b.k}`} className="text-[12.5px] font-semibold text-ink-900">{L(b)}</label>
-                      {(b.k === "segments" || b.k === "value") && <Button size="xs" variant="ghost" loading={busy === b.k} onClick={async () => { setBusy(b.k); const r = await aiSuggest(w.ownerId, b.k, w.canvas[b.k] ?? "", lang); setBusy(null); saveStudio(w.id, (x) => ({ canvas: { ...x.canvas, [b.k]: (x.canvas[b.k] ? x.canvas[b.k] + "\n" : "") + r.out } })); toast.info(tx("AI suggestion added", "এআই পরামর্শ যোগ হয়েছে"), tx("Review and edit it. It's a sample, not advice you must follow.", "পর্যালোচনা ও সম্পাদনা করুন। এটি নমুনা, বাধ্যতামূলক পরামর্শ নয়।"), true); }}><Sparkles className="h-3 w-3 text-[#6b4ab0]" />AI</Button>}
+                      {aiOn && (b.k === "segments" || b.k === "value") && <Button size="xs" variant="ghost" loading={busy === b.k} onClick={async () => { setBusy(b.k); const r = await aiSuggest(w.ownerId, b.k, w.canvas[b.k] ?? "", lang); setBusy(null); saveStudio(w.id, (x) => ({ canvas: { ...x.canvas, [b.k]: (x.canvas[b.k] ? x.canvas[b.k] + "\n" : "") + r.out } })); toast.info(tx("AI suggestion added", "এআই পরামর্শ যোগ হয়েছে"), tx("Review and edit it. It's a sample, not advice you must follow.", "পর্যালোচনা ও সম্পাদনা করুন। এটি নমুনা, বাধ্যতামূলক পরামর্শ নয়।"), true); }}><AiMark className="h-3 w-3 text-[#6b4ab0]" />AI</Button>}
                     </div>
                     <Textarea id={`cv-${b.k}`} value={v} placeholder={L(b.q)} onChange={(e) => saveStudio(w.id, (x) => ({ canvas: { ...x.canvas, [b.k]: e.target.value } }))} className="min-h-[110px] flex-1 resize-none border-0 bg-transparent p-0 text-[13px] shadow-none focus:ring-0" />
                   </motion.div>

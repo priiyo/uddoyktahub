@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { renderTemplate } from "@/services/templates";
 import { UserPlus } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
@@ -37,7 +38,7 @@ export default function OrgMembers() {
   function invite() {
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) && !/^01[3-9]\d{8}$/.test(email)) return setErr(tx("Enter an email address or BD mobile number", "ইমেইল বা বাংলাদেশি মোবাইল নম্বর দিন"));
     if (!roles.length) return setErr(tx("Pick at least one role", "অন্তত একটি ভূমিকা বাছুন"));
-    outbox(email.includes("@") ? "email" : "sms", email, "org_invite", `Invitation to ${org!.name.en}`, `You've been invited as ${roles.join(", ")}. (DEMO, not sent)`);
+    { const m = renderTemplate("org_invite", { org: org!.name.en, roles: roles.join(", ") }); outbox(email.includes("@") ? "email" : "sms", email, "org_invite", m.subject, m.body); }
     audit("org.member_invite", "org", org!.id, { detail: roles.join(",") });
     toast.success(tx("Invitation queued", "আমন্ত্রণ সারিতে"), tx("Simulated, not sent.", "সিমুলেটেড, পাঠানো হয়নি।"), true);
     setInv(false); setEmail(""); setErr(false);

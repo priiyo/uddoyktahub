@@ -1,7 +1,8 @@
 "use client";
+import { AiMark } from "@/components/shared/ai-mark";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { CheckCircle2, Circle, FileDown, LayoutTemplate, Sparkles } from "lucide-react";
+import { CheckCircle2, Circle, FileDown, LayoutTemplate } from "lucide-react";
 import { useI18n } from "@/i18n";
 import { StudioShell } from "@/components/studio/shell";
 import { Card } from "@/components/ui/card";
@@ -26,7 +27,7 @@ export default function PlanBuilder() {
   const [busy, setBusy] = useState(false);
   return (
     <StudioShell>
-      {({ w }) => {
+      {({ w, aiOn }) => {
         const sec = w.plan.find((p) => p.id === active) ?? w.plan[0];
         const done = w.plan.filter((p) => p.body.trim()).length;
         const setBody = (body: string) => saveStudio(w.id, (x) => ({ plan: x.plan.map((p) => (p.id === sec.id ? { ...p, body, done: body.trim().length > 20 } : p)) }));
@@ -47,7 +48,7 @@ export default function PlanBuilder() {
               <AnimatePresence mode="wait">
                 <motion.div key={sec.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}>
                   <h1 className="text-[28px] font-semibold tracking-[-0.02em] text-ink-900">{L(sec.title)}</h1>
-                  <div className="mt-1 mb-6 flex items-center gap-2"><Button size="xs" variant="ghost" loading={busy} onClick={async () => { setBusy(true); const r = await aiSuggest(w.ownerId, "plan", sec.title.en, lang); setBusy(false); setBody((sec.body ? sec.body + "\n\n" : "") + r.out); toast.info(tx("AI draft inserted. Edit it in your own words.", "এআই খসড়া যোগ হয়েছে। নিজের ভাষায় সম্পাদনা করুন।"), undefined, true); }}><Sparkles className="h-3 w-3 text-[#6b4ab0]" />{tx("Draft with AI (DEMO)", "এআই দিয়ে খসড়া (DEMO)")}</Button></div>
+                  {aiOn && <div className="mt-1 mb-6 flex items-center gap-2"><Button size="xs" variant="ghost" loading={busy} onClick={async () => { setBusy(true); const r = await aiSuggest(w.ownerId, "plan", sec.title.en, lang); setBusy(false); setBody((sec.body ? sec.body + "\n\n" : "") + r.out); toast.info(tx("AI draft inserted. Edit it in your own words.", "এআই খসড়া যোগ হয়েছে। নিজের ভাষায় সম্পাদনা করুন।"), undefined, true); }}><AiMark className="h-3 w-3 text-[#6b4ab0]" />{tx("Draft with AI (DEMO)", "এআই দিয়ে খসড়া (DEMO)")}</Button></div>}
                   <textarea aria-label={L(sec.title)} value={sec.body} onChange={(e) => setBody(e.target.value)} placeholder={tx("Start writing… Your work saves automatically.", "লেখা শুরু করুন… স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়।")} className="min-h-[50vh] w-full resize-none border-0 bg-transparent text-[15.5px] leading-[1.8] text-ink-800 outline-none placeholder:text-ink-300" />
                 </motion.div>
               </AnimatePresence>

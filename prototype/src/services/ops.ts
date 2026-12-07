@@ -1,4 +1,5 @@
 import { useApp } from "@/store";
+import { renderTemplate } from "@/services/templates";
 import { actor, audit, notify, outbox } from "./core";
 import { publishOfferAsListing } from "./market";
 import { requestRefund } from "./billing";
@@ -84,6 +85,6 @@ export function resolveDispute(id: string, outcome: Extract<Dispute["status"], "
   }
   [o.buyerId, o.sellerId].forEach((u) => notify(u, { en: "Dispute resolved", bn: "বিরোধ নিষ্পত্তি" }, { en: `${d.code}: ${note}`, bn: `${d.code}: ${note}` }, "order", `/app/orders/${o.id}`));
   const buyer = s.users.find((u) => u.id === o.buyerId);
-  if (buyer) outbox("email", buyer.email, "dispute_resolved", `Dispute ${d.code} resolved`, note);
+  if (buyer) { const m = renderTemplate("dispute_resolved", { dispute: d.code, note }); outbox("email", buyer.email, "dispute_resolved", m.subject, m.body); }
   audit("dispute.resolve", "dispute", d.code, { detail: `${outcome}: ${note}`, severity: "notice" });
 }

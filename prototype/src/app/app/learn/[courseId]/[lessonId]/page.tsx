@@ -1,4 +1,6 @@
 "use client";
+import { AiButton } from "@/components/shared/ai-mark";
+import { useFlag } from "@/hooks/use-flag";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -66,6 +68,7 @@ export default function LessonPlayer() {
   const router = useRouter();
   const [party, setParty] = useState<string | null>(null);
   const [tutor, setTutor] = useState(false);
+  const aiOn = useFlag("ai.assistant");
   const [tab, setTab] = useState<(typeof TABS)[number]>("overview");
   useEffect(() => setTab("overview"), [lessonId]);
   const course = useApp((s) => s.courses.find((x) => x.id === courseId));
@@ -139,7 +142,7 @@ export default function LessonPlayer() {
                 <div className="mt-2 flex flex-wrap gap-2"><Badge tone="neutral"><Icon className="mr-1 inline h-3 w-3" />{{ video: tx("Video", "ভিডিও"), reading: tx("Reading", "পাঠ্য"), live: tx("Live session", "লাইভ সেশন"), quiz: tx("Quiz", "কুইজ"), assignment: tx("Assignment", "অ্যাসাইনমেন্ট") }[l.kind]}</Badge><Badge tone="neutral">{tx(`${l.minutes} min`, `${num(l.minutes)} মিনিট`)}</Badge>{done && <Badge tone="success" dot>{tx("Completed", "সম্পন্ন")}</Badge>}</div>
               </div>
               <div className="flex items-center gap-2">
-                <Button variant="secondary" className="rounded-full" onClick={() => setTutor(true)}><MessageCircleQuestion className="h-4 w-4 text-brand-600" />{tx("Ask the assistant", "সহকারীকে জিজ্ঞেস করুন")}</Button>
+                {aiOn && <AiButton size="sm" onClick={() => setTutor(true)} />}
                 <button onClick={() => toast.info(tx("Thanks, feedback noted", "ধন্যবাদ, মতামত নেওয়া হয়েছে"), tx("Learner feedback (FR-LMS-017). In the real product this goes to the course team.", "শিক্ষার্থীর মতামত (FR-LMS-017)। আসল পণ্যে এটি কোর্স টিমের কাছে যাবে।"), true)} className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink-500 hover:bg-ink-50" aria-label={tx("Report a problem with this lesson", "এই পাঠে সমস্যা জানান")}><Flag className="h-4 w-4" /></button>
               </div>
             </div>

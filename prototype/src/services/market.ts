@@ -1,4 +1,5 @@
 import { useApp } from "@/store";
+import { renderTemplate } from "@/services/templates";
 import { actor, audit, latency, nextCode, notify, outbox } from "./core";
 import { daysFromNow, uid } from "@/lib/utils";
 import type { Listing, Order, OrderStatus, Payment, Pkg, RFQ } from "@/data/types";
@@ -82,7 +83,7 @@ export function applyOrderPaid(pay: Payment) {
   notify(o.sellerId, { en: "New paid order", bn: "নতুন পরিশোধিত অর্ডার" }, { en: `${o.code} · ${o.title.en}`, bn: `${o.code} · ${o.title.bn}` }, "order", `/app/orders/${o.id}`);
   notify(o.buyerId, { en: "Payment confirmed", bn: "পেমেন্ট নিশ্চিত" }, { en: `${o.code} receipt ${inv.code}`, bn: `${o.code} রসিদ ${inv.code}` }, "payment", `/app/orders/${o.id}`);
   const buyer = s.users.find((u) => u.id === o.buyerId);
-  if (buyer) outbox("email", buyer.email, "payment_receipt", `Receipt ${inv.code}`, `Payment for ${o.code} confirmed. (DEMO, not sent)`);
+  if (buyer) { const m = renderTemplate("payment_receipt", { order: o.code, invoice: inv.code }); outbox("email", buyer.email, "payment_receipt", m.subject, m.body); }
 }
 
 export function orderAction(orderId: string, action: string, note?: string, files?: string[]) {
