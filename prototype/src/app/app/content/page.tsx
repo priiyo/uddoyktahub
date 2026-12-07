@@ -52,7 +52,7 @@ export default function ContentHome() {
       <div className="mt-4">
         {tab === "courses" ? (
           <DataTable rows={courses} search={(c) => `${c.title.en} ${c.title.bn}`} onRowClick={(c) => router.push(`/app/content/courses/${c.id}/edit`)} exportName="courses"
-            filters={[{ key: "st", label: tx("Status", "অবস্থা"), options: ["published", "review", "draft"].map((v) => ({ value: v, label: v })), test: (r, v) => r.status === v }]}
+            filters={[{ key: "st", label: tx("Status", "অবস্থা"), options: ["published", "review", "changes", "draft"].map((v) => ({ value: v, label: v })), test: (r, v) => r.status === v }]}
             columns={[
               { key: "t", header: tx("Course", "কোর্স"), cell: (c) => <span className="font-medium text-ink-900">{L(c.title)}</span>, sort: (c) => c.title.en },
               { key: "l", header: tx("Lessons", "পাঠ"), cell: (c) => num(lessonsOf(c).length), align: "right", hideOnMobile: true },

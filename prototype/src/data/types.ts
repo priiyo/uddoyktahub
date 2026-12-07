@@ -56,9 +56,13 @@ export type Course = {
   learners: number;
   outcomes: Bi[];
   modules: { id: string; title: Bi; lessons: Lesson[] }[];
-  status: "published" | "draft" | "review";
+  status: "published" | "draft" | "review" | "changes";
   version: number;
   updatedAt: string;
+  /** Set when a trainer submits for review. */
+  submittedAt?: string;
+  /** Admin's note when changes are requested. */
+  reviewNote?: string;
 };
 export type Lesson = {
   id: string;

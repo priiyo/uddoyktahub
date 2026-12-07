@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { Check, Percent, Undo2, X } from "lucide-react";
+import { BookOpen, Check, Percent, Undo2, X } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
@@ -14,14 +14,15 @@ import { decideFee } from "@/services/billing";
 
 /** X-09 Approvals queue (maker-checker) for sensitive changes: fee changes and refunds (FR-ADM-004, FR-PAY-008). */
 export default function Approvals() {
-  const { tx, num, bdt, rel } = useI18n();
+  const { tx, num, bdt, rel, L } = useI18n();
   const { user } = useSession();
   const st = useApp();
   if (!user) return null;
   const fee = st.config.pendingFeeChange;
   const refunds = st.refunds.filter((r) => r.status === "requested");
   const name = (id: string) => st.users.find((u) => u.id === id)?.name ?? id;
-  const items = (fee ? 1 : 0) + refunds.length;
+  const courses = st.courses.filter((c) => c.status === "review");
+  const items = (fee ? 1 : 0) + refunds.length + courses.length;
   return (
     <div className="mx-auto max-w-3xl">
       <PageHeader title={tx("Approvals", "অনুমোদন")} subtitle={tx("Sensitive changes need a second person. You cannot approve your own request.", "সংবেদনশীল পরিবর্তনে দ্বিতীয় ব্যক্তি লাগে। নিজের অনুরোধ নিজে অনুমোদন করা যায় না।")} />
@@ -35,6 +36,13 @@ export default function Approvals() {
             {fee.by === user.id ? <span className="rounded bg-ink-100 px-2 py-1 text-[12px] text-ink-600">{tx("Your request. Another approver is needed.", "আপনার অনুরোধ। অন্য অনুমোদনকারী দরকার।")}</span> : <div className="flex gap-2"><Button size="sm" variant="secondary" onClick={() => { decideFee(false); toast.info(tx("Fee change rejected", "ফি পরিবর্তন নাকচ")); }}><X className="h-4 w-4" />{tx("Reject", "নাকচ")}</Button><Button size="sm" onClick={() => { decideFee(true); toast.success(tx("Fee change approved. Applies to new orders.", "ফি পরিবর্তন অনুমোদিত। নতুন অর্ডারে প্রযোজ্য।")); }}><Check className="h-4 w-4" />{tx("Approve", "অনুমোদন")}</Button></div>}
           </Card>
         )}
+        {courses.map((c) => (
+          <Card key={c.id} className="flex flex-wrap items-center gap-4 p-4">
+            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#eceefb] text-[#3c4aa8]"><BookOpen className="h-5 w-5" /></span>
+            <div className="min-w-0 flex-1"><p className="font-semibold text-ink-900">{tx(`Course: ${L(c.title)}`, `কোর্স: ${L(c.title)}`)}</p><p className="text-[12.5px] text-ink-500">{tx("Submitted for review", "পর্যালোচনায় জমা")} · {name(c.trainerId)}{c.submittedAt ? ` · ${rel(c.submittedAt)}` : ""}</p></div>
+            <Link href={`/app/content/courses/${c.id}/edit`}><Button size="sm" variant="secondary">{tx("Review", "পর্যালোচনা")}</Button></Link>
+          </Card>
+        ))}
         {refunds.map((r) => (
           <Card key={r.id} className="flex flex-wrap items-center gap-4 p-4">
             <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-info-50 text-info-700"><Undo2 className="h-5 w-5" /></span>

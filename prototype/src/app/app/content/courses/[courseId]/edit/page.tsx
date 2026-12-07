@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { AnimatePresence, Reorder, motion } from "motion/react";
-import { ArrowDown, ArrowUp, GripVertical, History, Plus, Save, Send, Trash2, UploadCloud } from "lucide-react";
+import { ArrowDown, ArrowUp, Check, Clock, GripVertical, History, Lock, MessageSquareWarning, Plus, Save, Send, Trash2, Undo2, UploadCloud } from "lucide-react";
+import { Dialog } from "@/components/ui/dialog";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
@@ -28,31 +29,62 @@ export default function CourseEditor() {
   const c = st.courses.find((x) => x.id === courseId);
   const [d, setD] = useState<Course | null>(c ? structuredClone(c) : null);
   const [dirty, setDirty] = useState(false);
+  const [askChanges, setAskChanges] = useState(false);
+  const [note, setNote] = useState("");
   useEffect(() => { if (c && !d) setD(structuredClone(c)); }, [c, d]);
   if (!c || !d) return <EmptyState title={tx("Course not found", "কোর্স পাওয়া যায়নি")} />;
-  const ro = role === "AUD";
+  const waiting = role !== "ADM" && d.status === "review";
+  const ro = role === "AUD" || waiting;
+  const author = c.trainerId;
   const up = (p: Partial<Course>) => { setD({ ...d, ...p }); setDirty(true); };
   const setMod = (mi: number, p: Partial<Course["modules"][number]>) => up({ modules: d.modules.map((m, i) => (i === mi ? { ...m, ...p } : m)) });
   const setLesson = (mi: number, li: number, p: Partial<Lesson>) => setMod(mi, { lessons: d.modules[mi].lessons.map((l, i) => (i === li ? { ...l, ...p } : l)) });
   function save(status?: Course["status"]) {
     if (!d!.title.en.trim() || !d!.title.bn.trim()) return toast.error(tx("Both English and Bangla titles are required", "ইংরেজি ও বাংলা দুই শিরোনামই প্রয়োজন"));
     const publishing = status === "published";
-    const next = { ...d!, status: status ?? d!.status, updatedAt: new Date().toISOString(), version: publishing ? d!.version + 1 : d!.version };
+    const now = new Date().toISOString();
+    const next: Course = { ...d!, status: status ?? d!.status, updatedAt: now, version: publishing ? d!.version + 1 : d!.version, ...(status === "review" ? { submittedAt: now, reviewNote: undefined } : {}), ...(publishing ? { reviewNote: undefined } : {}) };
     st.patch("courses", c!.id, next);
     if (publishing) st.add("courseVersions", { id: uid("cv"), courseId: c!.id, version: next.version, note: tx("Published from editor", "এডিটর থেকে প্রকাশিত"), by: st.session.userId!, at: next.updatedAt, status: "published", lessons: lessonsOf(next).length });
     audit(publishing ? "course.publish" : status === "review" ? "course.submit_review" : "course.save", "course", c!.id, { detail: `v${next.version}` });
     if (status === "review") st.users.filter((u) => st.memberships.some((m) => m.userId === u.id && m.roles.includes("ADM"))).forEach((u) => notify(u.id, { en: "Course submitted for review", bn: "কোর্স পর্যালোচনায় জমা" }, next.title, "system", `/app/content/courses/${c!.id}/edit`));
+    if (publishing && author !== st.session.userId) notify(author, { en: "Your course is approved and live", bn: "আপনার কোর্স অনুমোদিত ও প্রকাশিত" }, next.title, "system", `/app/content/courses/${c!.id}/edit`);
     setD(next); setDirty(false);
     toast.success(publishing ? tx(`Published as version ${next.version}`, `সংস্করণ ${num(next.version)} হিসেবে প্রকাশিত`) : status === "review" ? tx("Submitted for review", "পর্যালোচনায় জমা হয়েছে") : tx("Draft saved", "খসড়া সংরক্ষিত"));
   }
+  function withdraw() {
+    const next: Course = { ...d!, status: "draft", updatedAt: new Date().toISOString() };
+    st.patch("courses", c!.id, next); setD(next);
+    audit("course.withdraw_review", "course", c!.id, {});
+    toast.info(tx("Withdrawn. You can edit again.", "ফিরিয়ে নেওয়া হয়েছে। আবার সম্পাদনা করতে পারবেন।"));
+  }
+  function requestChanges() {
+    const next: Course = { ...d!, status: "changes", reviewNote: note.trim(), updatedAt: new Date().toISOString() };
+    st.patch("courses", c!.id, next); setD(next);
+    audit("course.request_changes", "course", c!.id, { detail: note.trim() });
+    notify(author, { en: "Changes requested on your course", bn: "আপনার কোর্সে পরিবর্তন চাওয়া হয়েছে" }, next.title, "system", `/app/content/courses/${c!.id}/edit`);
+    setAskChanges(false); setNote("");
+    toast.success(tx("Sent back to the trainer", "প্রশিক্ষকের কাছে ফেরত পাঠানো হয়েছে"));
+  }
+  const reviewing = role === "ADM" && d.status === "review";
   return (
     <div>
       <PageHeader crumbs={[{ label: tx("Content", "কনটেন্ট"), href: "/app/content" }, { label: L(d.title) }]} title={L(d.title)} meta={<><StatusBadge status={d.status} /><span className="text-[12.5px] text-ink-500">v{num(d.version)}</span>{dirty && <span className="text-[12.5px] font-medium text-gold-700">● {tx("Unsaved changes", "অসংরক্ষিত পরিবর্তন")}</span>}</>}
-        actions={!ro && <>
+        actions={role !== "AUD" && <>
           <Link href={`/app/content/courses/${c.id}/versions`}><Button variant="ghost"><History className="h-4 w-4" />{tx("Versions", "সংস্করণ")}</Button></Link>
-          <Button variant="secondary" onClick={() => save()}><Save className="h-4 w-4" />{tx("Save draft", "খসড়া সংরক্ষণ")}</Button>
-          {role === "ADM" ? <Button onClick={() => save("published")}><UploadCloud className="h-4 w-4" />{tx("Publish", "প্রকাশ")}</Button> : <Button onClick={() => save("review")}><Send className="h-4 w-4" />{tx("Submit for review", "পর্যালোচনায় জমা")}</Button>}
+          {waiting ? <Button variant="secondary" onClick={withdraw}><Undo2 className="h-4 w-4" />{tx("Withdraw to edit", "ফিরিয়ে নিয়ে সম্পাদনা")}</Button>
+          : reviewing ? <>
+            <Button variant="secondary" onClick={() => setAskChanges(true)}><MessageSquareWarning className="h-4 w-4" />{tx("Request changes", "পরিবর্তন চান")}</Button>
+            <Button onClick={() => save("published")}><Check className="h-4 w-4" />{tx("Approve & publish", "অনুমোদন ও প্রকাশ")}</Button>
+          </> : <>
+            <Button variant="secondary" onClick={() => save()}><Save className="h-4 w-4" />{tx("Save draft", "খসড়া সংরক্ষণ")}</Button>
+            {role === "ADM" ? <Button onClick={() => save("published")}><UploadCloud className="h-4 w-4" />{tx("Publish", "প্রকাশ")}</Button> : <Button onClick={() => save("review")}><Send className="h-4 w-4" />{d.status === "changes" ? tx("Submit again", "আবার জমা দিন") : tx("Submit for review", "পর্যালোচনায় জমা")}</Button>}
+          </>}
         </>} />
+      <ReviewTracker course={d} admin={role === "ADM"} />
+      <Dialog open={askChanges} onOpenChange={setAskChanges} title={tx("Request changes", "পরিবর্তন চান")} footer={<Button disabled={note.trim().length < 5} onClick={requestChanges}><Send className="h-4 w-4" />{tx("Send to trainer", "প্রশিক্ষককে পাঠান")}</Button>}>
+        <Field label={tx("What should the trainer fix?", "প্রশিক্ষক কী ঠিক করবেন?")} htmlFor="rn"><Textarea id="rn" rows={4} value={note} onChange={(e) => setNote(e.target.value)} /></Field>
+      </Dialog>
       <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
         <div className="space-y-5">
           <Card>
@@ -109,6 +141,46 @@ export default function CourseEditor() {
           <Card className="p-5 text-[12.5px] text-ink-600"><p className="font-semibold text-ink-900">{tx("Publishing workflow", "প্রকাশ প্রক্রিয়া")}</p><ol className="mt-2 list-decimal space-y-1 pl-4"><li>{tx("Trainer saves a draft", "প্রশিক্ষক খসড়া সংরক্ষণ করেন")}</li><li>{tx("Trainer submits for review", "প্রশিক্ষক পর্যালোচনায় জমা দেন")}</li><li>{tx("Admin publishes; a new version is recorded", "অ্যাডমিন প্রকাশ করেন; নতুন সংস্করণ রেকর্ড হয়")}</li></ol><p className="mt-2 text-ink-400">{tx("Enrolled learners keep their progress across versions.", "সংস্করণ বদলালেও শিক্ষার্থীর অগ্রগতি থাকে।")}</p></Card>
         </div>
       </div>
+    </div>
+  );
+}
+
+/** Status strip for the review step: Submitted → Admin review → Published (or Changes requested). */
+function ReviewTracker({ course, admin }: { course: Course; admin: boolean }) {
+  const { tx, dateTime } = useI18n();
+  if (course.status !== "review" && course.status !== "changes") return null;
+  const changes = course.status === "changes";
+  const steps = [
+    { t: tx("Submitted", "জমা দেওয়া হয়েছে"), s: course.submittedAt ? dateTime(course.submittedAt) : "", done: true },
+    { t: tx("Admin review", "অ্যাডমিন পর্যালোচনা"), s: changes ? tx("Reviewed", "পর্যালোচিত") : tx("In progress", "চলছে"), done: changes, now: !changes },
+    { t: changes ? tx("Changes requested", "পরিবর্তন চাওয়া হয়েছে") : tx("Published", "প্রকাশিত"), s: changes ? tx("Your turn", "এবার আপনার পালা") : tx("After approval", "অনুমোদনের পর"), warn: changes },
+  ];
+  return (
+    <div className={`mb-5 overflow-hidden rounded-[20px] border ${changes ? "border-warning-600/25 bg-warning-50" : "border-black/[0.06] bg-night-900 text-white"}`}>
+      <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:gap-6">
+        <div className="flex min-w-0 items-start gap-3 sm:w-[300px] sm:shrink-0">
+          <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${changes ? "bg-warning-600/15 text-warning-700" : "bg-white/10 text-lime-300"}`}>{changes ? <MessageSquareWarning className="h-5 w-5" /> : admin ? <Clock className="h-5 w-5" /> : <Lock className="h-5 w-5" />}</span>
+          <div className="min-w-0">
+            <p className="text-[15px] font-semibold">{changes ? tx("Admin asked for changes", "অ্যাডমিন পরিবর্তন চেয়েছেন") : admin ? tx("Waiting for your decision", "আপনার সিদ্ধান্তের অপেক্ষায়") : tx("Waiting for admin approval", "অ্যাডমিন অনুমোদনের অপেক্ষায়")}</p>
+            <p className={`mt-0.5 text-[12.5px] ${changes ? "text-ink-600" : "text-white/60"}`}>{changes ? tx("Fix the points below, then submit again.", "নিচের বিষয়গুলো ঠিক করে আবার জমা দিন।") : admin ? tx("Approve to publish, or send it back with a note.", "প্রকাশ করতে অনুমোদন দিন, অথবা নোটসহ ফেরত পাঠান।") : tx("The course is locked while it is reviewed. Withdraw it if you need to edit.", "পর্যালোচনার সময় কোর্সটি লক থাকে। সম্পাদনা করতে চাইলে ফিরিয়ে নিন।")}</p>
+          </div>
+        </div>
+        <ol className="flex flex-1 items-start">
+          {steps.map((x, i) => (
+            <li key={i} className="flex min-w-0 flex-1 items-start">
+              <div className="flex min-w-0 flex-col items-center text-center">
+                <span className={`flex h-7 w-7 items-center justify-center rounded-full text-[12px] font-semibold ${x.done ? (changes ? "bg-success-600 text-white" : "bg-lime-300 text-night-900") : x.warn ? "bg-warning-600 text-white" : x.now ? "bg-white text-night-900 ring-4 ring-white/15" : changes ? "bg-ink-100 text-ink-500" : "bg-white/10 text-white/50"}`}>
+                  {x.done ? <Check className="h-3.5 w-3.5" /> : x.now ? <motion.span animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 1.6, repeat: Infinity }} className="h-2 w-2 rounded-full bg-night-900" /> : i + 1}
+                </span>
+                <span className="mt-1.5 text-[12px] font-medium leading-tight">{x.t}</span>
+                {x.s && <span className={`text-[11px] leading-tight ${changes ? "text-ink-500" : "text-white/50"}`}>{x.s}</span>}
+              </div>
+              {i < steps.length - 1 && <span className={`mx-1 mt-3.5 h-0.5 flex-1 rounded-full ${x.done ? (changes ? "bg-success-600/50" : "bg-lime-300/60") : changes ? "bg-ink-100" : "bg-white/15"}`} />}
+            </li>
+          ))}
+        </ol>
+      </div>
+      {changes && course.reviewNote && <div className="border-t border-warning-600/15 bg-white/60 px-5 py-3 text-[13px] text-ink-800"><span className="font-semibold">{tx("Admin note: ", "অ্যাডমিনের নোট: ")}</span>{course.reviewNote}</div>}
     </div>
   );
 }
