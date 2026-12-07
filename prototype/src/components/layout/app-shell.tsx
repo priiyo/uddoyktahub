@@ -2,7 +2,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
 import { ShieldAlert, ShieldCheck } from "lucide-react";
 import { useHydrated, useSession } from "@/hooks/use-session";
 import { useApp } from "@/store";
@@ -188,18 +187,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <Topbar />
         <AnnouncementBar />
         <main id="main" className="flex-1 px-4 pt-6 pb-16 sm:px-6 lg:px-8">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={pathname + (role ?? "")}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="mx-auto w-full max-w-[1240px]"
-            >
-              {needsMfa ? <MfaGate /> : allowed ? children : <Restricted path={pathname} />}
-            </motion.div>
-          </AnimatePresence>
+          <div key={pathname + (role ?? "")} className="page-in mx-auto w-full max-w-[1240px]">
+            {needsMfa ? <MfaGate /> : allowed ? children : <Restricted path={pathname} />}
+          </div>
         </main>
       </div>
     </div>

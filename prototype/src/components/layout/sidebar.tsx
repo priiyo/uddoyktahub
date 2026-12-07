@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
@@ -53,6 +53,7 @@ export function NavList({ collapsed, onNavigate }: { collapsed?: boolean; onNavi
         <Icon className={cn("relative h-4 w-4 shrink-0", acc ? cn(acc.text, !on && "opacity-80 group-hover:opacity-100") : on ? "text-brand-600" : "text-ink-400 group-hover:text-ink-600")} aria-hidden />
         {!collapsed && <span className="relative min-w-0 flex-1 truncate">{L(it.label)}</span>}
         {!collapsed && it.dash && <span className="relative rounded bg-ink-100 px-1 text-[10px] font-semibold text-ink-500 tabular">{it.dash}</span>}
+        <PendingDot />
         {badge && (
           <span className={cn("relative flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-brand-600 px-1 text-[10.5px] font-semibold text-white", collapsed && "absolute -top-0.5 right-1")}>{badge}</span>
         )}
@@ -128,4 +129,10 @@ export function Sidebar() {
       </div>
     </motion.aside>
   );
+}
+
+/** Shows the clicked item is opening, so a slow network never feels like a dead click. */
+function PendingDot() {
+  const { pending } = useLinkStatus();
+  return pending ? <span className="nav-pending relative h-1.5 w-1.5 shrink-0 rounded-full bg-brand-600" aria-hidden /> : null;
 }
