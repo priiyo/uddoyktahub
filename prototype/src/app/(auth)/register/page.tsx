@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
@@ -17,7 +17,7 @@ import { DISTRICTS, DISTRICTS_BN } from "@/data/seed/people";
 import { BD_PHONE, cn } from "@/lib/utils";
 import { DEMO_OTP } from "@/data/seed/people";
 
-type Intent = "learn" | "sell" | "buy" | "institution";
+import { ACCENT, EMPTY_DETAILS, INTENT_HEAD, IntentForm, IntentPreview, detailsValid, useAuthPanel, type Intent, type IntentDetails } from "@/components/auth/intent";
 
 function strength(pw: string) {
   let s = 0;
@@ -32,7 +32,10 @@ export default function RegisterPage() {
   const { tx, lang } = useI18n();
   const router = useRouter();
   const setLang = useApp((s) => s.setLang);
-  const [step, setStep] = useState<0 | 1 | 2>(0);
+  const [step, setStep] = useState<0 | 1 | 2 | 3>(0);
+  const [d, setD] = useState<IntentDetails>(EMPTY_DETAILS);
+  const [dTouched, setDTouched] = useState(false);
+  const { setPanel } = useAuthPanel();
   const [intent, setIntent] = useState<Intent>("learn");
   const [f, setF] = useState({ name: "", identifier: "", password: "", district: "Dhaka", terms: false, privacy: false, seller: false });
   const [touched, setTouched] = useState(false);
@@ -40,6 +43,10 @@ export default function RegisterPage() {
   const [codeErr, setCodeErr] = useState("");
   const [busy, setBusy] = useState(false);
   const [sentTo, setSentTo] = useState("");
+
+  useEffect(() => { setPanel(step >= 1 ? { intent, d, name: f.name.trim() } : null); }, [step, intent, d, f.name, setPanel]);
+  useEffect(() => () => setPanel(null), [setPanel]);
+  const dOk = detailsValid(intent, d);
 
   const schema = useMemo(
     () =>
@@ -67,7 +74,7 @@ export default function RegisterPage() {
     const r = await sendOtp(f.identifier, "register");
     setBusy(false);
     setSentTo(r.to);
-    setStep(2);
+    setStep(3);
   }
   async function verify(e: React.FormEvent) {
     e.preventDefault();
@@ -78,10 +85,10 @@ export default function RegisterPage() {
       setCodeErr(tx("That code is not correct.", "কোডটি সঠিক নয়।"));
       return;
     }
-    const r = await registerAccount({ name: f.name.trim(), identifier: f.identifier.trim(), password: f.password, intent, district: f.district, lang });
+    const r = await registerAccount({ name: f.name.trim(), identifier: f.identifier.trim(), password: f.password, intent, district: f.district, lang, details: d });
     setBusy(false);
     if (!r.ok) {
-      setStep(1);
+      setStep(2);
       toast.error(tx("An account already uses this email or phone", "এই ইমেইল বা ফোনে আগেই অ্যাকাউন্ট আছে"), tx("Sign in instead, or reset your password.", "সাইন ইন করুন বা পাসওয়ার্ড রিসেট করুন।"));
       return;
     }
@@ -101,9 +108,9 @@ export default function RegisterPage() {
   return (
     <div>
       <div className="mb-6 flex items-center gap-2">
-        {[0, 1, 2].map((i) => (
+        {[0, 1, 2, 3].map((i) => (
           <div key={i} className="h-1 flex-1 overflow-hidden rounded-full bg-ink-100">
-            <motion.div className="h-full bg-brand-500" initial={false} animate={{ width: step >= i ? "100%" : "0%" }} transition={{ duration: 0.4 }} />
+            <motion.div className="h-full bg-brand-500" initial={false} animate={{ width: step >= i ? "100%" : "0%" }} style={{ background: step >= 1 ? ACCENT[intent] : undefined }} transition={{ duration: 0.4 }} />
           </div>
         ))}
       </div>
@@ -128,7 +135,25 @@ export default function RegisterPage() {
         )}
         {step === 1 && (
           <motion.div key="s1" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.22 }}>
-            <button onClick={() => setStep(0)} className="mb-4 inline-flex items-center gap-1 text-[13px] font-medium text-ink-500 hover:text-ink-900">
+            <button onClick={() => setStep(0)} className="mb-4 flex w-fit items-center gap-1 text-[13px] font-medium text-ink-500 hover:text-ink-900">
+              <ArrowLeft className="h-4 w-4" />
+              {tx("Back", "পিছনে")}
+            </button>
+            <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11.5px] font-semibold text-white" style={{ background: ACCENT[intent] }}>{INTENT_HEAD[intent].icon}{intents.find((x) => x.value === intent)?.label}</span>
+            <h1 className="mt-3 text-[26px] font-semibold tracking-[-0.02em]">{lang === "bn" ? INTENT_HEAD[intent].bn[0] : INTENT_HEAD[intent].en[0]}</h1>
+            <p className="mt-1 text-[14px] text-ink-500">{lang === "bn" ? INTENT_HEAD[intent].bn[1] : INTENT_HEAD[intent].en[1]}</p>
+            <div className="mt-5 flex justify-center overflow-hidden rounded-[22px] bg-night-900 px-3 py-5 lg:hidden"><IntentPreview intent={intent} d={d} name={f.name.trim()} /></div>
+            <div className="mt-6"><IntentForm intent={intent} d={d} set={(p) => setD((x) => ({ ...x, ...p }))} /></div>
+            {dTouched && !dOk && <p className="mt-3 text-[12.5px] text-danger-600" role="alert">{intent === "learn" ? tx("Pick at least one path.", "অন্তত একটি পথ বাছুন।") : intent === "buy" ? tx("Add your company name and what you buy.", "প্রতিষ্ঠানের নাম ও কী কেনেন দিন।") : tx("Add a name to continue.", "এগোতে একটি নাম দিন।")}</p>}
+            <Button size="lg" className="mt-6 w-full" onClick={() => { setDTouched(true); if (dOk) setStep(2); }}>
+              {tx("Continue", "এগিয়ে যান")}
+            </Button>
+            <p className="mt-3 text-center text-[11.5px] text-ink-400">{tx("You can change all of this later in your profile.", "এসব পরে প্রোফাইলে বদলানো যাবে।")}</p>
+          </motion.div>
+        )}
+        {step === 2 && (
+          <motion.div key="s2" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.22 }}>
+            <button onClick={() => setStep(1)} className="mb-4 flex w-fit items-center gap-1 text-[13px] font-medium text-ink-500 hover:text-ink-900">
               <ArrowLeft className="h-4 w-4" />
               {tx("Back", "পিছনে")}
             </button>
@@ -170,9 +195,9 @@ export default function RegisterPage() {
             </form>
           </motion.div>
         )}
-        {step === 2 && (
-          <motion.div key="s2" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.22 }}>
-            <button onClick={() => setStep(1)} className="mb-4 inline-flex items-center gap-1 text-[13px] font-medium text-ink-500 hover:text-ink-900">
+        {step === 3 && (
+          <motion.div key="s3" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.22 }}>
+            <button onClick={() => setStep(2)} className="mb-4 flex w-fit items-center gap-1 text-[13px] font-medium text-ink-500 hover:text-ink-900">
               <ArrowLeft className="h-4 w-4" />
               {tx("Back", "পিছনে")}
             </button>

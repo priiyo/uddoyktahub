@@ -7,6 +7,7 @@ import { Logo } from "@/components/shared/logo";
 import { LangToggle } from "./topbar";
 import { useI18n } from "@/i18n";
 import { Ring } from "@/components/ent/kit";
+import { AuthPanelCtx, IntentPreview, type Intent, type IntentDetails } from "@/components/auth/intent";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -77,16 +78,48 @@ function Story() {
   );
 }
 
+/** Left-panel preview that follows the sign-up intent form. */
+function IntentStage({ intent, d, name }: { intent: Intent; d: IntentDetails; name: string }) {
+  const { tx } = useI18n();
+  const reduce = useReducedMotion();
+  const heads: Record<Intent, string> = {
+    learn: tx("Your plan builds as you choose.", "আপনি বাছাই করলেই পরিকল্পনা তৈরি হয়।"),
+    sell: tx("This is how buyers will see you.", "ক্রেতারা আপনাকে এভাবে দেখবেন।"),
+    buy: tx("Your first request, ready to send.", "আপনার প্রথম অনুরোধ, পাঠাতে প্রস্তুত।"),
+    institution: tx("Every cohort ends in a report.", "প্রতিটি ব্যাচ শেষ হয় একটি রিপোর্টে।"),
+  };
+  return (
+    <div className="flex flex-1 flex-col">
+      <div className="relative mx-auto my-auto flex min-h-[320px] w-full max-w-[380px] items-center justify-center">
+        <div className="absolute inset-x-4 inset-y-2 rounded-[28px] border border-white/10 bg-white/[0.03]" aria-hidden />
+        <AnimatePresence mode="wait">
+          <motion.div key={intent} initial={reduce ? false : { opacity: 0, y: 18, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -14 }} transition={{ duration: 0.45, ease: EASE }} className="relative">
+            <IntentPreview intent={intent} d={d} name={name} />
+          </motion.div>
+        </AnimatePresence>
+      </div>
+      <div>
+        <AnimatePresence mode="wait">
+          <motion.p key={intent} initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.4, ease: EASE }} className="max-w-md text-[30px] leading-[1.1] font-semibold tracking-[-0.03em]">{heads[intent]}</motion.p>
+        </AnimatePresence>
+        <p className="mt-5 text-right text-[11px] text-white/40">{tx("Sample preview", "নমুনা প্রিভিউ")}</p>
+      </div>
+    </div>
+  );
+}
+
 export function AuthShell({ children }: { children: React.ReactNode }) {
   const { tx } = useI18n();
+  const [panel, setPanel] = useState<{ intent: Intent; d: IntentDetails; name: string } | null>(null);
   return (
+    <AuthPanelCtx.Provider value={{ panel, setPanel }}>
     <div className="min-h-dvh bg-[#eaf2ee] p-0 sm:p-3 lg:p-4">
       <div className="grid min-h-dvh overflow-hidden bg-surface sm:min-h-[calc(100dvh-24px)] sm:rounded-[28px] sm:shadow-[0_30px_80px_-40px_rgba(16,48,42,0.35)] lg:min-h-[calc(100dvh-32px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
         <aside className="relative m-2.5 hidden overflow-hidden rounded-[22px] bg-night-900 text-white lg:sticky lg:top-[26px] lg:flex lg:h-[calc(100dvh-52px)] lg:flex-col lg:self-start">
           <div className="spot-dots pointer-events-none absolute inset-0 opacity-60" aria-hidden />
           <div className="relative flex flex-1 flex-col p-9 xl:p-11">
             <Link href="/" aria-label="UddoyktaHub home" className="w-fit"><Logo light sub={tx("Bangladesh", "বাংলাদেশ")} /></Link>
-            <Story />
+            {panel ? <IntentStage {...panel} /> : <Story />}
           </div>
         </aside>
         <div className="flex min-w-0 flex-col">
@@ -101,5 +134,6 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
         </div>
       </div>
     </div>
+    </AuthPanelCtx.Provider>
   );
 }

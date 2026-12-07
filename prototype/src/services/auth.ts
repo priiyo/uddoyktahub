@@ -56,7 +56,7 @@ export function completeLogin(userId: string, mfa: boolean) {
   audit("auth.login", "session", userId, { severity: mfa ? "notice" : "info", detail: mfa ? "with MFA (DEMO)" : undefined });
 }
 
-export async function registerAccount(input: { name: string; nameBn?: string; identifier: string; password: string; intent: "learn" | "sell" | "buy" | "institution"; district: string; lang: "en" | "bn" }) {
+export async function registerAccount(input: { name: string; nameBn?: string; identifier: string; password: string; intent: "learn" | "sell" | "buy" | "institution"; district: string; lang: "en" | "bn"; details?: import("@/components/auth/intent").IntentDetails }) {
   await latency(600);
   const st = useApp.getState();
   if (findUser(input.identifier)) return { ok: false as const, error: "duplicate" as const };
@@ -88,15 +88,21 @@ export async function registerAccount(input: { name: string; nameBn?: string; id
     ],
   };
   st.add("users", user);
+  const d = input.details;
+  const orgName = input.intent === "sell" && d?.shop.trim() ? d.shop.trim() : input.intent === "buy" && d?.company.trim() ? d.company.trim() : input.intent === "institution" && d?.orgName.trim() ? d.orgName.trim() : "";
   st.add("orgs", {
     id: orgId,
-    name: { en: input.intent === "institution" ? `${input.name}'s institution` : `${input.name}'s workspace`, bn: input.intent === "institution" ? `${user.nameBn}-এর প্রতিষ্ঠান` : `${user.nameBn}-এর ওয়ার্কস্পেস` },
-    type: input.intent === "institution" ? "institution" : input.intent === "buy" ? "corporate" : "personal",
+    name: orgName ? { en: orgName, bn: orgName } : { en: input.intent === "institution" ? `${input.name}'s institution` : `${input.name}'s workspace`, bn: input.intent === "institution" ? `${user.nameBn}-এর প্রতিষ্ঠান` : `${user.nameBn}-এর ওয়ার্কস্পেস` },
+    type: input.intent === "institution" ? "institution" : input.intent === "buy" ? (d?.buyerType === "sme" ? "sme" : "corporate") : input.intent === "sell" && d?.sellAs === "business" ? "provider" : "personal",
     district: input.district,
     verified: "unverified",
     createdAt: now,
   });
+  if (input.intent === "learn" && d) {
+    // FR-ENT-001/002: sign-up answers seed the onboarding questionnaire as a draft.
+    st.setDb({ entProfiles: [...st.entProfiles.filter((x) => x.id !== id), { id, skills: [], experience: "", interests: d.interests, availability: "part", stage: d.stage, pathways: d.pathways, step: 0, completed: false, updatedAt: now }] });
+  }
   st.setDb({ memberships: [...st.memberships, { userId: id, orgId, roles }] });
-  audit("account.register", "user", id, { detail: `intent=${input.intent}; consents captured (FR-IAM-009)` });
+  audit("account.register", "user", id, { detail: `intent=${input.intent}; consents captured (FR-IAM-009)${d ? `; signup details: ${JSON.stringify(input.intent === "learn" ? { stage: d.stage, pathways: d.pathways } : input.intent === "sell" ? { sellAs: d.sellAs, offer: d.offer, category: d.category, coverage: d.coverage } : input.intent === "buy" ? { type: d.buyerType, needs: d.needs } : { kind: d.orgKind, mode: d.mode, seats: d.seats })}` : ""}` });
   return { ok: true as const, user };
 }
