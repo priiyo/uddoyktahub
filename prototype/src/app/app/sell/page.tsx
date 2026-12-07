@@ -67,7 +67,22 @@ export default function SellerHome() {
       </div>
       <Card className="mt-5">
         <CardHeader title={tx("Listings and pricing", "লিস্টিং ও মূল্য")} action={<Link href="/app/sell/listings" className="text-[13px] font-medium text-brand-700 hover:underline">{tx("Manage", "পরিচালনা")}</Link>} />
-        <div className="overflow-x-auto">
+        <ul className="divide-y divide-line border-t border-line md:hidden">
+          {listings.map((l) => (
+            <li key={l.id} className="px-5 py-3.5">
+              <div className="flex items-start justify-between gap-3">
+                <p className="min-w-0 text-[13.5px] font-medium text-ink-900">{L(l.title)}</p>
+                <StatusBadge status={l.status} />
+              </div>
+              <p className="mt-1 text-[12.5px] text-ink-600 tabular">{l.packages.map((p) => bdt(p.price)).join(" / ")}</p>
+              <div className="mt-2 flex items-center justify-between text-[12.5px]">
+                <span className="text-ink-500">{tx(`${l.orders} orders`, `${num(l.orders)}টি অর্ডার`)}</span>
+                <span className="flex items-center gap-3"><Link href={`/app/sell/listings/${l.id}/edit`} className="font-medium text-brand-700">{tx("Edit", "সম্পাদনা")}</Link>{l.status === "published" && <Link href={`/marketplace/${l.slug}`} className="inline-flex text-ink-500" aria-label={tx("View public page", "পাবলিক পেজ দেখুন")}><Eye className="h-4 w-4" /></Link>}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="hidden overflow-x-auto md:block">
           <table className="w-full min-w-[560px] text-[13px]">
             <thead><tr className="border-y border-line bg-ink-50/60 text-left text-[12px] text-ink-500"><th className="px-5 py-2 font-medium">{tx("Listing", "লিস্টিং")}</th><th className="px-3 py-2 font-medium">{tx("Basic / Standard / Premium", "বেসিক / স্ট্যান্ডার্ড / প্রিমিয়াম")}</th><th className="px-3 py-2 font-medium">{tx("Orders", "অর্ডার")}</th><th className="px-3 py-2 font-medium">{tx("Status", "অবস্থা")}</th><th /></tr></thead>
             <tbody className="divide-y divide-line">{listings.map((l) => <tr key={l.id}><td className="px-5 py-2.5 font-medium text-ink-900">{L(l.title)}</td><td className="px-3 py-2.5 tabular text-ink-700">{l.packages.map((p) => bdt(p.price)).join(" / ")}</td><td className="px-3 py-2.5 tabular">{num(l.orders)}</td><td className="px-3 py-2.5"><StatusBadge status={l.status} /></td><td className="px-3 py-2.5 text-right"><Link href={`/app/sell/listings/${l.id}/edit`} className="text-brand-700 hover:underline">{tx("Edit", "সম্পাদনা")}</Link>{l.status === "published" && <Link href={`/marketplace/${l.slug}`} className="ml-3 inline-flex text-ink-500 hover:text-ink-900" aria-label={tx("View public page", "পাবলিক পেজ দেখুন")}><Eye className="h-4 w-4" /></Link>}</td></tr>)}</tbody>

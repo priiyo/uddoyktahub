@@ -22,9 +22,9 @@ export function AnnouncementBar() {
     <AnimatePresence>
       {a && (
         <motion.div key={a.id} initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden border-b border-brand-200 bg-brand-50" role="status">
-          <div className="flex items-center gap-3 px-4 py-2 text-[13px] text-brand-900 sm:px-6 lg:px-8">
-            <Megaphone className="h-4 w-4 shrink-0 text-brand-700" />
-            <p className="min-w-0 flex-1"><b className="font-semibold">{L(a.title)}</b> <span className="text-brand-800">{L(a.body)}</span></p>
+          <div className="flex items-center gap-2.5 px-4 py-1.5 text-[12px] text-brand-900 sm:gap-3 sm:px-6 sm:py-2 sm:text-[13px] lg:px-8">
+            <Megaphone className="h-3.5 w-3.5 shrink-0 text-brand-700 sm:h-4 sm:w-4" />
+            <p className="min-w-0 flex-1"><b className="font-semibold">{L(a.title)}</b> <span className="hidden text-brand-800 sm:inline">{L(a.body)}</span></p>
             <button onClick={() => dismiss(a.id)} className="rounded p-1 text-brand-700 hover:bg-brand-100" aria-label={tx("Dismiss announcement", "ঘোষণা বন্ধ করুন")}><X className="h-4 w-4" /></button>
           </div>
         </motion.div>

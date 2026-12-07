@@ -141,7 +141,7 @@ export function DataTable<T extends { id: string }>({
       ) : (
         <>
           {/* Desktop/tablet table */}
-          <div className={cn("scrollbar-thin overflow-x-auto", mobileCard && "hidden md:block")}>
+          <div className="scrollbar-thin hidden overflow-x-auto md:block">
             <table className="w-full text-left text-[13.5px] md:min-w-[640px]">
               <thead>
                 <tr className="border-b border-line bg-ink-50/60 text-[12px] text-ink-500">
@@ -187,23 +187,22 @@ export function DataTable<T extends { id: string }>({
               </tbody>
             </table>
           </div>
-          {/* Mobile cards */}
-          {mobileCard && (
-            <ul className="divide-y divide-line md:hidden">
-              {view.map((r) => (
-                <li key={r.id}>
-                  <div
-                    role={onRowClick ? "button" : undefined}
-                    tabIndex={onRowClick ? 0 : undefined}
-                    onClick={onRowClick ? () => onRowClick(r) : undefined}
-                    className={cn("block w-full p-4 text-left", onRowClick && "active:bg-ink-50")}
-                  >
-                    {mobileCard(r)}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
+          {/* Mobile cards: a custom card if given, otherwise built from the columns. */}
+          <ul className="divide-y divide-line md:hidden">
+            {view.map((r) => (
+              <li key={r.id}>
+                <div
+                  role={onRowClick ? "button" : undefined}
+                  tabIndex={onRowClick ? 0 : undefined}
+                  onClick={onRowClick ? () => onRowClick(r) : undefined}
+                  onKeyDown={onRowClick ? (e) => e.key === "Enter" && onRowClick(r) : undefined}
+                  className={cn("block w-full min-w-0 p-4 text-left", onRowClick && "active:bg-ink-50", rowClassName?.(r))}
+                >
+                  {mobileCard ? mobileCard(r) : <AutoCard row={r} columns={columns} />}
+                </div>
+              </li>
+            ))}
+          </ul>
           {pages > 1 && (
             <div className="flex items-center justify-between border-t border-line px-4 py-2.5 text-[12.5px] text-ink-500">
               <span>
@@ -221,6 +220,29 @@ export function DataTable<T extends { id: string }>({
           )}
         </>
       )}
+    </div>
+  );
+}
+
+/** Phone layout for any table: first column as the title, the rest as labelled pairs, action columns at the bottom. */
+function AutoCard<T>({ row, columns }: { row: T; columns: Column<T>[] }) {
+  const [first, ...rest] = columns;
+  const fields = rest.filter((c) => c.header.trim());
+  const actions = rest.filter((c) => !c.header.trim());
+  return (
+    <div className="min-w-0 text-[13px]">
+      <div className="min-w-0 font-medium break-words text-ink-900">{first.cell(row)}</div>
+      {fields.length > 0 && (
+        <dl className="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-2.5">
+          {fields.map((c) => (
+            <div key={c.key} className="min-w-0">
+              <dt className="text-[11.5px] text-ink-500">{c.header}</dt>
+              <dd className="mt-0.5 min-w-0 break-words text-ink-800">{c.cell(row)}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {actions.length > 0 && <div className="mt-3 flex flex-wrap items-center gap-2" onClick={(e) => e.stopPropagation()}>{actions.map((c) => <div key={c.key}>{c.cell(row)}</div>)}</div>}
     </div>
   );
 }
