@@ -1,0 +1,7000 @@
+{
+ "role": "ENT",
+ "pages": [
+  {
+   "role": "ENT",
+   "path": "/app",
+   "pattern": "/app",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/start",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "pattern": "/app/account",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/account",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/admin",
+   "pattern": "/app/admin",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/admin/ai",
+   "pattern": "/app/admin/ai",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/ai",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/admin/approvals",
+   "pattern": "/app/admin/approvals",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/approvals",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/admin/configuration",
+   "pattern": "/app/admin/configuration",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/configuration",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/admin/content",
+   "pattern": "/app/admin/content",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/content",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/admin/data",
+   "pattern": "/app/admin/data",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/data",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/admin/devops",
+   "pattern": "/app/admin/devops",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/devops",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/admin/devops/dashboard",
+   "pattern": "/app/admin/devops/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/devops/dashboard",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/admin/flags",
+   "pattern": "/app/admin/flags",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/flags",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/admin/integrations",
+   "pattern": "/app/admin/integrations",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/integrations",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/admin/integrations/dashboard",
+   "pattern": "/app/admin/integrations/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/integrations/dashboard",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/admin/marketing",
+   "pattern": "/app/admin/marketing",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/marketing",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/admin/marketing/dashboard",
+   "pattern": "/app/admin/marketing/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/marketing/dashboard",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/admin/metrics",
+   "pattern": "/app/admin/metrics",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/metrics",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/admin/retention",
+   "pattern": "/app/admin/retention",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/retention",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/admin/roles",
+   "pattern": "/app/admin/roles",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/roles",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/admin/taxonomy",
+   "pattern": "/app/admin/taxonomy",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/taxonomy",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/admin/templates",
+   "pattern": "/app/admin/templates",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/templates",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/admin/users",
+   "pattern": "/app/admin/users",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/users",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/analytics",
+   "pattern": "/app/analytics",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/analytics",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/analytics/impact",
+   "pattern": "/app/analytics/impact",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/analytics/impact",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/audit",
+   "pattern": "/app/audit",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/audit",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/audit/log",
+   "pattern": "/app/audit/log",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/audit/log",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/audit/security",
+   "pattern": "/app/audit/security",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/audit/security",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/billing",
+   "pattern": "/app/billing",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/billing/invoices",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/billing/invoices",
+   "pattern": "/app/billing/invoices",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/billing/invoices",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/billing/subscription",
+   "pattern": "/app/billing/subscription",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/billing/subscription",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy",
+   "pattern": "/app/buy",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/buy",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/rfqs",
+   "pattern": "/app/buy/rfqs",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/buy/rfqs",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/rfqs/new",
+   "pattern": "/app/buy/rfqs/[rfqId]",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/buy/rfqs/new",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/saved",
+   "pattern": "/app/buy/saved",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/buy/saved",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/checkout",
+   "pattern": "/app/checkout",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/orders",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/content",
+   "pattern": "/app/content",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/content",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/finance",
+   "pattern": "/app/finance",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/finance/adjustments",
+   "pattern": "/app/finance/adjustments",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance/adjustments",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/finance/fees",
+   "pattern": "/app/finance/fees",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance/fees",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/finance/reconciliation",
+   "pattern": "/app/finance/reconciliation",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance/reconciliation",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/finance/refunds",
+   "pattern": "/app/finance/refunds",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance/refunds",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/finance/reports",
+   "pattern": "/app/finance/reports",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance/reports",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/finance/transactions",
+   "pattern": "/app/finance/transactions",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance/transactions",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/incubation",
+   "pattern": "/app/incubation",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/incubation",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/incubation/dashboard",
+   "pattern": "/app/incubation/dashboard",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/incubation/dashboard",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/incubation/progress",
+   "pattern": "/app/incubation/progress",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/incubation/progress",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/institution",
+   "pattern": "/app/institution",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/institution",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/institution/programmes",
+   "pattern": "/app/institution/programmes",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/institution/programmes",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/institution/reports",
+   "pattern": "/app/institution/reports",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/institution/reports",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn",
+   "pattern": "/app/learn",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/learn",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/certificates",
+   "pattern": "/app/learn/certificates",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/learn/certificates",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/dashboard",
+   "pattern": "/app/learn/dashboard",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/learn/dashboard",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/mentoring",
+   "pattern": "/app/mentoring",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/mentoring",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/mentoring/sessions",
+   "pattern": "/app/mentoring/sessions",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/mentoring/sessions",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/mentors",
+   "pattern": "/app/mentors",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/mentors",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/milestones",
+   "pattern": "/app/milestones",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/milestones",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/notifications",
+   "pattern": "/app/notifications",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/notifications",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/ops",
+   "pattern": "/app/ops",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/ops",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/ops/disputes",
+   "pattern": "/app/ops/disputes",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/ops/disputes",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/ops/moderation",
+   "pattern": "/app/ops/moderation",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/ops/moderation",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/ops/reports",
+   "pattern": "/app/ops/reports",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/ops/reports",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/ops/verifications",
+   "pattern": "/app/ops/verifications",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/ops/verifications",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders",
+   "pattern": "/app/orders",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/orders",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/org",
+   "pattern": "/app/org",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/org/profile",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/org/contracts",
+   "pattern": "/app/org/contracts",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/org/contracts",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/org/members",
+   "pattern": "/app/org/members",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/org/members",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/org/profile",
+   "pattern": "/app/org/profile",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/org/profile",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/org/units",
+   "pattern": "/app/org/units",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/org/units",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/payments",
+   "pattern": "/app/payments",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/payments",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/portfolio",
+   "pattern": "/app/portfolio",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/portfolio",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/sell",
+   "pattern": "/app/sell",
+   "from": "routes.json",
+   "status": "SWITCHED-TO-SEL",
+   "finalUrl": "/app/sell",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/sell/earnings",
+   "pattern": "/app/sell/earnings",
+   "from": "routes.json",
+   "status": "SWITCHED-TO-SEL",
+   "finalUrl": "/app/sell/earnings",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/sell/freelancer",
+   "pattern": "/app/sell/freelancer",
+   "from": "routes.json",
+   "status": "SWITCHED-TO-SEL",
+   "finalUrl": "/app/sell/freelancer",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/sell/listings",
+   "pattern": "/app/sell/listings",
+   "from": "routes.json",
+   "status": "SWITCHED-TO-SEL",
+   "finalUrl": "/app/sell/listings",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/sell/onboarding",
+   "pattern": "/app/sell/onboarding",
+   "from": "routes.json",
+   "status": "SWITCHED-TO-SEL",
+   "finalUrl": "/app/sell/onboarding",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/sell/rfqs",
+   "pattern": "/app/sell/rfqs",
+   "from": "routes.json",
+   "status": "SWITCHED-TO-SEL",
+   "finalUrl": "/app/sell/rfqs",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/sme",
+   "pattern": "/app/sme",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sme",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start",
+   "pattern": "/app/start",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/start",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/onboarding",
+   "pattern": "/app/start/onboarding",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/start/onboarding",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/pathways",
+   "pattern": "/app/start/pathways",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/start/pathways",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/readiness",
+   "pattern": "/app/start/readiness",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/start/readiness",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio",
+   "pattern": "/app/studio",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/studio",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "pattern": "/app/studio/canvas",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/studio/canvas",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/dashboard",
+   "pattern": "/app/studio/dashboard",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/studio/dashboard",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/documents",
+   "pattern": "/app/studio/documents",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/studio/documents",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/feedback",
+   "pattern": "/app/studio/feedback",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/studio/feedback",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/launch",
+   "pattern": "/app/studio/launch",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/studio/launch",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/persona",
+   "pattern": "/app/studio/persona",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/studio/persona",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/pricing",
+   "pattern": "/app/studio/pricing",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/studio/pricing",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/publish",
+   "pattern": "/app/studio/publish",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/studio/publish",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/sme-readiness",
+   "pattern": "/app/studio/sme-readiness",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/sme-readiness",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/templates",
+   "pattern": "/app/studio/templates",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/studio/templates",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/support",
+   "pattern": "/app/support",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/support",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/support/console",
+   "pattern": "/app/support/console",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/support/console",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/support/dashboard",
+   "pattern": "/app/support/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/support/dashboard",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/train",
+   "pattern": "/app/train",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/train",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/train/cohorts",
+   "pattern": "/app/train/cohorts",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/train/cohorts",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/train/marking",
+   "pattern": "/app/train/marking",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/train/marking",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/live/c_found/c_found-m3-l2",
+   "pattern": "/app/live/[courseId]/[lessonId]",
+   "from": "/app",
+   "status": "OPEN",
+   "finalUrl": "/app/live/c_found/c_found-m3-l2",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/c_found-m3-l1",
+   "pattern": "/app/learn/[courseId]/[lessonId]",
+   "from": "/app",
+   "status": "OPEN",
+   "finalUrl": "/app/learn/c_found/c_found-m3-l1",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "pattern": "/app/studio/offers/[offerId]",
+   "from": "/app",
+   "status": "OPEN",
+   "finalUrl": "/app/studio/offers/of_rahima_corp",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/rfqs/new",
+   "pattern": "/app/buy/rfqs/[rfqId]",
+   "from": "/app/buy",
+   "status": "OPEN",
+   "finalUrl": "/app/buy/rfqs/new",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/marketplace/photo-priya",
+   "pattern": "/marketplace/[listingSlug]",
+   "from": "/app/buy/saved",
+   "status": "OPEN",
+   "finalUrl": "/marketplace/photo-priya",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/quiz/c_found-m2-l3",
+   "pattern": "/app/learn/[courseId]/quiz/[assessmentId]",
+   "from": "/app/learn",
+   "status": "OPEN",
+   "finalUrl": "/app/learn/c_found/quiz/c_found-m2-l3",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/assignment/c_found-m3-l3",
+   "pattern": "/app/learn/[courseId]/assignment/[assessmentId]",
+   "from": "/app/learn",
+   "status": "OPEN",
+   "finalUrl": "/app/learn/c_found/assignment/c_found-m3-l3",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/mentors/m_tanvir/book",
+   "pattern": "/app/mentors/[mentorId]/book",
+   "from": "/app/mentors",
+   "status": "OPEN",
+   "finalUrl": "/app/mentors/m_tanvir/book",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders/ord2",
+   "pattern": "/app/orders/[orderId]",
+   "from": "/app/sell",
+   "status": "OPEN",
+   "finalUrl": "/app/orders/ord2",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/sell/listings/l_kantha/edit",
+   "pattern": "/app/sell/listings/[listingId]/edit",
+   "from": "/app/sell",
+   "status": "SWITCHED-TO-SEL",
+   "finalUrl": "/app/sell/listings/l_kantha/edit",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/sellers/rahima",
+   "pattern": "/sellers/[slug]",
+   "from": "/app/sell/freelancer",
+   "status": "OPEN",
+   "finalUrl": "/sellers/rahima",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/legal/terms",
+   "pattern": "/legal/[doc]",
+   "from": "/marketplace/photo-priya",
+   "status": "OPEN",
+   "finalUrl": "/legal/terms",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders/ord2/messages",
+   "pattern": "/app/orders/[orderId]/messages",
+   "from": "/app/orders/ord2",
+   "status": "OPEN",
+   "finalUrl": "/app/orders/ord2/messages",
+   "errors": []
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders/ord2/dispute",
+   "pattern": "/app/orders/[orderId]/dispute",
+   "from": "/app/orders/ord2",
+   "status": "OPEN",
+   "finalUrl": "/app/orders/ord2/dispute",
+   "errors": []
+  }
+ ],
+ "results": [
+  {
+   "role": "ENT",
+   "path": "/app",
+   "kind": "link",
+   "label": "Open class",
+   "href": "/app/live/c_found/c_found-m3-l2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app",
+   "kind": "link",
+   "label": "Continue learning",
+   "href": "/app/learn/c_found/c_found-m3-l1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app",
+   "kind": "link",
+   "label": "Business Studio",
+   "href": "/app/studio/dashboard",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app",
+   "kind": "link",
+   "label": "Learn",
+   "href": "/app/learn",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app",
+   "kind": "link",
+   "label": "Build",
+   "href": "/app/studio/dashboard",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app",
+   "kind": "link",
+   "label": "Launch",
+   "href": "/app/studio/publish",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app",
+   "kind": "link",
+   "label": "Earn",
+   "href": "/app/orders",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app",
+   "kind": "link",
+   "label": "Scale",
+   "href": "/app/incubation/dashboard",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app",
+   "kind": "link",
+   "label": "Business Foundations for New Entrepreneurs Cost-plus vs value pricing ",
+   "href": "/app/learn/c_found/c_found-m3-l1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app",
+   "kind": "link",
+   "label": "Action plan",
+   "href": "/app/start/readiness",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app",
+   "kind": "link",
+   "label": "Business plan sections done +15",
+   "href": "/app/studio/templates",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app",
+   "kind": "link",
+   "label": "Trade licence / ID verified +10",
+   "href": "/app/studio/documents",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app",
+   "kind": "link",
+   "label": "Offer approved +10",
+   "href": "/app/studio/publish",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app",
+   "kind": "link",
+   "label": "Mentors",
+   "href": "/app/mentors",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app",
+   "kind": "link",
+   "label": "Open",
+   "href": "/app/studio/pricing",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app",
+   "kind": "link",
+   "label": "Open",
+   "href": "/app/studio/templates",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app",
+   "kind": "link",
+   "label": "Open",
+   "href": "/app/learn/c_found/c_found-m2-l2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app",
+   "kind": "link",
+   "label": "Open",
+   "href": "/app/studio/offers/of_rahima_corp",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app",
+   "kind": "link",
+   "label": "All",
+   "href": "/app/milestones",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app",
+   "kind": "link",
+   "label": "Your quote was shortlisted. Open your Seller workspace to follow up.",
+   "href": "/app/sell/rfqs",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start",
+   "kind": "button:button",
+   "label": "Open class",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/live/c_found/c_found-m3-l2"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start",
+   "kind": "button:button",
+   "label": "Continue learning",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/learn/c_found/c_found-m3-l1"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start",
+   "kind": "button:button",
+   "label": "Business Studio",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/studio/dashboard"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start",
+   "kind": "input",
+   "label": "New task",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start",
+   "kind": "button:submit",
+   "label": "Add",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start",
+   "kind": "button",
+   "label": "SRS Appendix F functions on this dashboard A×4",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "UddoyktaHub home",
+   "href": "/",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Home D06",
+   "href": "/app/start",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Learning dashboard D05",
+   "href": "/app/learn/dashboard",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "My courses",
+   "href": "/app/learn",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Course catalogue",
+   "href": "/programmes",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Certificates",
+   "href": "/app/learn/certificates",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Business Studio D09",
+   "href": "/app/studio/dashboard",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Readiness",
+   "href": "/app/start/readiness",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Portfolio",
+   "href": "/app/portfolio",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Milestones",
+   "href": "/app/milestones",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Mentors",
+   "href": "/app/mentors",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Incubation D12",
+   "href": "/app/incubation/dashboard",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Marketplace",
+   "href": "/marketplace",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Saved",
+   "href": "/app/buy/saved",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Orders",
+   "href": "/app/orders",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Subscription",
+   "href": "/app/billing/subscription",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Invoices",
+   "href": "/app/billing/invoices",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Notifications 2",
+   "href": "/app/notifications",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Help & support",
+   "href": "/app/support",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Prototype coverage",
+   "href": "/app/coverage",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "button",
+   "label": "Collapse sidebar",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Switch organization or role",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "button",
+   "label": "Search or jump to… Ctrl K",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "button",
+   "label": "বাংলায় দেখুন",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Notifications, 2 unread",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Account menu",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "button",
+   "label": "Dismiss announcement",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "tab",
+   "label": "Profile",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "tab",
+   "label": "Security",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "tab",
+   "label": "Privacy and data",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Change profile photo",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Add a photo",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "input",
+   "label": "Rahima Akter",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "input",
+   "label": "রহিমা আক্তার",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "input",
+   "label": "01710000101",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "select",
+   "label": "Dhaka Chattogram Rajshahi Khulna Sylhet Barishal Rangpur Mymensingh Ga",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "select",
+   "label": "English বাংলা",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select en->bn"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Save profile",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/billing/invoices",
+   "kind": "button:button",
+   "label": "To pay ৳0 0 invoices",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/billing/invoices",
+   "kind": "button:button",
+   "label": "Paid so far ৳4,574 2 invoices",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/billing/invoices",
+   "kind": "tab",
+   "label": "To pay 0",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/billing/invoices",
+   "kind": "tab",
+   "label": "Paid 2",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/billing/invoices",
+   "kind": "tab",
+   "label": "All 2",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/billing/invoices",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/billing/invoices",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:invoices-DEMO.csv"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/billing/invoices",
+   "kind": "button",
+   "label": "Total",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/billing/invoices",
+   "kind": "button",
+   "label": "Due",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/billing/invoices",
+   "kind": "button:button",
+   "label": "To pay ৳0 0 invoices",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/billing/invoices",
+   "kind": "button:button",
+   "label": "Paid so far ৳4,574 2 invoices",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/billing/invoices",
+   "kind": "tab",
+   "label": "To pay 0",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/billing/invoices",
+   "kind": "tab",
+   "label": "Paid 2",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/billing/invoices",
+   "kind": "tab",
+   "label": "All 2",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/billing/invoices",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/billing/invoices",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:invoices-DEMO.csv"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/billing/invoices",
+   "kind": "button",
+   "label": "Total",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/billing/invoices",
+   "kind": "button",
+   "label": "Due",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/billing/subscription",
+   "kind": "link",
+   "label": "Invoices",
+   "href": "/app/billing/invoices",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/billing/subscription",
+   "kind": "button:button",
+   "label": "Invoices",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/billing/invoices"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/billing/subscription",
+   "kind": "button:button",
+   "label": "Cancel plan",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/billing/subscription",
+   "kind": "tab",
+   "label": "Monthly",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/billing/subscription",
+   "kind": "tab",
+   "label": "Yearly · 2 months free",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/billing/subscription",
+   "kind": "button:button",
+   "label": "Switch to Free",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/billing/subscription",
+   "kind": "button:button",
+   "label": "Current plan",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/billing/subscription",
+   "kind": "button:button",
+   "label": "Choose Growth",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/billing/subscription",
+   "kind": "button:button",
+   "label": "Choose Pro",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy",
+   "kind": "link",
+   "label": "Discover suppliers",
+   "href": "/marketplace",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy",
+   "kind": "link",
+   "label": "New RFQ",
+   "href": "/app/buy/rfqs/new",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy",
+   "kind": "link",
+   "label": "All orders",
+   "href": "/app/orders",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy",
+   "kind": "link",
+   "label": "Open",
+   "href": "/app/buy/rfqs",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy",
+   "kind": "link",
+   "label": "Quotes to review 0",
+   "href": "/app/buy/rfqs",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy",
+   "kind": "link",
+   "label": "Invoices to pay 0",
+   "href": "/app/billing/invoices",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy",
+   "kind": "link",
+   "label": "Saved suppliers 1",
+   "href": "/app/buy/saved",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy",
+   "kind": "link",
+   "label": "Top-rated suppliers",
+   "href": "/marketplace?sort=rating",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy",
+   "kind": "button:button",
+   "label": "Discover suppliers",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /marketplace"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy",
+   "kind": "button:button",
+   "label": "New RFQ",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/buy/rfqs/new"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy",
+   "kind": "button",
+   "label": "SRS Appendix F functions on this dashboard A×2 E×2",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/rfqs",
+   "kind": "link",
+   "label": "New RFQ",
+   "href": "/app/buy/rfqs/new",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/rfqs",
+   "kind": "link",
+   "label": "Create one",
+   "href": "/app/buy/rfqs/new",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/rfqs",
+   "kind": "button:button",
+   "label": "New RFQ",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/buy/rfqs/new"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/rfqs",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/rfqs",
+   "kind": "button:button",
+   "label": "Create one",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/buy/rfqs/new"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/rfqs/new",
+   "kind": "link",
+   "label": "RFQs",
+   "href": "/app/buy/rfqs",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "1 What you need",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "2 Budget & timing",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "3 Who can quote",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/rfqs/new",
+   "kind": "input",
+   "label": "e.g. Eid gift hampers for 120 staff",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/rfqs/new",
+   "kind": "select",
+   "label": "Design & Branding Digital Marketing Web & Tech Accounts & Compliance W",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select design->marketing"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/rfqs/new",
+   "kind": "textarea",
+   "label": "",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button",
+   "label": "Drop a file or click to upload .pdf .jpg .jpeg .png .docx .xlsx · max ",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "filechooser"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "Back",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "Save draft",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/buy/rfqs/rfq_g7raedcdd"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "Continue",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/saved",
+   "kind": "link",
+   "label": "Browse marketplace",
+   "href": "/marketplace",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/saved",
+   "kind": "link",
+   "label": "Service Priya Saha Product photography for e-commerce 4.9 (52) Dhaka F",
+   "href": "/marketplace/photo-priya",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/saved",
+   "kind": "link",
+   "label": "See all",
+   "href": "/marketplace",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/saved",
+   "kind": "link",
+   "label": "Service Farhan Ahmed Logo & brand identity for small businesses 4.9 (8",
+   "href": "/marketplace/logo-farhan",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/saved",
+   "kind": "link",
+   "label": "Service Tanvir Hasan In-house digital marketing workshop for SMEs 4.9 ",
+   "href": "/marketplace/mkt_train-tanvir",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/saved",
+   "kind": "link",
+   "label": "Service Farhan Ahmed Product packaging & label design 4.8 (41) Chattog",
+   "href": "/marketplace/pack-farhan",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/saved",
+   "kind": "link",
+   "label": "Service Shapla Das Monthly bookkeeping for small shops 4.8 (47) Barish",
+   "href": "/marketplace/books-shapla",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/saved",
+   "kind": "button:button",
+   "label": "Browse marketplace",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /marketplace"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/saved",
+   "kind": "button:button",
+   "label": "Clear all",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/saved",
+   "kind": "button",
+   "label": "Remove from saved",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/saved",
+   "kind": "button",
+   "label": "Save",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/saved",
+   "kind": "button",
+   "label": "Save",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/saved",
+   "kind": "button",
+   "label": "Save",
+   "nth": 2,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/saved",
+   "kind": "button",
+   "label": "Save",
+   "nth": 3,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "0 In progress",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "1 Completed",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "1 Cancelled / disputes",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "Active 0",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "Completed 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "Cancelled & disputes 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "All 2",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:orders-DEMO.csv"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders",
+   "kind": "button",
+   "label": "Amount",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders",
+   "kind": "button",
+   "label": "Created",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/incubation",
+   "kind": "link",
+   "label": "View progress",
+   "href": "/app/incubation/progress",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/incubation",
+   "kind": "button:button",
+   "label": "View progress",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/incubation/progress"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/incubation/dashboard",
+   "kind": "link",
+   "label": "Improve readiness",
+   "href": "/app/start/readiness",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/incubation/dashboard",
+   "kind": "button:button",
+   "label": "Improve readiness",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/start/readiness"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/incubation/dashboard",
+   "kind": "button",
+   "label": "SRS Appendix F functions on this dashboard C×4",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/incubation/progress",
+   "kind": "link",
+   "label": "Incubation",
+   "href": "/app/incubation",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/incubation/progress",
+   "kind": "button",
+   "label": "Trade licence uploaded due 28 Nov 2026 · 10 days ago",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/incubation/progress",
+   "kind": "button",
+   "label": "Complete business plan due 15 Dec 2026 · in 7 days",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/incubation/progress",
+   "kind": "button",
+   "label": "First corporate order due 29 Dec 2026 · in 21 days",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/incubation/progress",
+   "kind": "button",
+   "label": "Pitch to panel due 12 Jan 2027 · 12 Jan 2027",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn",
+   "kind": "link",
+   "label": "Open class",
+   "href": "/app/live/c_found/c_found-m3-l2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn",
+   "kind": "link",
+   "label": "Browse courses",
+   "href": "/programmes",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn",
+   "kind": "link",
+   "label": "Rajshahi Cohort 1 56%",
+   "href": "/app/learn/c_found/c_found-m3-l1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn",
+   "kind": "link",
+   "label": "Business Foundations for New Entrepreneurs",
+   "href": "/app/learn/c_found/c_found-m3-l1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn",
+   "kind": "link",
+   "label": "Lessons: 4/6",
+   "href": "/app/learn/c_found/c_found-m3-l1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn",
+   "kind": "link",
+   "label": "Quiz: 0/1",
+   "href": "/app/learn/c_found/quiz/c_found-m2-l3",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn",
+   "kind": "link",
+   "label": "Assignments: 1/2",
+   "href": "/app/learn/c_found/assignment/c_found-m3-l3",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn",
+   "kind": "link",
+   "label": "Capstone: To do",
+   "href": "/app/learn/c_found/capstone",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn",
+   "kind": "link",
+   "label": "Certificate: Locked",
+   "href": "/app/learn/certificates",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn",
+   "kind": "link",
+   "label": "14%",
+   "href": "/app/learn/c_digital/c_digital-m1-l2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn",
+   "kind": "link",
+   "label": "Digital Marketing & Facebook Commerce",
+   "href": "/app/learn/c_digital/c_digital-m1-l2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn",
+   "kind": "link",
+   "label": "Lessons: 1/5",
+   "href": "/app/learn/c_digital/c_digital-m1-l2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn",
+   "kind": "link",
+   "label": "Quiz: 0/1",
+   "href": "/app/learn/c_digital/quiz/c_digital-m1-l3",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn",
+   "kind": "link",
+   "label": "Assignments: 0/1",
+   "href": "/app/learn/c_digital/assignment/c_digital-m2-l3",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn",
+   "kind": "link",
+   "label": "Capstone: To do",
+   "href": "/app/learn/c_digital/capstone",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn",
+   "kind": "link",
+   "label": "Certificate: Locked",
+   "href": "/app/learn/certificates",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn",
+   "kind": "button:button",
+   "label": "Open class",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/live/c_found/c_found-m3-l2"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn",
+   "kind": "button:button",
+   "label": "Browse courses",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /programmes"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn",
+   "kind": "tab",
+   "label": "In progress 2",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn",
+   "kind": "tab",
+   "label": "Finished 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn",
+   "kind": "tab",
+   "label": "Waitlist 0",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/certificates",
+   "kind": "link",
+   "label": "Check a certificate",
+   "href": "/verify-certificate",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/certificates",
+   "kind": "link",
+   "label": "Verify",
+   "href": "/verify-certificate?code=UH-CRT-2026-0412",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/certificates",
+   "kind": "link",
+   "label": "Keep going",
+   "href": "/app/learn/c_found/c_found-m3-l1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/certificates",
+   "kind": "link",
+   "label": "Continue",
+   "href": "/app/learn/c_found/c_found-m3-l1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/certificates",
+   "kind": "link",
+   "label": "Continue",
+   "href": "/app/learn/c_digital/c_digital-m1-l2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/certificates",
+   "kind": "button:button",
+   "label": "Check a certificate",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /verify-certificate"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/certificates",
+   "kind": "button:button",
+   "label": "Open certificate",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/certificates",
+   "kind": "button:button",
+   "label": "UH-CRT-2026-0412",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/certificates",
+   "kind": "button:button",
+   "label": "Download",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/certificates",
+   "kind": "button:button",
+   "label": "Keep going",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/learn/c_found/c_found-m3-l1"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/certificates",
+   "kind": "button:button",
+   "label": "Continue",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/learn/c_found/c_found-m3-l1"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/certificates",
+   "kind": "button:button",
+   "label": "Continue",
+   "nth": 1,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/learn/c_digital/c_digital-m1-l2"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/dashboard",
+   "kind": "link",
+   "label": "Open class",
+   "href": "/app/live/c_found/c_found-m3-l2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/dashboard",
+   "kind": "link",
+   "label": "Continue",
+   "href": "/app/learn/c_found/c_found-m3-l1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/dashboard",
+   "kind": "link",
+   "label": "My courses",
+   "href": "/app/learn",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/dashboard",
+   "kind": "link",
+   "label": "All",
+   "href": "/app/learn",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/dashboard",
+   "kind": "link",
+   "label": "Business Foundations for New Entrepreneurs 4 lessons left 56%",
+   "href": "/app/learn/c_found/c_found-m3-l1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/dashboard",
+   "kind": "link",
+   "label": "Branding & Packaging that Sells Finished 100%",
+   "href": "/app/learn/c_brand/c_brand-m1-l1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/dashboard",
+   "kind": "link",
+   "label": "Digital Marketing & Facebook Commerce 6 lessons left 14%",
+   "href": "/app/learn/c_digital/c_digital-m1-l2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/dashboard",
+   "kind": "button:button",
+   "label": "Open class",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/live/c_found/c_found-m3-l2"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/dashboard",
+   "kind": "button:button",
+   "label": "Continue",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/learn/c_found/c_found-m3-l1"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/dashboard",
+   "kind": "button:button",
+   "label": "My courses",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/learn"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/dashboard",
+   "kind": "button",
+   "label": "SRS Appendix F functions on this dashboard A×5",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/mentors",
+   "kind": "link",
+   "label": "Book a session",
+   "href": "/app/mentors/m_tanvir/book",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/mentors",
+   "kind": "link",
+   "label": "Book a session",
+   "href": "/app/mentors/m_hasan/book",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/mentors",
+   "kind": "link",
+   "label": "Book a session",
+   "href": "/app/mentors/m_farhan/book",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/mentors",
+   "kind": "input",
+   "label": "Search mentors",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/mentors",
+   "kind": "button:button",
+   "label": "Book a session",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/mentors/m_tanvir/book"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/mentors",
+   "kind": "button:button",
+   "label": "Book a session",
+   "nth": 1,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/mentors/m_hasan/book"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/mentors",
+   "kind": "button:button",
+   "label": "Book a session",
+   "nth": 2,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/mentors/m_farhan/book"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/notifications",
+   "kind": "link",
+   "label": "Quote shortlisted Meghna Textiles shortlisted your quote for RFQ-2026-",
+   "href": "/app/sell/rfqs",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/notifications",
+   "kind": "link",
+   "label": "Mentor session confirmed Tanvir Hasan accepted your session for tomorr",
+   "href": "/app/mentors",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/notifications",
+   "kind": "link",
+   "label": "Assignment graded Customer persona worksheet: 85/100. 3 days ago",
+   "href": "/app/learn",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/notifications",
+   "kind": "button:button",
+   "label": "Mark all read",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/notifications",
+   "kind": "tab",
+   "label": "All 3",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/notifications",
+   "kind": "tab",
+   "label": "Unread 2",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/notifications",
+   "kind": "tab",
+   "label": "Preferences",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "0 In progress",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "1 Completed",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "1 Cancelled / disputes",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "Active 0",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "Completed 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "Cancelled & disputes 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "All 2",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:orders-DEMO.csv"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders",
+   "kind": "button",
+   "label": "Amount",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders",
+   "kind": "button",
+   "label": "Created",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/org",
+   "kind": "link",
+   "label": "Team",
+   "href": "/app/org/members",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/org/profile",
+   "kind": "button:button",
+   "label": "Save changes",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "Rahima's Nakshi Studio",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "রহিমার নকশি স্টুডিও",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "personal",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/org/profile",
+   "kind": "select",
+   "label": "Dhaka Chattogram Rajshahi Khulna Sylhet Barishal Rangpur Mymensingh Ga",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select Rajshahi->Dhaka"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "TRAD/DNCC/012345/2026",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "123456789012",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/org/members",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/org/members",
+   "kind": "select",
+   "label": "Role",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->INS"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/org/profile",
+   "kind": "link",
+   "label": "Team",
+   "href": "/app/org/members",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/org/profile",
+   "kind": "button:button",
+   "label": "Save changes",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "Rahima's Nakshi Studio",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "রহিমার নকশি স্টুডিও",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "personal",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/org/profile",
+   "kind": "select",
+   "label": "Dhaka Chattogram Rajshahi Khulna Sylhet Barishal Rangpur Mymensingh Ga",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select Rajshahi->Dhaka"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "TRAD/DNCC/012345/2026",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "123456789012",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/org/units",
+   "kind": "input",
+   "label": "New unit name",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/org/units",
+   "kind": "button:submit",
+   "label": "Add",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/payments",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/payments",
+   "kind": "select",
+   "label": "Status",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->succeeded"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/payments",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:my-payments-DEMO.csv"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/payments",
+   "kind": "button",
+   "label": "Amount",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/payments",
+   "kind": "button",
+   "label": "When",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/portfolio",
+   "kind": "button:button",
+   "label": "Add item",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/portfolio",
+   "kind": "tab",
+   "label": "All 3",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/portfolio",
+   "kind": "tab",
+   "label": "Skill 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/portfolio",
+   "kind": "tab",
+   "label": "Credential 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/portfolio",
+   "kind": "tab",
+   "label": "Project 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/portfolio",
+   "kind": "tab",
+   "label": "Work sample 0",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/portfolio",
+   "kind": "button",
+   "label": "Delete",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/portfolio",
+   "kind": "button",
+   "label": "Delete",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/portfolio",
+   "kind": "button",
+   "label": "Delete",
+   "nth": 2,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start",
+   "kind": "link",
+   "label": "Open class",
+   "href": "/app/live/c_found/c_found-m3-l2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start",
+   "kind": "link",
+   "label": "Continue learning",
+   "href": "/app/learn/c_found/c_found-m3-l1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start",
+   "kind": "link",
+   "label": "Business Studio",
+   "href": "/app/studio/dashboard",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start",
+   "kind": "link",
+   "label": "Learn",
+   "href": "/app/learn",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start",
+   "kind": "link",
+   "label": "Build",
+   "href": "/app/studio/dashboard",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start",
+   "kind": "link",
+   "label": "Launch",
+   "href": "/app/studio/publish",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start",
+   "kind": "link",
+   "label": "Earn",
+   "href": "/app/orders",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start",
+   "kind": "link",
+   "label": "Scale",
+   "href": "/app/incubation/dashboard",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start",
+   "kind": "link",
+   "label": "Business Foundations for New Entrepreneurs Cost-plus vs value pricing ",
+   "href": "/app/learn/c_found/c_found-m3-l1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start",
+   "kind": "link",
+   "label": "Action plan",
+   "href": "/app/start/readiness",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start",
+   "kind": "link",
+   "label": "Business plan sections done +15",
+   "href": "/app/studio/templates",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start",
+   "kind": "link",
+   "label": "Trade licence / ID verified +10",
+   "href": "/app/studio/documents",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start",
+   "kind": "link",
+   "label": "Offer approved +10",
+   "href": "/app/studio/publish",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start",
+   "kind": "link",
+   "label": "Mentors",
+   "href": "/app/mentors",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start",
+   "kind": "link",
+   "label": "Open",
+   "href": "/app/studio/pricing",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start",
+   "kind": "link",
+   "label": "Open",
+   "href": "/app/studio/templates",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start",
+   "kind": "link",
+   "label": "Open",
+   "href": "/app/learn/c_found/c_found-m2-l2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start",
+   "kind": "link",
+   "label": "Open",
+   "href": "/app/studio/offers/of_rahima_corp",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start",
+   "kind": "link",
+   "label": "All",
+   "href": "/app/milestones",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start",
+   "kind": "link",
+   "label": "Your quote was shortlisted. Open your Seller workspace to follow up.",
+   "href": "/app/sell/rfqs",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start",
+   "kind": "button:button",
+   "label": "Open class",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/live/c_found/c_found-m3-l2"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start",
+   "kind": "button:button",
+   "label": "Continue learning",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/learn/c_found/c_found-m3-l1"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start",
+   "kind": "button:button",
+   "label": "Business Studio",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/studio/dashboard"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start",
+   "kind": "input",
+   "label": "New task",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start",
+   "kind": "button:submit",
+   "label": "Add",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start",
+   "kind": "button",
+   "label": "SRS Appendix F functions on this dashboard A×4",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/onboarding",
+   "kind": "link",
+   "label": "Home",
+   "href": "/app/start",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/onboarding",
+   "kind": "button:button",
+   "label": "1 Skills",
+   "nth": 0,
+   "outcome": "NO-RESPONSE"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/onboarding",
+   "kind": "button:button",
+   "label": "2 Experience",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/onboarding",
+   "kind": "button:button",
+   "label": "3 Location & time",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/onboarding",
+   "kind": "button:button",
+   "label": "4 Business stage",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/onboarding",
+   "kind": "input",
+   "label": "Skill",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/onboarding",
+   "kind": "button:submit",
+   "label": "Add",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/onboarding",
+   "kind": "button",
+   "label": "Remove Nakshi kantha embroidery",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/onboarding",
+   "kind": "button",
+   "label": "Remove Product photography (phone)",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/onboarding",
+   "kind": "button",
+   "label": "Remove Facebook selling",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/onboarding",
+   "kind": "button",
+   "label": "+ Embroidery",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/onboarding",
+   "kind": "button",
+   "label": "+ Cooking",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/onboarding",
+   "kind": "button",
+   "label": "+ Graphic design",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/onboarding",
+   "kind": "button",
+   "label": "+ Web development",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/onboarding",
+   "kind": "button",
+   "label": "+ Photography",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/onboarding",
+   "kind": "button",
+   "label": "+ Bookkeeping",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/onboarding",
+   "kind": "button",
+   "label": "+ Tailoring",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/onboarding",
+   "kind": "button",
+   "label": "+ Content writing",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/onboarding",
+   "kind": "button",
+   "label": "+ Farming",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/onboarding",
+   "kind": "button",
+   "label": "+ Teaching",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/onboarding",
+   "kind": "button",
+   "label": "+ Sales",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/onboarding",
+   "kind": "button",
+   "label": "+ Repair",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/onboarding",
+   "kind": "button:button",
+   "label": "Back",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/onboarding",
+   "kind": "button:button",
+   "label": "Save draft",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/onboarding",
+   "kind": "button:button",
+   "label": "Next",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/pathways",
+   "kind": "link",
+   "label": "Home",
+   "href": "/app/start",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/pathways",
+   "kind": "button",
+   "label": "Service business Sell your time and skill: design, repair, bookkeeping",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/pathways",
+   "kind": "button",
+   "label": "Product business Make or source goods: crafts, food, textiles…",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/pathways",
+   "kind": "button",
+   "label": "Freelancing Package skills for local and online clients",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/pathways",
+   "kind": "button",
+   "label": "SME digitisation Take an existing shop online with books and payments",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/pathways",
+   "kind": "button",
+   "label": "Startup A scalable idea that may need incubation",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/pathways",
+   "kind": "button:button",
+   "label": "Save pathways",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/start"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/readiness",
+   "kind": "link",
+   "label": "Next: Business plan sections done",
+   "href": "/app/studio/templates",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/readiness",
+   "kind": "link",
+   "label": "+15 Business plan sections done",
+   "href": "/app/studio/templates",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/readiness",
+   "kind": "link",
+   "label": "+10 Trade licence / ID verified",
+   "href": "/app/studio/documents",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/readiness",
+   "kind": "link",
+   "label": "+10 Offer approved",
+   "href": "/app/studio/publish",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/start/readiness",
+   "kind": "button:button",
+   "label": "Next: Business plan sections done",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/studio/templates"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio",
+   "kind": "link",
+   "label": "Overview",
+   "href": "/app/studio",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio",
+   "kind": "link",
+   "label": "Canvas",
+   "href": "/app/studio/canvas",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio",
+   "kind": "link",
+   "label": "Persona",
+   "href": "/app/studio/persona",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio",
+   "kind": "link",
+   "label": "Pricing",
+   "href": "/app/studio/pricing",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio",
+   "kind": "link",
+   "label": "Plan",
+   "href": "/app/studio/templates",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio",
+   "kind": "link",
+   "label": "Documents",
+   "href": "/app/studio/documents",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio",
+   "kind": "link",
+   "label": "Launch",
+   "href": "/app/studio/launch",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio",
+   "kind": "link",
+   "label": "Feedback",
+   "href": "/app/studio/feedback",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio",
+   "kind": "link",
+   "label": "Publish",
+   "href": "/app/studio/publish",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio",
+   "kind": "link",
+   "label": "Continue",
+   "href": "/app/studio/templates",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio",
+   "kind": "link",
+   "label": "Profile",
+   "href": "/app/studio",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio",
+   "kind": "link",
+   "label": "Canvas",
+   "href": "/app/studio/canvas",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio",
+   "kind": "link",
+   "label": "Persona",
+   "href": "/app/studio/persona",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio",
+   "kind": "link",
+   "label": "Pricing",
+   "href": "/app/studio/pricing",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio",
+   "kind": "link",
+   "label": "Plan",
+   "href": "/app/studio/templates",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio",
+   "kind": "link",
+   "label": "Documents",
+   "href": "/app/studio/documents",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio",
+   "kind": "link",
+   "label": "Offer",
+   "href": "/app/studio/publish",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio",
+   "kind": "link",
+   "label": "Canvas 9/9",
+   "href": "/app/studio/canvas",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio",
+   "kind": "link",
+   "label": "Persona Nadia, 31",
+   "href": "/app/studio/persona",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio",
+   "kind": "link",
+   "label": "Pricing 35% margin",
+   "href": "/app/studio/pricing",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio",
+   "kind": "link",
+   "label": "Plan 3/8",
+   "href": "/app/studio/templates",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio",
+   "kind": "link",
+   "label": "Documents 2 files",
+   "href": "/app/studio/documents",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio",
+   "kind": "link",
+   "label": "Offers 1",
+   "href": "/app/studio/publish",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio",
+   "kind": "link",
+   "label": "Draft Eid corporate gift hampers ৳1,500 ৳2,850 ৳4,800",
+   "href": "/app/studio/offers/of_rahima_corp",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio",
+   "kind": "button:button",
+   "label": "AI Ask the assistant ADVISORY",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio",
+   "kind": "button:button",
+   "label": "Continue",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/studio/templates"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio",
+   "kind": "button:button",
+   "label": "New offer",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/studio/offers/of_016ln083a"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "link",
+   "label": "Overview",
+   "href": "/app/studio",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "link",
+   "label": "Canvas",
+   "href": "/app/studio/canvas",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "link",
+   "label": "Persona",
+   "href": "/app/studio/persona",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "link",
+   "label": "Pricing",
+   "href": "/app/studio/pricing",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "link",
+   "label": "Plan",
+   "href": "/app/studio/templates",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "link",
+   "label": "Documents",
+   "href": "/app/studio/documents",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "link",
+   "label": "Launch",
+   "href": "/app/studio/launch",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "link",
+   "label": "Feedback",
+   "href": "/app/studio/feedback",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "link",
+   "label": "Publish",
+   "href": "/app/studio/publish",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "button:button",
+   "label": "AI Ask the assistant ADVISORY",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "button:button",
+   "label": "Remove Local courier",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "button:button",
+   "label": "Remove Sonar Bangla Youth Foundation",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "input",
+   "label": "+ add",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "button:button",
+   "label": "Remove Design",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "button:button",
+   "label": "Remove stitching",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "button:button",
+   "label": "Remove quality check",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "button:button",
+   "label": "Remove packaging",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "input",
+   "label": "+ add",
+   "nth": 1,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "button:button",
+   "label": "Remove 4 artisans in Paba upazila",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "button:button",
+   "label": "Remove fabric supplier",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "input",
+   "label": "+ add",
+   "nth": 2,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "button:button",
+   "label": "AI AI",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "button:button",
+   "label": "Remove Authentic hand-stitched nakshi kantha with modern colours",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "button:button",
+   "label": "Remove gift-ready",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "input",
+   "label": "+ add",
+   "nth": 3,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "button:button",
+   "label": "Remove WhatsApp follow-up",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "button:button",
+   "label": "Remove custom name embroidery",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "input",
+   "label": "+ add",
+   "nth": 4,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "button:button",
+   "label": "Remove Facebook page",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "button:button",
+   "label": "Remove UddoyktaHub marketplace",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "button:button",
+   "label": "Remove Rajshahi fairs",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "input",
+   "label": "+ add",
+   "nth": 5,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "button:button",
+   "label": "AI AI",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "button:button",
+   "label": "Remove Urban women 25–40 buying gifts",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "button:button",
+   "label": "Remove corporate HR teams for Eid gifts",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "input",
+   "label": "+ add",
+   "nth": 6,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "button:button",
+   "label": "Remove Fabric",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "button:button",
+   "label": "Remove thread",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "button:button",
+   "label": "Remove artisan wages",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "button:button",
+   "label": "Remove packaging",
+   "nth": 1,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "button:button",
+   "label": "Remove courier",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "input",
+   "label": "+ add",
+   "nth": 7,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "button:button",
+   "label": "Remove Product sales",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "button:button",
+   "label": "Remove corporate bulk orders",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/canvas",
+   "kind": "input",
+   "label": "+ add",
+   "nth": 8,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/dashboard",
+   "kind": "link",
+   "label": "Open studio",
+   "href": "/app/studio",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/dashboard",
+   "kind": "link",
+   "label": "Launch readiness Business profile set up Business model canvas (6+ of ",
+   "href": "/app/studio/launch",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/dashboard",
+   "kind": "link",
+   "label": "Business model 9/9 blocks",
+   "href": "/app/studio/canvas",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/dashboard",
+   "kind": "link",
+   "label": "Customer persona Nadia, 31",
+   "href": "/app/studio/persona",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/dashboard",
+   "kind": "link",
+   "label": "Financial planning Suggested ৳2,430",
+   "href": "/app/studio/pricing",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/dashboard",
+   "kind": "link",
+   "label": "Business plan 3/8 sections",
+   "href": "/app/studio/templates",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/dashboard",
+   "kind": "link",
+   "label": "Eid corporate gift hampers ৳1,500+ Draft",
+   "href": "/app/studio/offers/of_rahima_corp",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/dashboard",
+   "kind": "button:button",
+   "label": "Open studio",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/studio"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/dashboard",
+   "kind": "button:button",
+   "label": "AI Ask the assistant ADVISORY",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/dashboard",
+   "kind": "button",
+   "label": "SRS Appendix F functions on this dashboard A×2 B×1 C×1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/documents",
+   "kind": "link",
+   "label": "Overview",
+   "href": "/app/studio",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/documents",
+   "kind": "link",
+   "label": "Canvas",
+   "href": "/app/studio/canvas",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/documents",
+   "kind": "link",
+   "label": "Persona",
+   "href": "/app/studio/persona",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/documents",
+   "kind": "link",
+   "label": "Pricing",
+   "href": "/app/studio/pricing",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/documents",
+   "kind": "link",
+   "label": "Plan",
+   "href": "/app/studio/templates",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/documents",
+   "kind": "link",
+   "label": "Documents",
+   "href": "/app/studio/documents",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/documents",
+   "kind": "link",
+   "label": "Launch",
+   "href": "/app/studio/launch",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/documents",
+   "kind": "link",
+   "label": "Feedback",
+   "href": "/app/studio/feedback",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/documents",
+   "kind": "link",
+   "label": "Publish",
+   "href": "/app/studio/publish",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/documents",
+   "kind": "button:button",
+   "label": "AI Ask the assistant ADVISORY",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/documents",
+   "kind": "select",
+   "label": "Document type",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select trade-license->tin"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/documents",
+   "kind": "button",
+   "label": "Drop a file or click to upload .pdf .jpg .jpeg .png .docx .xlsx · max ",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "filechooser"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/documents",
+   "kind": "button",
+   "label": "Trade licence Uploaded",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/documents",
+   "kind": "button",
+   "label": "e-TIN Missing",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/documents",
+   "kind": "button",
+   "label": "National ID Missing",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/documents",
+   "kind": "button:button",
+   "label": "Delete trade-licence-2026.pdf",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/documents",
+   "kind": "button:button",
+   "label": "Delete brand-colours.png",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/feedback",
+   "kind": "link",
+   "label": "Overview",
+   "href": "/app/studio",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/feedback",
+   "kind": "link",
+   "label": "Canvas",
+   "href": "/app/studio/canvas",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/feedback",
+   "kind": "link",
+   "label": "Persona",
+   "href": "/app/studio/persona",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/feedback",
+   "kind": "link",
+   "label": "Pricing",
+   "href": "/app/studio/pricing",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/feedback",
+   "kind": "link",
+   "label": "Plan",
+   "href": "/app/studio/templates",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/feedback",
+   "kind": "link",
+   "label": "Documents",
+   "href": "/app/studio/documents",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/feedback",
+   "kind": "link",
+   "label": "Launch",
+   "href": "/app/studio/launch",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/feedback",
+   "kind": "link",
+   "label": "Feedback",
+   "href": "/app/studio/feedback",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/feedback",
+   "kind": "link",
+   "label": "Publish",
+   "href": "/app/studio/publish",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/feedback",
+   "kind": "button:button",
+   "label": "AI Ask the assistant ADVISORY",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/feedback",
+   "kind": "button",
+   "label": "General",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/feedback",
+   "kind": "button",
+   "label": "Canvas",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/feedback",
+   "kind": "button",
+   "label": "Persona",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/feedback",
+   "kind": "button",
+   "label": "Pricing 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/feedback",
+   "kind": "button",
+   "label": "Plan",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/feedback",
+   "kind": "button",
+   "label": "Documents 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/feedback",
+   "kind": "button",
+   "label": "Offer",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/feedback",
+   "kind": "tab",
+   "label": "Open 2",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/feedback",
+   "kind": "tab",
+   "label": "Resolved 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/feedback",
+   "kind": "button:button",
+   "label": "Resolve",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/feedback",
+   "kind": "button:button",
+   "label": "Resolve",
+   "nth": 1,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/feedback",
+   "kind": "radio",
+   "label": "General",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/feedback",
+   "kind": "radio",
+   "label": "Canvas",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/feedback",
+   "kind": "radio",
+   "label": "Persona",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/feedback",
+   "kind": "radio",
+   "label": "Pricing",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/feedback",
+   "kind": "radio",
+   "label": "Plan",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/feedback",
+   "kind": "radio",
+   "label": "Documents",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/feedback",
+   "kind": "radio",
+   "label": "Offer",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/feedback",
+   "kind": "textarea",
+   "label": "Note",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/feedback",
+   "kind": "button:button",
+   "label": "Add",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/launch",
+   "kind": "link",
+   "label": "Overview",
+   "href": "/app/studio",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/launch",
+   "kind": "link",
+   "label": "Canvas",
+   "href": "/app/studio/canvas",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/launch",
+   "kind": "link",
+   "label": "Persona",
+   "href": "/app/studio/persona",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/launch",
+   "kind": "link",
+   "label": "Pricing",
+   "href": "/app/studio/pricing",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/launch",
+   "kind": "link",
+   "label": "Plan",
+   "href": "/app/studio/templates",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/launch",
+   "kind": "link",
+   "label": "Documents",
+   "href": "/app/studio/documents",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/launch",
+   "kind": "link",
+   "label": "Launch",
+   "href": "/app/studio/launch",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/launch",
+   "kind": "link",
+   "label": "Feedback",
+   "href": "/app/studio/feedback",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/launch",
+   "kind": "link",
+   "label": "Publish",
+   "href": "/app/studio/publish",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/launch",
+   "kind": "link",
+   "label": "Go to publish",
+   "href": "/app/studio/publish",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/launch",
+   "kind": "link",
+   "label": "Step 1 Business profile set up",
+   "href": "/app/studio",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/launch",
+   "kind": "link",
+   "label": "Step 2 Business model canvas (6+ of 9 blocks)",
+   "href": "/app/studio/canvas",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/launch",
+   "kind": "link",
+   "label": "Step 3 Customer persona",
+   "href": "/app/studio/persona",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/launch",
+   "kind": "link",
+   "label": "Step 4 Pricing worked out",
+   "href": "/app/studio/pricing",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/launch",
+   "kind": "link",
+   "label": "Step 5 · next Business plan (half the sections)",
+   "href": "/app/studio/templates",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/launch",
+   "kind": "link",
+   "label": "Step 6 Trade licence or ID uploaded",
+   "href": "/app/studio/documents",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/launch",
+   "kind": "link",
+   "label": "Step 7 At least one offer with packages",
+   "href": "/app/studio/publish",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/launch",
+   "kind": "button:button",
+   "label": "AI Ask the assistant ADVISORY",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/launch",
+   "kind": "button:button",
+   "label": "Go to publish",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/studio/publish"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/persona",
+   "kind": "link",
+   "label": "Overview",
+   "href": "/app/studio",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/persona",
+   "kind": "link",
+   "label": "Canvas",
+   "href": "/app/studio/canvas",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/persona",
+   "kind": "link",
+   "label": "Persona",
+   "href": "/app/studio/persona",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/persona",
+   "kind": "link",
+   "label": "Pricing",
+   "href": "/app/studio/pricing",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/persona",
+   "kind": "link",
+   "label": "Plan",
+   "href": "/app/studio/templates",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/persona",
+   "kind": "link",
+   "label": "Documents",
+   "href": "/app/studio/documents",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/persona",
+   "kind": "link",
+   "label": "Launch",
+   "href": "/app/studio/launch",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/persona",
+   "kind": "link",
+   "label": "Feedback",
+   "href": "/app/studio/feedback",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/persona",
+   "kind": "link",
+   "label": "Publish",
+   "href": "/app/studio/publish",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/persona",
+   "kind": "button:button",
+   "label": "AI Ask the assistant ADVISORY",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/persona",
+   "kind": "input",
+   "label": "Nadia, 31",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/persona",
+   "kind": "input",
+   "label": "Bank officer in Dhaka",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/persona",
+   "kind": "textarea",
+   "label": "Gifts that feel personal",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/persona",
+   "kind": "textarea",
+   "label": "Mass-produced gifts look cheap",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/persona",
+   "kind": "input",
+   "label": "Facebook, Instagram",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/persona",
+   "kind": "input",
+   "label": "৳1,500–3,000 per gift",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/pricing",
+   "kind": "link",
+   "label": "Overview",
+   "href": "/app/studio",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/pricing",
+   "kind": "link",
+   "label": "Canvas",
+   "href": "/app/studio/canvas",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/pricing",
+   "kind": "link",
+   "label": "Persona",
+   "href": "/app/studio/persona",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/pricing",
+   "kind": "link",
+   "label": "Pricing",
+   "href": "/app/studio/pricing",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/pricing",
+   "kind": "link",
+   "label": "Plan",
+   "href": "/app/studio/templates",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/pricing",
+   "kind": "link",
+   "label": "Documents",
+   "href": "/app/studio/documents",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/pricing",
+   "kind": "link",
+   "label": "Launch",
+   "href": "/app/studio/launch",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/pricing",
+   "kind": "link",
+   "label": "Feedback",
+   "href": "/app/studio/feedback",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/pricing",
+   "kind": "link",
+   "label": "Publish",
+   "href": "/app/studio/publish",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/pricing",
+   "kind": "button:button",
+   "label": "AI Ask the assistant ADVISORY",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/pricing",
+   "kind": "input",
+   "label": "900",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value now '0'"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/pricing",
+   "kind": "input",
+   "label": "6",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value now '0'"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/pricing",
+   "kind": "input",
+   "label": "2400",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value now '0'"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/pricing",
+   "kind": "input:range",
+   "label": "35",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value 5"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/publish",
+   "kind": "link",
+   "label": "Overview",
+   "href": "/app/studio",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/publish",
+   "kind": "link",
+   "label": "Canvas",
+   "href": "/app/studio/canvas",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/publish",
+   "kind": "link",
+   "label": "Persona",
+   "href": "/app/studio/persona",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/publish",
+   "kind": "link",
+   "label": "Pricing",
+   "href": "/app/studio/pricing",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/publish",
+   "kind": "link",
+   "label": "Plan",
+   "href": "/app/studio/templates",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/publish",
+   "kind": "link",
+   "label": "Documents",
+   "href": "/app/studio/documents",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/publish",
+   "kind": "link",
+   "label": "Launch",
+   "href": "/app/studio/launch",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/publish",
+   "kind": "link",
+   "label": "Feedback",
+   "href": "/app/studio/feedback",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/publish",
+   "kind": "link",
+   "label": "Publish",
+   "href": "/app/studio/publish",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/publish",
+   "kind": "button:button",
+   "label": "AI Ask the assistant ADVISORY",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/publish",
+   "kind": "button",
+   "label": "Eid corporate gift hampers Draft",
+   "nth": 0,
+   "outcome": "NO-RESPONSE"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/publish",
+   "kind": "button:button",
+   "label": "Submit for review",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/templates",
+   "kind": "link",
+   "label": "Overview",
+   "href": "/app/studio",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/templates",
+   "kind": "link",
+   "label": "Canvas",
+   "href": "/app/studio/canvas",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/templates",
+   "kind": "link",
+   "label": "Persona",
+   "href": "/app/studio/persona",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/templates",
+   "kind": "link",
+   "label": "Pricing",
+   "href": "/app/studio/pricing",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/templates",
+   "kind": "link",
+   "label": "Plan",
+   "href": "/app/studio/templates",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/templates",
+   "kind": "link",
+   "label": "Documents",
+   "href": "/app/studio/documents",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/templates",
+   "kind": "link",
+   "label": "Launch",
+   "href": "/app/studio/launch",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/templates",
+   "kind": "link",
+   "label": "Feedback",
+   "href": "/app/studio/feedback",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/templates",
+   "kind": "link",
+   "label": "Publish",
+   "href": "/app/studio/publish",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/templates",
+   "kind": "button:button",
+   "label": "AI Ask the assistant ADVISORY",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/templates",
+   "kind": "button",
+   "label": "Executive summary",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/templates",
+   "kind": "button",
+   "label": "Problem & customer",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/templates",
+   "kind": "button",
+   "label": "Offer & value",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/templates",
+   "kind": "button",
+   "label": "4 Market & competitors",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/templates",
+   "kind": "button",
+   "label": "5 Marketing & sales",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/templates",
+   "kind": "button",
+   "label": "6 Operations",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/templates",
+   "kind": "button",
+   "label": "7 Financial plan",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/templates",
+   "kind": "button",
+   "label": "8 Risks & next steps",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/templates",
+   "kind": "button:button",
+   "label": "Templates",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/templates",
+   "kind": "button:button",
+   "label": "PDF",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/templates",
+   "kind": "button:button",
+   "label": "AI Draft with AI (DEMO)",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/templates",
+   "kind": "textarea",
+   "label": "Executive summary",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/support",
+   "kind": "input",
+   "label": "Search help",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "refund",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "certificate",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "bKash",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "quote",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Getting started",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Learning",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Selling",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Buying",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Payments",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Account",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Resources",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Create your account and verify your phone Getting started",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "One account, several roles Getting started",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "How certificates are issued and checked Learning",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "From Business Studio offer to marketplace listing Selling",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "When is an order counted as paid? Payments",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Cancellations and refunds Payments",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Requesting quotations (RFQ) Buying",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Your data and privacy choices Account",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "New ticket",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Open a ticket",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/live/c_found/c_found-m3-l2",
+   "kind": "link",
+   "label": "Back",
+   "href": "/app/learn/c_found/c_found-m3-l2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/live/c_found/c_found-m3-l2",
+   "kind": "link",
+   "label": "Open in Google Meet",
+   "href": "https://meet.google.com/demo--m3-l2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/live/c_found/c_found-m3-l2",
+   "kind": "button",
+   "label": "Mute",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/live/c_found/c_found-m3-l2",
+   "kind": "button",
+   "label": "Camera",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/live/c_found/c_found-m3-l2",
+   "kind": "button",
+   "label": "Raise hand",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/live/c_found/c_found-m3-l2",
+   "kind": "button",
+   "label": "Leave",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/learn/c_found/c_found-m3-l2"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/live/c_found/c_found-m3-l2",
+   "kind": "input",
+   "label": "Message",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/live/c_found/c_found-m3-l2",
+   "kind": "button",
+   "label": "Send",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/c_found-m3-l1",
+   "kind": "link",
+   "label": "← My courses",
+   "href": "/app/learn",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/c_found-m3-l1",
+   "kind": "link",
+   "label": "Lessons: 4/6",
+   "href": "/app/learn/c_found/c_found-m3-l1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/c_found-m3-l1",
+   "kind": "link",
+   "label": "Quiz: 0/1",
+   "href": "/app/learn/c_found/quiz/c_found-m2-l3",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/c_found-m3-l1",
+   "kind": "link",
+   "label": "Assignments: 1/2",
+   "href": "/app/learn/c_found/assignment/c_found-m3-l3",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/c_found-m3-l1",
+   "kind": "link",
+   "label": "Capstone: To do",
+   "href": "/app/learn/c_found/capstone",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/c_found-m3-l1",
+   "kind": "link",
+   "label": "Certificate: Locked",
+   "href": "/app/learn/certificates",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/c_found-m3-l1",
+   "kind": "link",
+   "label": "Cost-plus vs value pricing",
+   "href": "/app/learn/c_found/c_found-m3-l1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/c_found-m3-l1",
+   "kind": "link",
+   "label": "60 min Live clinic: price your offer",
+   "href": "/app/learn/c_found/c_found-m3-l2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/c_found-m3-l1",
+   "kind": "link",
+   "label": "Customer persona worksheet Done",
+   "href": "/app/learn/c_found/assignment/c_found-m1-l3",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/c_found-m3-l1",
+   "kind": "link",
+   "label": "Check your understanding To do",
+   "href": "/app/learn/c_found/quiz/c_found-m2-l3",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/c_found-m3-l1",
+   "kind": "link",
+   "label": "Capstone: publish-ready offer To do",
+   "href": "/app/learn/c_found/assignment/c_found-m3-l3",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/c_found-m3-l1",
+   "kind": "link",
+   "label": "Capstone project",
+   "href": "/app/learn/c_found/capstone",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/c_found-m3-l1",
+   "kind": "link",
+   "label": "Course feedback",
+   "href": "/app/learn/c_found/feedback",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/c_found-m3-l1",
+   "kind": "button",
+   "label": "Play",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/c_found-m3-l1",
+   "kind": "button",
+   "label": "Skip to end",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/c_found-m3-l1",
+   "kind": "button:button",
+   "label": "AI Ask the assistant ADVISORY",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/c_found-m3-l1",
+   "kind": "button",
+   "label": "Report a problem with this lesson",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/c_found-m3-l1",
+   "kind": "tab",
+   "label": "Overview",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/c_found-m3-l1",
+   "kind": "tab",
+   "label": "Quiz",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/c_found-m3-l1",
+   "kind": "tab",
+   "label": "Resources",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/c_found-m3-l1",
+   "kind": "button:button",
+   "label": "Previous",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/learn/c_found/c_found-m2-l2"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/c_found-m3-l1",
+   "kind": "button:button",
+   "label": "Mark complete",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/c_found-m3-l1",
+   "kind": "button:button",
+   "label": "Next lesson",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/learn/c_found/c_found-m3-l2"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/c_found-m3-l1",
+   "kind": "button",
+   "label": "Finding your customer 2/2",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/c_found-m3-l1",
+   "kind": "button",
+   "label": "Value and the business model 2/2",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/c_found-m3-l1",
+   "kind": "button",
+   "label": "3 Pricing and first sale 0/2",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "link",
+   "label": "Overview",
+   "href": "/app/studio",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "link",
+   "label": "Canvas",
+   "href": "/app/studio/canvas",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "link",
+   "label": "Persona",
+   "href": "/app/studio/persona",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "link",
+   "label": "Pricing",
+   "href": "/app/studio/pricing",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "link",
+   "label": "Plan",
+   "href": "/app/studio/templates",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "link",
+   "label": "Documents",
+   "href": "/app/studio/documents",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "link",
+   "label": "Launch",
+   "href": "/app/studio/launch",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "link",
+   "label": "Feedback",
+   "href": "/app/studio/feedback",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "link",
+   "label": "Publish",
+   "href": "/app/studio/publish",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "button:button",
+   "label": "AI Ask the assistant ADVISORY",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "button:button",
+   "label": "Delete",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/studio"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "button:button",
+   "label": "Review & publish",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "button:button",
+   "label": "Upload cover",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "input",
+   "label": "Eid corporate gift hampers",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "input",
+   "label": "ঈদ কর্পোরেট গিফট হ্যাম্পার",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "textarea",
+   "label": "Nakshi kantha table runners and cards for staff gifts.",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "button:button",
+   "label": "AI Draft with AI (DEMO)",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "select",
+   "label": "Design & Branding Digital Marketing Web & Tech Accounts & Compliance W",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "input",
+   "label": "Package name",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "input",
+   "label": "1500",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "input",
+   "label": "12",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "input",
+   "label": "1",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "input",
+   "label": "Feature",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "button",
+   "label": "Remove feature",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "input",
+   "label": "Feature",
+   "nth": 1,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "button",
+   "label": "Remove feature",
+   "nth": 1,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "button",
+   "label": "Add feature",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "input",
+   "label": "Package name",
+   "nth": 1,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "input",
+   "label": "2850",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "input",
+   "label": "18",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "input",
+   "label": "2",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "input",
+   "label": "Feature",
+   "nth": 2,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "button",
+   "label": "Remove feature",
+   "nth": 2,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "input",
+   "label": "Feature",
+   "nth": 3,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "button",
+   "label": "Remove feature",
+   "nth": 3,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "input",
+   "label": "Feature",
+   "nth": 4,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "button",
+   "label": "Remove feature",
+   "nth": 4,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "button",
+   "label": "Add feature",
+   "nth": 1,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "input",
+   "label": "Package name",
+   "nth": 2,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "input",
+   "label": "4800",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "input",
+   "label": "24",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "input",
+   "label": "4",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "input",
+   "label": "Feature",
+   "nth": 5,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "button",
+   "label": "Remove feature",
+   "nth": 5,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "input",
+   "label": "Feature",
+   "nth": 6,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "button",
+   "label": "Remove feature",
+   "nth": 6,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "input",
+   "label": "Feature",
+   "nth": 7,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "button",
+   "label": "Remove feature",
+   "nth": 7,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "input",
+   "label": "Feature",
+   "nth": 8,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "button",
+   "label": "Remove feature",
+   "nth": 8,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/studio/offers/of_rahima_corp",
+   "kind": "button",
+   "label": "Add feature",
+   "nth": 2,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/rfqs/new",
+   "kind": "link",
+   "label": "RFQs",
+   "href": "/app/buy/rfqs",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "1 What you need",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "2 Budget & timing",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "3 Who can quote",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/rfqs/new",
+   "kind": "input",
+   "label": "e.g. Eid gift hampers for 120 staff",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/rfqs/new",
+   "kind": "select",
+   "label": "Design & Branding Digital Marketing Web & Tech Accounts & Compliance W",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select design->marketing"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/rfqs/new",
+   "kind": "textarea",
+   "label": "",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button",
+   "label": "Drop a file or click to upload .pdf .jpg .jpeg .png .docx .xlsx · max ",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "filechooser"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "Back",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "Save draft",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/buy/rfqs/rfq_48wh30xua"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "Continue",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/marketplace/photo-priya",
+   "kind": "link",
+   "label": "Marketplace",
+   "href": "/marketplace",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/marketplace/photo-priya",
+   "kind": "link",
+   "label": "Photo & Video",
+   "href": "/marketplace?cat=photo",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/marketplace/photo-priya",
+   "kind": "link",
+   "label": "PS Priya Saha",
+   "href": "/sellers/priya",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/marketplace/photo-priya",
+   "kind": "button",
+   "label": "Remove from saved",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/marketplace/photo-priya",
+   "kind": "button",
+   "label": "Report",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/marketplace/photo-priya",
+   "kind": "tab",
+   "label": "Basic",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/marketplace/photo-priya",
+   "kind": "tab",
+   "label": "Standard",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "ENT",
+   "path": "/marketplace/photo-priya",
+   "kind": "tab",
+   "label": "Premium",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/marketplace/photo-priya",
+   "kind": "button:button",
+   "label": "Continue (৳7,600)",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/marketplace/photo-priya",
+   "kind": "button:button",
+   "label": "Ask the seller",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/marketplace/photo-priya",
+   "kind": "button",
+   "label": "Report this listing",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/quiz/c_found-m2-l3",
+   "kind": "link",
+   "label": "← My courses",
+   "href": "/app/learn",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/quiz/c_found-m2-l3",
+   "kind": "link",
+   "label": "Lessons: 4/6",
+   "href": "/app/learn/c_found/c_found-m3-l1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/quiz/c_found-m2-l3",
+   "kind": "link",
+   "label": "Quiz: 0/1",
+   "href": "/app/learn/c_found/quiz/c_found-m2-l3",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/quiz/c_found-m2-l3",
+   "kind": "link",
+   "label": "Assignments: 1/2",
+   "href": "/app/learn/c_found/assignment/c_found-m3-l3",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/quiz/c_found-m2-l3",
+   "kind": "link",
+   "label": "Capstone: To do",
+   "href": "/app/learn/c_found/capstone",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/quiz/c_found-m2-l3",
+   "kind": "link",
+   "label": "Certificate: Locked",
+   "href": "/app/learn/certificates",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/quiz/c_found-m2-l3",
+   "kind": "link",
+   "label": "14 min The business model canvas, block by block",
+   "href": "/app/learn/c_found/c_found-m2-l1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/quiz/c_found-m2-l3",
+   "kind": "link",
+   "label": "10 min Case: a Rajshahi mango e-shop",
+   "href": "/app/learn/c_found/c_found-m2-l2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/quiz/c_found-m2-l3",
+   "kind": "link",
+   "label": "Customer persona worksheet Done",
+   "href": "/app/learn/c_found/assignment/c_found-m1-l3",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/quiz/c_found-m2-l3",
+   "kind": "link",
+   "label": "Check your understanding To do",
+   "href": "/app/learn/c_found/quiz/c_found-m2-l3",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/quiz/c_found-m2-l3",
+   "kind": "link",
+   "label": "Capstone: publish-ready offer To do",
+   "href": "/app/learn/c_found/assignment/c_found-m3-l3",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/quiz/c_found-m2-l3",
+   "kind": "link",
+   "label": "Capstone project",
+   "href": "/app/learn/c_found/capstone",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/quiz/c_found-m2-l3",
+   "kind": "link",
+   "label": "Course feedback",
+   "href": "/app/learn/c_found/feedback",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/quiz/c_found-m2-l3",
+   "kind": "radio",
+   "label": "A The logo",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/quiz/c_found-m2-l3",
+   "kind": "radio",
+   "label": "B That a real customer has the problem",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/quiz/c_found-m2-l3",
+   "kind": "radio",
+   "label": "C Office space",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/quiz/c_found-m2-l3",
+   "kind": "button:button",
+   "label": "Check answer",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/quiz/c_found-m2-l3",
+   "kind": "button",
+   "label": "Finding your customer 2/2",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/quiz/c_found-m2-l3",
+   "kind": "button",
+   "label": "Value and the business model 2/2",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/quiz/c_found-m2-l3",
+   "kind": "button",
+   "label": "3 Pricing and first sale 0/2",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/assignment/c_found-m3-l3",
+   "kind": "link",
+   "label": "← My courses",
+   "href": "/app/learn",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/assignment/c_found-m3-l3",
+   "kind": "link",
+   "label": "Lessons: 4/6",
+   "href": "/app/learn/c_found/c_found-m3-l1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/assignment/c_found-m3-l3",
+   "kind": "link",
+   "label": "Quiz: 0/1",
+   "href": "/app/learn/c_found/quiz/c_found-m2-l3",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/assignment/c_found-m3-l3",
+   "kind": "link",
+   "label": "Assignments: 1/2",
+   "href": "/app/learn/c_found/assignment/c_found-m3-l3",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/assignment/c_found-m3-l3",
+   "kind": "link",
+   "label": "Capstone: To do",
+   "href": "/app/learn/c_found/capstone",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/assignment/c_found-m3-l3",
+   "kind": "link",
+   "label": "Certificate: Locked",
+   "href": "/app/learn/certificates",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/assignment/c_found-m3-l3",
+   "kind": "link",
+   "label": "11 min Cost-plus vs value pricing",
+   "href": "/app/learn/c_found/c_found-m3-l1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/assignment/c_found-m3-l3",
+   "kind": "link",
+   "label": "60 min Live clinic: price your offer",
+   "href": "/app/learn/c_found/c_found-m3-l2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/assignment/c_found-m3-l3",
+   "kind": "link",
+   "label": "Customer persona worksheet Done",
+   "href": "/app/learn/c_found/assignment/c_found-m1-l3",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/assignment/c_found-m3-l3",
+   "kind": "link",
+   "label": "Check your understanding To do",
+   "href": "/app/learn/c_found/quiz/c_found-m2-l3",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/assignment/c_found-m3-l3",
+   "kind": "link",
+   "label": "Capstone: publish-ready offer To do",
+   "href": "/app/learn/c_found/assignment/c_found-m3-l3",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/assignment/c_found-m3-l3",
+   "kind": "link",
+   "label": "Capstone project",
+   "href": "/app/learn/c_found/capstone",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/assignment/c_found-m3-l3",
+   "kind": "link",
+   "label": "Course feedback",
+   "href": "/app/learn/c_found/feedback",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/assignment/c_found-m3-l3",
+   "kind": "textarea",
+   "label": "Write in your own words…",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/assignment/c_found-m3-l3",
+   "kind": "button:button",
+   "label": "Add a file (optional)",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/assignment/c_found-m3-l3",
+   "kind": "button:button",
+   "label": "What does the trainer look for?",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/assignment/c_found-m3-l3",
+   "kind": "button:submit",
+   "label": "Submit",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/assignment/c_found-m3-l3",
+   "kind": "button",
+   "label": "Finding your customer 2/2",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/assignment/c_found-m3-l3",
+   "kind": "button",
+   "label": "Value and the business model 2/2",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/learn/c_found/assignment/c_found-m3-l3",
+   "kind": "button",
+   "label": "3 Pricing and first sale 0/2",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/mentors/m_tanvir/book",
+   "kind": "link",
+   "label": "Mentors",
+   "href": "/app/mentors",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/mentors/m_tanvir/book",
+   "kind": "radio",
+   "label": "9 Dec, 22:00 booked",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/mentors/m_tanvir/book",
+   "kind": "radio",
+   "label": "10 Dec, 17:00 booked",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/mentors/m_tanvir/book",
+   "kind": "radio",
+   "label": "12 Dec, 21:00",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/mentors/m_tanvir/book",
+   "kind": "input",
+   "label": "e.g. Pricing my corporate hampers",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/mentors/m_tanvir/book",
+   "kind": "textarea",
+   "label": "",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/mentors/m_tanvir/book",
+   "kind": "button:button",
+   "label": "Request session",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders/ord2",
+   "kind": "link",
+   "label": "Orders",
+   "href": "/app/orders",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders/ord2",
+   "kind": "link",
+   "label": "Messages",
+   "href": "/app/orders/ord2/messages",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders/ord2",
+   "kind": "link",
+   "label": "View",
+   "href": "/marketplace/kantha-rahima",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders/ord2",
+   "kind": "link",
+   "label": "Problem with this order? Open a dispute",
+   "href": "/app/orders/ord2/dispute",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders/ord2",
+   "kind": "button:button",
+   "label": "Messages",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/orders/ord2/messages"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders/ord2",
+   "kind": "input",
+   "label": "Note",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders/ord2",
+   "kind": "button:submit",
+   "label": "Add note",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders/ord2",
+   "kind": "button:button",
+   "label": "View receipt RCT-2026-1175",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/sellers/rahima",
+   "kind": "link",
+   "label": "Branding & Packaging that Sells",
+   "href": "/verify-certificate?code=UH-CRT-2026-0412",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/sellers/rahima",
+   "kind": "link",
+   "label": "Product Rahima Akter Hand-stitched nakshi kantha cushion covers (set o",
+   "href": "/marketplace/kantha-rahima",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/sellers/rahima",
+   "kind": "link",
+   "label": "Product Rahima Akter Corporate gift hampers with nakshi kantha 4.8 (12",
+   "href": "/marketplace/kantha_corp-rahima",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/sellers/rahima",
+   "kind": "button",
+   "label": "Save",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/sellers/rahima",
+   "kind": "button",
+   "label": "Save",
+   "nth": 1,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ENT",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Terms of Use",
+   "href": "/legal/terms",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Privacy Notice",
+   "href": "/legal/privacy",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Cancellation & Refund Policy",
+   "href": "/legal/refunds",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Seller Terms",
+   "href": "/legal/seller-terms",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders/ord2/messages",
+   "kind": "link",
+   "label": "Orders",
+   "href": "/app/orders",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders/ord2/messages",
+   "kind": "link",
+   "label": "ORD-2026-1175",
+   "href": "/app/orders/ord2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders/ord2/messages",
+   "kind": "button:button",
+   "label": "Attach file (DEMO)",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders/ord2/messages",
+   "kind": "input",
+   "label": "Message",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders/ord2/messages",
+   "kind": "button:submit",
+   "label": "Send",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders/ord2/dispute",
+   "kind": "link",
+   "label": "Orders",
+   "href": "/app/orders",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders/ord2/dispute",
+   "kind": "link",
+   "label": "ORD-2026-1175",
+   "href": "/app/orders/ord2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders/ord2/dispute",
+   "kind": "link",
+   "label": "Back",
+   "href": "/app/orders/ord2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders/ord2/dispute",
+   "kind": "textarea",
+   "label": "",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders/ord2/dispute",
+   "kind": "button",
+   "label": "Drop a file or click to upload .pdf .jpg .jpeg .png .docx .xlsx · max ",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "filechooser"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders/ord2/dispute",
+   "kind": "button:button",
+   "label": "Back",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/orders/ord2"
+  },
+  {
+   "role": "ENT",
+   "path": "/app/orders/ord2/dispute",
+   "kind": "button:button",
+   "label": "Open dispute",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  }
+ ]
+}

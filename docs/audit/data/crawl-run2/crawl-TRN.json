@@ -1,0 +1,2962 @@
+{
+ "role": "TRN",
+ "pages": [
+  {
+   "role": "TRN",
+   "path": "/app",
+   "pattern": "/app",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/train",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/account",
+   "pattern": "/app/account",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/account",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/admin",
+   "pattern": "/app/admin",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/admin/ai",
+   "pattern": "/app/admin/ai",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/ai",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/admin/approvals",
+   "pattern": "/app/admin/approvals",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/approvals",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/admin/configuration",
+   "pattern": "/app/admin/configuration",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/configuration",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/admin/content",
+   "pattern": "/app/admin/content",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/content",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/admin/data",
+   "pattern": "/app/admin/data",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/data",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/admin/devops",
+   "pattern": "/app/admin/devops",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/devops",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/admin/devops/dashboard",
+   "pattern": "/app/admin/devops/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/devops/dashboard",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/admin/flags",
+   "pattern": "/app/admin/flags",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/flags",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/admin/integrations",
+   "pattern": "/app/admin/integrations",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/integrations",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/admin/integrations/dashboard",
+   "pattern": "/app/admin/integrations/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/integrations/dashboard",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/admin/marketing",
+   "pattern": "/app/admin/marketing",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/marketing",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/admin/marketing/dashboard",
+   "pattern": "/app/admin/marketing/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/marketing/dashboard",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/admin/metrics",
+   "pattern": "/app/admin/metrics",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/metrics",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/admin/retention",
+   "pattern": "/app/admin/retention",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/retention",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/admin/roles",
+   "pattern": "/app/admin/roles",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/roles",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/admin/taxonomy",
+   "pattern": "/app/admin/taxonomy",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/taxonomy",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/admin/templates",
+   "pattern": "/app/admin/templates",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/templates",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/admin/users",
+   "pattern": "/app/admin/users",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/users",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/analytics",
+   "pattern": "/app/analytics",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/analytics",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/analytics/impact",
+   "pattern": "/app/analytics/impact",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/analytics/impact",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/audit",
+   "pattern": "/app/audit",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/audit",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/audit/log",
+   "pattern": "/app/audit/log",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/audit/log",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/audit/security",
+   "pattern": "/app/audit/security",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/audit/security",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/billing",
+   "pattern": "/app/billing",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/billing",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/billing/invoices",
+   "pattern": "/app/billing/invoices",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/billing/invoices",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/billing/subscription",
+   "pattern": "/app/billing/subscription",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/billing/subscription",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/buy",
+   "pattern": "/app/buy",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/buy",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/buy/rfqs",
+   "pattern": "/app/buy/rfqs",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/buy/rfqs",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/buy/rfqs/new",
+   "pattern": "/app/buy/rfqs/[rfqId]",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/buy/rfqs/new",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/buy/saved",
+   "pattern": "/app/buy/saved",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/buy/saved",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/checkout",
+   "pattern": "/app/checkout",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/checkout",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content",
+   "pattern": "/app/content",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/content",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/finance",
+   "pattern": "/app/finance",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/finance/adjustments",
+   "pattern": "/app/finance/adjustments",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance/adjustments",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/finance/fees",
+   "pattern": "/app/finance/fees",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance/fees",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/finance/reconciliation",
+   "pattern": "/app/finance/reconciliation",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance/reconciliation",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/finance/refunds",
+   "pattern": "/app/finance/refunds",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance/refunds",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/finance/reports",
+   "pattern": "/app/finance/reports",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance/reports",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/finance/transactions",
+   "pattern": "/app/finance/transactions",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance/transactions",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/incubation",
+   "pattern": "/app/incubation",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/incubation",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/incubation/dashboard",
+   "pattern": "/app/incubation/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/incubation/dashboard",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/incubation/progress",
+   "pattern": "/app/incubation/progress",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/incubation/progress",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/institution",
+   "pattern": "/app/institution",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/institution",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/institution/programmes",
+   "pattern": "/app/institution/programmes",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/institution/programmes",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/institution/reports",
+   "pattern": "/app/institution/reports",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/institution/reports",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/learn",
+   "pattern": "/app/learn",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/learn",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/learn/certificates",
+   "pattern": "/app/learn/certificates",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/learn/certificates",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/learn/dashboard",
+   "pattern": "/app/learn/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/learn/dashboard",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/mentoring",
+   "pattern": "/app/mentoring",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/mentoring/sessions",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/mentoring/sessions",
+   "pattern": "/app/mentoring/sessions",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/mentoring/sessions",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/mentors",
+   "pattern": "/app/mentors",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/mentors",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/milestones",
+   "pattern": "/app/milestones",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/milestones",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/notifications",
+   "pattern": "/app/notifications",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/notifications",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/ops",
+   "pattern": "/app/ops",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/ops",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/ops/disputes",
+   "pattern": "/app/ops/disputes",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/ops/disputes",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/ops/moderation",
+   "pattern": "/app/ops/moderation",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/ops/moderation",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/ops/reports",
+   "pattern": "/app/ops/reports",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/ops/reports",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/ops/verifications",
+   "pattern": "/app/ops/verifications",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/ops/verifications",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/orders",
+   "pattern": "/app/orders",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/orders",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/org",
+   "pattern": "/app/org",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/org",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/org/contracts",
+   "pattern": "/app/org/contracts",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/org/contracts",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/org/members",
+   "pattern": "/app/org/members",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/org/members",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/org/profile",
+   "pattern": "/app/org/profile",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/org/profile",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/org/units",
+   "pattern": "/app/org/units",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/org/units",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/payments",
+   "pattern": "/app/payments",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/payments",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/portfolio",
+   "pattern": "/app/portfolio",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/portfolio",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/sell",
+   "pattern": "/app/sell",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/sell/earnings",
+   "pattern": "/app/sell/earnings",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell/earnings",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/sell/freelancer",
+   "pattern": "/app/sell/freelancer",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell/freelancer",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/sell/listings",
+   "pattern": "/app/sell/listings",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell/listings",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/sell/onboarding",
+   "pattern": "/app/sell/onboarding",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell/onboarding",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/sell/rfqs",
+   "pattern": "/app/sell/rfqs",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell/rfqs",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/sme",
+   "pattern": "/app/sme",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sme",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/start",
+   "pattern": "/app/start",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/start",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/start/onboarding",
+   "pattern": "/app/start/onboarding",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/start/onboarding",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/start/pathways",
+   "pattern": "/app/start/pathways",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/start/pathways",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/start/readiness",
+   "pattern": "/app/start/readiness",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/start/readiness",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/studio",
+   "pattern": "/app/studio",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/studio/canvas",
+   "pattern": "/app/studio/canvas",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/canvas",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/studio/dashboard",
+   "pattern": "/app/studio/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/dashboard",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/studio/documents",
+   "pattern": "/app/studio/documents",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/documents",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/studio/feedback",
+   "pattern": "/app/studio/feedback",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/feedback",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/studio/launch",
+   "pattern": "/app/studio/launch",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/launch",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/studio/persona",
+   "pattern": "/app/studio/persona",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/persona",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/studio/pricing",
+   "pattern": "/app/studio/pricing",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/pricing",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/studio/publish",
+   "pattern": "/app/studio/publish",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/publish",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/studio/sme-readiness",
+   "pattern": "/app/studio/sme-readiness",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/sme-readiness",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/studio/templates",
+   "pattern": "/app/studio/templates",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/templates",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/support",
+   "pattern": "/app/support",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/support",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/support/console",
+   "pattern": "/app/support/console",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/support/console",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/support/dashboard",
+   "pattern": "/app/support/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/support/dashboard",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train",
+   "pattern": "/app/train",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/train",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts",
+   "pattern": "/app/train/cohorts",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/train/cohorts",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/marking",
+   "pattern": "/app/train/marking",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/train/marking",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts/ch_raj1/attendance",
+   "pattern": "/app/train/cohorts/[cohortId]/attendance",
+   "from": "/app",
+   "status": "OPEN",
+   "finalUrl": "/app/train/cohorts/ch_raj1/attendance",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/capstones/sb4",
+   "pattern": "/app/train/capstones/[attemptId]",
+   "from": "/app",
+   "status": "OPEN",
+   "finalUrl": "/app/train/capstones/sb4",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/versions",
+   "pattern": "/app/content/courses/[courseId]/versions",
+   "from": "/app/content",
+   "status": "OPEN",
+   "finalUrl": "/app/content/courses/c_found/versions",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "pattern": "/app/content/courses/[courseId]/edit",
+   "from": "/app/content/courses/c_found/versions",
+   "status": "OPEN",
+   "finalUrl": "/app/content/courses/c_found/edit",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/programmes/business-foundations",
+   "pattern": "/programmes/[slug]",
+   "from": "/app/content/courses/c_found/edit",
+   "status": "OPEN",
+   "finalUrl": "/programmes/business-foundations",
+   "errors": []
+  },
+  {
+   "role": "TRN",
+   "path": "/legal/terms",
+   "pattern": "/legal/[doc]",
+   "from": "/programmes/business-foundations",
+   "status": "OPEN",
+   "finalUrl": "/legal/terms",
+   "errors": []
+  }
+ ],
+ "results": [
+  {
+   "role": "TRN",
+   "path": "/app",
+   "kind": "link",
+   "label": "Start marking",
+   "href": "/app/train/marking",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app",
+   "kind": "link",
+   "label": "Edit courses",
+   "href": "/app/content",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app",
+   "kind": "link",
+   "label": "All cohorts",
+   "href": "/app/train/cohorts",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app",
+   "kind": "link",
+   "label": "Attendance",
+   "href": "/app/train/cohorts/ch_raj1/attendance",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app",
+   "kind": "link",
+   "label": "Attendance",
+   "href": "/app/train/cohorts/ch_rng1/attendance",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app",
+   "kind": "link",
+   "label": "Attendance",
+   "href": "/app/train/cohorts/ch_jam1/attendance",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app",
+   "kind": "link",
+   "label": "Attendance",
+   "href": "/app/train/cohorts/ch_jam2/attendance",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app",
+   "kind": "link",
+   "label": "SR Sohel Rana Assignment · 3 days ago",
+   "href": "/app/train/marking?open=sb2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app",
+   "kind": "link",
+   "label": "LK Lima Khatun Assignment · 2 days ago",
+   "href": "/app/train/marking?open=sb3",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app",
+   "kind": "link",
+   "label": "MB Mitu Begum Capstone · 15 hours ago",
+   "href": "/app/train/capstones/sb4",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app",
+   "kind": "link",
+   "label": "RP Ruma Parvin Assignment · 15 hours ago",
+   "href": "/app/train/marking?open=sb5",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app",
+   "kind": "link",
+   "label": "Open",
+   "href": "/app/mentoring/sessions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train",
+   "kind": "button:button",
+   "label": "Start marking",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/train/marking"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train",
+   "kind": "button:button",
+   "label": "Edit courses",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/content"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train",
+   "kind": "button:button",
+   "label": "Schedule",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train",
+   "kind": "button:button",
+   "label": "Go live",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/live/c_found/c_found-m3-l2"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train",
+   "kind": "button:button",
+   "label": "Go live",
+   "nth": 1,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train",
+   "kind": "button",
+   "label": "SRS Appendix F functions on this dashboard A×4 C×1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "UddoyktaHub home",
+   "href": "/",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Trainer dashboard D04",
+   "href": "/app/train",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "My cohorts",
+   "href": "/app/train/cohorts",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Marking queue",
+   "href": "/app/train/marking",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Content & courses D16",
+   "href": "/app/content",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Sessions & mentees",
+   "href": "/app/mentoring/sessions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Notifications 1",
+   "href": "/app/notifications",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Help & support",
+   "href": "/app/support",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Prototype coverage",
+   "href": "/app/coverage",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/account",
+   "kind": "button",
+   "label": "Collapse sidebar",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Switch organization or role",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/account",
+   "kind": "button",
+   "label": "Search or jump to… Ctrl K",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/account",
+   "kind": "button",
+   "label": "বাংলায় দেখুন",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Notifications, 1 unread",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Account menu",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/account",
+   "kind": "button",
+   "label": "Dismiss announcement",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/account",
+   "kind": "tab",
+   "label": "Profile",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/account",
+   "kind": "tab",
+   "label": "Security",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/account",
+   "kind": "tab",
+   "label": "Privacy and data",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Change profile photo",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Add a photo",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/account",
+   "kind": "input",
+   "label": "Tanvir Hasan",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/account",
+   "kind": "input",
+   "label": "তানভীর হাসান",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/account",
+   "kind": "input",
+   "label": "01810000202",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/account",
+   "kind": "select",
+   "label": "Dhaka Chattogram Rajshahi Khulna Sylhet Barishal Rangpur Mymensingh Ga",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/account",
+   "kind": "select",
+   "label": "English বাংলা",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select en->bn"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Save profile",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content",
+   "kind": "link",
+   "label": "v3",
+   "href": "/app/content/courses/c_found/versions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content",
+   "kind": "link",
+   "label": "v2",
+   "href": "/app/content/courses/c_digital/versions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content",
+   "kind": "link",
+   "label": "v1",
+   "href": "/app/content/courses/c_brand/versions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content",
+   "kind": "link",
+   "label": "v1",
+   "href": "/app/content/courses/c_freelance/versions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content",
+   "kind": "link",
+   "label": "v1",
+   "href": "/app/content/courses/c_export/versions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content",
+   "kind": "button:button",
+   "label": "New article",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/content/articles/kb_u2mbk7lcy"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content",
+   "kind": "button:button",
+   "label": "New course",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/content/courses/c_p8twcjnnx/edit"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content",
+   "kind": "button",
+   "label": "SRS Appendix F functions on this dashboard A×4",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content",
+   "kind": "tab",
+   "label": "Courses 5",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content",
+   "kind": "tab",
+   "label": "Knowledge base & resources 10",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content",
+   "kind": "select",
+   "label": "Status",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->published"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:courses-DEMO.csv"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content",
+   "kind": "button",
+   "label": "Course",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content",
+   "kind": "button",
+   "label": "Learners",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content",
+   "kind": "button",
+   "label": "Updated",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/mentoring/sessions",
+   "kind": "tab",
+   "label": "Requests 1",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/mentoring/sessions",
+   "kind": "tab",
+   "label": "Upcoming 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/mentoring/sessions",
+   "kind": "tab",
+   "label": "Past 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/mentoring/sessions",
+   "kind": "button:button",
+   "label": "Decline",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/mentoring/sessions",
+   "kind": "button:button",
+   "label": "Accept",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/mentoring/sessions",
+   "kind": "tab",
+   "label": "Requests 1",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/mentoring/sessions",
+   "kind": "tab",
+   "label": "Upcoming 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/mentoring/sessions",
+   "kind": "tab",
+   "label": "Past 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/mentoring/sessions",
+   "kind": "button:button",
+   "label": "Decline",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/mentoring/sessions",
+   "kind": "button:button",
+   "label": "Accept",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/notifications",
+   "kind": "link",
+   "label": "4 submissions to mark New assignments and a capstone are waiting. in 5",
+   "href": "/app/train/marking",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/notifications",
+   "kind": "button:button",
+   "label": "Mark all read",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/notifications",
+   "kind": "tab",
+   "label": "All 1",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/notifications",
+   "kind": "tab",
+   "label": "Unread 1",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/notifications",
+   "kind": "tab",
+   "label": "Preferences",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/support",
+   "kind": "input",
+   "label": "Search help",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "refund",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "certificate",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "bKash",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "quote",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Getting started",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Learning",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Selling",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Buying",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Payments",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Account",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Resources",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Create your account and verify your phone Getting started",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "One account, several roles Getting started",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "How certificates are issued and checked Learning",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "From Business Studio offer to marketplace listing Selling",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "When is an order counted as paid? Payments",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Cancellations and refunds Payments",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Requesting quotations (RFQ) Buying",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Your data and privacy choices Account",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "New ticket",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Open a ticket",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train",
+   "kind": "link",
+   "label": "Start marking",
+   "href": "/app/train/marking",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train",
+   "kind": "link",
+   "label": "Edit courses",
+   "href": "/app/content",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train",
+   "kind": "link",
+   "label": "All cohorts",
+   "href": "/app/train/cohorts",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train",
+   "kind": "link",
+   "label": "Attendance",
+   "href": "/app/train/cohorts/ch_raj1/attendance",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train",
+   "kind": "link",
+   "label": "Attendance",
+   "href": "/app/train/cohorts/ch_rng1/attendance",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train",
+   "kind": "link",
+   "label": "Attendance",
+   "href": "/app/train/cohorts/ch_jam1/attendance",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train",
+   "kind": "link",
+   "label": "Attendance",
+   "href": "/app/train/cohorts/ch_jam2/attendance",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train",
+   "kind": "link",
+   "label": "SR Sohel Rana Assignment · 3 days ago",
+   "href": "/app/train/marking?open=sb2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train",
+   "kind": "link",
+   "label": "LK Lima Khatun Assignment · 2 days ago",
+   "href": "/app/train/marking?open=sb3",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train",
+   "kind": "link",
+   "label": "MB Mitu Begum Capstone · 16 hours ago",
+   "href": "/app/train/capstones/sb4",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train",
+   "kind": "link",
+   "label": "RP Ruma Parvin Assignment · 16 hours ago",
+   "href": "/app/train/marking?open=sb5",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train",
+   "kind": "link",
+   "label": "Open",
+   "href": "/app/mentoring/sessions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train",
+   "kind": "button:button",
+   "label": "Start marking",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/train/marking"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train",
+   "kind": "button:button",
+   "label": "Edit courses",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/content"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train",
+   "kind": "button:button",
+   "label": "Schedule",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train",
+   "kind": "button:button",
+   "label": "Go live",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/live/c_found/c_found-m3-l2"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train",
+   "kind": "button:button",
+   "label": "Go live",
+   "nth": 1,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train",
+   "kind": "button",
+   "label": "SRS Appendix F functions on this dashboard A×4 C×1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts",
+   "kind": "link",
+   "label": "Take attendance",
+   "href": "/app/train/cohorts/ch_raj1/attendance",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts",
+   "kind": "link",
+   "label": "Marking",
+   "href": "/app/train/marking?cohort=ch_raj1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts",
+   "kind": "link",
+   "label": "Take attendance",
+   "href": "/app/train/cohorts/ch_rng1/attendance",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts",
+   "kind": "link",
+   "label": "Marking",
+   "href": "/app/train/marking?cohort=ch_rng1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts",
+   "kind": "link",
+   "label": "Take attendance",
+   "href": "/app/train/cohorts/ch_jam1/attendance",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts",
+   "kind": "link",
+   "label": "Marking",
+   "href": "/app/train/marking?cohort=ch_jam1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts",
+   "kind": "link",
+   "label": "Take attendance",
+   "href": "/app/train/cohorts/ch_jam2/attendance",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts",
+   "kind": "link",
+   "label": "Marking",
+   "href": "/app/train/marking?cohort=ch_jam2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts",
+   "kind": "button:button",
+   "label": "Take attendance",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/train/cohorts/ch_raj1/attendance"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts",
+   "kind": "button:button",
+   "label": "Marking",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/train/marking?cohort=ch_raj1"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts",
+   "kind": "button:button",
+   "label": "Take attendance",
+   "nth": 1,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/train/cohorts/ch_rng1/attendance"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts",
+   "kind": "button:button",
+   "label": "Marking",
+   "nth": 1,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/train/marking?cohort=ch_rng1"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts",
+   "kind": "button:button",
+   "label": "Take attendance",
+   "nth": 2,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/train/cohorts/ch_jam1/attendance"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts",
+   "kind": "button:button",
+   "label": "Marking",
+   "nth": 2,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/train/marking?cohort=ch_jam1"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts",
+   "kind": "button:button",
+   "label": "Take attendance",
+   "nth": 3,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/train/cohorts/ch_jam2/attendance"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts",
+   "kind": "button:button",
+   "label": "Marking",
+   "nth": 3,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/train/marking?cohort=ch_jam2"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/marking",
+   "kind": "tab",
+   "label": "To mark 4",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/marking",
+   "kind": "tab",
+   "label": "Graded 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/marking",
+   "kind": "tab",
+   "label": "Returned 0",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/marking",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/marking",
+   "kind": "button",
+   "label": "Submitted",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts/ch_raj1/attendance",
+   "kind": "link",
+   "label": "Cohorts",
+   "href": "/app/train/cohorts",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts/ch_raj1/attendance",
+   "kind": "button:button",
+   "label": "New session",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts/ch_raj1/attendance",
+   "kind": "button:button",
+   "label": "Mark rest present",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts/ch_raj1/attendance",
+   "kind": "tab",
+   "label": "Session 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts/ch_raj1/attendance",
+   "kind": "tab",
+   "label": "Session 2",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts/ch_raj1/attendance",
+   "kind": "tab",
+   "label": "Session 3",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts/ch_raj1/attendance",
+   "kind": "tab",
+   "label": "Session 4",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts/ch_raj1/attendance",
+   "kind": "tab",
+   "label": "Session 5",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts/ch_raj1/attendance",
+   "kind": "tab",
+   "label": "Session 6",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts/ch_raj1/attendance",
+   "kind": "tab",
+   "label": "Session 7",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts/ch_raj1/attendance",
+   "kind": "tab",
+   "label": "Session 8",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts/ch_raj1/attendance",
+   "kind": "radio",
+   "label": "Present",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts/ch_raj1/attendance",
+   "kind": "radio",
+   "label": "Late",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts/ch_raj1/attendance",
+   "kind": "radio",
+   "label": "Absent",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts/ch_raj1/attendance",
+   "kind": "radio",
+   "label": "Present",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts/ch_raj1/attendance",
+   "kind": "radio",
+   "label": "Late",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts/ch_raj1/attendance",
+   "kind": "radio",
+   "label": "Absent",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts/ch_raj1/attendance",
+   "kind": "radio",
+   "label": "Present",
+   "nth": 2,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts/ch_raj1/attendance",
+   "kind": "radio",
+   "label": "Late",
+   "nth": 2,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts/ch_raj1/attendance",
+   "kind": "radio",
+   "label": "Absent",
+   "nth": 2,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts/ch_raj1/attendance",
+   "kind": "radio",
+   "label": "Present",
+   "nth": 3,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts/ch_raj1/attendance",
+   "kind": "radio",
+   "label": "Late",
+   "nth": 3,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts/ch_raj1/attendance",
+   "kind": "radio",
+   "label": "Absent",
+   "nth": 3,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts/ch_raj1/attendance",
+   "kind": "radio",
+   "label": "Present",
+   "nth": 4,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts/ch_raj1/attendance",
+   "kind": "radio",
+   "label": "Late",
+   "nth": 4,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts/ch_raj1/attendance",
+   "kind": "radio",
+   "label": "Absent",
+   "nth": 4,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts/ch_raj1/attendance",
+   "kind": "radio",
+   "label": "Present",
+   "nth": 5,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts/ch_raj1/attendance",
+   "kind": "radio",
+   "label": "Late",
+   "nth": 5,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/cohorts/ch_raj1/attendance",
+   "kind": "radio",
+   "label": "Absent",
+   "nth": 5,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/capstones/sb4",
+   "kind": "link",
+   "label": "Marking",
+   "href": "/app/train/marking",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/capstones/sb4",
+   "kind": "button:button",
+   "label": "Preview",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/capstones/sb4",
+   "kind": "button",
+   "label": "Clear target customer 5",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/capstones/sb4",
+   "kind": "button",
+   "label": "Clear target customer 10",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/capstones/sb4",
+   "kind": "button",
+   "label": "Clear target customer 15",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/capstones/sb4",
+   "kind": "button",
+   "label": "Clear target customer 20",
+   "nth": 0,
+   "outcome": "NO-RESPONSE"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/capstones/sb4",
+   "kind": "button",
+   "label": "Clear target customer 25",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/capstones/sb4",
+   "kind": "button",
+   "label": "Specific, deliverable offer 5",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/capstones/sb4",
+   "kind": "button",
+   "label": "Specific, deliverable offer 10",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/capstones/sb4",
+   "kind": "button",
+   "label": "Specific, deliverable offer 15",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/capstones/sb4",
+   "kind": "button",
+   "label": "Specific, deliverable offer 20",
+   "nth": 0,
+   "outcome": "NO-RESPONSE"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/capstones/sb4",
+   "kind": "button",
+   "label": "Specific, deliverable offer 25",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/capstones/sb4",
+   "kind": "button",
+   "label": "Justified price 5",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/capstones/sb4",
+   "kind": "button",
+   "label": "Justified price 10",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/capstones/sb4",
+   "kind": "button",
+   "label": "Justified price 15",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/capstones/sb4",
+   "kind": "button",
+   "label": "Justified price 20",
+   "nth": 0,
+   "outcome": "NO-RESPONSE"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/capstones/sb4",
+   "kind": "button",
+   "label": "Justified price 25",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/capstones/sb4",
+   "kind": "button",
+   "label": "Plan for first 3 buyers 5",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/capstones/sb4",
+   "kind": "button",
+   "label": "Plan for first 3 buyers 10",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/capstones/sb4",
+   "kind": "button",
+   "label": "Plan for first 3 buyers 15",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/capstones/sb4",
+   "kind": "button",
+   "label": "Plan for first 3 buyers 20",
+   "nth": 0,
+   "outcome": "NO-RESPONSE"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/capstones/sb4",
+   "kind": "button",
+   "label": "Plan for first 3 buyers 25",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/capstones/sb4",
+   "kind": "textarea",
+   "label": "",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/capstones/sb4",
+   "kind": "button:button",
+   "label": "Return",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/train/capstones/sb4",
+   "kind": "button:button",
+   "label": "Approve",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/versions",
+   "kind": "link",
+   "label": "Content",
+   "href": "/app/content",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/versions",
+   "kind": "link",
+   "label": "Business Foundations for New Entrepreneurs",
+   "href": "/app/content/courses/c_found/edit",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "link",
+   "label": "Content",
+   "href": "/app/content",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "link",
+   "label": "Versions",
+   "href": "/app/content/courses/c_found/versions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "link",
+   "label": "View live page",
+   "href": "/programmes/business-foundations",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "button:button",
+   "label": "Versions",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/content/courses/c_found/versions"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "button:button",
+   "label": "View live page",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "popup:http://localhost:3000/programmes/business-foundations"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "button:button",
+   "label": "Edit as new version",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "input",
+   "label": "Business Foundations for New Entrepreneurs",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "input",
+   "label": "নতুন উদ্যোক্তাদের জন্য ব্যবসার ভিত্তি",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "textarea",
+   "label": "Turn a skill into a viable business: customers, value, pricing and you",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "textarea",
+   "label": "দক্ষতাকে টেকসই ব্যবসায় রূপ দিন: গ্রাহক, মূল্য প্রস্তাব, দাম নির্ধারণ ",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "input",
+   "label": "Module title",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "input",
+   "label": "Lesson title",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "select",
+   "label": "Lesson type",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "input",
+   "label": "Minutes",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "button:button",
+   "label": "Add video",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "input",
+   "label": "Lesson title",
+   "nth": 1,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "select",
+   "label": "Lesson type",
+   "nth": 1,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "input",
+   "label": "Minutes",
+   "nth": 1,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "input",
+   "label": "Lesson title",
+   "nth": 2,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "select",
+   "label": "Lesson type",
+   "nth": 2,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "input",
+   "label": "Minutes",
+   "nth": 2,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "input",
+   "label": "Module title",
+   "nth": 1,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "input",
+   "label": "Lesson title",
+   "nth": 3,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "select",
+   "label": "Lesson type",
+   "nth": 3,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "input",
+   "label": "Minutes",
+   "nth": 3,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "button:button",
+   "label": "Add video",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "input",
+   "label": "Lesson title",
+   "nth": 4,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "select",
+   "label": "Lesson type",
+   "nth": 4,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "input",
+   "label": "Minutes",
+   "nth": 4,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "input",
+   "label": "Lesson title",
+   "nth": 5,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "select",
+   "label": "Lesson type",
+   "nth": 5,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "input",
+   "label": "Minutes",
+   "nth": 5,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "input",
+   "label": "Module title",
+   "nth": 2,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "input",
+   "label": "Lesson title",
+   "nth": 6,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "select",
+   "label": "Lesson type",
+   "nth": 6,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "input",
+   "label": "Minutes",
+   "nth": 6,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "button:button",
+   "label": "Add video",
+   "nth": 2,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "input",
+   "label": "Lesson title",
+   "nth": 7,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "select",
+   "label": "Lesson type",
+   "nth": 7,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "input",
+   "label": "Minutes",
+   "nth": 7,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "button:button",
+   "label": "Schedule",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "input",
+   "label": "Lesson title",
+   "nth": 8,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "select",
+   "label": "Lesson type",
+   "nth": 8,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "input",
+   "label": "Minutes",
+   "nth": 8,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "select",
+   "label": "beginner intermediate advanced",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "select",
+   "label": "business digital finance marketing craft agri",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "input",
+   "label": "2500",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/app/content/courses/c_found/edit",
+   "kind": "select",
+   "label": "Bangla + English Bangla English",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "TRN",
+   "path": "/programmes/business-foundations",
+   "kind": "link",
+   "label": "Academy",
+   "href": "/programmes",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/programmes/business-foundations",
+   "kind": "button:button",
+   "label": "Enrol now",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/programmes/business-foundations",
+   "kind": "button",
+   "label": "1 Finding your customer 3 lessons",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/programmes/business-foundations",
+   "kind": "button",
+   "label": "2 Value and the business model 3 lessons",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/programmes/business-foundations",
+   "kind": "button",
+   "label": "3 Pricing and first sale 3 lessons",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "TRN",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Terms of Use",
+   "href": "/legal/terms",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Privacy Notice",
+   "href": "/legal/privacy",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Cancellation & Refund Policy",
+   "href": "/legal/refunds",
+   "outcome": "LINK"
+  },
+  {
+   "role": "TRN",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Seller Terms",
+   "href": "/legal/seller-terms",
+   "outcome": "LINK"
+  }
+ ]
+}

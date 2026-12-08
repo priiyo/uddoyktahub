@@ -1,0 +1,2291 @@
+{
+ "role": "AUD",
+ "pages": [
+  {
+   "role": "AUD",
+   "path": "/app",
+   "pattern": "/app",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/audit",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/account",
+   "pattern": "/app/account",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/account",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/admin",
+   "pattern": "/app/admin",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/admin/ai",
+   "pattern": "/app/admin/ai",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/ai",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/admin/approvals",
+   "pattern": "/app/admin/approvals",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/approvals",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/admin/configuration",
+   "pattern": "/app/admin/configuration",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/configuration",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/admin/content",
+   "pattern": "/app/admin/content",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/content",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/admin/data",
+   "pattern": "/app/admin/data",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/data",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/admin/devops",
+   "pattern": "/app/admin/devops",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/devops",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/admin/devops/dashboard",
+   "pattern": "/app/admin/devops/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/devops/dashboard",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/admin/flags",
+   "pattern": "/app/admin/flags",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/flags",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/admin/integrations",
+   "pattern": "/app/admin/integrations",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/integrations",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/admin/integrations/dashboard",
+   "pattern": "/app/admin/integrations/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/integrations/dashboard",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/admin/marketing",
+   "pattern": "/app/admin/marketing",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/marketing",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/admin/marketing/dashboard",
+   "pattern": "/app/admin/marketing/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/marketing/dashboard",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/admin/metrics",
+   "pattern": "/app/admin/metrics",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/metrics",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/admin/retention",
+   "pattern": "/app/admin/retention",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/retention",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/admin/roles",
+   "pattern": "/app/admin/roles",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/roles",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/admin/taxonomy",
+   "pattern": "/app/admin/taxonomy",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/taxonomy",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/admin/templates",
+   "pattern": "/app/admin/templates",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/templates",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/admin/users",
+   "pattern": "/app/admin/users",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/users",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/analytics",
+   "pattern": "/app/analytics",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/analytics",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/analytics/impact",
+   "pattern": "/app/analytics/impact",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/analytics/impact",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/audit",
+   "pattern": "/app/audit",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/audit",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/audit/log",
+   "pattern": "/app/audit/log",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/audit/log",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/audit/security",
+   "pattern": "/app/audit/security",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/audit/security",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/billing",
+   "pattern": "/app/billing",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/billing",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/billing/invoices",
+   "pattern": "/app/billing/invoices",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/billing/invoices",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/billing/subscription",
+   "pattern": "/app/billing/subscription",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/billing/subscription",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/buy",
+   "pattern": "/app/buy",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/buy",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/buy/rfqs",
+   "pattern": "/app/buy/rfqs",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/buy/rfqs",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/buy/rfqs/new",
+   "pattern": "/app/buy/rfqs/[rfqId]",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/buy/rfqs/new",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/buy/saved",
+   "pattern": "/app/buy/saved",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/buy/saved",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/checkout",
+   "pattern": "/app/checkout",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/checkout",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/content",
+   "pattern": "/app/content",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/content",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance",
+   "pattern": "/app/finance",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/finance",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance/adjustments",
+   "pattern": "/app/finance/adjustments",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/finance/adjustments",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance/fees",
+   "pattern": "/app/finance/fees",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance/fees",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance/reconciliation",
+   "pattern": "/app/finance/reconciliation",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/finance/reconciliation",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance/refunds",
+   "pattern": "/app/finance/refunds",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/finance/refunds",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance/reports",
+   "pattern": "/app/finance/reports",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/finance/reports",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance/transactions",
+   "pattern": "/app/finance/transactions",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/finance/transactions",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/incubation",
+   "pattern": "/app/incubation",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/incubation",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/incubation/dashboard",
+   "pattern": "/app/incubation/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/incubation/dashboard",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/incubation/progress",
+   "pattern": "/app/incubation/progress",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/incubation/progress",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/institution",
+   "pattern": "/app/institution",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/institution",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/institution/programmes",
+   "pattern": "/app/institution/programmes",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/institution/programmes",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/institution/reports",
+   "pattern": "/app/institution/reports",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/institution/reports",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/learn",
+   "pattern": "/app/learn",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/learn",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/learn/certificates",
+   "pattern": "/app/learn/certificates",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/learn/certificates",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/learn/dashboard",
+   "pattern": "/app/learn/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/learn/dashboard",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/mentoring",
+   "pattern": "/app/mentoring",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/mentoring",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/mentoring/sessions",
+   "pattern": "/app/mentoring/sessions",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/mentoring/sessions",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/mentors",
+   "pattern": "/app/mentors",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/mentors",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/milestones",
+   "pattern": "/app/milestones",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/milestones",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/notifications",
+   "pattern": "/app/notifications",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/notifications",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/ops",
+   "pattern": "/app/ops",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/ops",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/ops/disputes",
+   "pattern": "/app/ops/disputes",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/ops/disputes",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/ops/moderation",
+   "pattern": "/app/ops/moderation",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/ops/moderation",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/ops/reports",
+   "pattern": "/app/ops/reports",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/ops/reports",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/ops/verifications",
+   "pattern": "/app/ops/verifications",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/ops/verifications",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/orders",
+   "pattern": "/app/orders",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/orders",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/org",
+   "pattern": "/app/org",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/org",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/org/contracts",
+   "pattern": "/app/org/contracts",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/org/contracts",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/org/members",
+   "pattern": "/app/org/members",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/org/members",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/org/profile",
+   "pattern": "/app/org/profile",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/org/profile",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/org/units",
+   "pattern": "/app/org/units",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/org/units",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/payments",
+   "pattern": "/app/payments",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/payments",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/portfolio",
+   "pattern": "/app/portfolio",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/portfolio",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/sell",
+   "pattern": "/app/sell",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/sell/earnings",
+   "pattern": "/app/sell/earnings",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell/earnings",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/sell/freelancer",
+   "pattern": "/app/sell/freelancer",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell/freelancer",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/sell/listings",
+   "pattern": "/app/sell/listings",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell/listings",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/sell/onboarding",
+   "pattern": "/app/sell/onboarding",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell/onboarding",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/sell/rfqs",
+   "pattern": "/app/sell/rfqs",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell/rfqs",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/sme",
+   "pattern": "/app/sme",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sme",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/start",
+   "pattern": "/app/start",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/start",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/start/onboarding",
+   "pattern": "/app/start/onboarding",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/start/onboarding",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/start/pathways",
+   "pattern": "/app/start/pathways",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/start/pathways",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/start/readiness",
+   "pattern": "/app/start/readiness",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/start/readiness",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/studio",
+   "pattern": "/app/studio",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/studio/canvas",
+   "pattern": "/app/studio/canvas",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/canvas",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/studio/dashboard",
+   "pattern": "/app/studio/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/dashboard",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/studio/documents",
+   "pattern": "/app/studio/documents",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/documents",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/studio/feedback",
+   "pattern": "/app/studio/feedback",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/feedback",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/studio/launch",
+   "pattern": "/app/studio/launch",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/launch",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/studio/persona",
+   "pattern": "/app/studio/persona",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/persona",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/studio/pricing",
+   "pattern": "/app/studio/pricing",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/pricing",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/studio/publish",
+   "pattern": "/app/studio/publish",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/publish",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/studio/sme-readiness",
+   "pattern": "/app/studio/sme-readiness",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/sme-readiness",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/studio/templates",
+   "pattern": "/app/studio/templates",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/templates",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/support",
+   "pattern": "/app/support",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/support",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/support/console",
+   "pattern": "/app/support/console",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/support/console",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/support/dashboard",
+   "pattern": "/app/support/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/support/dashboard",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/train",
+   "pattern": "/app/train",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/train",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/train/cohorts",
+   "pattern": "/app/train/cohorts",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/train/cohorts",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/train/marking",
+   "pattern": "/app/train/marking",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/train/marking",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/payments/pay_pend1",
+   "pattern": "/app/payments/[intentId]",
+   "from": "/app/finance",
+   "status": "OPEN",
+   "finalUrl": "/app/payments/pay_pend1",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/app/orders/ord5",
+   "pattern": "/app/orders/[orderId]",
+   "from": "/app/payments/pay_pend1",
+   "status": "OPEN",
+   "finalUrl": "/app/orders/ord5",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/marketplace/books-shapla",
+   "pattern": "/marketplace/[listingSlug]",
+   "from": "/app/orders/ord5",
+   "status": "OPEN",
+   "finalUrl": "/marketplace/books-shapla",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/sellers/shapla",
+   "pattern": "/sellers/[slug]",
+   "from": "/marketplace/books-shapla",
+   "status": "OPEN",
+   "finalUrl": "/sellers/shapla",
+   "errors": []
+  },
+  {
+   "role": "AUD",
+   "path": "/legal/terms",
+   "pattern": "/legal/[doc]",
+   "from": "/marketplace/books-shapla",
+   "status": "OPEN",
+   "finalUrl": "/legal/terms",
+   "errors": []
+  }
+ ],
+ "results": [
+  {
+   "role": "AUD",
+   "path": "/app",
+   "kind": "link",
+   "label": "Open audit log",
+   "href": "/app/audit/log",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/app",
+   "kind": "link",
+   "label": "Security events",
+   "href": "/app/audit/security",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/app",
+   "kind": "link",
+   "label": "All",
+   "href": "/app/audit/security",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/audit",
+   "kind": "button:button",
+   "label": "Open audit log",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/audit/log"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/audit",
+   "kind": "button:button",
+   "label": "Security events",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/audit/security"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/audit",
+   "kind": "button",
+   "label": "SRS Appendix F functions on this dashboard A×2 B×1 C×1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "UddoyktaHub home",
+   "href": "/",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Security & audit D19",
+   "href": "/app/audit",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Audit log",
+   "href": "/app/audit/log",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Security events",
+   "href": "/app/audit/security",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Transactions (read-only)",
+   "href": "/app/finance/transactions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Impact analytics D15",
+   "href": "/app/analytics/impact",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Notifications",
+   "href": "/app/notifications",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Help & support",
+   "href": "/app/support",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Prototype coverage",
+   "href": "/app/coverage",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/account",
+   "kind": "button",
+   "label": "Collapse sidebar",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Switch organization or role",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/account",
+   "kind": "button",
+   "label": "Search or jump to… Ctrl K",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/account",
+   "kind": "button",
+   "label": "বাংলায় দেখুন",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Notifications, 0 unread",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Account menu",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/account",
+   "kind": "button",
+   "label": "Dismiss announcement",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/account",
+   "kind": "tab",
+   "label": "Profile",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/account",
+   "kind": "tab",
+   "label": "Security",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/account",
+   "kind": "tab",
+   "label": "Privacy and data",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Change profile photo",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Add a photo",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/account",
+   "kind": "input",
+   "label": "Jamal Sheikh",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/account",
+   "kind": "input",
+   "label": "জামাল শেখ",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/account",
+   "kind": "input",
+   "label": "01810001111",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/account",
+   "kind": "select",
+   "label": "Dhaka Chattogram Rajshahi Khulna Sylhet Barishal Rangpur Mymensingh Ga",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/account",
+   "kind": "select",
+   "label": "English বাংলা",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select en->bn"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Save profile",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/analytics",
+   "kind": "button:button",
+   "label": "CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:analytics-gmv-by-district.csv"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/analytics",
+   "kind": "select",
+   "label": "Orders (count) GMV, paid orders (BDT) Enrolments Certificates Support ",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select gmv->orders"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/analytics",
+   "kind": "select",
+   "label": "District Category Status Month",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select district->category"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/analytics/impact",
+   "kind": "button",
+   "label": "SRS Appendix F functions on this dashboard A×4 C×1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/audit",
+   "kind": "link",
+   "label": "Open audit log",
+   "href": "/app/audit/log",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/audit",
+   "kind": "link",
+   "label": "Security events",
+   "href": "/app/audit/security",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/audit",
+   "kind": "link",
+   "label": "All",
+   "href": "/app/audit/security",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/audit",
+   "kind": "button:button",
+   "label": "Open audit log",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/audit/log"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/audit",
+   "kind": "button:button",
+   "label": "Security events",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/audit/security"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/audit",
+   "kind": "button",
+   "label": "SRS Appendix F functions on this dashboard A×2 B×1 C×1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/audit/log",
+   "kind": "button:button",
+   "label": "Export with reason",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/audit/log",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/audit/log",
+   "kind": "select",
+   "label": "Severity",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->info"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/audit/log",
+   "kind": "select",
+   "label": "Role",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->VIS"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/audit/log",
+   "kind": "button",
+   "label": "When",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/audit/log",
+   "kind": "button:button",
+   "label": "Previous page",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/audit/log",
+   "kind": "button:button",
+   "label": "Next page",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/audit/security",
+   "kind": "tab",
+   "label": "Sign-in activity 2",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/audit/security",
+   "kind": "tab",
+   "label": "Alerts 2",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/audit/security",
+   "kind": "tab",
+   "label": "MFA coverage",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/audit/security",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/audit/security",
+   "kind": "button",
+   "label": "When",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "Reconcile",
+   "href": "/app/finance/reconciliation",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "Reports",
+   "href": "/app/finance/reports",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "1 refunds waiting (maker-checker)",
+   "href": "/app/finance/refunds",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "3 payments to reconcile",
+   "href": "/app/finance/reconciliation",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "2 failed (1) or pending (1) payments",
+   "href": "/app/finance/transactions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "3 open settlement statements",
+   "href": "/app/finance/adjustments",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "Fee change to 9% awaiting second approver",
+   "href": "/app/admin/approvals",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "All transactions",
+   "href": "/app/finance/transactions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "BK PAY-2026-5009 bKash · 8 Dec, 15:00 ৳2,500 Pending",
+   "href": "/app/payments/pay_pend1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "NA PAY-2026-5008 Nagad · 8 Dec, 14:00 ৳2,500 Failed",
+   "href": "/app/payments/pay_fail1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "BK PAY-2026-5000 bKash · 2 Dec, 16:00 ৳9,500 Succeeded",
+   "href": "/app/payments/pay_ord1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "NA PAY-2026-5001 Nagad · 26 Nov, 16:00 ৳7,050 Succeeded",
+   "href": "/app/payments/pay_ord2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "RO PAY-2026-5005 Rocket · 23 Nov, 16:00 ৳2,000 Succeeded",
+   "href": "/app/payments/pay_ord7",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "BK PAY-2026-5003 bKash · 20 Nov, 16:00 ৳72,000 Succeeded",
+   "href": "/app/payments/pay_ord4",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance",
+   "kind": "button:button",
+   "label": "Reconcile",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/finance/reconciliation"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance",
+   "kind": "button:button",
+   "label": "Reports",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/finance/reports"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance",
+   "kind": "select",
+   "label": "Pending payment",
+   "nth": 0,
+   "outcome": "SINGLE-OPTION"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance",
+   "kind": "button:button",
+   "label": "Send success",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance",
+   "kind": "button:button",
+   "label": "Send failure",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance",
+   "kind": "button",
+   "label": "SRS Appendix F functions on this dashboard B×2 A×2 E×1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance/adjustments",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance/adjustments",
+   "kind": "select",
+   "label": "Status",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->scheduled"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance/adjustments",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:settlements-DEMO.csv"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance/adjustments",
+   "kind": "button",
+   "label": "Net owed",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance/adjustments",
+   "kind": "button:button",
+   "label": "Download statement",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:STL-2026-11-A.csv"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance/adjustments",
+   "kind": "button:button",
+   "label": "Download statement",
+   "nth": 1,
+   "outcome": "RESPONDED",
+   "note": "download:STL-2026-11-B.csv"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance/adjustments",
+   "kind": "button:button",
+   "label": "Download statement",
+   "nth": 2,
+   "outcome": "RESPONDED",
+   "note": "download:STL-2026-12-A.csv"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance/adjustments",
+   "kind": "button:button",
+   "label": "Download statement",
+   "nth": 3,
+   "outcome": "RESPONDED",
+   "note": "download:STL-2026-12-B.csv"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance/adjustments",
+   "kind": "button:button",
+   "label": "Download statement",
+   "nth": 4,
+   "outcome": "RESPONDED",
+   "note": "download:STL-2026-12-C.csv"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance/reconciliation",
+   "kind": "button:button",
+   "label": "Load provider file",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance/reconciliation",
+   "kind": "button:button",
+   "label": "Mark reconciled (0)",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance/refunds",
+   "kind": "link",
+   "label": "PAY-2026-5005",
+   "href": "/app/payments/pay_ord7",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance/refunds",
+   "kind": "tab",
+   "label": "To approve 1",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance/refunds",
+   "kind": "tab",
+   "label": "To process 0",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance/refunds",
+   "kind": "tab",
+   "label": "Closed 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance/reports",
+   "kind": "select",
+   "label": "Period",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select 2026-12->2026-11"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance/reports",
+   "kind": "button:button",
+   "label": "Print",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance/reports",
+   "kind": "button:button",
+   "label": "CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:finance-2026-12.csv"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance/transactions",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance/transactions",
+   "kind": "select",
+   "label": "Status",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->succeeded"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance/transactions",
+   "kind": "select",
+   "label": "Method",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->bkash"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance/transactions",
+   "kind": "select",
+   "label": "Reconciled",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->y"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance/transactions",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:transactions-DEMO.csv"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance/transactions",
+   "kind": "button",
+   "label": "Amount",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/finance/transactions",
+   "kind": "button",
+   "label": "When",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/notifications",
+   "kind": "tab",
+   "label": "All 0",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/notifications",
+   "kind": "tab",
+   "label": "Unread 0",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/notifications",
+   "kind": "tab",
+   "label": "Preferences",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "4 In progress",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "3 Completed",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "3 Cancelled / disputes",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "Active 4",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "Completed 3",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "Cancelled & disputes 3",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "All 10",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/orders",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:orders-DEMO.csv"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/orders",
+   "kind": "button",
+   "label": "Amount",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/orders",
+   "kind": "button",
+   "label": "Created",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/payments",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/payments",
+   "kind": "select",
+   "label": "Status",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->succeeded"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/payments",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:my-payments-DEMO.csv"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/support",
+   "kind": "input",
+   "label": "Search help",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "refund",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "certificate",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "bKash",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "quote",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Getting started",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Learning",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Selling",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Buying",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Payments",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Account",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Resources",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Create your account and verify your phone Getting started",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "One account, several roles Getting started",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "How certificates are issued and checked Learning",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "From Business Studio offer to marketplace listing Selling",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "When is an order counted as paid? Payments",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Cancellations and refunds Payments",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Requesting quotations (RFQ) Buying",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Your data and privacy choices Account",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "New ticket",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Open a ticket",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/payments/pay_pend1",
+   "kind": "link",
+   "label": "Payments",
+   "href": "/app/finance/transactions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/payments/pay_pend1",
+   "kind": "link",
+   "label": "ORD-2026-1190",
+   "href": "/app/orders/ord5",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/orders/ord5",
+   "kind": "link",
+   "label": "Orders",
+   "href": "/app/orders",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/orders/ord5",
+   "kind": "link",
+   "label": "View",
+   "href": "/marketplace/books-shapla",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/orders/ord5",
+   "kind": "link",
+   "label": "PAY-2026-5008 nagad · 8 Dec, 14:00 Failed",
+   "href": "/app/payments/pay_fail1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/app/orders/ord5",
+   "kind": "link",
+   "label": "PAY-2026-5009 bkash · 8 Dec, 15:00 Pending",
+   "href": "/app/payments/pay_pend1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/marketplace/books-shapla",
+   "kind": "link",
+   "label": "Marketplace",
+   "href": "/marketplace",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/marketplace/books-shapla",
+   "kind": "link",
+   "label": "Accounts & Compliance",
+   "href": "/marketplace?cat=finance",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/marketplace/books-shapla",
+   "kind": "link",
+   "label": "SD Shapla Das",
+   "href": "/sellers/shapla",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/marketplace/books-shapla",
+   "kind": "link",
+   "label": "Service Hasan Mahmud Trade licence, TIN & VAT registration guidance 4.",
+   "href": "/marketplace/vat-hasan",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/marketplace/books-shapla",
+   "kind": "link",
+   "label": "Digital Hasan Mahmud Business plan & cash-flow template pack (digital)",
+   "href": "/marketplace/template-hasan",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/marketplace/books-shapla",
+   "kind": "button",
+   "label": "Save",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/marketplace/books-shapla",
+   "kind": "button",
+   "label": "Save",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/marketplace/books-shapla",
+   "kind": "button",
+   "label": "Save",
+   "nth": 2,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "AUD",
+   "path": "/marketplace/books-shapla",
+   "kind": "tab",
+   "label": "Basic",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/marketplace/books-shapla",
+   "kind": "tab",
+   "label": "Standard",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/marketplace/books-shapla",
+   "kind": "tab",
+   "label": "Premium",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/marketplace/books-shapla",
+   "kind": "button:button",
+   "label": "Continue (৳4,750)",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/marketplace/books-shapla",
+   "kind": "button:button",
+   "label": "Ask the seller",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/marketplace/books-shapla",
+   "kind": "button",
+   "label": "Report this listing",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/sellers/shapla",
+   "kind": "link",
+   "label": "Business Foundations for New Entrepreneurs",
+   "href": "/verify-certificate?code=UH-CRT-2026-0389",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/sellers/shapla",
+   "kind": "link",
+   "label": "Service Shapla Das Monthly bookkeeping for small shops 4.8 (47) Barish",
+   "href": "/marketplace/books-shapla",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/sellers/shapla",
+   "kind": "button",
+   "label": "Save",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "AUD",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Terms of Use",
+   "href": "/legal/terms",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Privacy Notice",
+   "href": "/legal/privacy",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Cancellation & Refund Policy",
+   "href": "/legal/refunds",
+   "outcome": "LINK"
+  },
+  {
+   "role": "AUD",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Seller Terms",
+   "href": "/legal/seller-terms",
+   "outcome": "LINK"
+  }
+ ]
+}
