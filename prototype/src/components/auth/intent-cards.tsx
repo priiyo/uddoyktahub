@@ -21,7 +21,7 @@ export function IntentCards({ value, onChange, options }: { value: Intent; onCha
           >
             <input type="radio" name="intent" className="sr-only" checked={on} onChange={() => onChange(o.value)} />
             <span className={cn("relative block bg-gradient-to-br transition-colors duration-200", on ? "from-[#d6f3e6] via-[#e8f8f0] to-[#effbd9]" : "from-[#eaf6f0] via-[#f3faf6] to-[#f4f9ec]")}>
-              <IntentArt intent={o.value} className="mx-auto block h-[84px] w-full sm:h-[96px]" />
+              <IntentArt intent={o.value} className="mx-auto block h-[96px] w-full py-1 sm:h-[112px]" />
               <span className={cn("absolute top-2 left-2 flex h-5 w-5 items-center justify-center rounded-full border transition-colors", on ? "border-brand-600 bg-brand-600 text-white" : "border-ink-200 bg-white/90")}>
                 {on && <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }}><Check className="h-3 w-3" strokeWidth={3} /></motion.span>}
               </span>
