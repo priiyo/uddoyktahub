@@ -5,7 +5,7 @@
  */
 import { useEffect } from "react";
 import { useApp } from "@/store";
-import type { Dispute, Listing, Order, OrderStatus, Payment, Pkg, Ticket, User } from "@/data/types";
+import type { Certificate, Course, Dispute, Enrollment, Lesson, Listing, Order, OrderStatus, Payment, Pkg, Ticket, User } from "@/data/types";
 import { apiActive, apiEnsureRole, apiGet, apiPost, apiSession } from "@/services/api";
 
 export const isServerId = (id: string) => id.startsWith("srv_");
@@ -267,6 +267,74 @@ export async function serverOpenDispute(orderId: string, reasonKey: string, deta
 export async function serverReview(orderId: string, rating: number, text: string) {
   await apiPost(`/orders/${raw(orderId)}/reviews`, { rating, body: text });
   await syncOrders();
+}
+
+// ---------- Academy: my enrolments, course content, lesson progress, certificates (EP-050/051) ----------
+
+type ApiEnrolmentRow = { id: string; status: string; cohortId: string; cohortName: string | null; courseId: string; titleEn: string; titleBn: string; version: number; certificateCode: string | null };
+type ApiEnrolment = {
+  enrolment: { id: string; status: string; cohortId: string };
+  modules: { id: string; title: string | null; lessons: { id: string; kind: string; title: string; body: string | null; url: string | null; completed: boolean }[] }[];
+  certificate: { verificationCode: string; issuedAt: string | null; revokedAt: string | null } | null;
+};
+const LESSON_KIND: Record<string, Lesson["kind"]> = { text: "reading", video_embed: "video", resource: "reading", link: "reading", activity: "assignment", live: "live" };
+/** Web course id -> server enrolment id, for recording progress. */
+const enrolmentOf = new Map<string, string>();
+
+/** The signed-in learner's server courses (content of the enrolled version) and progress. Assessments stay on the server for now. */
+export async function syncLearning() {
+  if (!apiActive()) return;
+  const me = useApp.getState().session.userId;
+  if (!me) return;
+  const rows = (await apiGet<ApiEnrolmentRow[]>("/me/enrolments")).filter((r) => r.status === "enrolled" || r.status === "completed");
+  const full = await Promise.all(rows.map((r) => apiGet<ApiEnrolment>(`/me/enrolments/${r.id}`)));
+  const now = new Date().toISOString();
+  const courses: Course[] = [];
+  const enrollments: Enrollment[] = [];
+  const certificates: Certificate[] = [];
+  rows.forEach((r, i) => {
+    const d = full[i];
+    const cid = `srv_${r.courseId}`;
+    enrolmentOf.set(cid, r.id);
+    const lessons = d.modules.flatMap((m) => m.lessons);
+    courses.push({
+      id: cid,
+      slug: cid,
+      title: { en: r.titleEn, bn: r.titleBn || r.titleEn },
+      summary: { en: r.cohortName ?? "Course on the DEMO server", bn: r.cohortName ?? "ডেমো সার্ভারের কোর্স" },
+      category: "business",
+      level: "beginner",
+      language: "both",
+      hours: Math.max(1, Math.round((lessons.length * 10) / 60)),
+      price: 0,
+      trainerId: "SYSTEM",
+      hue: 160,
+      rating: 0,
+      learners: 0,
+      outcomes: [],
+      modules: d.modules.map((m, mi) => ({ id: m.id, title: { en: m.title ?? `Module ${mi + 1}`, bn: m.title ?? `মডিউল ${mi + 1}` }, lessons: m.lessons.map((l) => ({ id: l.id, title: { en: l.title, bn: l.title }, kind: LESSON_KIND[l.kind] ?? "reading", minutes: 10, body: l.body || l.url ? { en: [l.body, l.url].filter(Boolean).join("\n\n"), bn: [l.body, l.url].filter(Boolean).join("\n\n") } : undefined })) })),
+      status: "published",
+      version: r.version,
+      liveVersion: r.version,
+      updatedAt: now,
+    });
+    enrollments.push({ id: `srv_${r.id}`, userId: me, courseId: cid, status: r.status === "completed" ? "completed" : "active", enrolledAt: now, completedLessons: lessons.filter((l) => l.completed).map((l) => l.id), attendance: {} });
+    if (d.certificate) certificates.push({ id: `srv_cert_${r.id}`, code: d.certificate.verificationCode, userId: me, courseId: cid, issuedAt: d.certificate.issuedAt ?? now, status: d.certificate.revokedAt ? "revoked" : "valid" });
+  });
+  const st = useApp.getState();
+  st.setDb({
+    courses: [...courses, ...st.courses.filter((c) => !isServerId(c.id))],
+    enrollments: [...enrollments, ...st.enrollments.filter((e) => !isServerId(e.id))],
+    certificates: [...certificates, ...st.certificates.filter((c) => !isServerId(c.id))],
+  });
+}
+
+/** EP-051: the server decides completion and issues the certificate under its working-assumption rule (TBD-07). */
+export async function serverLessonDone(courseId: string, lessonId: string) {
+  const id = enrolmentOf.get(courseId);
+  if (!id) return;
+  await apiPost(`/me/enrolments/${id}/progress`, { lessonId });
+  await syncLearning();
 }
 
 /** Loads a module's server records when a page opens (no-op without a server session). */
