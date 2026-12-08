@@ -123,7 +123,7 @@ export default function CourseEditor() {
                         <motion.li key={l.id} layout initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="flex flex-wrap items-center gap-2 px-3 py-2">
                           <Input aria-label={tx("Lesson title", "পাঠের শিরোনাম")} disabled={ro} className="h-8 min-w-[160px] flex-1" value={L(l.title)} onChange={(e) => setLesson(mi, li, { title: { ...l.title, [st.lang]: e.target.value } })} />
                           <Select aria-label={tx("Lesson type", "পাঠের ধরন")} disabled={ro} className="h-8 w-32" value={l.kind} onChange={(e) => setLesson(mi, li, { kind: e.target.value as Lesson["kind"] })}>{(["video", "reading", "quiz", "assignment", "live"] as const).map((k) => <option key={k} value={k}>{k}</option>)}</Select>
-                          <Input aria-label={tx("Minutes", "মিনিট")} disabled={ro} className="h-8 w-16" inputMode="numeric" value={l.minutes} onChange={(e) => setLesson(mi, li, { minutes: Number(e.target.value) || 0 })} />
+                          <Input aria-label={tx("Minutes", "মিনিট")} disabled={ro} className="h-8 w-16" inputMode="numeric" value={l.minutes} onChange={(e) => setLesson(mi, li, { minutes: Math.max(0, Math.round(Number(e.target.value)) || 0) })} />
                           {(l.kind === "video" || l.kind === "live") && (
                             <button type="button" onClick={() => setOpenL(openL === l.id ? null : l.id)} aria-expanded={openL === l.id}
                               className={`flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12px] font-medium transition-colors ${l.kind === "video" ? (l.video ? "bg-success-50 text-success-700" : "bg-gold-50 text-gold-700") : l.live?.link ? "bg-[#fdecea] text-[#b4412f]" : "bg-gold-50 text-gold-700"}`}>
@@ -172,7 +172,7 @@ export default function CourseEditor() {
             <div className="space-y-3">
               <Field label={tx("Level", "স্তর")}><Select disabled={ro} value={d.level} onChange={(e) => up({ level: e.target.value as Course["level"] })}>{["beginner", "intermediate", "advanced"].map((x) => <option key={x}>{x}</option>)}</Select></Field>
               <Field label={tx("Category", "বিভাগ")}><Select disabled={ro} value={d.category} onChange={(e) => up({ category: e.target.value as Course["category"] })}>{["business", "digital", "finance", "marketing", "craft", "agri"].map((x) => <option key={x}>{x}</option>)}</Select></Field>
-              <Field label={tx("Self-paced price (BDT)", "স্ব-গতির মূল্য (টাকা)")} hint={tx("FS range ৳1,500–8,000 (sample). 0 = sponsored only.", "FS সীমা ৳১,৫০০–৮,০০০ (নমুনা)। ০ = শুধু স্পনসরড।")}><Input disabled={ro} inputMode="numeric" value={d.price} onChange={(e) => up({ price: Number(e.target.value) || 0 })} /></Field>
+              <Field label={tx("Self-paced price (BDT)", "স্ব-গতির মূল্য (টাকা)")} hint={tx("FS range ৳1,500–8,000 (sample). 0 = sponsored only.", "FS সীমা ৳১,৫০০–৮,০০০ (নমুনা)। ০ = শুধু স্পনসরড।")}><Input disabled={ro} inputMode="numeric" value={d.price} onChange={(e) => up({ price: Math.max(0, Math.round(Number(e.target.value)) || 0) })} /></Field>
               <Field label={tx("Teaching language", "শিক্ষার ভাষা")}><Select disabled={ro} value={d.language} onChange={(e) => up({ language: e.target.value as Course["language"] })}><option value="both">Bangla + English</option><option value="bn">Bangla</option><option value="en">English</option></Select></Field>
             </div>
           </Card>

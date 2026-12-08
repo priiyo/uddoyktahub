@@ -53,8 +53,19 @@ export async function submitOffer(offerId: string) {
   st.memberships.filter((m) => m.roles.includes("OPS")).forEach((m) => notify(m.userId, { en: "Offer waiting for review", bn: "পর্যালোচনার অপেক্ষায় অফার" }, o.title, "moderation", "/app/ops/moderation"));
 }
 
+/** FR-AI-005: per-user daily AI quota from configuration. When it is used up the request is refused, logged to the audit trail, and the caller shows a message. */
+export function aiQuotaReached(userId: string) {
+  const st = useApp.getState();
+  const today = new Date().toDateString();
+  const used = st.aiLogs.filter((l) => l.userId === userId && new Date(l.at).toDateString() === today).length;
+  if (used < st.config.aiQuotaPerDay) return false;
+  audit("ai.quota_exceeded", "user", userId, { severity: "notice", detail: `${used}/${st.config.aiQuotaPerDay} today` });
+  return true;
+}
+
 /** SIM-13 Business Studio AI assistant: canned, labelled, logged. Never auto-applies (FR-AI-002/003). */
 export async function aiSuggest(userId: string, feature: string, prompt: string, lang: "en" | "bn") {
+  if (aiQuotaReached(userId)) return null;
   await latency(1100);
   const bank: Record<string, { en: string; bn: string }> = {
     segments: { en: "Corporate HR teams buying Eid and Pohela Boishakh staff gifts (20–150 units); diaspora families sending gifts home.", bn: "ঈদ ও পহেলা বৈশাখে কর্মীদের উপহার কেনা কর্পোরেট এইচআর টিম (২০–১৫০ ইউনিট); দেশে উপহার পাঠানো প্রবাসী পরিবার।" },

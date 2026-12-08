@@ -121,7 +121,7 @@ function ReviewDialog({ a, can, onClose }: { a: IncubationApp; can: boolean; onC
     <Dialog open onOpenChange={(v) => !v && onClose()} size="lg" title={u ? L({ en: u.name, bn: u.nameBn }) : a.userId} description={L(a.programme)}
       footer={can && !final ? (
         <div className="flex w-full flex-wrap items-center gap-2">
-          <Button variant="secondary" onClick={() => { if (!Object.keys(scores).length) return; scoreApplication(a.id, scores); toast.info(tx("Scores saved", "স্কোর সংরক্ষিত")); }}>{tx("Save scores", "স্কোর সংরক্ষণ")}</Button>
+          <Button variant="secondary" onClick={() => { if (!Object.keys(scores).length) return setErr(tx("Pick a score for at least one criterion.", "অন্তত একটি মানদণ্ডে স্কোর দিন।")); setErr(false); scoreApplication(a.id, scores); toast.info(tx("Scores saved", "স্কোর সংরক্ষিত")); }}>{tx("Save scores", "স্কোর সংরক্ষণ")}</Button>
           <span className="flex-1" />
           <Button variant="danger-ghost" onClick={() => decide("rejected")}><ThumbsDown className="h-4 w-4" />{tx("Decline", "বাতিল")}</Button>
           {a.status === "submitted" && <Button variant="secondary" onClick={() => decide("shortlisted")}><Star className="h-4 w-4" />{tx("Shortlist", "শর্টলিস্ট")}</Button>}

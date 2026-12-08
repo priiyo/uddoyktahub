@@ -1,4 +1,5 @@
 "use client";
+import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
@@ -20,6 +21,14 @@ function Donut({ parts, total, children }: { parts: { k: string; v: number; c: s
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">{children}</div>
     </div>
   );
+}
+
+/** Number field that keeps what the person is typing (so "1.5" can be entered) and only stores non-negative values. */
+function NumInput({ value, onValue, decimal, id }: { value: number; onValue: (v: number) => void; decimal?: boolean; id?: string }) {
+  const [raw, setRaw] = useState(String(value));
+  useEffect(() => { if (Number(raw) !== value) setRaw(String(value)); }, [value]); // eslint-disable-line react-hooks/exhaustive-deps
+  const re = decimal ? /^\d*\.?\d*$/ : /^\d*$/;
+  return <Input id={id} inputMode={decimal ? "decimal" : "numeric"} value={raw} onChange={(e) => { const t = e.target.value.trim(); if (!re.test(t)) return; setRaw(t); onValue(Number(t) || 0); }} onBlur={() => setRaw(String(value))} />;
 }
 
 const HOURLY = 150; // working assumption: owner's hourly labour value in BDT
@@ -52,9 +61,9 @@ export default function PricingPage() {
             <Card className="space-y-5 p-5">
               <h1 className="text-[18px] font-semibold text-ink-900">{tx("Pricing calculator", "দাম নির্ধারণ ক্যালকুলেটর")}</h1>
               <div className="grid gap-4 sm:grid-cols-2">
-                <Field label={tx("Direct cost per unit (BDT)", "প্রতি ইউনিটে সরাসরি খরচ (টাকা)")}><Input inputMode="numeric" value={p.cost} onChange={(e) => set("cost", Number(e.target.value) || 0)} /></Field>
-                <Field label={tx("Your hours per unit", "প্রতি ইউনিটে আপনার ঘণ্টা")} hint={tx(`valued at ৳${HOURLY}/hour (assumption)`, `৳${num(HOURLY)}/ঘণ্টা ধরে (অনুমান)`)}><Input inputMode="decimal" value={p.hours} onChange={(e) => set("hours", Number(e.target.value) || 0)} /></Field>
-                <Field label={tx("Competitor price (BDT)", "প্রতিযোগীর দাম (টাকা)")}><Input inputMode="numeric" value={p.competitor} onChange={(e) => set("competitor", Number(e.target.value) || 0)} /></Field>
+                <Field label={tx("Direct cost per unit (BDT)", "প্রতি ইউনিটে সরাসরি খরচ (টাকা)")}><NumInput value={p.cost} onValue={(v) => set("cost", v)} /></Field>
+                <Field label={tx("Your hours per unit", "প্রতি ইউনিটে আপনার ঘণ্টা")} hint={tx(`valued at ৳${HOURLY}/hour (assumption)`, `৳${num(HOURLY)}/ঘণ্টা ধরে (অনুমান)`)}><NumInput decimal value={p.hours} onValue={(v) => set("hours", v)} /></Field>
+                <Field label={tx("Competitor price (BDT)", "প্রতিযোগীর দাম (টাকা)")}><NumInput value={p.competitor} onValue={(v) => set("competitor", v)} /></Field>
                 <div />
               </div>
               <Field label={`${tx("Margin", "মুনাফার হার")}: ${pct(p.margin)}`} htmlFor="mg"><input id="mg" type="range" min={0} max={150} step={5} value={p.margin} onChange={(e) => set("margin", Number(e.target.value))} className="w-full accent-[#0f5c4d]" /></Field>

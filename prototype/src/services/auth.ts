@@ -38,11 +38,12 @@ export async function passwordLogin(identifier: string, password: string): Promi
 export type OtpPurpose = "login" | "register" | "reset" | "contact";
 /** FR-IAM-002: each issued code expires after 5 minutes and works once. Kept in memory only (DEMO); a resend replaces the previous code. */
 const issued: Partial<Record<OtpPurpose, { identifier: string; expiresAt: number; used: boolean }>> = {};
-export const OTP_TTL_MS = 5 * 60_000;
+/** OTP validity comes from admin configuration (FR-IAM-002 expiring codes, FR-ADM-002 configurable parameters); 300 s if unset. */
+export const otpTtlMs = () => (useApp.getState().config.otpTtlSec || 300) * 1000;
 
 export async function sendOtp(identifier: string, purpose: OtpPurpose) {
   await latency(400);
-  issued[purpose] = { identifier: identifier.trim().toLowerCase(), expiresAt: Date.now() + OTP_TTL_MS, used: false };
+  issued[purpose] = { identifier: identifier.trim().toLowerCase(), expiresAt: Date.now() + otpTtlMs(), used: false };
   const isPhone = BD_PHONE.test(identifier.replace(/[\s-]/g, ""));
   const to = isPhone ? maskPhone(identifier) : maskEmail(identifier);
   outbox(isPhone ? "sms" : "email", to, `otp.${purpose}`, isPhone ? "" : "Your UddoyktaHub verification code", renderTemplate("otp", { code: DEMO_OTP, minutes: 5 }).body);

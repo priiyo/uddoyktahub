@@ -108,7 +108,7 @@ export function VideoPicker({ value, onChange, disabled, hue = 160 }: { value?: 
       ) : (
         <div className="grid gap-2 sm:grid-cols-[1fr_110px_auto] sm:items-end">
           <Field label={tx("Video link", "ভিডিও লিংক")}><Input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://youtube.com/watch?v=…" /></Field>
-          <Field label={tx("Minutes", "মিনিট")}><Input inputMode="numeric" value={mins} onChange={(e) => setMins(Number(e.target.value) || 0)} /></Field>
+          <Field label={tx("Minutes", "মিনিট")}><Input inputMode="numeric" value={mins} onChange={(e) => setMins(Math.max(0, Math.round(Number(e.target.value)) || 0))} /></Field>
           <Button disabled={!/^https?:\/\/\S+\.\S+/.test(url) || mins < 1} onClick={() => onChange({ source: "link", name: `${linkKind(url)} video`, url, seconds: mins * 60 })}>{tx("Add", "যোগ")}</Button>
         </div>
       )}
@@ -127,7 +127,7 @@ export function LiveEditor({ value, onChange, disabled }: { value?: LessonLive; 
     <div className="grid gap-3 rounded-xl border border-line bg-surface p-3 sm:grid-cols-2">
       <Field label={tx("Date and time", "তারিখ ও সময়")}><Input type="datetime-local" disabled={disabled} value={local(v.at)} onChange={(e) => e.target.value && set({ at: new Date(e.target.value).toISOString() })} leading={<CalendarClock className="h-4 w-4" />} /></Field>
       <div className="grid grid-cols-[1fr_1.4fr] gap-3">
-        <Field label={tx("Minutes", "মিনিট")}><Input disabled={disabled} inputMode="numeric" value={v.minutes} onChange={(e) => set({ minutes: Number(e.target.value) || 0 })} /></Field>
+        <Field label={tx("Minutes", "মিনিট")}><Input disabled={disabled} inputMode="numeric" value={v.minutes} onChange={(e) => set({ minutes: Math.max(0, Math.round(Number(e.target.value)) || 0) })} /></Field>
         <Field label={tx("Platform", "প্ল্যাটফর্ম")}><Select disabled={disabled} value={v.provider} onChange={(e) => set({ provider: e.target.value as LessonLive["provider"] })}>{Object.entries(PROVIDERS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</Select></Field>
       </div>
       <Field className="sm:col-span-2" label={tx("Meeting link", "মিটিং লিংক")} error={badLink ? tx("Use a full https:// link", "পূর্ণ https:// লিংক দিন") : undefined}

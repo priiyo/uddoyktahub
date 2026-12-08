@@ -1,5 +1,5 @@
 "use client";
-import { AiMark } from "@/components/shared/ai-mark";
+import { AiMark, quotaToast } from "@/components/shared/ai-mark";
 import { useState } from "react";
 import { motion } from "motion/react";
 import { useI18n } from "@/i18n";
@@ -61,7 +61,7 @@ export default function CanvasPage() {
                   <motion.div key={b.k} initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: i * 0.03 }} className={cn("group relative flex flex-col overflow-hidden rounded-2xl border bg-surface p-3.5 pt-4 transition-shadow focus-within:shadow-[0_12px_28px_-18px_rgba(16,24,40,0.4)]", v.trim() ? "border-black/[0.06]" : "border-dashed border-line-strong", b.area)}>
                     <span className="absolute inset-x-0 top-0 h-1" style={{ background: b.color }} />
                     <div className="mb-2.5 flex items-center justify-between gap-2"><span className="flex min-w-0 items-center gap-2"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg" style={{ background: `${b.color}14`, color: b.color }}><b.icon className="h-4 w-4" /></span><span className="text-[12.5px] leading-tight font-semibold text-ink-900">{L(b)}</span></span>
-                      {aiOn && (b.k === "segments" || b.k === "value") && <Button size="xs" variant="ghost" loading={busy === b.k} onClick={async () => { setBusy(b.k); const r = await aiSuggest(w.ownerId, b.k, w.canvas[b.k] ?? "", lang); setBusy(null); saveStudio(w.id, (x) => ({ canvas: { ...x.canvas, [b.k]: (x.canvas[b.k] ? x.canvas[b.k] + "\n" : "") + r.out } })); toast.info(tx("AI suggestion added", "এআই পরামর্শ যোগ হয়েছে"), tx("Review and edit it. It's a sample, not advice you must follow.", "পর্যালোচনা ও সম্পাদনা করুন। এটি নমুনা, বাধ্যতামূলক পরামর্শ নয়।"), true); }}><AiMark className="h-3 w-3 text-[#6b4ab0]" />AI</Button>}
+                      {aiOn && (b.k === "segments" || b.k === "value") && <Button size="xs" variant="ghost" loading={busy === b.k} onClick={async () => { setBusy(b.k); const r = await aiSuggest(w.ownerId, b.k, w.canvas[b.k] ?? "", lang); setBusy(null); if (!r) return quotaToast(); saveStudio(w.id, (x) => ({ canvas: { ...x.canvas, [b.k]: (x.canvas[b.k] ? x.canvas[b.k] + "\n" : "") + r.out } })); toast.info(tx("AI suggestion added", "এআই পরামর্শ যোগ হয়েছে"), tx("Review and edit it. It's a sample, not advice you must follow.", "পর্যালোচনা ও সম্পাদনা করুন। এটি নমুনা, বাধ্যতামূলক পরামর্শ নয়।"), true); }}><AiMark className="h-3 w-3 text-[#6b4ab0]" />AI</Button>}
                     </div>
                     <ChipBlock value={v} color={b.color} placeholder={L(b.q)} onChange={(nv) => saveStudio(w.id, (x) => ({ canvas: { ...x.canvas, [b.k]: nv } }))} />
                   </motion.div>

@@ -1,5 +1,5 @@
 "use client";
-import { AiMark } from "@/components/shared/ai-mark";
+import { AiMark, quotaToast } from "@/components/shared/ai-mark";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Copy, ThumbsDown, ThumbsUp } from "lucide-react";
@@ -23,6 +23,7 @@ export function AiPanel({ w }: { w: StudioWorkspace }) {
   async function go() {
     setBusy(true);
     const r = await aiSuggest(w.ownerId, feature, prompt || feature, lang);
+    if (!r) { setBusy(false); return quotaToast(); }
     setOut([r, ...out]);
     setBusy(false);
   }

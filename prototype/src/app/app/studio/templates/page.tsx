@@ -1,5 +1,5 @@
 "use client";
-import { AiMark } from "@/components/shared/ai-mark";
+import { AiMark, quotaToast } from "@/components/shared/ai-mark";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { CheckCircle2, FileDown, LayoutTemplate } from "lucide-react";
@@ -63,7 +63,7 @@ export default function PlanBuilder() {
                   <p className="text-[12px] font-semibold tracking-wide text-studio-600 uppercase">{tx("Section", "অংশ")} {num(w.plan.findIndex((p) => p.id === sec.id) + 1)} / {num(w.plan.length)}</p>
                   <h1 className="mt-1 text-[28px] font-semibold tracking-[-0.02em] text-ink-900">{L(sec.title)}</h1>
                   <div className="mt-3 mb-4 flex gap-1">{w.plan.map((p) => <span key={p.id} className={cn("h-1.5 flex-1 rounded-full", p.id === sec.id ? "bg-studio-600" : p.body.trim() ? "bg-studio-600/35" : "bg-ink-100")} />)}</div>
-                  {aiOn && <div className="mt-1 mb-6 flex items-center gap-2"><Button size="xs" variant="ghost" loading={busy} onClick={async () => { setBusy(true); const r = await aiSuggest(w.ownerId, "plan", sec.title.en, lang); setBusy(false); setBody((sec.body ? sec.body + "\n\n" : "") + r.out); toast.info(tx("AI draft inserted. Edit it in your own words.", "এআই খসড়া যোগ হয়েছে। নিজের ভাষায় সম্পাদনা করুন।"), undefined, true); }}><AiMark className="h-3 w-3 text-[#6b4ab0]" />{tx("Draft with AI (DEMO)", "এআই দিয়ে খসড়া (DEMO)")}</Button></div>}
+                  {aiOn && <div className="mt-1 mb-6 flex items-center gap-2"><Button size="xs" variant="ghost" loading={busy} onClick={async () => { setBusy(true); const r = await aiSuggest(w.ownerId, "plan", sec.title.en, lang); setBusy(false); if (!r) return quotaToast(); setBody((sec.body ? sec.body + "\n\n" : "") + r.out); toast.info(tx("AI draft inserted. Edit it in your own words.", "এআই খসড়া যোগ হয়েছে। নিজের ভাষায় সম্পাদনা করুন।"), undefined, true); }}><AiMark className="h-3 w-3 text-[#6b4ab0]" />{tx("Draft with AI (DEMO)", "এআই দিয়ে খসড়া (DEMO)")}</Button></div>}
                   <textarea aria-label={L(sec.title)} value={sec.body} onChange={(e) => setBody(e.target.value)} placeholder={tx("Start writing… Your work saves automatically.", "লেখা শুরু করুন… স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়।")} className="min-h-[50vh] w-full resize-none border-0 bg-transparent text-[15.5px] leading-[1.8] text-ink-800 outline-none placeholder:text-ink-300" />
                 </motion.div>
               </AnimatePresence>

@@ -4,6 +4,8 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Bot, Send, ThumbsDown, ThumbsUp } from "lucide-react";
 import { useApp } from "@/store";
+import { aiQuotaReached } from "@/services/studio";
+import { quotaToast } from "@/components/shared/ai-mark";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { Button } from "@/components/ui/button";
@@ -29,6 +31,7 @@ export function AiTutor({ context }: { context: string }) {
   async function ask(e: React.FormEvent) {
     e.preventDefault();
     if (!q.trim() || !user) return;
+    if (aiQuotaReached(user.id)) return quotaToast();
     const text = q.trim();
     setQ("");
     setMsgs((m) => [...m, { id: uid("m"), who: "me", text }]);

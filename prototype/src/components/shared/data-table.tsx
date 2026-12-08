@@ -7,6 +7,7 @@ import { useI18n } from "@/i18n";
 import { Input, Select } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty";
+import { statusLabel } from "@/components/shared/status";
 
 export type Column<T> = {
   key: string;
@@ -35,7 +36,9 @@ export function DataTable<T extends { id: string }>({
   initialSort?: { key: string; dir: "asc" | "desc" };
   rowClassName?: (row: T) => string | undefined;
 }) {
-  const { tx, num } = useI18n();
+  const { tx, num, lang } = useI18n();
+  // Filter options built from raw status keys (label === value) get the same readable, translated label as StatusBadge.
+  const optLabel = (o: { value: string; label: string }) => { if (o.label !== o.value) return o.label; const l = statusLabel(o.value, lang); return l === o.value ? l.charAt(0).toUpperCase() + l.slice(1).replace(/_/g, " ") : l; };
   const [q, setQ] = useState("");
   const [fv, setFv] = useState<Record<string, string>>({});
   const [sort, setSort] = useState<{ key: string; dir: "asc" | "desc" } | null>(initialSort ?? null);
@@ -117,7 +120,7 @@ export function DataTable<T extends { id: string }>({
                   <option value="">{f.label}: {tx("All", "সব")}</option>
                   {f.options.map((o) => (
                     <option key={o.value} value={o.value}>
-                      {o.label}
+                      {optLabel(o)}
                     </option>
                   ))}
                 </Select>

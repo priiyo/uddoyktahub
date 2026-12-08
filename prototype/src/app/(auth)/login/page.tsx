@@ -12,7 +12,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { SimNotice } from "@/components/ui/demo";
 import { toast } from "@/components/ui/toast";
 import { DEMO_OTP, DEMO_PASSWORD } from "@/data/seed/people";
-import { checkOtp, completeLogin, findUser, otpError, passwordLogin, sendOtp } from "@/services/auth";
+import { checkOtp, completeLogin, findUser, otpError, passwordLogin, sendOtp, otpTtlMs } from "@/services/auth";
 import { ROLES, ROLE_ORDER } from "@/lib/rbac";
 import { OtpInput } from "@/components/shared/otp-input";
 import { BD_PHONE, cn } from "@/lib/utils";
@@ -21,7 +21,7 @@ import type { User } from "@/data/types";
 const PERSONAS = ["u_rahima", "u_tanvir", "u_nusrat", "u_karim", "u_farhan", "u_sadia", "u_arif", "u_shirin", "u_mahmud", "u_ayesha", "u_jamal"];
 
 function LoginInner() {
-  const { tx, L, lang } = useI18n();
+  const { tx, L, lang, num } = useI18n();
   const router = useRouter();
   const params = useSearchParams();
   const users = useApp((s) => s.users);
@@ -250,7 +250,7 @@ function LoginInner() {
             <p className="mt-1.5 text-[14px] text-ink-500">
               {step === "mfa"
                 ? tx("Your role is privileged. Enter the 6-digit code from your authenticator app.", "আপনার ভূমিকা বিশেষ অধিকারসম্পন্ন। অথেন্টিকেটর অ্যাপের ৬-সংখ্যার কোড দিন।")
-                : tx(`We sent a 6-digit code to ${sentTo}. It expires in 5 minutes.`, `${sentTo}-এ ৬-সংখ্যার কোড পাঠানো হয়েছে। ৫ মিনিটে মেয়াদ শেষ হবে।`)}
+                : tx(`We sent a 6-digit code to ${sentTo}. It expires in ${Math.round(otpTtlMs() / 60000)} minutes.`, `${sentTo}-এ ৬-সংখ্যার কোড পাঠানো হয়েছে। ${num(Math.round(otpTtlMs() / 60000))} মিনিটে মেয়াদ শেষ হবে।`)}
             </p>
             <form onSubmit={submitCode} className="mt-6 space-y-4">
               <OtpInput

@@ -2,6 +2,8 @@
 import { motion, useReducedMotion } from "motion/react";
 import { useI18n } from "@/i18n";
 import { cn } from "@/lib/utils";
+import { useApp } from "@/store";
+import { toast } from "@/components/ui/toast";
 
 /** The assistant's mark: a speech bubble holding "AI". No sparkles. */
 export function AiMark({ className, dark }: { className?: string; dark?: boolean }) {
@@ -27,4 +29,10 @@ export function AiButton({ onClick, label, className, size = "md" }: { onClick: 
       </span>
     </button>
   );
+}
+
+/** FR-AI-005: shown when the daily AI quota (admin configuration) is used up. */
+export function quotaToast() {
+  const bn = useApp.getState().lang === "bn";
+  toast.error(bn ? "আজকের এআই ব্যবহারের সীমা শেষ" : "Today's AI limit is used up", bn ? "আগামীকাল আবার চেষ্টা করুন। সীমা অ্যাডমিন কনফিগারেশনে নির্ধারিত।" : "Try again tomorrow. The limit is set in admin configuration.");
 }

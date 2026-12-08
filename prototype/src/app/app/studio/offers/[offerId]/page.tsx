@@ -1,6 +1,6 @@
 "use client";
 import { useFlag } from "@/hooks/use-flag";
-import { AiMark } from "@/components/shared/ai-mark";
+import { AiMark, quotaToast } from "@/components/shared/ai-mark";
 import { useParams, useRouter } from "next/navigation";
 import { motion } from "motion/react";
 import { Check, Plus, Send, Trash2, X } from "lucide-react";
@@ -62,7 +62,7 @@ export default function OfferEditor() {
           <Card className="grid gap-4 p-5 sm:grid-cols-2">
             <Field label={tx("Offer title (English)", "অফারের শিরোনাম (ইংরেজি)")} required><Input disabled={locked} value={o.title.en} onChange={(e) => up({ title: { ...o.title, en: e.target.value } })} /></Field>
             <Field label={tx("Offer title (Bangla)", "অফারের শিরোনাম (বাংলা)")} required><Input lang="bn" disabled={locked} value={o.title.bn} onChange={(e) => up({ title: { ...o.title, bn: e.target.value } })} /></Field>
-            <Field label={tx("Description", "বিবরণ")} className="sm:col-span-2" hint={aiOn && <button type="button" disabled={locked || busy} onClick={async () => { setBusy(true); const r = await aiSuggest(o.ownerId, "summary", o.title.en, lang); setBusy(false); up({ summary: { ...o.summary, [lang]: r.out }, aiAssisted: true }); toast.info(tx("AI draft inserted (DEMO). Edit before publishing.", "এআই খসড়া যোগ (DEMO)। প্রকাশের আগে সম্পাদনা করুন।")); }} className="inline-flex items-center gap-1 font-medium text-[#6b4ab0] hover:underline disabled:opacity-50"><AiMark className="h-3 w-3" />{busy ? tx("Writing…", "লিখছে…") : tx("Draft with AI (DEMO)", "এআই দিয়ে খসড়া (DEMO)")}</button>}>
+            <Field label={tx("Description", "বিবরণ")} className="sm:col-span-2" hint={aiOn && <button type="button" disabled={locked || busy} onClick={async () => { setBusy(true); const r = await aiSuggest(o.ownerId, "summary", o.title.en, lang); setBusy(false); if (!r) return quotaToast(); up({ summary: { ...o.summary, [lang]: r.out }, aiAssisted: true }); toast.info(tx("AI draft inserted (DEMO). Edit before publishing.", "এআই খসড়া যোগ (DEMO)। প্রকাশের আগে সম্পাদনা করুন।")); }} className="inline-flex items-center gap-1 font-medium text-[#6b4ab0] hover:underline disabled:opacity-50"><AiMark className="h-3 w-3" />{busy ? tx("Writing…", "লিখছে…") : tx("Draft with AI (DEMO)", "এআই দিয়ে খসড়া (DEMO)")}</button>}>
               <Textarea rows={3} disabled={locked} value={L(o.summary)} onChange={(e) => up({ summary: { ...o.summary, [lang]: e.target.value } })} />
             </Field>
             <Field label={tx("Category", "বিভাগ")}><Select disabled={locked} value={o.category} onChange={(e) => up({ category: e.target.value })}>{st.categories.filter((c) => c.active).map((c) => <option key={c.id} value={c.id}>{L(c.name)}</option>)}<option value={o.category}>{o.category}</option></Select></Field>
@@ -75,9 +75,9 @@ export default function OfferEditor() {
                   <p className="text-[11.5px] font-bold tracking-wider text-ink-400 uppercase">{p.tier}</p>
                   <Input aria-label={tx("Package name", "প্যাকেজের নাম")} disabled={locked} value={L(p.name)} onChange={(e) => setPkg(i, { name: { ...p.name, [lang]: e.target.value } })} />
                   <div className="grid grid-cols-3 gap-2">
-                    <Field label={tx("Price", "দাম")}><Input disabled={locked} inputMode="numeric" value={p.price} onChange={(e) => setPkg(i, { price: Number(e.target.value) || 0 })} /></Field>
-                    <Field label={tx("Days", "দিন")}><Input disabled={locked} inputMode="numeric" value={p.days} onChange={(e) => setPkg(i, { days: Number(e.target.value) || 1 })} /></Field>
-                    <Field label={tx("Revisions", "সংশোধন")}><Input disabled={locked} inputMode="numeric" value={p.revisions} onChange={(e) => setPkg(i, { revisions: Number(e.target.value) || 0 })} /></Field>
+                    <Field label={tx("Price", "দাম")}><Input disabled={locked} inputMode="numeric" value={p.price} onChange={(e) => setPkg(i, { price: Math.max(0, Math.round(Number(e.target.value)) || 0) })} /></Field>
+                    <Field label={tx("Days", "দিন")}><Input disabled={locked} inputMode="numeric" value={p.days} onChange={(e) => setPkg(i, { days: Math.max(1, Math.round(Number(e.target.value)) || 1) })} /></Field>
+                    <Field label={tx("Revisions", "সংশোধন")}><Input disabled={locked} inputMode="numeric" value={p.revisions} onChange={(e) => setPkg(i, { revisions: Math.max(0, Math.round(Number(e.target.value)) || 0) })} /></Field>
                   </div>
                   <p className="text-[22px] font-semibold tabular">{bdt(p.price)}</p>
                   <ul className="space-y-1.5">{p.features.map((f, k) => <li key={k} className="flex items-center gap-1.5 text-[13px]"><Check className="h-3.5 w-3.5 text-success-600" /><input aria-label={tx("Feature", "বৈশিষ্ট্য")} disabled={locked} className="min-w-0 flex-1 bg-transparent outline-none" value={L(f)} onChange={(e) => setPkg(i, { features: p.features.map((x, j) => (j === k ? { ...x, [lang]: e.target.value } : x)) })} />{!locked && <button aria-label={tx("Remove feature", "বৈশিষ্ট্য সরান")} onClick={() => setPkg(i, { features: p.features.filter((_, j) => j !== k) })}><X className="h-3.5 w-3.5 text-ink-300 hover:text-danger-600" /></button>}</li>)}</ul>

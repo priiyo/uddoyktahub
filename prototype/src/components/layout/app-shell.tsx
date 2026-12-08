@@ -193,6 +193,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const { session, user, role } = useSession();
   const pathname = usePathname();
   const router = useRouter();
+  // Idle timeout from admin configuration (FR-IAM-004 session control; minutes are a configurable working assumption).
+  const { tx } = useI18n();
+  const idleMin = useApp((x) => x.config.sessionMinutes);
+  useEffect(() => {
+    if (!session.userId || !idleMin) return;
+    let last = Date.now();
+    const bump = () => { last = Date.now(); };
+    const evs = ["pointerdown", "keydown", "scroll", "pointermove"] as const;
+    evs.forEach((e) => window.addEventListener(e, bump, { passive: true }));
+    const t = window.setInterval(() => {
+      if (Date.now() - last < idleMin * 60_000) return;
+      audit("auth.session_timeout", "session", session.userId!, { detail: `idle ${idleMin} min` });
+      useApp.getState().signOut();
+      toast.info(tx("Signed out after inactivity", "নিষ্ক্রিয়তার কারণে সাইন আউট"), tx(`No activity for ${idleMin} minutes. Please sign in again.`, `${idleMin} মিনিট কোনো কাজ হয়নি। আবার সাইন ইন করুন।`));
+      router.push("/login");
+    }, 30_000);
+    return () => { evs.forEach((e) => window.removeEventListener(e, bump)); window.clearInterval(t); };
+  }, [session.userId, idleMin]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (hydrated && !session.userId) router.replace(`/login?next=${encodeURIComponent(pathname)}`);

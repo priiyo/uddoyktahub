@@ -77,8 +77,8 @@ export default function Disputes() {
         </div>
       )}
       <DecisionDialog open={!!res} onClose={() => setRes(null)} title={res === "resolved_buyer" ? tx("Resolve for buyer", "ক্রেতার পক্ষে নিষ্পত্তি") : tx("Resolve for seller", "বিক্রেতার পক্ষে নিষ্পত্তি")} description={res === "resolved_buyer" ? tx("A refund request goes to Finance. A different finance user must approve it.", "রিফান্ড অনুরোধ ফাইন্যান্সে যাবে। অন্য একজন ফাইন্যান্স ব্যবহারকারীকে অনুমোদন দিতে হবে।") : tx("The order is marked completed.", "অর্ডার সম্পন্ন হিসেবে চিহ্নিত হবে।")} confirm={tx("Resolve", "নিষ্পত্তি")}
-        onConfirm={(n) => { if (d && res) { resolveDispute(d.id, res, n, res === "resolved_buyer" ? amt : undefined); toast.success(tx("Dispute resolved", "বিরোধ নিষ্পত্তি হয়েছে")); } setRes(null); setSel(null); }}>
-        {res === "resolved_buyer" && o && <Field label={tx("Refund amount (৳)", "রিফান্ডের পরিমাণ (৳)")} hint={tx(`Up to ${bdt(o.amount)}`, `সর্বোচ্চ ${bdt(o.amount)}`)}><Input type="number" min={1} max={o.amount} value={amt} onChange={(e) => setAmt(Math.min(o.amount, Number(e.target.value)))} /></Field>}
+        onConfirm={(n) => { if (res === "resolved_buyer" && amt < 1) { toast.error(tx("Enter a refund amount of at least ৳1", "অন্তত ৳১ রিফান্ডের পরিমাণ দিন")); return; } if (d && res) { resolveDispute(d.id, res, n, res === "resolved_buyer" ? amt : undefined); toast.success(tx("Dispute resolved", "বিরোধ নিষ্পত্তি হয়েছে")); } setRes(null); setSel(null); }}>
+        {res === "resolved_buyer" && o && <Field label={tx("Refund amount (৳)", "রিফান্ডের পরিমাণ (৳)")} hint={tx(`Up to ${bdt(o.amount)}`, `সর্বোচ্চ ${bdt(o.amount)}`)}><Input type="number" min={1} max={o.amount} value={amt} onChange={(e) => setAmt(Math.max(0, Math.min(o.amount, Math.round(Number(e.target.value)) || 0)))} /></Field>}
       </DecisionDialog>
     </div>
   );
