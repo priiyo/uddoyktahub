@@ -41,7 +41,7 @@ export default function FinanceReports() {
   const csv = () => { downloadText(`finance-${period}.csv`, toCsv([["Line", "BDT"], ...rows.map((r) => [r[0], r[1]]), ["Platform revenue (excl. VAT)", revenue], ["VAT collected", vat], ["Refunds processed", refundAmt], ["GMV (memo, not revenue)", gmv], ["Note", "DEMO sample data"]])); audit("report.export", "finance", period); toast.success(tx("CSV downloaded", "সিএসভি ডাউনলোড হয়েছে")); };
   return (
     <div className="mx-auto max-w-4xl">
-      <PageHeader title={tx("Finance reports", "আর্থিক রিপোর্ট")} subtitle={tx("Platform revenue by stream for a period. GMV is a memo line, not revenue.", "একটি সময়ের স্ট্রিমভিত্তিক প্ল্যাটফর্ম আয়। জিএমভি শুধু তথ্য, আয় নয়।")}
+      <PageHeader title={tx("Finance reports", "আর্থিক রিপোর্ট")} subtitle={tx("Platform revenue by stream for a period.", "একটি সময়ের স্ট্রিমভিত্তিক প্ল্যাটফর্ম আয়।")}
         actions={<><Select aria-label={tx("Period", "সময়কাল")} value={period} onChange={(e) => setPeriod(e.target.value)} className="w-40">{[...months].reverse().map((m) => <option key={m} value={m}>{date(`${m}-01`, "month")}</option>)}<option value="all">{tx("All time", "সব সময়")}</option></Select><Button variant="secondary" onClick={() => window.print()}><Printer className="h-4 w-4" />{tx("Print", "প্রিন্ট")}</Button><Button onClick={csv}><FileDown className="h-4 w-4" />CSV</Button></>} />
       <Card className="p-6">
         <div className="flex items-baseline justify-between"><p className="text-[16px] font-semibold text-ink-900">{tx("Revenue statement", "আয় বিবরণী")} · {label}</p><span className="rounded bg-gold-100 px-1.5 text-[10px] font-bold text-gold-700">DEMO</span></div>

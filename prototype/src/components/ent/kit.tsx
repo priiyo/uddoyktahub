@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { FunctionPanel } from "@/components/shared/dashboard";
 import { cn } from "@/lib/utils";
 import { AlertTriangle, BookOpen, Box, Calendar, ChartColumn, CheckCheck, Clock, CreditCard, Eye, FileText, Flag, Gauge, HeartPulse, Image, Layers, LifeBuoy, Lightbulb, ListTodo, Map, PieChart, Play, Scale, Settings2, ShieldCheck, Store, Tag, Truck, Users } from "lucide-react";
 
@@ -84,11 +83,6 @@ export function useCount(to: number, ms = 1000) {
     return () => cancelAnimationFrame(raf);
   }, [to, ms, reduce]);
   return v;
-}
-
-/** Traceability panel moved to the foot of the page so it doesn't crowd the content. */
-export function FnFooter({ id }: { id: string }) {
-  return <div className="mt-8 opacity-90">{/* SRS Appendix F mapping for reviewers */}<FunctionPanel id={id} /></div>;
 }
 
 /** Small figure tiles for the right side of a dark hero. Values animate in one after another. */

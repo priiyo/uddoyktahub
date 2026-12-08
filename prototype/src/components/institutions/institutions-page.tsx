@@ -152,13 +152,6 @@ export function InstitutionsPage() {
         </div>
       </section>
 
-      {/* Partner slots */}
-      <div className="mx-auto mt-10 flex max-w-[1240px] flex-wrap items-center justify-center gap-3 px-4 sm:px-6">
-        <span className="text-[12.5px] text-ink-500">{tx("Sponsor and partner logos", "স্পনসর ও অংশীদারের লোগো")}</span>
-        {[1, 2, 3, 4, 5].map((n) => <span key={n} className="rounded-lg border border-dashed border-ink-200 px-4 py-1.5 text-[12px] text-ink-400">{tx("Logo", "লোগো")} {num(n)}</span>)}
-        <span className="text-[11.5px] text-ink-400">{tx("Names pending agreement", "নাম চুক্তি সাপেক্ষে")}</span>
-      </div>
-
       {/* How it works */}
       <section className="mx-auto mt-16 max-w-[1240px] px-4 sm:px-6">
         <h2 className="text-[30px] leading-tight font-semibold tracking-[-0.03em] text-ink-900 sm:text-[42px]">{tx("How a sponsored cohort", "স্পনসর ব্যাচ কীভাবে")} <span className="font-display font-normal text-[#7a3670] italic">{tx("works.", "কাজ করে।")}</span></h2>

@@ -18,7 +18,7 @@ export default function Taxonomy() {
   const [n, setN] = useState({ en: "", bn: "" });
   return (
     <div className="mx-auto max-w-3xl">
-      <PageHeader title={tx("Categories", "ক্যাটাগরি")} subtitle={tx("Categories sellers pick from. Hiding one keeps existing listings but stops new ones.", "বিক্রেতারা যেখান থেকে বাছেন। লুকালে পুরোনো লিস্টিং থাকে, নতুন বন্ধ হয়।")} />
+      <PageHeader title={tx("Categories", "ক্যাটাগরি")} subtitle={tx("Categories sellers pick from.", "বিক্রেতারা যেখান থেকে বাছেন।")} />
       <Card className="divide-y divide-line">
         {st.categories.map((c) => (
           <div key={c.id} className="grid grid-cols-1 items-center gap-3 px-5 py-3 sm:grid-cols-[1fr_1fr_90px_60px]">

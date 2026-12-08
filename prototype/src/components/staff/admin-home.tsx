@@ -7,7 +7,7 @@ import { useI18n } from "@/i18n";
 import { Button } from "@/components/ui/button";
 import { ROLES } from "@/lib/rbac";
 import type { RoleCode } from "@/data/types";
-import { EntHero, Panel, FnFooter, ghostOnDark, EASE } from "@/components/ent/kit";
+import { EntHero, Panel, ghostOnDark, EASE } from "@/components/ent/kit";
 import { Bars, linkCls } from "./bits";
 
 /** D01 Super Admin: configuration, users, roles, permissions (matrix pending AP-08), governance. */
@@ -37,7 +37,7 @@ export function AdminHome() {
   return (
     <div className="mx-auto max-w-[1180px]">
       <EntHero
-        eyebrow={<span className="flex items-center gap-2"><span className="rounded bg-white/10 px-1.5 py-px text-[10.5px] font-bold">D01</span>{tx("Platform admin", "প্ল্যাটফর্ম অ্যাডমিন")}</span>}
+        eyebrow={<span className="flex items-center gap-2">{tx("Platform admin", "প্ল্যাটফর্ম অ্যাডমিন")}</span>}
         title={pending ? tx(`${pending} approval${pending === 1 ? "" : "s"} need you`, `${num(pending)}টি অনুমোদন আপনার অপেক্ষায়`) : tx("Platform settings, people and governance", "প্ল্যাটফর্ম সেটিং, মানুষ ও শাসন")}
         sub={tx("Configuration, people and roles, and every sensitive change on record.", "কনফিগারেশন, মানুষ ও ভূমিকা, আর প্রতিটি সংবেদনশীল পরিবর্তনের রেকর্ড।")}
         actions={<><Link href="/app/admin/approvals"><Button variant="lime"><ListChecks className="h-4 w-4" />{tx("Approvals", "অনুমোদন")}</Button></Link><Link href="/app/admin/configuration"><Button variant="ghost" className={ghostOnDark}><Settings2 className="h-4 w-4" />{tx("Settings", "সেটিং")}</Button></Link></>}
@@ -74,7 +74,6 @@ export function AdminHome() {
             <p className="truncate text-[12px] text-ink-500"><ShieldAlert className="mr-1 inline h-3 w-3" />{st.users.find((u) => u.id === a.actorId)?.name ?? a.actorId} · {a.entity} {a.entityId}{a.detail ? ` · ${a.detail}` : ""}</p>
           </li>))}</ol>
       </Panel>
-      <FnFooter id="D01" />
     </div>
   );
 }

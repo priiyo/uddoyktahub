@@ -1,6 +1,5 @@
 "use client";
 import Link from "next/link";
-import { ArrowRight, Building2 } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { ListingCard, CourseCard } from "@/components/shared/cards";
@@ -8,7 +7,6 @@ import { Reveal } from "@/components/shared/texture";
 import { LandingHero } from "@/components/landing/hero";
 import { LandingJourney } from "@/components/landing/journey";
 import { LandingBento } from "@/components/landing/bento";
-import { LandingProduct } from "@/components/landing/product";
 import { LandingAudiences } from "@/components/landing/audiences";
 import { LandingCtaBanner } from "@/components/landing/extras";
 import { LandingAnswers } from "@/components/landing/answers";
@@ -20,7 +18,7 @@ const PILL = "inline-flex items-center gap-1 rounded-full border border-black/10
 /**
  * Landing page (v2, approved 07 Dec): learner first. Five steps merged into the journey band,
  * learner-outcome sample figures and a cost line in the hero, sponsor content reduced to one pointer,
- * one honest status line instead of empty partner-logo slots.
+ * decluttered 08 Dec: product tabs, status line and sponsor pointer removed (footer + CTA cover them).
  */
 export function Landing() {
   const { tx } = useI18n();
@@ -43,7 +41,7 @@ export function Landing() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 className={H2}>{tx("Start with a course", "একটি কোর্স দিয়ে শুরু করুন")}</h2>
-              <p className="mt-2 text-[14.5px] text-ink-500">{tx("Taught in Bangla, in batches, with a trainer who marks your work.", "বাংলায়, ব্যাচে, এমন প্রশিক্ষকের সাথে যিনি আপনার কাজ দেখে দেন।")}</p>
+              <p className="mt-2 text-[14.5px] text-ink-500">{tx("In Bangla, with a trainer.", "বাংলায়, প্রশিক্ষকের সাথে।")}</p>
             </div>
             <Link href="/programmes" className={PILL}>{tx("All courses", "সব কোর্স")}</Link>
           </div>
@@ -56,9 +54,6 @@ export function Landing() {
       {/* 4 modules */}
       <LandingBento />
 
-      {/* 5 product views */}
-      <div className="bg-[#eaf2ee]"><LandingProduct /></div>
-
       {/* 6 who it is for */}
       <div className="bg-canvas"><LandingAudiences /></div>
 
@@ -68,39 +63,13 @@ export function Landing() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 className={H2}>{tx("Where your offer ends up", "আপনার অফার যেখানে পৌঁছায়")}</h2>
-              <p className="mt-2 text-[14.5px] text-ink-500">{tx("Sample listings. Fixed prices in taka, delivery days stated up front.", "নমুনা লিস্টিং। টাকায় নির্দিষ্ট দাম, ডেলিভারির দিন আগেই বলা।")}</p>
+              <p className="mt-2 text-[14.5px] text-ink-500">{tx("Sample listings", "নমুনা লিস্টিং")}</p>
             </div>
             <Link href="/marketplace" className={PILL}>{tx("Browse the marketplace", "মার্কেটপ্লেস দেখুন")}</Link>
           </div>
           <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {featured.map((l, i) => <Reveal key={l.id} delay={i * 0.06} className="h-full"><ListingCard l={l} /></Reveal>)}
           </div>
-        </div>
-      </section>
-
-      {/* 8 honest status line */}
-      <div className="bg-canvas">
-        <div className="mx-auto max-w-[1100px] px-4 pt-10 pb-14 sm:px-6">
-          <p className="rounded-2xl border border-black/[0.06] bg-white/70 px-5 py-4 text-[13.5px] leading-relaxed text-ink-600">
-            <b className="font-semibold text-ink-900">{tx("Where things stand:", "এখনকার অবস্থা:")}</b>{" "}
-            {tx("this is a working prototype. Pilot cohorts are being arranged with training partners, and their names will appear here once agreements are signed. Figures on this page are samples.", "এটি একটি চালু প্রোটোটাইপ। প্রশিক্ষণ অংশীদারদের সাথে পাইলট ব্যাচের আয়োজন চলছে, চুক্তি সই হলে তাঁদের নাম এখানে থাকবে। এই পাতার এই পেজের সংখ্যাগুলো নমুনা।")}
-          </p>
-        </div>
-      </div>
-
-      {/* 9 sponsor pointer (details live on /institutions) */}
-      <section className="bg-canvas">
-        <div className="mx-auto max-w-[1240px] px-4 py-12 sm:px-6">
-          <Link href="/institutions" className="group flex flex-col gap-4 rounded-[24px] bg-night-900 p-6 text-white transition hover:bg-night-800 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-            <span className="flex items-start gap-4">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10"><Building2 className="h-5 w-5 text-lime-300" /></span>
-              <span>
-                <span className="block text-[19px] font-semibold">{tx("Funding a cohort for your district or campus?", "আপনার জেলা বা ক্যাম্পাসের জন্য ব্যাচে অর্থায়ন করছেন?")}</span>
-                <span className="mt-1 block text-[14px] text-white/65">{tx("Sponsors get a report of who finished, who listed an offer and who got paid.", "স্পনসর দেখেন কে শেষ করলেন, কে অফার দিলেন, আর কে টাকা পেলেন।")}</span>
-              </span>
-            </span>
-            <span className="inline-flex shrink-0 items-center gap-1.5 text-[14px] font-semibold text-lime-300">{tx("For institutions", "প্রতিষ্ঠানের জন্য")}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
-          </Link>
         </div>
       </section>
 

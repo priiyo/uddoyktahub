@@ -5,7 +5,7 @@ import { ArrowRight, Calculator, FileText, LayoutGrid, Palette, UserRound } from
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { PlaceholderPanel } from "@/components/shared/dashboard";
-import { EntHero, Ring, FnFooter, ghostOnDark } from "@/components/ent/kit";
+import { EntHero, Ring, ghostOnDark } from "@/components/ent/kit";
 import { DemoBadge } from "@/components/ui/demo";
 import { StudioShell, SavedPill } from "@/components/studio/shell";
 import { Card } from "@/components/ui/card";
@@ -61,7 +61,6 @@ export default function StudioDashboard() {
               {aiOn && <Card className="rounded-[20px] p-5"><p className="flex items-center gap-1.5 font-semibold text-ink-900"><AiMark className="h-4 w-4 text-[#6b4ab0]" />{tx("AI assistant", "এআই সহকারী")} <span className="rounded bg-gold-50 px-1 text-[10px] font-bold text-gold-700">B · DEMO</span></p><p className="mt-1 text-[12.5px] text-ink-500">{tx(`${myAi.length} suggestions requested · ${myAi.filter((a) => a.accepted).length} used`, `${num(myAi.length)}টি পরামর্শ চাওয়া · ${num(myAi.filter((a) => a.accepted).length)}টি ব্যবহৃত`)}</p><p className="mt-3 text-[12px] text-ink-400">{tx("Simulated replies, labelled and logged. Provider not chosen (TBD-11).", "সিমুলেটেড উত্তর, চিহ্নিত ও লগকৃত। প্রোভাইডার নির্ধারিত হয়নি (TBD-11)।")}</p></Card>}
             </div>
             <div className="mt-5"><PlaceholderPanel status="C" title={tx("Branding kit", "ব্র্যান্ডিং কিট")} note={tx("Logo, colours and brand guidelines appear only in SRS appendices (no FR), so this is UI-only. Upload brand files under Documents.", "লোগো, রং ও ব্র্যান্ড নির্দেশিকা শুধু SRS পরিশিষ্টে আছে (FR নেই), তাই এটি শুধু UI। ব্র্যান্ড ফাইল ডকুমেন্টে আপলোড করুন।")}><div className="flex gap-2">{["#0F5C4D", "#E8A33D", "#14213D", "#F7F7F4"].map((c) => <span key={c} className="flex h-10 w-16 items-end rounded-md p-1 text-[9px] font-mono text-white ring-1 ring-line" style={{ background: c, color: c === "#F7F7F4" ? "#14213D" : "#fff" }}>{c}</span>)}<Palette className="ml-2 h-5 w-5 self-center text-ink-300" /></div></PlaceholderPanel></div>
-            <FnFooter id="D09" />
           </div>
         );
       }}

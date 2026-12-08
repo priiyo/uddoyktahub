@@ -106,7 +106,6 @@ export function LandingAnswers({ h2, pill }: { h2: string; pill: string }) {
       <div className="mx-auto grid grid-cols-1 max-w-[1240px] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14 lg:py-20">
         <div className="min-w-0">
           <h2 className={h2}>{tx("Straight answers", "সোজা উত্তর")}</h2>
-          <p className="mt-3 max-w-md text-[15px] leading-relaxed text-ink-600">{tx("Money questions first, because they matter most.", "টাকার প্রশ্ন আগে, কারণ এগুলোই সবচেয়ে জরুরি।")}</p>
           <div className="mt-7"><PaymentFlow /></div>
         </div>
         <dl className="grid content-start gap-3">

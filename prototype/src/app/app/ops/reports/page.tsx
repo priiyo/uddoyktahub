@@ -8,7 +8,7 @@ export default function Reports() {
   const { tx } = useI18n();
   return (
     <div>
-      <PageHeader title={tx("Reports and complaints", "রিপোর্ট ও অভিযোগ")} subtitle={tx("Content reported by buyers and sellers. Remove it or close the report with a reason.", "ক্রেতা ও বিক্রেতার রিপোর্ট করা কনটেন্ট। সরিয়ে দিন বা কারণসহ রিপোর্ট বন্ধ করুন।")} />
+      <PageHeader title={tx("Reports and complaints", "রিপোর্ট ও অভিযোগ")} subtitle={tx("Content reported by buyers and sellers.", "ক্রেতা ও বিক্রেতার রিপোর্ট করা কনটেন্ট।")} />
       <ModerationQueue kinds={["report"]} />
     </div>
   );

@@ -21,7 +21,7 @@ export default function AdminContent() {
   const [f, setF] = useState({ en: "", bn: "", ben: "", bbn: "", aud: "all" });
   return (
     <div className="mx-auto max-w-3xl">
-      <PageHeader title={tx("Platform content", "প্ল্যাটফর্ম কনটেন্ট")} subtitle={tx("Announcements shown across the app. Courses and help articles are managed in Content & knowledge.", "অ্যাপজুড়ে দেখানো ঘোষণা। কোর্স ও সহায়তা লেখা কনটেন্ট ও জ্ঞানভান্ডারে পরিচালিত হয়।")} actions={<Link href="/app/content"><Button variant="secondary">{tx("Content & knowledge", "কনটেন্ট ও জ্ঞানভান্ডার")}</Button></Link>} />
+      <PageHeader title={tx("Platform content", "প্ল্যাটফর্ম কনটেন্ট")} subtitle={tx("Announcements shown across the app.", "অ্যাপজুড়ে দেখানো ঘোষণা।")} actions={<Link href="/app/content"><Button variant="secondary">{tx("Content & knowledge", "কনটেন্ট ও জ্ঞানভান্ডার")}</Button></Link>} />
       <Card className="space-y-3 p-5">
         <p className="flex items-center gap-2 font-semibold text-ink-900"><Megaphone className="h-4 w-4" />{tx("New announcement", "নতুন ঘোষণা")}</p>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

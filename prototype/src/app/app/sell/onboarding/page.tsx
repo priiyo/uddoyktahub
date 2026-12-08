@@ -69,7 +69,7 @@ export default function SellerOnboarding() {
   const submit = async () => { setBusy(true); await submitSellerVerification(user.id, files.map((f) => f.name)); setBusy(false); toast.success(tx("Submitted for review", "পর্যালোচনায় জমা হয়েছে")); };
   return (
     <div className="mx-auto max-w-2xl">
-      <PageHeader title={tx("Become a verified seller", "যাচাইকৃত বিক্রেতা হোন")} subtitle={tx("Three short steps. Verification builds buyer trust and is required before your first listing goes live.", "তিনটি ছোট ধাপ। যাচাই ক্রেতার আস্থা বাড়ায় এবং প্রথম লিস্টিং প্রকাশের আগে প্রয়োজন।")} />
+      <PageHeader title={tx("Become a verified seller", "যাচাইকৃত বিক্রেতা হোন")} subtitle={tx("Three short steps.", "তিনটি ছোট ধাপ।")} />
       {v?.status === "info_requested" && <ApprovalTracker className="mb-5" state="changes" reviewer={tx("Marketplace ops", "মার্কেটপ্লেস অপস")} submittedAt={v.submittedAt} decidedAt={v.decidedAt} decidedBy={v.reviewer} note={v.note} title={tx("Ops needs more information", "অপস আরও তথ্য চেয়েছে")} body={tx("Add what is asked below and submit again.", "নিচে চাওয়া তথ্য দিয়ে আবার জমা দিন।")} />}
       {v?.status === "rejected" && <ApprovalTracker className="mb-5" state="rejected" reviewer={tx("Marketplace ops", "মার্কেটপ্লেস অপস")} submittedAt={v.submittedAt} decidedAt={v.decidedAt} decidedBy={v.reviewer} note={v.note} title={tx("Previous request was declined", "আগের অনুরোধ নাকচ হয়েছে")} body={tx("You can apply again with clearer documents.", "আরও স্পষ্ট ডকুমেন্ট দিয়ে আবার আবেদন করতে পারেন।")} />}
       <Stepper steps={[tx("Seller type", "বিক্রেতার ধরন"), tx("Documents", "নথি"), tx("Payout details", "পেআউট তথ্য")]} current={step} onStep={(i) => i < step && setStep(i)} />

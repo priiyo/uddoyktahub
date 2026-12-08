@@ -36,7 +36,7 @@ export default function DevopsConsole() {
   };
   return (
     <div>
-      <PageHeader title={tx("DevOps console", "ডেভঅপস কনসোল")} subtitle={tx("Deployments, backups and incidents. Nothing here touches real infrastructure.", "ডিপ্লয়মেন্ট, ব্যাকআপ ও ইনসিডেন্ট। এখানকার কিছুই আসল অবকাঠামোতে হাত দেয় না।")} actions={<span className="flex items-center gap-2"><StatusTag status="C" /><Button onClick={() => setOpen(true)}><Plus className="h-4 w-4" />{tx("Open incident", "ইনসিডেন্ট খুলুন")}</Button></span>} />
+      <PageHeader title={tx("DevOps console", "ডেভঅপস কনসোল")} subtitle={tx("Deployments, backups and incidents.", "ডিপ্লয়মেন্ট, ব্যাকআপ ও ইনসিডেন্ট।")} actions={<span className="flex items-center gap-2"><StatusTag status="C" /><Button onClick={() => setOpen(true)}><Plus className="h-4 w-4" />{tx("Open incident", "ইনসিডেন্ট খুলুন")}</Button></span>} />
       <SimNotice className="mb-4">{tx("UI only (status C). The SRS describes environments, CI/CD, monitoring and backups in §9.3, §9.4, §13.2 and NFR-DR-001…003 but has no functional requirement for a console. Incidents you open live only on this page until reload.", "শুধু ইন্টারফেস (স্ট্যাটাস C)। SRS §৯.৩, §৯.৪, §১৩.২ ও NFR-DR-001…003-এ পরিবেশ, CI/CD, পর্যবেক্ষণ ও ব্যাকআপের বর্ণনা আছে, কিন্তু কনসোলের কোনো কার্যকরী চাহিদা নেই। আপনি যে ইনসিডেন্ট খুলবেন তা রিলোড পর্যন্ত শুধু এই পাতায় থাকবে।")}</SimNotice>
       <Tabs id="dv" value={tab} onChange={setTab} tabs={[{ value: "deploy", label: tx("Deployments", "ডিপ্লয়মেন্ট"), count: deployments.length }, { value: "backup", label: tx("Backups", "ব্যাকআপ"), count: backups.length }, { value: "incident", label: tx("Incidents", "ইনসিডেন্ট"), count: incidents.filter((i) => i.status !== "resolved").length }]} />
       <div className="mt-4">

@@ -7,7 +7,7 @@ import { PlaceholderPanel } from "@/components/shared/dashboard";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/shared/status";
 import { SLA_HOURS } from "@/services/support";
-import { EntHero, Panel, Ring, FnFooter, ghostOnDark } from "@/components/ent/kit";
+import { EntHero, Panel, Ring, ghostOnDark } from "@/components/ent/kit";
 import { Stack, linkCls } from "./bits";
 
 const COLORS = ["#1d7a65", "#2563a8", "#c98a1b", "#7a3670", "#8a8fa3", "#434a60"];
@@ -31,7 +31,7 @@ export function SupportHome() {
   return (
     <div className="mx-auto max-w-[1180px]">
       <EntHero
-        eyebrow={<span className="flex items-center gap-2"><span className="rounded bg-white/10 px-1.5 py-px text-[10.5px] font-bold">D14</span>{tx("Customer support", "গ্রাহক সহায়তা")}</span>}
+        eyebrow={<span className="flex items-center gap-2">{tx("Customer support", "গ্রাহক সহায়তা")}</span>}
         title={active.length ? tx(`${active.length} ticket${active.length === 1 ? "" : "s"} need a reply`, `${num(active.length)}টি টিকিটে উত্তর বাকি`) : tx("Every ticket has a reply", "সব টিকিটের উত্তর দেওয়া হয়েছে")}
         sub={breached.length ? tx(`${breached.length} past the response target. Tickets, disputes and complaints in one view.`, `${num(breached.length)}টি লক্ষ্য সময় পেরিয়েছে। টিকিট, বিরোধ ও অভিযোগ এক নজরে।`) : tx("Tickets, disputes and complaints in one view.", "টিকিট, বিরোধ ও অভিযোগ এক নজরে।")}
         actions={<><Link href="/app/support/console"><Button variant="lime"><LifeBuoy className="h-4 w-4" />{tx("Open console", "কনসোল খুলুন")}</Button></Link><Link href="/app/ops/disputes"><Button variant="ghost" className={ghostOnDark}><Scale className="h-4 w-4" />{tx("Disputes", "বিরোধ")}</Button></Link></>}
@@ -71,7 +71,6 @@ export function SupportHome() {
         </Panel>
         <PlaceholderPanel status="C" title={tx("SLA policy", "SLA নীতি")} note={tx(`Response targets are not set in the SRS (TBD-08). Working assumption: urgent ${SLA_HOURS.urgent}h, high ${SLA_HOURS.high}h, normal ${SLA_HOURS.normal}h, low ${SLA_HOURS.low}h.`, `SRS-এ সাড়ার লক্ষ্যমাত্রা নেই (TBD-08)। কার্যকর অনুমান: জরুরি ${num(SLA_HOURS.urgent)}ঘ, বেশি ${num(SLA_HOURS.high)}ঘ, সাধারণ ${num(SLA_HOURS.normal)}ঘ, কম ${num(SLA_HOURS.low)}ঘ।`)} />
       </div>
-      <FnFooter id="D14" />
     </div>
   );
 }

@@ -15,7 +15,7 @@ import { EmptyState } from "@/components/ui/empty";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { Course, User } from "@/data/types";
-import { AcademyHero, CatalogueCard, ContinueCard, EASE, RunningCohortCard, SpotlightCard, useCats, useLevel } from "./catalogue-parts";
+import { AcademyHero, CatalogueCard, ContinueCard, EASE, RunningCohortCard, useCats, useLevel } from "./catalogue-parts";
 
 /** P-02 public course & programme catalogue (FR-LMS-001/002). */
 export function Catalogue() {
@@ -56,7 +56,6 @@ export function Catalogue() {
   const nextCourse = next && st.courses.find((c) => c.id === next.courseId);
   const seatsOf = (id: string) => st.enrollments.filter((e) => e.cohortId === id && e.status === "active").length;
   const running = byStart.filter((h) => h.status === "running").slice(0, 3);
-  const top = [...courses].sort((a, b) => b.learners - a.learners).slice(0, 2);
 
   const mine = hydrated && user ? st.enrollments.filter((e) => e.userId === user.id && e.status === "active").slice(0, 3) : [];
 
@@ -84,23 +83,12 @@ export function Catalogue() {
         <section className="mx-auto mt-14 max-w-[1240px] px-4 sm:px-6">
           <div className="max-w-xl">
             <h2 className="text-[26px] font-semibold tracking-[-0.02em] text-ink-900 sm:text-[34px]">{tx("Cohorts in session", "চলমান ব্যাচ")}</h2>
-            <p className="mt-2 text-[14.5px] text-ink-600">{tx("Learning with a group keeps people going. These are running now, funded by sponsors.", "দলের সাথে শিখলে মানুষ থেমে যায় না। এগুলো এখন চলছে, স্পনসরের অর্থায়নে।")}</p>
           </div>
           <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
             {running.map((h, i) => {
               const joined = st.enrollments.filter((e) => e.cohortId === h.id && e.status === "active").map((e) => userById(e.userId)).filter(Boolean) as User[];
               return <RunningCohortCard key={h.id} h={h} c={st.courses.find((c) => c.id === h.courseId)!} joined={joined} i={i} />;
             })}
-          </div>
-        </section>
-      )}
-
-      {top.length === 2 && (
-        <section className="mx-auto mt-16 max-w-[1240px] px-4 sm:px-6">
-          <h2 className="text-[26px] font-semibold tracking-[-0.02em] text-ink-900 sm:text-[34px]">{tx("Where most people", "বেশিরভাগ মানুষ")} <span className="font-display font-normal text-academy-600 italic">{tx("start.", "এখান থেকে শুরু করেন।")}</span></h2>
-          <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-[1.45fr_1fr]">
-            <SpotlightCard c={top[0]} rank={0} big />
-            <SpotlightCard c={top[1]} rank={1} />
           </div>
         </section>
       )}
@@ -190,11 +178,6 @@ function LearningPath({ courses }: { courses: Course[] }) {
                       <ArrowRight className="h-4 w-4 shrink-0 text-ink-300 transition group-hover:translate-x-0.5 group-hover:text-academy-600" />
                     </Link>
                   ))}
-                  {i === 2 && (
-                    <div className="rounded-xl border border-dashed border-academy-600/30 p-3 text-[12.5px] text-ink-600">
-                      {tx("Then: capstone, offer in Business Studio, listing checked by ops, first order.", "তারপর: ক্যাপস্টোন, বিজনেস স্টুডিওতে অফার, অপস যাচাই করা লিস্টিং, প্রথম অর্ডার।")}
-                    </div>
-                  )}
                 </div>
               </motion.div>
             ))}
@@ -245,7 +228,6 @@ function Trainers({ courses, users, cohortsLed }: { courses: Course[]; users: Us
         <motion.div initial={reduce ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2, duration: 0.6, ease: EASE }} className="flex min-w-0 flex-col justify-between rounded-[20px] bg-night-900 p-5 text-white">
           <div>
             <p className="text-[18px] leading-snug font-semibold">{tx("Run a small business and like explaining it?", "ছোট ব্যবসা চালান আর বোঝাতে ভালোবাসেন?")}</p>
-            <p className="mt-2 text-[13px] text-white/65">{tx("Trainers are invited through a partner institution. Tell us what you would teach.", "প্রশিক্ষকরা অংশীদার প্রতিষ্ঠানের মাধ্যমে যুক্ত হন। আপনি কী শেখাবেন জানান।")}</p>
           </div>
           <Link href="/contact" className="mt-5 inline-flex h-10 w-fit items-center gap-1.5 rounded-full bg-lime-300 px-4 text-[13px] font-semibold text-night-900 transition hover:bg-lime-200">{tx("Get in touch", "যোগাযোগ করুন")}<ArrowRight className="h-4 w-4" /></Link>
         </motion.div>

@@ -75,7 +75,7 @@ export default function Onboarding() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <PageHeader crumbs={[{ label: tx("Home", "হোম"), href: "/app/start" }, { label: tx("Onboarding", "অনবোর্ডিং") }]} title={tx("Tell us about you", "আপনার সম্পর্কে বলুন")} subtitle={tx("About 3 minutes. Your answers shape your learning path and action plan. You can save and come back.", "প্রায় ৩ মিনিট। আপনার উত্তরে শেখার পথ ও কর্মপরিকল্পনা তৈরি হবে। সংরক্ষণ করে পরে ফিরতে পারবেন।")} />
+      <PageHeader crumbs={[{ label: tx("Home", "হোম"), href: "/app/start" }, { label: tx("Onboarding", "অনবোর্ডিং") }]} title={tx("Tell us about you", "আপনার সম্পর্কে বলুন")} subtitle={tx("About 3 minutes.", "প্রায় ৩ মিনিট।")} />
       <Card className="p-5 sm:p-7">
         <Stepper steps={steps} current={step} onStep={setStep} />
         <div className="mt-7 min-h-[260px]">

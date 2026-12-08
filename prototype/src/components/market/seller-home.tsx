@@ -11,7 +11,7 @@ import { SimNotice } from "@/components/ui/demo";
 import { PlaceholderPanel } from "@/components/shared/dashboard";
 import { isPaidOrder, lastMonths } from "@/services/metrics";
 import { sellerVerification } from "@/services/seller";
-import { EntHero, Panel, FnFooter, ghostOnDark, useCount, EASE } from "@/components/ent/kit";
+import { EntHero, Panel, ghostOnDark, useCount, EASE } from "@/components/ent/kit";
 import { OrderTrackMini } from "@/components/market/order-track";
 
 /** Smooth sales line for the hero; draws itself in. */
@@ -61,7 +61,7 @@ export function SellerHome() {
   return (
     <div className="mx-auto max-w-[1180px]">
       <EntHero
-        eyebrow={<span className="flex items-center gap-2"><span className="rounded bg-white/10 px-1.5 py-px text-[10.5px] font-bold">D10</span>{tx("Seller dashboard", "বিক্রেতা ড্যাশবোর্ড")}{ver?.status === "approved" && <span className="inline-flex items-center gap-1 text-lime-300"><BadgeCheck className="h-3.5 w-3.5" />{tx("Verified", "যাচাইকৃত")}</span>}</span>}
+        eyebrow={<span className="flex items-center gap-2">{tx("Seller dashboard", "বিক্রেতা ড্যাশবোর্ড")}{ver?.status === "approved" && <span className="inline-flex items-center gap-1 text-lime-300"><BadgeCheck className="h-3.5 w-3.5" />{tx("Verified", "যাচাইকৃত")}</span>}</span>}
         title={todo.length ? tx(`${todo.length} order${todo.length === 1 ? "" : "s"} need${todo.length === 1 ? "s" : ""} you`, `${num(todo.length)}টি অর্ডারে আপনার কাজ`) : tx("You're all caught up", "সব কাজ শেষ")}
         sub={tx(`Net of the platform fee you have earned ${bdt(net)} from paid orders.`, `প্ল্যাটফর্ম ফি বাদে পরিশোধিত অর্ডার থেকে ${bdt(net)} আয়।`)}
         actions={<><Link href="/app/sell/listings?new=1"><Button variant="lime"><Plus className="h-4 w-4" />{tx("New listing", "নতুন লিস্টিং")}</Button></Link><Link href="/app/orders"><Button variant="ghost" className={ghostOnDark}><Package className="h-4 w-4" />{tx("Orders", "অর্ডার")}</Button></Link></>}
@@ -138,7 +138,6 @@ export function SellerHome() {
         <PlaceholderPanel status="D" title={tx("Inventory", "মজুদ")} note={tx("Physical product stock is deferred to a later release (assumption A-04). Service listings have no stock.", "ভৌত পণ্যের মজুদ পরবর্তী রিলিজে (অনুমান A-04)। সেবা লিস্টিংয়ে মজুদ নেই।")} />
       </div>
       <SimNotice className="mt-5">{tx("Earnings here are records of verified paid orders. UddoyktaHub holds no wallet or balance and makes no payouts in this release (AP-02).", "এখানে আয় মানে যাচাইকৃত পরিশোধিত অর্ডারের রেকর্ড। এই রিলিজে উদ্যোক্তাহাব কোনো ওয়ালেট বা ব্যালেন্স রাখে না, পেআউটও করে না (AP-02)।")}</SimNotice>
-      <FnFooter id="D10" />
     </div>
   );
 }

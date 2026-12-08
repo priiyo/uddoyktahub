@@ -44,7 +44,7 @@ export default function Pathways() {
   }
   return (
     <div className="mx-auto max-w-4xl">
-      <PageHeader crumbs={[{ label: tx("Home", "হোম"), href: "/app/start" }, { label: tx("Pathways", "পথ") }]} title={tx("Choose your pathway", "আপনার পথ বেছে নিন")} subtitle={tx("Select one or more. We'll recommend courses and tasks for each.", "এক বা একাধিক বাছুন। প্রতিটির জন্য কোর্স ও কাজ সুপারিশ করা হবে।")} />
+      <PageHeader crumbs={[{ label: tx("Home", "হোম"), href: "/app/start" }, { label: tx("Pathways", "পথ") }]} title={tx("Choose your pathway", "আপনার পথ বেছে নিন")} subtitle={tx("Select one or more.", "এক বা একাধিক বাছুন।")} />
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {opts.map((o, i) => {
           const on = sel.includes(o.k);

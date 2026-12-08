@@ -47,7 +47,7 @@ export default function Invoices() {
       <EntHero
         eyebrow={tx("Invoices and receipts", "ইনভয়েস ও রসিদ")}
         title={groups.due.length ? tx(`${bdt(dueSum)} to pay`, `${bdt(dueSum)} পরিশোধ বাকি`) : tx("You're all paid up", "সব পরিশোধিত")}
-        sub={tx("Subscriptions, programme fees and order receipts. Tap any row to see the full invoice.", "সাবস্ক্রিপশন, কর্মসূচি ফি ও অর্ডারের রসিদ। পুরো ইনভয়েস দেখতে যেকোনো সারিতে চাপুন।")}
+        sub={tx("Subscriptions, programme fees and order receipts.", "সাবস্ক্রিপশন, কর্মসূচি ফি ও অর্ডারের রসিদ।")}
         art={
           <div className="grid grid-cols-2 gap-2.5">
             {([[tx("To pay", "পরিশোধ বাকি"), dueSum, groups.due.length, "due"], [tx("Paid so far", "এ পর্যন্ত পরিশোধিত"), paidSum, groups.paid.length, "paid"]] as const).map(([l, v, n, k]) => (

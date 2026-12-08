@@ -181,9 +181,9 @@ function LoginInner() {
               </Button>
             </form>
             <SimNotice className="mt-5">
-              {tx("Demo password for every persona: ", "সব পারসোনার ডেমো পাসওয়ার্ড: ")}
+              {tx("Password: ", "পাসওয়ার্ড: ")}
               <b>{DEMO_PASSWORD}</b>
-              {tx(" · OTP/MFA code: ", " · ওটিপি/MFA কোড: ")}
+              {tx(" · Code: ", " · কোড: ")}
               <b className="tabular">{DEMO_OTP}</b>
               {tx(". Five wrong passwords lock the account for 5 minutes.", "। পাঁচবার ভুল পাসওয়ার্ডে অ্যাকাউন্ট ৫ মিনিট লক হয়।")}
             </SimNotice>
@@ -273,8 +273,9 @@ function LoginInner() {
               )}
             </form>
             <SimNotice className="mt-5">
-              {tx("No SMS or email is sent. The message is written to the simulated outbox. Code: ", "কোনো এসএমএস বা ইমেইল পাঠানো হয় না। বার্তাটি অনুকরণকৃত আউটবক্সে লেখা হয়। কোড: ")}
+              {tx("Code: ", "কোড: ")}
               <b className="tabular">{DEMO_OTP}</b>
+              {tx(" · No SMS or email is sent (simulated outbox).", " · কোনো এসএমএস বা ইমেইল পাঠানো হয় না (অনুকরণকৃত আউটবক্স)।")}
             </SimNotice>
           </motion.div>
         )}

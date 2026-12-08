@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/shared/status";
 import { PlaceholderPanel } from "@/components/shared/dashboard";
 import { isPaidOrder } from "@/services/metrics";
-import { EntHero, Panel, FnFooter, ghostOnDark, EASE } from "@/components/ent/kit";
+import { EntHero, Panel, ghostOnDark, EASE } from "@/components/ent/kit";
 import { Bars, linkCls } from "./bits";
 
 const H = 36e5;
@@ -43,7 +43,7 @@ export function OpsHome() {
   return (
     <div className="mx-auto max-w-[1180px]">
       <EntHero
-        eyebrow={<span className="flex items-center gap-2"><span className="rounded bg-white/10 px-1.5 py-px text-[10.5px] font-bold">D02</span>{tx("Marketplace operations", "মার্কেটপ্লেস অপারেশন")}</span>}
+        eyebrow={<span className="flex items-center gap-2">{tx("Marketplace operations", "মার্কেটপ্লেস অপারেশন")}</span>}
         title={queue.length ? tx(`${queue.length} item${queue.length === 1 ? "" : "s"} waiting in the queue`, `সারিতে ${num(queue.length)}টি কাজ অপেক্ষায়`) : tx("The queue is clear", "সারি পরিষ্কার")}
         sub={queue.length ? tx(`Oldest item has waited ${ageH} hours. Verify, moderate, handle reports and disputes.`, `সবচেয়ে পুরোনো কাজ ${num(ageH)} ঘণ্টা অপেক্ষায়। যাচাই, মডারেশন, রিপোর্ট ও বিরোধ সামলান।`) : tx("Verify, moderate, handle reports and disputes.", "যাচাই, মডারেশন, রিপোর্ট ও বিরোধ সামলান।")}
         actions={<><Link href={queue[0]?.href ?? "/app/ops/verifications"}><Button variant="lime">{tx("Start with the oldest", "পুরোনোটি দিয়ে শুরু")}<ArrowRight className="h-4 w-4" /></Button></Link><Link href="/app/ops/disputes"><Button variant="ghost" className={ghostOnDark}><Scale className="h-4 w-4" />{tx("Disputes", "বিরোধ")}</Button></Link></>}
@@ -90,7 +90,6 @@ export function OpsHome() {
       </div>
 
       <div className="mt-5"><PlaceholderPanel status="C" title={tx("Service monitoring", "সেবা পর্যবেক্ষণ")} note={tx("Uptime and response-time monitoring needs real infrastructure. UI placeholder; see integrations health for simulated provider status.", "আপটাইম ও রেসপন্স-টাইম পর্যবেক্ষণে আসল অবকাঠামো দরকার। UI প্লেসহোল্ডার; সিমুলেটেড প্রোভাইডার অবস্থার জন্য ইন্টিগ্রেশন হেলথ দেখুন।")}><span className="inline-flex items-center gap-1.5 text-[12.5px] text-ink-500"><Timer className="h-4 w-4" />{tx("Target SLA for first response: pending TBD-08", "প্রথম সাড়ার লক্ষ্য SLA: TBD-08 বাকি")}</span></PlaceholderPanel></div>
-      <FnFooter id="D02" />
     </div>
   );
 }

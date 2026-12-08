@@ -124,9 +124,6 @@ export function LandingCtaBanner() {
               <h2 className="text-[32px] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-[48px]">
                 {tx("Ready for the first", "প্রথম")} <span className="font-display font-normal italic">{tx("paid order?", "পরিশোধিত অর্ডারের জন্য প্রস্তুত?")}</span>
               </h2>
-              <p className="mt-3 max-w-lg text-[15.5px] leading-relaxed text-night-900/75">
-                {tx("Learners join a cohort near them. Institutions and companies fund one and watch the outcomes arrive.", "শিক্ষার্থীরা কাছের একটি ব্যাচে যোগ দেন। প্রতিষ্ঠান ও কোম্পানি একটি ব্যাচে অর্থায়ন করে ফলাফল দেখে।")}
-              </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row md:flex-col md:items-end">
               <Link href="/programmes" className="group inline-flex items-center justify-center gap-2 rounded-full bg-night-900 px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_14px_30px_-12px_rgba(16,48,42,0.7)] transition hover:bg-night-800">

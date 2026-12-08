@@ -78,7 +78,7 @@ export default function DisputePage() {
   }
   return (
     <div className="mx-auto max-w-2xl">
-      <PageHeader crumbs={[{ label: tx("Orders", "অর্ডার"), href: "/app/orders" }, { label: o.code, href: `/app/orders/${o.id}` }, { label: tx("Dispute", "বিরোধ") }]} title={tx("Open a dispute", "বিরোধ খুলুন")} subtitle={tx("Try messaging the other side first. A dispute pauses the order until operations decide.", "প্রথমে অপর পক্ষকে বার্তা দিন। বিরোধ অপারেশনসের সিদ্ধান্ত পর্যন্ত অর্ডার থামিয়ে রাখে।")} />
+      <PageHeader crumbs={[{ label: tx("Orders", "অর্ডার"), href: "/app/orders" }, { label: o.code, href: `/app/orders/${o.id}` }, { label: tx("Dispute", "বিরোধ") }]} title={tx("Open a dispute", "বিরোধ খুলুন")} subtitle={tx("Try messaging the other side first.", "প্রথমে অপর পক্ষকে বার্তা দিন।")} />
       <Card className="space-y-5 p-5">
         <RadioCards name="reason" columns={1} value={reason} onChange={setReason} options={[{ value: "not_delivered", label: tx("Not delivered on time", "সময়মতো ডেলিভারি হয়নি") }, { value: "quality", label: tx("Not as described", "বর্ণনার সঙ্গে মেলে না") }, { value: "unresponsive", label: tx("Other side not responding", "অপর পক্ষ সাড়া দিচ্ছে না") }, { value: "payment", label: tx("Payment problem", "পেমেন্ট সমস্যা") }]} />
         <Field label={tx("What happened?", "কী হয়েছে?")} required error={err}><Textarea rows={5} value={detail} onChange={(e) => setDetail(e.target.value)} /></Field>

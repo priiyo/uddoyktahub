@@ -26,7 +26,7 @@ export default function Approvals() {
   const items = (fee ? 1 : 0) + refunds.length + courses.length + articles.length;
   return (
     <div className="mx-auto max-w-3xl">
-      <PageHeader title={tx("Approvals", "অনুমোদন")} subtitle={tx("Sensitive changes need a second person. You cannot approve your own request.", "সংবেদনশীল পরিবর্তনে দ্বিতীয় ব্যক্তি লাগে। নিজের অনুরোধ নিজে অনুমোদন করা যায় না।")} />
+      <PageHeader title={tx("Approvals", "অনুমোদন")} subtitle={tx("Sensitive changes need a second person.", "সংবেদনশীল পরিবর্তনে দ্বিতীয় ব্যক্তি লাগে।")} />
       <SimNotice className="mb-4">{tx("Which actions need maker-checker is a blueprint working assumption (fee changes, refunds). Final list pending AP-08.", "কোন কাজে মেকার-চেকার লাগবে তা ব্লুপ্রিন্টের কার্যকর অনুমান (ফি পরিবর্তন, রিফান্ড)। চূড়ান্ত তালিকা AP-08-এর অপেক্ষায়।")}</SimNotice>
       {items === 0 && <EmptyState title={tx("Nothing waiting", "অপেক্ষমাণ কিছু নেই")} />}
       <div className="space-y-3">

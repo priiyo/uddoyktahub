@@ -29,7 +29,7 @@ export default function Integrations() {
           <div className="mt-3 flex gap-1.5">{(["operational", "degraded", "down"] as const).map((x) => <Button key={x} size="sm" variant={s.status === x ? "primary" : "ghost"} onClick={() => { setServiceStatus(s.id, x); toast.info(tx(`${s.name}: ${x} (simulated)`, `${s.name}: ${x} (সিমুলেটেড)`)); }}>{x}</Button>)}</div>
         </Card>))}</div>
       <Card className="mt-5">
-        <CardHeader title={<span className="flex items-center gap-2">{tx("Payment callbacks", "পেমেন্ট কলব্যাক")}<StatusTag status="B" /></span>} subtitle={tx("Replay sends the last event again. The platform must ignore it (idempotency).", "রিপ্লে শেষ ইভেন্টটি আবার পাঠায়। প্ল্যাটফর্মকে এটি উপেক্ষা করতে হবে (আইডেমপোটেন্সি)।")} />
+        <CardHeader title={<span className="flex items-center gap-2">{tx("Payment callbacks", "পেমেন্ট কলব্যাক")}<StatusTag status="B" /></span>} subtitle={tx("Replay sends the last event again.", "রিপ্লে শেষ ইভেন্টটি আবার পাঠায়।")} />
         <ul className="divide-y divide-line">{callbacks.slice(0, n).map((c) => (
           <li key={c.key} className="flex flex-wrap items-center gap-3 px-5 py-2.5 text-[13px]">
             {c.duplicate ? <Copy className="h-4 w-4 text-warning-600" /> : <RefreshCcw className="h-4 w-4 text-ink-400" />}

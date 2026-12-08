@@ -55,7 +55,6 @@ export function NavList({ collapsed, onNavigate, dark }: { collapsed?: boolean; 
         {on && <span className={cn("absolute top-1.5 bottom-1.5 left-0 w-0.5 rounded-full", dark ? "bg-lime-300" : acc ? acc.bar : "bg-brand-600")} aria-hidden />}
         <Icon className={cn("relative h-4 w-4 shrink-0", dark ? (on ? "text-lime-300" : "text-white/45 group-hover:text-white/80") : acc ? cn(acc.text, !on && "opacity-80 group-hover:opacity-100") : on ? "text-brand-600" : "text-ink-400 group-hover:text-ink-600")} aria-hidden />
         {!collapsed && <span className="relative min-w-0 flex-1 truncate">{L(it.label)}</span>}
-        {!collapsed && it.dash && <span className={cn("relative rounded px-1 text-[10px] font-semibold tabular", dark ? "bg-white/[0.08] text-white/45" : "bg-ink-100 text-ink-500")}>{it.dash}</span>}
         <PendingDot />
         {badge && (
           <span className={cn("relative flex h-4.5 min-w-4.5 items-center justify-center rounded-full px-1 text-[10.5px] font-semibold", dark ? "bg-lime-300 text-night-900" : "bg-brand-600 text-white", collapsed && "absolute -top-0.5 right-1")}>{badge}</span>
@@ -119,17 +118,13 @@ export function Sidebar() {
       <div className={cn("scrollbar-thin flex-1 overflow-y-auto px-3 pb-4", collapsed && "px-2")}>
         <NavList collapsed={collapsed} dark />
       </div>
-      <div className={cn("border-t border-white/10 p-3", collapsed && "p-2")}>
-        {collapsed ? (
+      {collapsed && (
+        <div className="border-t border-white/10 p-2">
           <button onClick={toggle} className="flex w-full justify-center rounded-md p-2 text-white/45 hover:bg-white/10 hover:text-white" aria-label={tx("Expand sidebar", "সাইডবার বড় করুন")}>
             <PanelLeftOpen className="h-4 w-4" />
           </button>
-        ) : (
-          <div className="rounded-md border border-gold-400/25 bg-gold-400/[0.08] px-3 py-2 text-[11.5px] leading-snug text-gold-200">
-            <span className="font-bold tracking-wide text-gold-300">DEMO</span> · {tx("Sample data. Payments, SMS and email are simulated.", "নমুনা ডেটা। পেমেন্ট, এসএমএস ও ইমেইল অনুকরণ করা।")}
-          </div>
-        )}
-      </div>
+        </div>
+      )}
     </motion.aside>
   );
 }

@@ -35,7 +35,7 @@ function Inner() {
       <EntHero
         eyebrow={tx("Listings", "লিস্টিং")}
         title={tx(`${count("published")} live, ${count("pending")} in review`, `${num(count("published"))}টি সক্রিয়, ${num(count("pending"))}টি পর্যালোচনায়`)}
-        sub={tx("Create, edit, pause and track the services you sell. New and edited listings are reviewed before going live.", "আপনার সেবা তৈরি, সম্পাদনা, বিরতি ও ট্র্যাক করুন। নতুন ও সম্পাদিত লিস্টিং প্রকাশের আগে পর্যালোচনা হয়।")}
+        sub={tx("Create, edit, pause and track the services you sell.", "আপনার সেবা তৈরি, সম্পাদনা, বিরতি ও ট্র্যাক করুন।")}
         actions={<Button variant="lime" onClick={create}><Plus className="h-4 w-4" />{tx("New listing", "নতুন লিস্টিং")}</Button>}
         art={<HeroStats items={[{ l: tx("Live", "সক্রিয়"), v: num(count("published")), accent: true }, { l: tx("Orders so far", "এ পর্যন্ত অর্ডার"), v: num(mine.reduce((a, l) => a + l.orders, 0)) }, { l: tx("From", "শুরু"), v: mine.length ? bdt(Math.min(...mine.flatMap((l) => l.packages.map((p) => p.price)))) : "—" }]} />}
       />

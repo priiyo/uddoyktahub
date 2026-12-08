@@ -13,12 +13,11 @@ import { EmptyState } from "@/components/ui/empty";
 import { Sheet } from "@/components/ui/dialog";
 import { DISTRICTS, DISTRICTS_BN } from "@/data/seed/people";
 import { cn } from "@/lib/utils";
-import { MarketHero, CategoryTiles, FeaturedSellers } from "@/components/marketplace/market-parts";
+import { MarketHero, CategoryTiles } from "@/components/marketplace/market-parts";
 
 /** P-03 Marketplace search & browse (FR-MKT-006/007). */
 export function MarketPage() {
   const { tx, L, num, lang } = useI18n();
-  const users = useApp((s) => s.users);
   const reduce = useReducedMotion();
   const resultsRef = useRef<HTMLDivElement>(null);
   const sp = useSearchParams();
@@ -56,7 +55,6 @@ export function MarketPage() {
     <div>
       <MarketHero q={q} setQ={setQ} listings={listings} />
       <CategoryTiles cats={cats} listings={listings} active={cat} onPick={(id) => { setCat(id); resultsRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }} />
-      <FeaturedSellers listings={listings} users={users} />
       <div ref={resultsRef} className="mx-auto max-w-[1240px] scroll-mt-20 px-4 py-10 sm:px-6">
         <h2 className="mb-5 text-[26px] font-semibold tracking-[-0.02em] text-ink-900 sm:text-[32px]">{tx("Browse everything", "সব দেখুন")}</h2>
         <div className="scrollbar-thin -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">

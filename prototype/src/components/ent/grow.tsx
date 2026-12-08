@@ -12,7 +12,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { SimNotice, StatusTag } from "@/components/ui/demo";
 import { PlaceholderPanel } from "@/components/shared/dashboard";
 import { useNow } from "@/components/academy/catalogue-parts";
-import { EntHero, Panel, FnFooter, EASE } from "@/components/ent/kit";
+import { EntHero, Panel, EASE } from "@/components/ent/kit";
 import { IncubationReview } from "@/components/institution/incubation-review";
 import { cn } from "@/lib/utils";
 
@@ -150,7 +150,7 @@ function ApplicantIncubation() {
   return (
     <div className="mx-auto max-w-[1180px]">
       <EntHero
-        eyebrow={<span className="flex items-center gap-2"><span className="rounded bg-white/10 px-1.5 py-px text-[10.5px] font-bold">D12</span>{tx("Incubation & Accelerator", "ইনকিউবেশন ও অ্যাক্সিলারেটর")} <StatusTag status="C" refs="AP-05" /></span>}
+        eyebrow={<span className="flex items-center gap-2">{tx("Incubation & Accelerator", "ইনকিউবেশন ও অ্যাক্সিলারেটর")} <StatusTag status="C" refs="AP-05" /></span>}
         title={my ? L(my.programme) : tx("Incubation programmes", "ইনকিউবেশন কর্মসূচি")}
         sub={my ? tx(`${d} of ${my.milestones.length} milestones done · readiness ${my.readinessScore}`, `${num(my.milestones.length)}টির মধ্যে ${num(d)}টি মাইলফলক শেষ · প্রস্তুতি ${num(my.readinessScore)}`) : tx("Applications, milestones and readiness for incubation programmes (UI prototype).", "ইনকিউবেশন কর্মসূচির আবেদন, মাইলফলক ও প্রস্তুতি (UI প্রোটোটাইপ)।")}
         actions={my && <Link href="/app/start/readiness"><Button variant="lime">{tx("Improve readiness", "প্রস্তুতি বাড়ান")}<ArrowRight className="h-4 w-4" /></Button></Link>}
@@ -199,7 +199,6 @@ function ApplicantIncubation() {
       <div className="mt-5 grid gap-4">
         <PlaceholderPanel status="C" title={tx("Investor and funding links", "বিনিয়োগকারী ও অর্থায়ন সংযোগ")} note={tx("Finance Link appears only in the CP and App F. No lending or investment flows in the MVP (C-02).", "ফাইন্যান্স লিংক শুধু CP ও App F-এ আছে। এমভিপিতে ঋণ বা বিনিয়োগ প্রবাহ নেই (C-02)।")} />
       </div>
-      <FnFooter id="D12" />
     </div>
   );
 }

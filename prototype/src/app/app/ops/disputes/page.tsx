@@ -40,7 +40,7 @@ export default function Disputes() {
   const thread = o ? st.threads.find((t) => t.orderId === o.id) : undefined;
   return (
     <div>
-      <PageHeader title={tx("Disputes", "বিরোধ")} subtitle={tx("Hear both sides, check the order record, then decide. Refunds go to Finance for a second approval.", "দুই পক্ষ শুনুন, অর্ডারের রেকর্ড দেখুন, তারপর সিদ্ধান্ত নিন। রিফান্ড দ্বিতীয় অনুমোদনের জন্য ফাইন্যান্সে যায়।")} />
+      <PageHeader title={tx("Disputes", "বিরোধ")} subtitle={tx("Hear both sides, check the order record, then decide.", "দুই পক্ষ শুনুন, অর্ডারের রেকর্ড দেখুন, তারপর সিদ্ধান্ত নিন।")} />
       <Tabs id="dsp" value={tab} onChange={(t) => { setTab(t); setSel(null); }} tabs={[{ value: "open", label: tx("Open", "খোলা"), count: st.disputes.filter((x) => x.status === "open" || x.status === "investigating").length }, { value: "done", label: tx("Resolved", "নিষ্পত্তি") }]} />
       {rows.length === 0 || !d || !o ? <EmptyState title={tx("No disputes here", "এখানে কোনো বিরোধ নেই")} /> : (
         <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[300px_1fr]">

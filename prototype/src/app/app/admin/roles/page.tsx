@@ -14,7 +14,7 @@ export default function Roles() {
   const cell = (v: string) => (v === "Y" ? "bg-success-50 text-success-700" : v === "N" || v === "—" ? "text-ink-300" : "bg-warning-50 text-warning-700");
   return (
     <div>
-      <PageHeader title={tx("Roles and permissions", "ভূমিকা ও অনুমতি")} subtitle={tx("All 12 SRS user classes. One account can hold several roles, scoped to an organisation.", "SRS-এর ১২টি ব্যবহারকারী শ্রেণি। একটি অ্যাকাউন্টে প্রতিষ্ঠানভিত্তিক একাধিক ভূমিকা থাকতে পারে।")} />
+      <PageHeader title={tx("Roles and permissions", "ভূমিকা ও অনুমতি")} subtitle={tx("All 12 SRS user classes.", "SRS-এর ১২টি ব্যবহারকারী শ্রেণি।")} />
       <SimNotice tone="info" className="mb-4">{tx("PROPOSED matrix, not approved. The printed SRS Appendix A matrix is misaligned (no SME column, Auditor blank), so several cells are inferred. Pending decision AP-08. The prototype's route guard follows this proposal.", "প্রস্তাবিত ম্যাট্রিক্স, অনুমোদিত নয়। মুদ্রিত SRS পরিশিষ্ট A-এর ম্যাট্রিক্স অসামঞ্জস্যপূর্ণ (এসএমই কলাম নেই, নিরীক্ষক ফাঁকা), তাই কয়েকটি ঘর অনুমিত। AP-08 সিদ্ধান্তের অপেক্ষায়। প্রোটোটাইপের রুট গার্ড এই প্রস্তাব মেনে চলে।")}</SimNotice>
       <Card className="overflow-x-auto">
         <table className="w-full min-w-[980px] text-[12.5px]">

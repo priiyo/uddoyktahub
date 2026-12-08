@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronDown, ListTree } from "lucide-react";
+import { ChevronDown, Info, ListTree } from "lucide-react";
+import { Tooltip } from "@/components/ui/tooltip";
 import trace from "@/data/trace/dashboards.json";
 import { useI18n } from "@/i18n";
 import { StatusTag } from "@/components/ui/demo";
@@ -80,31 +81,35 @@ export function DashHeader({ id, title, subtitle, actions }: { id: string; title
   return (
     <>
       <PageHeader
-        eyebrow={
-          <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-ink-500">
-            <span className="rounded bg-ink-900 px-1.5 py-px text-[10.5px] font-bold text-white tabular">{id}</span>
-            {dashName(id, lang)} {tx("dashboard", "ড্যাশবোর্ড")}
-          </span>
-        }
         title={title ?? dashName(id, lang)}
         subtitle={subtitle}
         actions={actions}
       />
-      <FunctionPanel id={id} />
     </>
   );
 }
 
-/** A panel that stands in for a function that is UI-only or needs a decision. Never pretends to be live. */
+/** Stands in for a function that is UI-only or needs a decision. Kept to one quiet line; the reason sits behind the info icon. */
 export function PlaceholderPanel({ title, status, note, children }: { title: string; status: "C" | "D" | "E" | "B"; note: string; children?: React.ReactNode }) {
   return (
-    <div className="rounded-lg border border-dashed border-line-strong bg-surface/60 p-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <h3 className="text-[14px] font-semibold text-ink-900">{title}</h3>
-        <StatusTag status={status} />
-      </div>
-      <p className="mt-1 text-[12.5px] text-ink-500">{note}</p>
-      {children && <div className="mt-3">{children}</div>}
+    <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-2 rounded-xl border border-dashed border-line-strong bg-surface/60 px-3.5 py-2.5">
+      <h3 className="text-[13.5px] font-semibold text-ink-800">{title}</h3>
+      <StatusTag status={status} />
+      <InfoNote note={note} />
+      {children && <div className="ml-auto">{children}</div>}
     </div>
+  );
+}
+
+/** Small (i) button that shows a note on hover and toggles it on tap (phones have no hover). */
+export function InfoNote({ note }: { note: React.ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Tooltip content={note}>
+        <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={typeof note === "string" ? note : "Info"} className="rounded-full p-0.5 text-ink-400 hover:text-ink-700"><Info className="h-3.5 w-3.5" /></button>
+      </Tooltip>
+      {open && <p className="basis-full text-[12px] leading-snug text-ink-500">{note}</p>}
+    </>
   );
 }

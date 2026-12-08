@@ -8,7 +8,7 @@ export default function Moderation() {
   const { tx } = useI18n();
   return (
     <div>
-      <PageHeader title={tx("Moderation", "মডারেশন")} subtitle={tx("Nothing goes live without a person approving it. AI flags only advise.", "মানুষের অনুমোদন ছাড়া কিছুই প্রকাশ হয় না। এআই ফ্ল্যাগ শুধু পরামর্শ দেয়।")} />
+      <PageHeader title={tx("Moderation", "মডারেশন")} subtitle={tx("Nothing goes live without a person approving it.", "মানুষের অনুমোদন ছাড়া কিছুই প্রকাশ হয় না।")} />
       <ModerationQueue kinds={["listing", "offer", "review"]} />
     </div>
   );

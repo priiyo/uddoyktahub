@@ -31,7 +31,7 @@ export default function Reconciliation() {
   const matchable = open.filter((p) => match(p.id)).map((p) => p.id);
   return (
     <div>
-      <PageHeader title={tx("Reconciliation", "রিকনসিলিয়েশন")} subtitle={tx("Match verified payments with what the provider settled. Differences are flagged for review.", "যাচাইকৃত পেমেন্ট প্রোভাইডারের সেটেলমেন্টের সাথে মেলান। পার্থক্য পর্যালোচনার জন্য চিহ্নিত হয়।")}
+      <PageHeader title={tx("Reconciliation", "রিকনসিলিয়েশন")} subtitle={tx("Match verified payments with what the provider settled.", "যাচাইকৃত পেমেন্ট প্রোভাইডারের সেটেলমেন্টের সাথে মেলান।")}
         actions={<Button variant="secondary" onClick={() => { setLoaded(true); toast.success(tx("Provider file loaded (DEMO)", "প্রোভাইডার ফাইল লোড হয়েছে (ডেমো)")); }}><FileSpreadsheet className="h-4 w-4" />{tx("Load provider file", "প্রোভাইডার ফাইল লোড")}</Button>} />
       <SimNotice className="mb-4">{tx("The provider settlement file is generated in the browser. One line has a deliberate ৳1 difference to show mismatch handling.", "প্রোভাইডার সেটেলমেন্ট ফাইল ব্রাউজারে তৈরি। অমিল দেখাতে একটি লাইনে ইচ্ছাকৃত ৳১ পার্থক্য রাখা হয়েছে।")}</SimNotice>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">

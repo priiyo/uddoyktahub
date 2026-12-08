@@ -18,7 +18,7 @@ export default function DevopsDashboard() {
   const avgUp = uptimeSeries.reduce((a, b) => a + b, 0) / uptimeSeries.length;
   return (
     <div>
-      <DashHeader id="D20" subtitle={tx("Infrastructure, releases and resilience. Sample values only.", "অবকাঠামো, রিলিজ ও স্থিতিশীলতা। শুধু নমুনা মান।")} actions={<Link href="/app/admin/devops"><Button>{tx("DevOps console", "ডেভঅপস কনসোল")}</Button></Link>} />
+      <DashHeader id="D20" subtitle={tx("Infrastructure, releases and resilience.", "অবকাঠামো, রিলিজ ও স্থিতিশীলতা।")} actions={<Link href="/app/admin/devops"><Button>{tx("DevOps console", "ডেভঅপস কনসোল")}</Button></Link>} />
       <SimNotice className="mb-4">{tx("Every figure on this dashboard is simulated. The SRS sets availability and recovery expectations (NFR, §13.2) but RPO/RTO values are still TBD.", "এই ড্যাশবোর্ডের প্রতিটি সংখ্যা সিমুলেটেড। SRS প্রাপ্যতা ও পুনরুদ্ধারের প্রত্যাশা দিয়েছে (NFR, §১৩.২) কিন্তু RPO/RTO মান এখনো ঠিক হয়নি।")}</SimNotice>
       <Stagger className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard demo label={tx("Uptime, 14 days", "আপটাইম, ১৪ দিন")} value={avgUp} format={(n) => `${dec(n, 2)}%`} icon={<Activity />} spark={uptimeSeries} />

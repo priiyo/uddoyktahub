@@ -29,7 +29,7 @@ export function ReadinessPage() {
       <EntHero
         eyebrow={tx("Business readiness", "ব্যবসায়িক প্রস্তুতি")}
         title={left.length ? tx(`${left.length} steps to go`, `আর ${num(left.length)}টি ধাপ`) : tx("You're ready to sell", "আপনি বিক্রির জন্য প্রস্তুত")}
-        sub={tx("Each step adds points. Finish them in any order; the score updates as you work.", "প্রতিটি ধাপে পয়েন্ট যোগ হয়। যেকোনো ক্রমে করুন; কাজ করলে স্কোর বাড়ে।")}
+        sub={tx("Each step adds points.", "প্রতিটি ধাপে পয়েন্ট যোগ হয়।")}
         actions={next && <Link href={next.href}><Button variant="lime">{tx("Next: ", "পরের: ")}{L(next.label)}<ArrowRight className="h-4 w-4" /></Button></Link>}
         art={
           <div className="flex items-center justify-center gap-6 lg:justify-end">
@@ -107,7 +107,7 @@ export function MilestonesPage() {
       <EntHero
         eyebrow={tx("Milestones", "মাইলফলক")}
         title={got === ms.length ? tx("All four milestones reached", "চারটি মাইলফলকই অর্জিত") : tx(`${got} of ${ms.length} milestones reached`, `${num(ms.length)}টির মধ্যে ${num(got)}টি মাইলফলক অর্জিত`)}
-        sub={tx("These are recorded from real platform events, never typed in. Sponsors see them as outcomes.", "এগুলো প্ল্যাটফর্মের প্রকৃত ঘটনা থেকে লিপিবদ্ধ, হাতে লেখা নয়। স্পনসররা এগুলো ফলাফল হিসেবে দেখেন।")}
+        sub={tx("These are recorded from real platform events, never typed in.", "এগুলো প্ল্যাটফর্মের প্রকৃত ঘটনা থেকে লিপিবদ্ধ, হাতে লেখা নয়।")}
         art={
           <div className="relative mx-auto max-w-[380px] py-4">
             <div className="absolute top-[30px] right-[10%] left-[10%] h-[3px] rounded-full bg-white/10" />

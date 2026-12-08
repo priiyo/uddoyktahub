@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { StatusTag } from "@/components/ui/demo";
 import { detectAlerts } from "@/services/security";
-import { EntHero, Panel, Ring, FnFooter, HeroStats, ghostOnDark } from "@/components/ent/kit";
+import { EntHero, Panel, Ring, HeroStats, ghostOnDark } from "@/components/ent/kit";
 import { HeroBars, Bars, linkCls } from "./bits";
 
 /** D19 Security & Audit: access logs (A), audit trails (A), suspicious activity (B, DEMO alert), compliance (C). Read-only for Auditor. */
@@ -26,9 +26,9 @@ export function AuditHome() {
   return (
     <div className="mx-auto max-w-[1180px]">
       <EntHero
-        eyebrow={<span className="flex items-center gap-2"><span className="rounded bg-white/10 px-1.5 py-px text-[10.5px] font-bold">D19</span><Eye className="h-3.5 w-3.5" />{tx("Security & audit · read-only", "নিরাপত্তা ও অডিট · শুধু পড়ার জন্য")}</span>}
+        eyebrow={<span className="flex items-center gap-2"><Eye className="h-3.5 w-3.5" />{tx("Security & audit · read-only", "নিরাপত্তা ও অডিট · শুধু পড়ার জন্য")}</span>}
         title={alerts.length ? tx(`${alerts.length} thing${alerts.length === 1 ? "" : "s"} look unusual`, `${num(alerts.length)}টি বিষয় অস্বাভাবিক লাগছে`) : tx("Nothing unusual right now", "এই মুহূর্তে অস্বাভাবিক কিছু নেই")}
-        sub={tx("Who did what, and when. Alerts are DEMO rules.", "কে কখন কী করেছে। সতর্কতাগুলো ডেমো নিয়ম।")}
+        sub={tx("Who did what, and when.", "কে কখন কী করেছে।")}
         actions={<><Link href="/app/audit/log"><Button variant="lime"><FileSearch className="h-4 w-4" />{tx("Open audit log", "অডিট লগ খুলুন")}</Button></Link><Link href="/app/audit/security"><Button variant="ghost" className={ghostOnDark}><ShieldAlert className="h-4 w-4" />{tx("Security events", "নিরাপত্তা ইভেন্ট")}</Button></Link></>}
         art={
           <div className="space-y-3">
@@ -39,7 +39,7 @@ export function AuditHome() {
       />
 
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <Panel icon="alert" tone="#b42318" title={<span className="flex items-center gap-2">{tx("Suspicious activity", "সন্দেহজনক কার্যক্রম")}<StatusTag status="B" refs="FR-GOV-005" /></span>} sub={tx("DEMO alerts. Only the bulk-export rule comes from the SRS; the others are suggestions.", "ডেমো সতর্কতা। শুধু বাল্ক-রপ্তানি নিয়মটি SRS থেকে; বাকিগুলো পরামর্শ।")} action={<Link href="/app/audit/security" className={linkCls}>{tx("All", "সব")}</Link>}>
+        <Panel icon="alert" tone="#b42318" title={<span className="flex items-center gap-2">{tx("Suspicious activity", "সন্দেহজনক কার্যক্রম")}<StatusTag status="B" refs="FR-GOV-005" /></span>} sub={tx("DEMO alerts.", "ডেমো সতর্কতা।")} action={<Link href="/app/audit/security" className={linkCls}>{tx("All", "সব")}</Link>}>
           <ul className="space-y-2">{alerts.length ? alerts.slice(0, 6).map((a) => (
             <li key={a.id} className={`flex items-start gap-3 rounded-xl border-l-[3px] bg-ink-50/70 px-3 py-2.5 ${a.severity === "critical" ? "border-danger-600" : "border-gold-400"}`}>
               <ShieldAlert className={a.severity === "critical" ? "mt-0.5 h-4 w-4 text-danger-600" : "mt-0.5 h-4 w-4 text-warning-600"} />
@@ -59,7 +59,6 @@ export function AuditHome() {
       <div className="mt-5">
         <PlaceholderPanel status="C" title={tx("Compliance", "সম্মতি (কমপ্লায়েন্স)")} note={tx("SRS §8.5 describes privacy and data-protection duties without an FR. Retention periods are proposed, not approved (see Retention). No compliance status is claimed.", "SRS §৮.৫-এ FR ছাড়া গোপনীয়তা ও ডেটা সুরক্ষার দায়িত্বের বর্ণনা আছে। সংরক্ষণকাল প্রস্তাবিত, অনুমোদিত নয় (সংরক্ষণ নীতি দেখুন)। কোনো কমপ্লায়েন্স অবস্থা দাবি করা হয়নি।")} />
       </div>
-      <FnFooter id="D19" />
     </div>
   );
 }

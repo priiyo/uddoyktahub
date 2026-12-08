@@ -17,7 +17,7 @@ import { readiness, milestones, READINESS } from "@/services/ent";
 import { coursePct, lessonsOf, resumeLesson } from "@/services/academy";
 import { audit } from "@/services/core";
 import { cn, uid, daysFromNow } from "@/lib/utils";
-import { EASE, EntHero, FnFooter, Panel, Ring, ghostOnDark, useCount } from "./kit";
+import { EASE, EntHero, Panel, Ring, ghostOnDark, useCount } from "./kit";
 
 const STAGES = [
   { key: "learn", icon: GraduationCap, en: "Learn", bn: "শিখুন", href: "/app/learn" },
@@ -164,7 +164,7 @@ export function EntHome() {
     <div>
       <LiveAlert userId={user!.id} className="mb-4" />
       <EntHero
-        eyebrow={<><span className="rounded bg-white/10 px-1.5 py-px text-[10.5px] font-bold text-white/80">D06</span> {tx("Entrepreneur home", "উদ্যোক্তা হোম")}</>}
+        eyebrow={<>{tx("Entrepreneur home", "উদ্যোক্তা হোম")}</>}
         title={`${greeting(tx)}, ${first}`}
         sub={firstRun
           ? tx("Welcome. Three short steps below will get you from idea to your first course.", "স্বাগতম। নিচের তিনটি ছোট ধাপে ধারণা থেকে প্রথম কোর্সে পৌঁছে যাবেন।")
@@ -293,8 +293,6 @@ export function EntHome() {
           )}
         </Panel>
       </div>
-
-      <FnFooter id="D06" />
     </div>
   );
 }

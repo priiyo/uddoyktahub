@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/shared/status";
 import { coursePct, lessonsOf, resumeLesson } from "@/services/academy";
 import { cn } from "@/lib/utils";
-import { EASE, EntHero, FnFooter, Panel, Ring, ghostOnDark, useCount } from "./kit";
+import { EASE, EntHero, Panel, Ring, ghostOnDark, useCount } from "./kit";
 
 function Stat({ icon: Icon, label, value, tone, i }: { icon: typeof Flame; label: string; value: number; tone: string; i: number }) {
   const { num } = useI18n();
@@ -64,7 +64,7 @@ export function LearnDashboard() {
     <div>
       <LiveAlert userId={user!.id} className="mb-4" />
       <EntHero
-        eyebrow={<><span className="rounded bg-white/10 px-1.5 py-px text-[10.5px] font-bold text-white/80">D05</span> {tx("Learning dashboard", "শিক্ষা ড্যাশবোর্ড")}</>}
+        eyebrow={<>{tx("Learning dashboard", "শিক্ষা ড্যাশবোর্ড")}</>}
         title={tx("Your learning", "আপনার শেখা")}
         sub={tx("Ten minutes a day is enough to finish a course in a month.", "দিনে দশ মিনিট শিখলেই এক মাসে একটি কোর্স শেষ।")}
         actions={<>
@@ -119,7 +119,6 @@ export function LearnDashboard() {
           </ul>
         </Panel>
       </div>
-      <FnFooter id="D05" />
     </div>
   );
 }

@@ -12,7 +12,7 @@ import { Field, Textarea } from "@/components/ui/form";
 import { SimNotice, StatusTag } from "@/components/ui/demo";
 import { StatusBadge } from "@/components/shared/status";
 import { toast } from "@/components/ui/toast";
-import { EntHero, HeroStats, Panel, FnFooter, EASE } from "@/components/ent/kit";
+import { EntHero, HeroStats, Panel, EASE } from "@/components/ent/kit";
 import { INC_CRITERIA, incTotal } from "@/data/incubation";
 import { decideApplication, ensureIncubationSeed, scoreApplication } from "@/services/incubation";
 import type { IncubationApp } from "@/data/types";
@@ -43,9 +43,9 @@ export function IncubationReview() {
   return (
     <div className="mx-auto max-w-[1180px]">
       <EntHero
-        eyebrow={<span className="flex items-center gap-2"><span className="rounded bg-white/10 px-1.5 py-px text-[10.5px] font-bold">D12</span>{tx("Incubation selection", "ইনকিউবেশন নির্বাচন")} <StatusTag status="B" refs="AP-05" /></span>}
+        eyebrow={<span className="flex items-center gap-2">{tx("Incubation selection", "ইনকিউবেশন নির্বাচন")} <StatusTag status="B" refs="AP-05" /></span>}
         title={tx("Review, score and select applicants", "আবেদন দেখুন, স্কোর দিন, নির্বাচন করুন")}
-        sub={tx("Score each applicant on five criteria, then shortlist, accept or decline with a note. The applicant sees the decision and gets a notification.", "পাঁচটি মানদণ্ডে স্কোর দিন, তারপর নোটসহ শর্টলিস্ট, গ্রহণ বা বাতিল করুন। আবেদনকারী সিদ্ধান্ত দেখবেন ও নোটিফিকেশন পাবেন।")}
+        sub={tx("Score each applicant on five criteria, then shortlist, accept or decline with a note.", "পাঁচটি মানদণ্ডে স্কোর দিন, তারপর নোটসহ শর্টলিস্ট, গ্রহণ বা বাতিল করুন।")}
         art={<HeroStats items={[{ l: tx("To review", "পর্যালোচনা বাকি"), v: num(count("submitted")), accent: true }, { l: tx("Shortlisted", "শর্টলিস্ট"), v: num(count("shortlisted")) }, { l: tx("Accepted", "গৃহীত"), v: num(count("accepted")) }]} />}
       />
       <SimNotice tone="info" className="mb-4">{tx("Working assumption: the SRS lists incubation only in the appendix and does not define selection criteria or weights. The five criteria below are a sample pending AP-05.", "কার্যকরী অনুমান: SRS-এ ইনকিউবেশন শুধু পরিশিষ্টে আছে, নির্বাচনের মানদণ্ড বা ওজন নেই। নিচের পাঁচটি মানদণ্ড নমুনা, AP-05 সিদ্ধান্তের অপেক্ষায়।")}</SimNotice>
@@ -94,7 +94,6 @@ export function IncubationReview() {
           ))}
         </div>
       </Panel>
-      <FnFooter id="D12" />
       {cur && <ReviewDialog key={cur.id} a={cur} can={can} onClose={() => setOpen(null)} />}
     </div>
   );

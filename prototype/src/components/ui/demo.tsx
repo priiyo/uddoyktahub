@@ -1,5 +1,6 @@
 "use client";
-import { FlaskConical } from "lucide-react";
+import { useLayoutEffect, useRef, useState } from "react";
+import { ChevronDown, FlaskConical } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/i18n";
 import { Tooltip } from "./tooltip";
@@ -17,11 +18,30 @@ export function DemoBadge({ className, label }: { className?: string; label?: st
   );
 }
 
+/** One quiet line that marks simulated content. Long notes are clamped to a single line; the chevron opens the rest. */
 export function SimNotice({ children, className, tone = "gold" }: { children: React.ReactNode; className?: string; tone?: "gold" | "info" }) {
+  const { tx } = useI18n();
+  const ref = useRef<HTMLDivElement>(null);
+  const [long, setLong] = useState(false);
+  const [open, setOpen] = useState(false);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const check = () => setLong(el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2);
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [children]);
   return (
-    <div className={cn("flex items-start gap-2.5 rounded-md px-3 py-2.5 text-[12.5px] leading-snug", tone === "gold" ? "demo-stripes border border-gold-200 bg-gold-50 text-gold-700" : "border border-[#d3e2f8] bg-info-50 text-info-600", className)}>
-      <FlaskConical className="mt-px h-3.5 w-3.5 shrink-0" aria-hidden />
-      <div>{children}</div>
+    <div className={cn("flex min-w-0 items-start gap-2 rounded-lg px-3 py-1.5 text-[12px] leading-[1.5]", tone === "gold" ? "bg-gold-50/80 text-gold-700 ring-1 ring-inset ring-gold-200/70" : "bg-info-50/70 text-info-600 ring-1 ring-inset ring-[#d3e2f8]", className)}>
+      <FlaskConical className="mt-[3px] h-3 w-3 shrink-0" aria-hidden />
+      <div ref={ref} className={cn("min-w-0 flex-1", !open && "line-clamp-1")}>{children}</div>
+      {(long || open) && (
+        <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? tx("Show less", "কম দেখান") : tx("Show more", "আরও দেখান")} className="-mr-1 shrink-0 rounded p-0.5 opacity-70 hover:opacity-100">
+          <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", open && "rotate-180")} />
+        </button>
+      )}
     </div>
   );
 }

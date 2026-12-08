@@ -78,7 +78,7 @@ export default function Flags() {
   const log = st.audit.filter((e) => e.action.startsWith("flag.")).slice(0, 8);
   return (
     <div className="mx-auto max-w-3xl">
-      <PageHeader title={tx("Feature flags", "ফিচার ফ্ল্যাগ")} subtitle={tx("Turn a feature on for everyone, some roles or some cohorts. Off means gone from menus and pages.", "ফিচার সবার, কিছু ভূমিকা বা কিছু ব্যাচের জন্য চালু করুন। বন্ধ মানে মেনু ও পেজ থেকে সরানো।")} />
+      <PageHeader title={tx("Feature flags", "ফিচার ফ্ল্যাগ")} subtitle={tx("Turn a feature on for everyone, some roles or some cohorts.", "ফিচার সবার, কিছু ভূমিকা বা কিছু ব্যাচের জন্য চালু করুন।")} />
       <div className="space-y-3">{st.flags.map((f) => <FlagRow key={f.key} f={f} />)}</div>
       <Card className="mt-6 p-5">
         <p className="mb-3 flex items-center gap-2 text-[14px] font-semibold text-ink-900"><History className="h-4 w-4 text-ink-400" />{tx("Recent flag changes", "সাম্প্রতিক ফ্ল্যাগ পরিবর্তন")}</p>

@@ -2,8 +2,8 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, ChevronDown, CreditCard, Eye, LifeBuoy, MessageCircle, Search, ShoppingBag, Sparkles, Store, ThumbsUp, UserRound, Wrench, X } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, ChevronDown, CreditCard, Eye, LifeBuoy, Search, ShoppingBag, Sparkles, Store, ThumbsUp, UserRound, Wrench, X } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { Button } from "@/components/ui/button";
@@ -42,7 +42,6 @@ export function HelpCentre() {
     () => published.filter((a) => (cat === "all" || a.category === cat) && (!q || `${a.title.en} ${a.title.bn} ${a.body.en} ${a.body.bn}`.toLowerCase().includes(q.toLowerCase()))),
     [published, cat, q],
   );
-  const popular = useMemo(() => [...published].sort((a, b) => b.views - a.views).slice(0, 3), [published]);
   const count = (id: CatId) => published.filter((a) => a.category === id).length;
   const art = slug ? published.find((a) => a.slug === slug) : null;
   const vote = (a: Article) => { st.patch("articles", a.id, { helpful: a.helpful + 1 }); setVoted((v) => [...v, a.id]); toast.success(tx("Thanks for the feedback", "মতামতের জন্য ধন্যবাদ")); };
@@ -123,7 +122,6 @@ export function HelpCentre() {
                 {on && <motion.span layoutId="help-cat" className="absolute inset-x-0 top-0 h-1" style={{ background: c.c }} />}
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl text-white" style={{ background: c.c }}><c.icon className="h-5 w-5" /></span>
                 <span className="mt-3 block text-[14.5px] font-semibold text-ink-900">{L(c)}</span>
-                <span className="mt-0.5 block text-[12px] leading-snug text-ink-500">{L(c.d)}</span>
                 <span className="mt-2 block text-[11.5px] font-medium" style={{ color: c.c }}>{tx(`${count(c.id)} article${count(c.id) === 1 ? "" : "s"}`, `${num(count(c.id))}টি আর্টিকেল`)}</span>
               </motion.button>
             );
@@ -132,25 +130,7 @@ export function HelpCentre() {
       </div>
 
       {/* Two-column: sidebar + accordion */}
-      <div className="mx-auto mt-10 grid grid-cols-1 max-w-[1180px] gap-8 px-4 sm:px-6 lg:grid-cols-[260px_1fr]">
-        <aside className="hidden lg:block">
-          <div className="sticky top-24 rounded-2xl border border-black/[0.06] bg-white p-3">
-            <p className="px-2 pt-1 pb-2 text-[12px] font-semibold tracking-wide text-ink-400 uppercase">{tx("Topics", "বিষয়")}</p>
-            <LayoutGroup id="help-side">
-              {[{ id: "all" as const, en: "All questions", bn: "সব প্রশ্ন", icon: MessageCircle, c: "#0f5c4d" }, ...CATS].map((c) => {
-                const on = cat === c.id;
-                return (
-                  <button key={c.id} type="button" onClick={() => { setCat(c.id); setOpen(null); }} className={cn("relative flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-[14px] transition-colors", on ? "font-semibold text-ink-900" : "text-ink-600 hover:text-ink-900")}>
-                    {on && <motion.span layoutId="help-side-bg" className="absolute inset-0 rounded-xl" style={{ background: `${c.c}12` }} transition={{ duration: 0.35, ease: EASE }} />}
-                    <c.icon className="relative h-4 w-4" style={{ color: c.c }} />
-                    <span className="relative flex-1">{L(c)}</span>
-                    <span className="relative text-[12px] text-ink-400 tabular">{num(c.id === "all" ? published.length : count(c.id))}</span>
-                  </button>
-                );
-              })}
-            </LayoutGroup>
-          </div>
-        </aside>
+      <div className="mx-auto mt-10 max-w-[900px] px-4 sm:px-6">
 
         <div className="min-w-0">
           <div className="flex flex-wrap items-end justify-between gap-2">
@@ -211,27 +191,6 @@ export function HelpCentre() {
               <Search className="mx-auto h-6 w-6 text-ink-300" />
               <p className="mt-2 text-ink-600">{tx("No articles match. Try another word or contact us.", "কোনো আর্টিকেল মেলেনি। অন্য শব্দ দিন বা যোগাযোগ করুন।")}</p>
             </motion.div>
-          )}
-
-          {/* Popular articles */}
-          {!q && cat === "all" && popular.length > 0 && (
-            <div className="mt-12">
-              <h3 className="text-[18px] font-semibold text-ink-900">{tx("Most read", "সবচেয়ে বেশি পড়া")}</h3>
-              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                {popular.map((a, i) => {
-                  const c = catOf(a.category);
-                  return (
-                    <motion.div key={a.id} initial={reduce ? false : { opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08, duration: 0.5, ease: EASE }} className="min-w-0">
-                      <Link href={`/help?a=${a.slug}`} className="group flex h-full flex-col rounded-2xl border border-black/[0.06] bg-white p-4 transition hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-24px_rgba(16,48,42,0.5)]">
-                        <span className="text-[30px] leading-none font-semibold text-ink-100 tabular">{num(i + 1).padStart(2, "0")}</span>
-                        <span className="mt-2 text-[14.5px] font-semibold text-ink-900">{L(a.title)}</span>
-                        <span className="mt-auto flex items-center justify-between pt-3 text-[12px]" style={{ color: c.c }}>{L(c)}<ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" /></span>
-                      </Link>
-                    </motion.div>
-                  );
-                })}
-              </div>
-            </div>
           )}
 
           {/* Still need help */}

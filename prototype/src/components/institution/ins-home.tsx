@@ -10,7 +10,7 @@ import { StatusBadge } from "@/components/shared/status";
 import { PlaceholderPanel } from "@/components/shared/dashboard";
 import { EmptyState } from "@/components/ui/empty";
 import { programmeMetrics } from "@/services/outcomes";
-import { EntHero, Panel, Ring, FnFooter, ghostOnDark, EASE } from "@/components/ent/kit";
+import { EntHero, Panel, Ring, ghostOnDark, EASE } from "@/components/ent/kit";
 
 /** D03 Institution / Programme dashboard: programme setup, cohorts, beneficiaries, budgets (C), performance. */
 export function InstitutionHome() {
@@ -35,7 +35,7 @@ export function InstitutionHome() {
   return (
     <div className="mx-auto max-w-[1180px]">
       <EntHero
-        eyebrow={<span className="flex items-center gap-2"><span className="rounded bg-white/10 px-1.5 py-px text-[10.5px] font-bold">D03</span>{orgName(org?.id)}</span>}
+        eyebrow={<span className="flex items-center gap-2">{orgName(org?.id)}</span>}
         title={tx(`${m.firstTxn} of ${m.enrolled} beneficiaries made a first verified sale`, `${num(m.enrolled)} জনের মধ্যে ${num(m.firstTxn)} জন প্রথম যাচাইকৃত বিক্রি করেছেন`)}
         sub={tx(`Programmes you fund or run. Target ${target} beneficiaries. A sale counts only when the payment provider confirms it.`, `আপনার অর্থায়িত বা পরিচালিত কর্মসূচি। লক্ষ্য ${num(target)} জন। পেমেন্ট প্রোভাইডার নিশ্চিত করলে তবেই বিক্রি গণ্য।`)}
         actions={<><Link href="/app/institution/reports"><Button variant="lime"><FileText className="h-4 w-4" />{tx("Sponsor report", "স্পনসর রিপোর্ট")}</Button></Link><Link href="/app/institution/programmes?new=1"><Button variant="ghost" className={ghostOnDark}><Plus className="h-4 w-4" />{tx("New programme", "নতুন কর্মসূচি")}</Button></Link></>}
@@ -103,7 +103,6 @@ export function InstitutionHome() {
         </div>
       </div>
       <div className="mt-5"><PlaceholderPanel status="C" title={tx("Budget tracking", "বাজেট ট্র্যাকিং")} note={tx("Budget and spend figures are static sample values. Budget management is UI-only (App F 'budgets' = C); no SRS FR defines it.", "বাজেট ও খরচ স্থির নমুনা মান। বাজেট ব্যবস্থাপনা শুধু UI (App F 'budgets' = C); SRS-এ কোনো FR নেই।")} /></div>
-      <FnFooter id="D03" />
     </div>
   );
 }

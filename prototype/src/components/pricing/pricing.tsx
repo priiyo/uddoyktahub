@@ -52,7 +52,7 @@ export function Pricing() {
           <motion.h1 initial={reduce ? false : { opacity: 0, y: 14, filter: "blur(6px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.7, ease: EASE }} className="mt-4 text-[34px] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-[52px]">
             {tx("Start free.", "ফ্রিতে শুরু।")} <span className="font-display font-normal text-lime-300 italic">{tx("Grow when you sell.", "বিক্রি বাড়লে বড় হোন।")}</span>
           </motion.h1>
-          <p className="mx-auto mt-4 max-w-lg text-[15.5px] text-white/70">{tx("Upgrade when you are selling regularly. Institutions sponsor cohorts on a contract.", "নিয়মিত বিক্রি শুরু হলে আপগ্রেড করুন। প্রতিষ্ঠান চুক্তিতে ব্যাচ স্পনসর করে।")}</p>
+          <p className="mx-auto mt-4 max-w-lg text-[15.5px] text-white/70">{tx("Upgrade when you are selling regularly.", "নিয়মিত বিক্রি শুরু হলে আপগ্রেড করুন।")}</p>
 
           {/* cycle toggle */}
           <div className="mt-7 inline-flex items-center gap-1 rounded-full bg-white/[0.07] p-1 ring-1 ring-white/10" role="radiogroup" aria-label={tx("Billing cycle", "বিলিং চক্র")}>

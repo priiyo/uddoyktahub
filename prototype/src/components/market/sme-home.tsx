@@ -10,7 +10,7 @@ import { StatusBadge } from "@/components/shared/status";
 import { ListingCard } from "@/components/shared/cards";
 import { PlaceholderPanel } from "@/components/shared/dashboard";
 import { isPaidOrder } from "@/services/metrics";
-import { EntHero, Panel, Ring, FnFooter, HeroStats, ghostOnDark, EASE } from "@/components/ent/kit";
+import { EntHero, Panel, Ring, HeroStats, ghostOnDark, EASE } from "@/components/ent/kit";
 import { OrderTrackMini } from "@/components/market/order-track";
 
 /** D08 SME / Business Owner: business operations (C), products (D), sales (A), orders (A), growth (A). */
@@ -34,7 +34,7 @@ export function SmeHome() {
   return (
     <div className="mx-auto max-w-[1180px]">
       <EntHero
-        eyebrow={<span className="flex items-center gap-2"><span className="rounded bg-white/10 px-1.5 py-px text-[10.5px] font-bold">D08</span>{tx("SME dashboard", "এসএমই ড্যাশবোর্ড")}</span>}
+        eyebrow={<span className="flex items-center gap-2">{tx("SME dashboard", "এসএমই ড্যাশবোর্ড")}</span>}
         title={tx(`Hello ${first}, here is your business today`, `হ্যালো ${first}, আজ আপনার ব্যবসা`)}
         sub={tx("Buy growth services, track orders and see where your business stands.", "প্রবৃদ্ধি সেবা কিনুন, অর্ডার ট্র্যাক করুন ও ব্যবসার অবস্থা দেখুন।")}
         actions={<><Link href="/marketplace"><Button variant="lime"><Store className="h-4 w-4" />{tx("Find providers", "সেবাদাতা খুঁজুন")}</Button></Link><Link href="/app/buy/rfqs/new"><Button variant="ghost" className={ghostOnDark}><ClipboardList className="h-4 w-4" />{tx("Request quotes", "কোটেশন চান")}</Button></Link></>}
@@ -78,7 +78,6 @@ export function SmeHome() {
         <PlaceholderPanel status="C" title={tx("Business operations", "ব্যবসা পরিচালনা")} note={tx("Inventory, staff and day-to-day operations tools are not in the SRS (App F only). UI placeholder.", "মজুদ, কর্মী ও দৈনন্দিন পরিচালনা টুল SRS-এ নেই (শুধু App F)। UI প্লেসহোল্ডার।")} />
         <PlaceholderPanel status="D" title={tx("Products", "পণ্য")} note={tx("Physical product listings are gated to a later release (assumption A-04). Service listings work today.", "ভৌত পণ্যের লিস্টিং পরবর্তী রিলিজে (অনুমান A-04)। সেবা লিস্টিং এখন কাজ করে।")} />
       </div>
-      <FnFooter id="D08" />
     </div>
   );
 }

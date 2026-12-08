@@ -61,7 +61,7 @@ export function AcademyHero({ q, setQ, cat, setCat, counts, total, next, nextCou
           <motion.h1 initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: EASE }} className="mt-4 max-w-[620px] text-[34px] leading-[1.06] font-semibold tracking-[-0.035em] sm:text-[52px]">
             {tx("Courses that end in something", "এমন কোর্স, যার শেষে থাকে")} <span className="font-display font-normal text-lime-300 italic">{tx("you can sell.", "বিক্রি করার মতো কিছু।")}</span>
           </motion.h1>
-          <p className="mt-4 max-w-[520px] text-[15.5px] leading-relaxed text-white/70">{tx("Short lessons, a trainer who marks your homework, and a capstone that becomes your first marketplace offer.", "ছোট পাঠ, একজন প্রশিক্ষক যিনি আপনার কাজ দেখে দেন, আর একটি ক্যাপস্টোন যা হয়ে ওঠে আপনার প্রথম মার্কেটপ্লেস অফার।")}</p>
+          <p className="mt-4 max-w-[520px] text-[15.5px] leading-relaxed text-white/70">{tx("Short lessons, a trainer, and a capstone you can sell.", "ছোট পাঠ, প্রশিক্ষক, আর বিক্রিযোগ্য ক্যাপস্টোন।")}</p>
           <form onSubmit={(e) => { e.preventDefault(); onGo(); }} className="mt-7 max-w-xl">
             <label className="group flex h-14 w-full items-center gap-3 rounded-2xl bg-white px-4 text-ink-900 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6)] ring-2 ring-transparent transition focus-within:ring-lime-300">
               <Search className="h-5 w-5 shrink-0 text-ink-400 group-focus-within:text-academy-600" />

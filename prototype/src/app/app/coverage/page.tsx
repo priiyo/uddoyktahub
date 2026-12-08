@@ -35,7 +35,7 @@ export default function Coverage() {
   const legend = { A: tx("Interactive", "ইন্টারঅ্যাকটিভ"), B: tx("Simulated (DEMO)", "সিমুলেটেড (ডেমো)"), C: tx("UI / architecture only", "শুধু ইন্টারফেস / স্থাপত্য"), D: tx("Deferred", "পিছিয়ে রাখা"), E: tx("Needs decision", "সিদ্ধান্ত দরকার") };
   return (
     <div>
-      <PageHeader title={tx("Prototype coverage", "প্রোটোটাইপ কভারেজ")} subtitle={tx("What this prototype covers, how, and what is still open. Priorities (P0/P1/P2) come from the SRS; statuses (A–E) describe the prototype only.", "এই প্রোটোটাইপ কী কভার করে, কীভাবে, আর কী বাকি। অগ্রাধিকার (P0/P1/P2) SRS থেকে; স্ট্যাটাস (A–E) শুধু প্রোটোটাইপ বোঝায়।")} />
+      <PageHeader title={tx("Prototype coverage", "প্রোটোটাইপ কভারেজ")} subtitle={tx("What this prototype covers, how, and what is still open.", "এই প্রোটোটাইপ কী কভার করে, কীভাবে, আর কী বাকি।")} />
       <SimNotice className="mb-4">{tx("This page does not claim SRS compliance. Statuses are the blueprint plan checked against what was built; the written test report lists what was actually exercised. The SRS itself is not yet approved.", "এই পাতা SRS সম্মতির দাবি করে না। স্ট্যাটাসগুলো ব্লুপ্রিন্ট পরিকল্পনা, যা তৈরি হয়েছে তার সাথে মেলানো; লিখিত টেস্ট রিপোর্টে আসলে কী পরীক্ষা হয়েছে তা আছে। SRS নিজেও এখনো অনুমোদিত নয়।")}</SimNotice>
       <Stagger className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard label={tx("Dashboard functions", "ড্যাশবোর্ড ফাংশন")} value={fnCount + DASH_ADDITIONS.length} format={(n) => `${num(n)}`} hint={tx(`${fnCount} from App F + ${DASH_ADDITIONS.length} blueprint additions`, `পরিশিষ্ট F থেকে ${num(fnCount)} + ${num(DASH_ADDITIONS.length)}টি ব্লুপ্রিন্ট সংযোজন`)} icon={<Layers />} />

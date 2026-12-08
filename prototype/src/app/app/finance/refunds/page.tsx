@@ -34,7 +34,7 @@ export default function Refunds() {
   const name = (id?: string) => (id ? st.users.find((u) => u.id === id)?.name ?? id : "—");
   return (
     <div>
-      <PageHeader title={tx("Refunds", "রিফান্ড")} subtitle={tx("Two people are needed: one requests, a different finance user approves. Approved refunds go back through the payment provider.", "দুজন লাগে: একজন অনুরোধ করেন, অন্য একজন ফাইন্যান্স ব্যবহারকারী অনুমোদন দেন। অনুমোদিত রিফান্ড পেমেন্ট প্রোভাইডারের মাধ্যমে ফেরত যায়।")} />
+      <PageHeader title={tx("Refunds", "রিফান্ড")} subtitle={tx("Two people are needed: one requests, a different finance user approves.", "দুজন লাগে: একজন অনুরোধ করেন, অন্য একজন ফাইন্যান্স ব্যবহারকারী অনুমোদন দেন।")} />
       <SimNotice className="mb-4">{tx("Tip: sign in as Finance (Shirin) to approve refunds requested by Ops (Arif). Provider refunds are simulated.", "টিপ: অপস (আরিফ)-এর অনুরোধ করা রিফান্ড অনুমোদনে ফাইন্যান্স (শিরিন) হিসেবে সাইন ইন করুন। প্রোভাইডার রিফান্ড অনুকরণ।")}</SimNotice>
       <Tabs id="rf" value={tab} onChange={setTab} tabs={[{ value: "requested", label: tx("To approve", "অনুমোদন বাকি"), count: groups.requested.length }, { value: "approved", label: tx("To process", "প্রক্রিয়া বাকি"), count: groups.approved.length }, { value: "done", label: tx("Closed", "বন্ধ"), count: groups.done.length }]} />
       <div className="mt-4 space-y-3">

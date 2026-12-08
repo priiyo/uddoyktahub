@@ -41,7 +41,7 @@ export function MarketHero({ q, setQ, listings }: { q: string; setQ: (v: string)
           <motion.h1 initial={reduce ? false : { opacity: 0, y: 16, filter: "blur(8px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.8, ease: EASE }} className="mt-5 text-[36px] leading-[1.05] font-semibold tracking-[-0.035em] sm:text-[54px]">
             {tx("Hire verified local", "যাচাইকৃত স্থানীয়")} <span className="font-display font-normal text-lime-300 italic">{tx("entrepreneurs.", "উদ্যোক্তাদের কাজে নিন।")}</span>
           </motion.h1>
-          <p className="mt-4 max-w-lg text-[16px] text-white/70">{tx("Fixed packages in taka, clear timelines, and payment confirmed only by the provider.", "টাকায় নির্দিষ্ট প্যাকেজ, স্পষ্ট সময়, আর পেমেন্ট শুধু প্রোভাইডার নিশ্চিত করলে।")}</p>
+          <p className="mt-4 max-w-lg text-[16px] text-white/70">{tx("Fixed prices in taka. Pay by bKash, Nagad or card.", "টাকায় নির্দিষ্ট দাম। বিকাশ, নগদ বা কার্ডে পরিশোধ।")}</p>
           <motion.form initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15, duration: 0.6, ease: EASE }} onSubmit={(e) => e.preventDefault()} className="mt-7 flex max-w-xl flex-col gap-2 sm:flex-row">
             <label className="group flex h-14 w-full shrink-0 items-center gap-3 rounded-2xl bg-white sm:flex-1 px-4 text-ink-900 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6)] ring-2 ring-transparent transition focus-within:ring-lime-300">
               <Search className="h-5 w-5 shrink-0 text-ink-400 group-focus-within:text-brand-600" />

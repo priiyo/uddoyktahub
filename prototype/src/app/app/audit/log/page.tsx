@@ -37,7 +37,7 @@ export default function AuditLog() {
   };
   return (
     <div>
-      <PageHeader title={tx("Audit log", "অডিট লগ")} subtitle={tx("Append-only record of sensitive actions. Nobody can edit or delete entries here.", "সংবেদনশীল কাজের শুধু-সংযোজনযোগ্য রেকর্ড। এখানে কেউ এন্ট্রি বদলাতে বা মুছতে পারে না।")} actions={<Button variant="secondary" onClick={() => setOpen(true)}><Download className="h-4 w-4" />{tx("Export with reason", "কারণসহ রপ্তানি")}</Button>} />
+      <PageHeader title={tx("Audit log", "অডিট লগ")} subtitle={tx("Append-only record of sensitive actions.", "সংবেদনশীল কাজের শুধু-সংযোজনযোগ্য রেকর্ড।")} actions={<Button variant="secondary" onClick={() => setOpen(true)}><Download className="h-4 w-4" />{tx("Export with reason", "কারণসহ রপ্তানি")}</Button>} />
       <SimNotice className="mb-4">{tx("Sample events plus everything you do in this demo. IP addresses are masked samples.", "নমুনা ইভেন্ট এবং এই ডেমোতে আপনার সব কাজ। আইপি ঠিকানাগুলো আড়াল করা নমুনা।")}</SimNotice>
       <DataTable rows={st.audit} pageSize={15} initialSort={{ key: "t", dir: "desc" }} onRowClick={setSel} search={(e) => `${e.action} ${e.entity} ${e.entityId} ${name(e.actorId)} ${e.detail ?? ""}`}
         filters={[

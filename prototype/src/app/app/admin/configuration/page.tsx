@@ -23,7 +23,7 @@ export default function Configuration() {
   const num_ = (k: keyof typeof c) => (e: React.ChangeEvent<HTMLInputElement>) => setC({ ...c, [k]: Number(e.target.value) });
   return (
     <div className="mx-auto max-w-3xl">
-      <PageHeader title={tx("Configuration", "কনফিগারেশন")} subtitle={tx("Platform-wide settings. Every change is audited with before and after values.", "প্ল্যাটফর্মজুড়ে সেটিং। প্রতিটি পরিবর্তন আগের ও পরের মানসহ অডিট হয়।")} actions={<Button disabled={!changed.length || Object.values(errs).some(Boolean)} onClick={() => { updateConfig(c); toast.success(tx(`${changed.length} settings saved`, `${num(changed.length)}টি সেটিং সংরক্ষিত`)); }}><Save className="h-4 w-4" />{tx("Save changes", "পরিবর্তন সংরক্ষণ")}</Button>} />
+      <PageHeader title={tx("Configuration", "কনফিগারেশন")} subtitle={tx("Platform-wide settings.", "প্ল্যাটফর্মজুড়ে সেটিং।")} actions={<Button disabled={!changed.length || Object.values(errs).some(Boolean)} onClick={() => { updateConfig(c); toast.success(tx(`${changed.length} settings saved`, `${num(changed.length)}টি সেটিং সংরক্ষিত`)); }}><Save className="h-4 w-4" />{tx("Save changes", "পরিবর্তন সংরক্ষণ")}</Button>} />
       <SimNotice className="mb-4">{tx("Default values are blueprint working assumptions (NFR targets are TBD in the SRS).", "ডিফল্ট মানগুলো ব্লুপ্রিন্টের কার্যকর অনুমান (SRS-এ NFR লক্ষ্য TBD)।")}</SimNotice>
       <Card className="grid grid-cols-1 gap-4 p-5 sm:grid-cols-2">
         <Field label={tx("OTP validity (seconds)", "ওটিপির মেয়াদ (সেকেন্ড)")} error={errs.otp && tx("60–900", "৬০–৯০০")} hint={tx("FR-IAM-002", "FR-IAM-002")}><Input type="number" value={c.otpTtlSec} onChange={num_("otpTtlSec")} /></Field>

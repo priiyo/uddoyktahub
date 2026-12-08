@@ -10,7 +10,7 @@ import { StatusBadge } from "@/components/shared/status";
 import { PlaceholderPanel } from "@/components/shared/dashboard";
 import { LiveClassesPanel } from "@/components/academy/live-classes";
 import { attendanceRate, coursePct } from "@/services/academy";
-import { EntHero, Panel, Ring, FnFooter, ghostOnDark, EASE } from "@/components/ent/kit";
+import { EntHero, Panel, Ring, ghostOnDark, EASE } from "@/components/ent/kit";
 
 const HUES = ["#0f5c4d", "#3c4aa8", "#b04a1e", "#7a3670", "#1d7340", "#c27a12"];
 const ini = (n: string) => n.split(" ").map((x) => x[0]).slice(0, 2).join("").toUpperCase();
@@ -41,7 +41,7 @@ export function TrainerHome() {
   return (
     <div className="mx-auto max-w-[1180px]">
       <EntHero
-        eyebrow={<span className="flex items-center gap-2"><span className="rounded bg-white/10 px-1.5 py-px text-[10.5px] font-bold">D04</span>{tx(`Welcome back, ${user.name.split(" ")[0]}`, `স্বাগতম, ${user.nameBn.split(" ")[0]}`)}</span>}
+        eyebrow={<span className="flex items-center gap-2">{tx(`Welcome back, ${user.name.split(" ")[0]}`, `স্বাগতম, ${user.nameBn.split(" ")[0]}`)}</span>}
         title={queue.length ? tx(`${queue.length} submission${queue.length === 1 ? "" : "s"} waiting for you`, `${num(queue.length)}টি জমা আপনার অপেক্ষায়`) : tx("Marking is all done", "সব মূল্যায়ন শেষ")}
         sub={tx(`${learners.filter((e) => e.status === "active").length} active learners in ${myCohorts.length} cohorts. Attendance ${att}%, rating ${rating.toFixed(1)}.`, `${num(myCohorts.length)}টি ব্যাচে ${num(learners.filter((e) => e.status === "active").length)} জন সক্রিয় শিক্ষার্থী। উপস্থিতি ${num(att)}%, রেটিং ${dec(rating, 1)}।`)}
         actions={<><Link href="/app/train/marking"><Button variant="lime"><ClipboardList className="h-4 w-4" />{tx("Start marking", "মূল্যায়ন শুরু")}</Button></Link><Link href="/app/content"><Button variant="ghost" className={ghostOnDark}><BookOpen className="h-4 w-4" />{tx("Edit courses", "কোর্স সম্পাদনা")}</Button></Link></>}
@@ -105,7 +105,6 @@ export function TrainerHome() {
         </div>
       </div>
       <div className="mt-5"><PlaceholderPanel status="C" title={tx("Session calendar sync", "সেশন ক্যালেন্ডার সিঙ্ক")} note={tx("Scheduling and video sessions are UI-only in the prototype (App F 'sessions' = C).", "সময়সূচি ও ভিডিও সেশন প্রোটোটাইপে শুধু UI (App F 'sessions' = C)।")} /></div>
-      <FnFooter id="D04" />
     </div>
   );
 }

@@ -34,7 +34,7 @@ export default function Verifications() {
   const user = v?.subjectType !== "org" ? st.users.find((u) => u.id === v?.subjectId) : undefined;
   return (
     <div>
-      <PageHeader title={tx("Verifications", "যাচাই")} subtitle={tx("Check documents, then approve, ask for more, or decline. Applicants are told why.", "নথি দেখে অনুমোদন, আরও তথ্য চাওয়া বা নাকচ করুন। আবেদনকারীকে কারণ জানানো হয়।")} />
+      <PageHeader title={tx("Verifications", "যাচাই")} subtitle={tx("Check documents, then approve, ask for more, or decline.", "নথি দেখে অনুমোদন, আরও তথ্য চাওয়া বা নাকচ করুন।")} />
       <SimNotice className="mb-4">{tx("Documents are file names only (DEMO). Real identity checks (NID, trade licence) need a provider decision.", "নথি শুধু ফাইলের নাম (ডেমো)। আসল পরিচয় যাচাই (এনআইডি, ট্রেড লাইসেন্স) প্রোভাইডার সিদ্ধান্তের অপেক্ষায়।")}</SimNotice>
       <Tabs id="ver" value={tab} onChange={(t) => { setTab(t); setSel(null); }} tabs={[{ value: "open", label: tx("To review", "পর্যালোচনা বাকি"), count: st.verifications.filter((x) => x.status === "pending" || x.status === "info_requested").length }, { value: "done", label: tx("Decided", "সিদ্ধান্ত হয়েছে") }]} />
       {rows.length === 0 ? <EmptyState title={tx("Queue is empty", "সারি খালি")} /> : (

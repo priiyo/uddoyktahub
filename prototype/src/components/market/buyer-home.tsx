@@ -10,7 +10,7 @@ import { StatusBadge } from "@/components/shared/status";
 import { ListingCard } from "@/components/shared/cards";
 import { SimNotice, StatusTag } from "@/components/ui/demo";
 import { isPaidOrder, lastMonths } from "@/services/metrics";
-import { EntHero, Panel, FnFooter, ghostOnDark, useCount, EASE } from "@/components/ent/kit";
+import { EntHero, Panel, ghostOnDark, useCount, EASE } from "@/components/ent/kit";
 import { OrderTrack, OrderTrackMini } from "@/components/market/order-track";
 
 const HUES = ["#0f5c4d", "#3c4aa8", "#b04a1e", "#7a3670", "#1d7340"];
@@ -42,7 +42,7 @@ export function BuyerHome() {
   return (
     <div className="mx-auto max-w-[1180px]">
       <EntHero
-        eyebrow={<span className="flex items-center gap-2"><span className="rounded bg-white/10 px-1.5 py-px text-[10.5px] font-bold">D11</span>{org ? L(org.name) : tx("Buyer dashboard", "ক্রেতা ড্যাশবোর্ড")}</span>}
+        eyebrow={<span className="flex items-center gap-2">{org ? L(org.name) : tx("Buyer dashboard", "ক্রেতা ড্যাশবোর্ড")}</span>}
         title={active.length ? tx(`${active.length} order${active.length === 1 ? "" : "s"} on the way`, `${num(active.length)}টি অর্ডার চলমান`) : tx("Nothing on the way right now", "এখন কোনো অর্ডার চলমান নেই")}
         sub={tx("Find suppliers, compare quotes and follow every order to delivery.", "সরবরাহকারী খুঁজুন, কোটেশন তুলনা করুন, প্রতিটি অর্ডার ডেলিভারি পর্যন্ত দেখুন।")}
         actions={<><Link href="/marketplace"><Button variant="lime"><Search className="h-4 w-4" />{tx("Discover suppliers", "সরবরাহকারী খুঁজুন")}</Button></Link><Link href="/app/buy/rfqs/new"><Button variant="ghost" className={ghostOnDark}><ClipboardList className="h-4 w-4" />{tx("New RFQ", "নতুন আরএফকিউ")}</Button></Link></>}
@@ -131,7 +131,6 @@ export function BuyerHome() {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{recs.map((l) => <ListingCard key={l.id} l={l} />)}</div>
         </Panel>
       )}
-      <FnFooter id="D11" />
     </div>
   );
 }

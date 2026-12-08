@@ -14,7 +14,7 @@ import { toast } from "@/components/ui/toast";
 import { audit } from "@/services/core";
 import { isPaidOrder } from "@/services/metrics";
 import { sellerVerification } from "@/services/seller";
-import { EntHero, Panel, Ring, FnFooter, ghostOnDark, EASE } from "@/components/ent/kit";
+import { EntHero, Panel, Ring, ghostOnDark, EASE } from "@/components/ent/kit";
 import { cn, uid } from "@/lib/utils";
 import { SKILL_GROUPS } from "@/data/skills";
 
@@ -63,7 +63,7 @@ export function FreelancerHome() {
   return (
     <div className="mx-auto max-w-[1180px]">
       <EntHero
-        eyebrow={<span className="flex items-center gap-2"><span className="rounded bg-white/10 px-1.5 py-px text-[10.5px] font-bold">D07</span>{tx("Freelancer view", "ফ্রিল্যান্সার ভিউ")}</span>}
+        eyebrow={<span className="flex items-center gap-2">{tx("Freelancer view", "ফ্রিল্যান্সার ভিউ")}</span>}
         title={tx("This is how clients see you", "ক্লায়েন্টরা আপনাকে এভাবে দেখেন")}
         sub={tx(`${done} job${done === 1 ? "" : "s"} completed for ${clients} client${clients === 1 ? "" : "s"}. Keep your skills and samples fresh to win more work.`, `${num(clients)} জন ক্লায়েন্টের ${num(done)}টি কাজ সম্পন্ন। আরও কাজ পেতে দক্ষতা ও নমুনা হালনাগাদ রাখুন।`)}
         actions={<><Link href={`/sellers/${user.id.replace(/^u_/, "")}`}><Button variant="lime">{tx("Open public profile", "পাবলিক প্রোফাইল খুলুন")}<ArrowRight className="h-4 w-4" /></Button></Link><Link href="/app/portfolio"><Button variant="ghost" className={ghostOnDark}><Plus className="h-4 w-4" />{tx("Add work sample", "কাজের নমুনা যোগ")}</Button></Link></>}
@@ -174,7 +174,6 @@ export function FreelancerHome() {
           </PlaceholderPanel>
         </div>
       </div>
-      <FnFooter id="D07" />
     </div>
   );
 }

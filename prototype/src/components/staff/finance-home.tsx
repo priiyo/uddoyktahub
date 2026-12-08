@@ -14,7 +14,7 @@ import { isPaidOrder, lastMonths } from "@/services/metrics";
 import { simulatePspEvent } from "@/services/billing";
 import { isReadOnly } from "@/lib/rbac";
 import { METHOD_LABEL } from "@/components/shared/payment-bits";
-import { EntHero, Panel, FnFooter, HeroStats, ghostOnDark } from "@/components/ent/kit";
+import { EntHero, Panel, HeroStats, ghostOnDark } from "@/components/ent/kit";
 import { HeroBars, Stack, linkCls } from "./bits";
 
 const COLORS = ["#1d7a65", "#2563a8", "#c98a1b", "#7a3670", "#8a8fa3"];
@@ -49,9 +49,9 @@ export function FinanceHome() {
   return (
     <div className="mx-auto max-w-[1180px]">
       <EntHero
-        eyebrow={<span className="flex items-center gap-2"><span className="rounded bg-white/10 px-1.5 py-px text-[10.5px] font-bold">D13</span>{tx("Payments & finance", "পেমেন্ট ও ফাইন্যান্স")}</span>}
+        eyebrow={<span className="flex items-center gap-2">{tx("Payments & finance", "পেমেন্ট ও ফাইন্যান্স")}</span>}
         title={tx(`${bdt(commission + subsRev)} platform revenue`, `${bdt(commission + subsRev)} প্ল্যাটফর্ম আয়`)}
-        sub={tx("Only payments the provider confirmed. GMV is the value of paid orders, not revenue.", "শুধু প্রোভাইডার-নিশ্চিত পেমেন্ট। জিএমভি হলো পরিশোধিত অর্ডারের মূল্য, আয় নয়।")}
+        sub={tx("Only payments the provider confirmed.", "শুধু প্রোভাইডার-নিশ্চিত পেমেন্ট।")}
         actions={<><Link href="/app/finance/reconciliation"><Button variant="lime"><RefreshCcw className="h-4 w-4" />{tx("Reconcile", "রিকনসাইল")}</Button></Link><Link href="/app/finance/reports"><Button variant="ghost" className={ghostOnDark}><Receipt className="h-4 w-4" />{tx("Reports", "রিপোর্ট")}</Button></Link></>}
         art={
           <div className="space-y-3">
@@ -107,7 +107,6 @@ export function FinanceHome() {
         <PlaceholderPanel status="E" title={tx("Payouts", "পেআউট")} note={tx("Seller payouts conflict with BR-012/C-02 (no money movement in the MVP) and wait for decision AP-02. Only settlement statements are kept.", "বিক্রেতা পেআউট BR-012/C-02 (এমভিপিতে অর্থ স্থানান্তর নেই)-এর সাথে সাংঘর্ষিক এবং AP-02 সিদ্ধান্তের অপেক্ষায়। শুধু সেটেলমেন্ট বিবরণী রাখা হয়।")} />
         <SimNotice>{tx("Payments, callbacks and refunds are simulated. Commission rate is a sample (10%, pending TBD-06 / AP-11).", "পেমেন্ট, কলব্যাক ও রিফান্ড অনুকরণ। কমিশন হার নমুনা (১০%, TBD-06 / AP-11-এর অপেক্ষায়)।")}</SimNotice>
       </div>
-      <FnFooter id="D13" />
     </div>
   );
 }
