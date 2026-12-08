@@ -58,7 +58,7 @@ export default function Earnings() {
       </Card>
       <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2">
         <Card>
-          <CardHeader title={tx("Settlement statements", "সেটেলমেন্ট বিবরণী")} subtitle={tx("Monthly statements from finance (records)", "ফাইন্যান্সের মাসিক বিবরণী (রেকর্ড)")} />
+          <CardHeader title={tx("Settlement statements", "সেটেলমেন্ট বিবরণী")} />
           {stmts.length === 0 ? <p className="px-5 pb-5 text-[13px] text-ink-500">{tx("No statements yet.", "এখনো কোনো বিবরণী নেই।")}</p> : <ul className="divide-y divide-line">{stmts.map((s) => <li key={s.id} className="flex items-center gap-3 px-5 py-2.5 text-[13px]"><span className="flex-1"><b className="font-medium text-ink-900">{s.period}</b><span className="block text-[11.5px] text-ink-400">{s.code} · {tx(`${s.orders.length} orders`, `${num(s.orders.length)}টি অর্ডার`)}</span></span><span className="tabular">{bdt(s.net)}</span><StatusBadge status={s.status} /></li>)}</ul>}
         </Card>
         <PlaceholderPanel status="E" title={tx("Payouts", "পেআউট")} note={tx("Moving money to sellers is out of scope for the MVP (BR-012, C-02) and pending AP-02. Statements show what is owed; any transfer happens outside the platform.", "বিক্রেতাদের কাছে টাকা পাঠানো এমভিপির বাইরে (BR-012, C-02) এবং AP-02-এর অপেক্ষায়। বিবরণীতে প্রাপ্য দেখায়; যেকোনো স্থানান্তর প্ল্যাটফর্মের বাইরে হয়।")} />

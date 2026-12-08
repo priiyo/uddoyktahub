@@ -8,7 +8,7 @@ import { useSession } from "@/hooks/use-session";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/shared/status";
 import { ListingCard } from "@/components/shared/cards";
-import { SimNotice, StatusTag } from "@/components/ui/demo";
+import { StatusTag } from "@/components/ui/demo";
 import { isPaidOrder, lastMonths } from "@/services/metrics";
 import { EntHero, Panel, ghostOnDark, useCount, EASE } from "@/components/ent/kit";
 import { OrderTrack, OrderTrackMini } from "@/components/market/order-track";
@@ -44,7 +44,6 @@ export function BuyerHome() {
       <EntHero
         eyebrow={<span className="flex items-center gap-2">{org ? L(org.name) : tx("Buyer dashboard", "ক্রেতা ড্যাশবোর্ড")}</span>}
         title={active.length ? tx(`${active.length} order${active.length === 1 ? "" : "s"} on the way`, `${num(active.length)}টি অর্ডার চলমান`) : tx("Nothing on the way right now", "এখন কোনো অর্ডার চলমান নেই")}
-        sub={tx("Find suppliers, compare quotes and follow every order to delivery.", "সরবরাহকারী খুঁজুন, কোটেশন তুলনা করুন, প্রতিটি অর্ডার ডেলিভারি পর্যন্ত দেখুন।")}
         actions={<><Link href="/marketplace"><Button variant="lime"><Search className="h-4 w-4" />{tx("Discover suppliers", "সরবরাহকারী খুঁজুন")}</Button></Link><Link href="/app/buy/rfqs/new"><Button variant="ghost" className={ghostOnDark}><ClipboardList className="h-4 w-4" />{tx("New RFQ", "নতুন আরএফকিউ")}</Button></Link></>}
         art={
           <div className="ml-auto max-w-[400px] rounded-2xl border border-white/10 bg-white/[0.05] p-4">
@@ -103,7 +102,6 @@ export function BuyerHome() {
                   </Link></li>); })}
               </ul>
             )}
-            <SimNotice tone="info" className="mt-4">{tx("RFQ and quotation flows run as a working assumption until AP-15 is decided.", "AP-15 সিদ্ধান্ত না হওয়া পর্যন্ত আরএফকিউ ও কোটেশন কার্যকর অনুমান হিসেবে চলে।")}</SimNotice>
           </Panel>
         </div>
 
@@ -127,7 +125,7 @@ export function BuyerHome() {
       </div>
 
       {recs.length > 0 && (
-        <Panel className="mt-5" icon="store" tone="#1d7340" title={tx("Suppliers you may need", "আপনার প্রয়োজন হতে পারে")} sub={tx("Based on what you ordered before", "আগের অর্ডারের ভিত্তিতে")} delay={0.05}>
+        <Panel className="mt-5" icon="store" tone="#1d7340" title={tx("Suppliers you may need", "আপনার প্রয়োজন হতে পারে")} delay={0.05}>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{recs.map((l) => <ListingCard key={l.id} l={l} />)}</div>
         </Panel>
       )}

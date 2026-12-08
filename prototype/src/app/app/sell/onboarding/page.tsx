@@ -2,7 +2,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import { BadgeCheck, Check, FileText, Trash2 } from "lucide-react";
-import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { PageHeader } from "@/components/shared/page-header";
@@ -12,7 +11,6 @@ import { Button } from "@/components/ui/button";
 import { Checkbox, Field, Input, Select } from "@/components/ui/form";
 import { FileDrop, type DroppedFile } from "@/components/shared/file-drop";
 import { Stepper } from "@/components/shared/timeline";
-import { StatusBadge } from "@/components/shared/status";
 import { ApprovalTracker } from "@/components/shared/approval-tracker";
 import { SimNotice } from "@/components/ui/demo";
 import { toast } from "@/components/ui/toast";
@@ -22,7 +20,6 @@ import { sellerVerification, submitSellerVerification } from "@/services/seller"
 export default function SellerOnboarding() {
   const { tx, date, L } = useI18n();
   const { user, org } = useSession();
-  const st = useApp();
   const [step, setStep] = useState(0);
   const [kind, setKind] = useState<"individual" | "business">("individual");
   const [files, setFiles] = useState<DroppedFile[]>([]);
@@ -50,15 +47,7 @@ export default function SellerOnboarding() {
         <ApprovalTracker className="mb-5" state={v.status === "approved" ? "approved" : "waiting"} reviewer={tx("Marketplace ops", "মার্কেটপ্লেস অপস")} outcome={tx("Verified", "যাচাইকৃত")} submittedAt={v.submittedAt} decidedAt={v.decidedAt} decidedBy={v.reviewer} note={v.note}
           title={v.status === "approved" ? tx("Approved: verified badge is live", "অনুমোদিত: যাচাইকৃত ব্যাজ চালু") : tx("Waiting for ops approval", "অপস অনুমোদনের অপেক্ষায়")}
           body={v.status === "approved" ? tx("You can now publish listings.", "এখন লিস্টিং প্রকাশ করতে পারবেন।") : tx("You'll get a notification when it is decided.", "সিদ্ধান্ত হলে নোটিফিকেশন পাবেন।")} />
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          <Panel icon="map" tone="#0f5c4d" title={tx("Where you are", "আপনি কোথায়")}>
-            <ol className="space-y-3">
-              {[[tx("Documents sent", "ডকুমেন্ট পাঠানো"), true], [tx("Reviewed by Marketplace Ops", "মার্কেটপ্লেস অপস পর্যালোচনা"), v.status === "approved"], [tx("Verified badge live", "যাচাইকৃত ব্যাজ চালু"), v.status === "approved"]].map(([l, on], i) => (
-                <li key={i} className="flex items-center gap-3 text-[13.5px]"><span className={`flex h-7 w-7 items-center justify-center rounded-full ${on ? "bg-brand-600 text-white" : i === 1 ? "bg-white text-brand-700 ring-2 ring-brand-600" : "ring-1 ring-ink-200"}`}>{on ? <BadgeCheck className="h-4 w-4" /> : i + 1}</span><span className={on ? "text-ink-900" : "text-ink-500"}>{l as string}</span></li>
-              ))}
-            </ol>
-            <div className="mt-4"><StatusBadge status={v.status} /></div>
-          </Panel>
+        <div>
           <Panel icon="file" tone="#0f5c4d" title={tx("Documents", "ডকুমেন্ট")} delay={0.05}>
             <ul className="space-y-2">{v.docs.map((d) => <li key={d} className="flex items-center gap-2.5 rounded-xl bg-[#f3f7f4] px-3 py-2 text-[13px] text-ink-700"><FileText className="h-4 w-4 text-brand-700" />{d}<span className="ml-auto text-[11px] text-ink-400">DEMO</span></li>)}</ul>
           </Panel>

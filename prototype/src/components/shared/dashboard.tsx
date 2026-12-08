@@ -77,7 +77,7 @@ export function FunctionPanel({ id }: { id: string }) {
 }
 
 export function DashHeader({ id, title, subtitle, actions }: { id: string; title?: React.ReactNode; subtitle?: React.ReactNode; actions?: React.ReactNode }) {
-  const { lang, tx } = useI18n();
+  const { lang } = useI18n();
   return (
     <>
       <PageHeader

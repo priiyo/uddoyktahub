@@ -81,7 +81,7 @@ export function FreelancerHome() {
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0 space-y-5">
-          <Panel icon="spark" tone="#b04a1e" title={tx("Skills", "দক্ষতা")} sub={tx("Clients search by these words.", "ক্লায়েন্ট এই শব্দ দিয়ে খোঁজেন।")}>
+          <Panel icon="spark" tone="#b04a1e" title={tx("Skills", "দক্ষতা")}>
             <div id="skills" className="flex flex-wrap gap-2">
               <AnimatePresence initial={false}>
                 {skills.map((s) => (
@@ -156,7 +156,6 @@ export function FreelancerHome() {
           <Panel icon="gauge" tone="#0f5c4d" title={tx("Profile strength", "প্রোফাইলের শক্তি")} delay={0.05}>
             <div className="flex items-center gap-4">
               <Ring value={pct} size={88} stroke={8}><span className="text-[20px] font-semibold tabular">{num(pct)}%</span></Ring>
-              <p className="text-[12.5px] text-ink-500">{tx("Complete profiles appear higher in search (working assumption).", "সম্পূর্ণ প্রোফাইল খোঁজে ওপরে আসে (কার্যকর অনুমান)।")}</p>
             </div>
             <ul className="mt-4 space-y-2">
               {checks.map((c) => (
@@ -167,7 +166,6 @@ export function FreelancerHome() {
           <div className="rounded-[20px] bg-night-900 p-5 text-white">
             <p className="text-[12px] text-white/55">{tx("Earned through the platform", "প্ল্যাটফর্মে আয়")}</p>
             <p className="mt-1 text-[26px] font-semibold text-lime-300 tabular">{bdt(earned)}</p>
-            <p className="mt-1 text-[12px] text-white/55">{tx("Net of platform fee, from verified paid orders. Records only, no payouts held.", "প্ল্যাটফর্ম ফি বাদে, যাচাইকৃত পরিশোধিত অর্ডার থেকে। শুধু রেকর্ড, কোনো টাকা রাখা হয় না।")}</p>
           </div>
           <PlaceholderPanel status="E" title={tx("Client opportunities", "ক্লায়েন্টের সুযোগ")} note={tx("A job board for freelancers is not in the SRS body and depends on decision AP-15. Matching RFQs are shown as the working assumption.", "ফ্রিল্যান্সারদের জব বোর্ড SRS মূল অংশে নেই এবং AP-15 সিদ্ধান্তের ওপর নির্ভর করে। মিলে যাওয়া আরএফকিউ কার্যকর অনুমান হিসেবে দেখানো।")}>
             <Link href="/app/sell/rfqs"><Button size="sm" variant="secondary">{tx("Open RFQ inbox", "আরএফকিউ ইনবক্স খুলুন")}</Button></Link>
