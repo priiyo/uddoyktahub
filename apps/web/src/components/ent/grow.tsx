@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { CalendarCheck, Check, Languages, Search, Star, Sprout, ArrowRight } from "lucide-react";
 import { useApp } from "@/store";
+import { syncMentoring, useServerSync } from "@/services/server-sync";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { Button } from "@/components/ui/button";
@@ -24,6 +25,7 @@ export function MentorsPage() {
   const { tx, L, num, dec, dateTime, lang } = useI18n();
   const { user } = useSession();
   const st = useApp();
+  useServerSync(syncMentoring, []);
   const reduce = useReducedMotion();
   const now = useNow();
   const [q, setQ] = useState("");
@@ -142,6 +144,7 @@ function ApplicantIncubation() {
   const { tx, L, num, date } = useI18n();
   const { user } = useSession();
   const st = useApp();
+  useServerSync(syncMentoring, []);
   const reduce = useReducedMotion();
   const my = st.incubation.find((a) => a.userId === user?.id);
   const STAGES = ["submitted", "shortlisted", "accepted"] as const;

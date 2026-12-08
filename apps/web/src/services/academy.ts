@@ -1,3 +1,4 @@
+import { isServerId, serverLessonDone } from "./server-sync";
 import { useApp } from "@/store";
 import { audit, latency, notify, nextCode, guard } from "./core";
 import { uid } from "@/lib/utils";
@@ -56,6 +57,12 @@ export function completeLesson(userId: string, courseId: string, lessonId: strin
   const done = e.completedLessons.includes(lessonId) ? e.completedLessons : [...e.completedLessons, lessonId];
   const c = st.courses.find((x) => x.id === courseId)!;
   const pct = coursePct(c, done);
+  if (isServerId(courseId)) {
+    // Server course: record progress there; the server decides completion and any certificate (shown after the re-sync).
+    st.patch("enrollments", e.id, { completedLessons: done, lastLessonId: lessonId });
+    void serverLessonDone(courseId, lessonId).catch(() => undefined);
+    return { pct, finished: false };
+  }
   const finished = pct === 100 && e.status !== "completed";
   st.patch("enrollments", e.id, { completedLessons: done, lastLessonId: lessonId, status: pct === 100 ? "completed" : e.status });
   const day = new Date().toISOString().slice(0, 10);

@@ -5,7 +5,9 @@
  */
 import { useEffect } from "react";
 import { useApp } from "@/store";
-import type { Ticket, User } from "@/data/types";
+import type { Certificate, Course, Dispute, Enrollment, Lesson, Listing, Mentor, MentorRequest, Offer, Order, OrderStatus, Payment, Pkg, StudioWorkspace, Ticket, User } from "@/data/types";
+import { PLAN_SECTIONS } from "@/data/seed/platform";
+import { toast } from "@/components/ui/toast";
 import { apiActive, apiEnsureRole, apiGet, apiPost, apiSession } from "@/services/api";
 
 export const isServerId = (id: string) => id.startsWith("srv_");
@@ -83,9 +85,426 @@ export async function serverTicketAction(id: string, body: { action: string; not
   await syncTickets();
 }
 
+// ---------- Marketplace and orders (EP-072/073, EP-087..097, EP-099/100) ----------
+
+type ApiPkg = { name: string; priceBdt: number; deliveryDays: number; includes: string[] };
+type ApiListing = {
+  id: string;
+  kind: "service" | "product" | "package";
+  priceModel: "fixed" | "quote_required" | "package";
+  categoryId: string;
+  titleEn: string;
+  titleBn: string;
+  description: string;
+  priceBdt: number | null;
+  packages: ApiPkg[];
+  fromPriceBdt: number | null;
+  deliveryTerms: string;
+  coverage: string[];
+  seller: { userId: string; displayName: string | null; orgName: string | null };
+  rating: { average: number | null; count: number };
+};
+type ApiOrderStatus = "draft" | "pending_payment" | "paid_confirmed" | "accepted" | "in_progress" | "delivered" | "completed" | "cancelled" | "disputed" | "refunded";
+type ApiIntent = { id: string; amountBdt: number; status: "pending" | "paid" | "failed" | "cancelled" | "refunded"; pspReference: string | null };
+type ApiOrder = {
+  id: string;
+  status: ApiOrderStatus;
+  as: "buyer" | "seller" | null;
+  title: { en: string; bn: string } | null;
+  amountBdt: number;
+  feeBdt: number | null;
+  listingId: string | null;
+  createdAt: string;
+  buyer: { userId: string; displayName: string | null };
+  seller: { userId: string; displayName: string | null };
+  terms: { deliveryDays?: number | null; fee?: { basis: string; rate: number }; package?: ApiPkg | null; requirements?: string | null };
+  timeline: { from: string | null; to: ApiOrderStatus; by: string | null; at: string }[];
+  payment: ApiIntent | null;
+  dispute: { id: string; status: string; reasonCode: string; details: string } | null;
+  reviews: { authorId: string }[];
+  actions: string[];
+};
+
+const TIERS: Pkg["tier"][] = ["basic", "standard", "premium"];
+/** What the web needs to send back to the server for a listing (package names, price model). */
+const listingMeta = new Map<string, { priceModel: ApiListing["priceModel"]; pkgNames: Partial<Record<Pkg["tier"], string>> }>();
+/** Raw server status of each order, so the web's actions map onto the server's state machine. */
+const orderStatus = new Map<string, ApiOrderStatus>();
+
+function toListing(l: ApiListing, catSlug: string): Listing {
+  const pkgs: ApiPkg[] = l.packages.length ? l.packages : [{ name: "Standard", priceBdt: l.priceBdt ?? l.fromPriceBdt ?? 0, deliveryDays: 0, includes: [] }];
+  const tiers = pkgs.length === 1 ? ["standard" as const] : TIERS;
+  listingMeta.set(l.id, { priceModel: l.priceModel, pkgNames: Object.fromEntries(pkgs.slice(0, 3).map((p, i) => [tiers[i], p.name])) });
+  const online = l.coverage.some((c) => c.toLowerCase() === "online");
+  const place = l.coverage.find((c) => c.toLowerCase() !== "online") ?? "Dhaka";
+  const short = (t: string) => (t.length > 140 ? `${t.slice(0, 137)}...` : t);
+  return {
+    id: `srv_${l.id}`,
+    slug: `srv_${l.id}`,
+    sellerId: localUser(l.seller.userId, l.seller.displayName),
+    orgId: `o_api_${l.seller.userId}`,
+    kind: l.kind === "product" ? "product" : "service",
+    title: { en: l.titleEn, bn: l.titleBn || l.titleEn },
+    summary: { en: short(l.description), bn: short(l.description) },
+    description: { en: `${l.description}\n\n${l.deliveryTerms}`, bn: `${l.description}\n\n${l.deliveryTerms}` },
+    category: catSlug,
+    district: place,
+    packages: pkgs.slice(0, 3).map((p, i) => ({ tier: tiers[i], name: { en: p.name, bn: p.name }, price: p.priceBdt, days: p.deliveryDays, revisions: 0, features: p.includes.map((f) => ({ en: f, bn: f })) })),
+    rating: l.rating.average ?? 0,
+    reviews: l.rating.count,
+    orders: 0,
+    hue: 160,
+    tags: ["server"],
+    status: "published",
+    delivery: online && l.coverage.length > 1 ? "both" : online ? "online" : "onsite",
+    createdAt: new Date().toISOString(),
+    responseHours: 48,
+  };
+}
+
+/** Published listings from the server, with packages and terms (detail call per listing; the DEMO catalogue is small). */
+export async function syncListings() {
+  if (!apiActive()) return;
+  const [cats, r] = await Promise.all([apiGet<{ items: { id: string; slug: string }[] }>("/categories"), apiGet<{ items: { id: string }[] }>("/listings?pageSize=50")]);
+  const slug = new Map(cats.items.map((c) => [c.id, c.slug]));
+  const full = await Promise.all(r.items.map((x) => apiGet<ApiListing>(`/listings/${x.id}`)));
+  const st = useApp.getState();
+  st.setDb({ listings: [...full.map((l) => toListing(l, slug.get(l.categoryId) ?? "design")), ...st.listings.filter((l) => !isServerId(l.id))] });
+}
+
+const WEB_STATUS: Record<ApiOrderStatus, OrderStatus> = { draft: "pending_payment", pending_payment: "pending_payment", paid_confirmed: "paid", accepted: "paid", in_progress: "in_progress", delivered: "delivered", completed: "completed", cancelled: "cancelled", disputed: "disputed", refunded: "refunded" };
+const PAY_STATUS: Record<ApiIntent["status"], Payment["status"]> = { pending: "pending", paid: "succeeded", failed: "failed", cancelled: "cancelled", refunded: "refunded" };
+const code = (prefix: string, id: string) => `${prefix}-${id.slice(0, 8).toUpperCase()}`;
+
+function toOrder(o: ApiOrder): { order: Order; payment: Payment | null; dispute: Dispute | null } {
+  orderStatus.set(o.id, o.status);
+  const buyerId = localUser(o.buyer.userId, o.buyer.displayName);
+  const sellerId = localUser(o.seller.userId, o.seller.displayName);
+  const id = `srv_${o.id}`;
+  const days = o.terms.deliveryDays ?? 7;
+  const feePct = o.terms.fee?.basis === "percent" ? o.terms.fee.rate : o.amountBdt ? Math.round(((o.feeBdt ?? 0) / o.amountBdt) * 1000) / 10 : 0;
+  const myId = apiSession()?.userId;
+  const order: Order = {
+    id,
+    code: code("ORD", o.id),
+    buyerId,
+    buyerOrgId: `o_api_${o.buyer.userId}`,
+    sellerId,
+    listingId: o.listingId ? `srv_${o.listingId}` : undefined,
+    title: o.title ?? { en: "Order", bn: "অর্ডার" },
+    tier: "standard",
+    amount: o.amountBdt,
+    feePct,
+    status: WEB_STATUS[o.status],
+    createdAt: o.createdAt,
+    dueAt: new Date(new Date(o.createdAt).getTime() + days * 86400000).toISOString(),
+    timeline: o.timeline.map((h, i) => ({ at: h.at, status: WEB_STATUS[h.to], by: h.by ? localUser(h.by, null) : "SYSTEM", note: i === 0 ? (o.terms.requirements ?? undefined) : h.to === "accepted" ? "Seller accepted the order" : undefined })),
+    deliveredFiles: [],
+    reviewed: o.reviews.some((r) => r.authorId === myId),
+  };
+  const p = o.payment;
+  const payment: Payment | null = p ? { id: `srv_${p.id}`, code: code("PAY", p.id), orderId: id, payerId: buyerId, amount: p.amountBdt, fee: o.feeBdt ?? 0, method: "bkash", status: PAY_STATUS[p.status], createdAt: o.createdAt, callbacks: p.status === "pending" ? [] : [{ at: o.createdAt, event: `payment.${p.status}`, verified: true }], pspRef: p.pspReference ?? "DEMO gateway", reconciled: false } : null;
+  const d = o.dispute;
+  const dispute: Dispute | null = d ? { id: `srv_${d.id}`, code: code("DSP", d.id), orderId: id, raisedBy: buyerId, reason: d.reasonCode.replace(/_/g, " "), detail: d.details, status: d.status === "resolved" ? "closed" : d.status === "under_review" ? "investigating" : "open", createdAt: o.createdAt, notes: [] } : null;
+  return { order, payment, dispute };
+}
+
+/** My orders on the server (as buyer or seller; staff see all), with payment and dispute. */
+export async function syncOrders() {
+  if (!apiActive()) return;
+  await apiEnsureRole(useApp.getState().session.role);
+  const r = await apiGet<{ items: { id: string }[] }>("/orders");
+  const full = await Promise.all(r.items.slice(0, 40).map((x) => apiGet<ApiOrder>(`/orders/${x.id}`)));
+  const mapped = full.map(toOrder);
+  const st = useApp.getState();
+  st.setDb({
+    orders: [...mapped.map((m) => m.order), ...st.orders.filter((o) => !isServerId(o.id))],
+    payments: [...mapped.flatMap((m) => (m.payment ? [m.payment] : [])), ...st.payments.filter((p) => !isServerId(p.id))],
+    disputes: [...mapped.flatMap((m) => (m.dispute ? [m.dispute] : [])), ...st.disputes.filter((d) => !isServerId(d.id))],
+  });
+}
+
+/** EP-087: the amount and the fee come from the server; the buyer accepts the listing terms and fee notice. */
+export async function serverPlaceOrder(listing: Listing, tier: Pkg["tier"], note: string) {
+  const meta = listingMeta.get(raw(listing.id));
+  await apiEnsureRole(useApp.getState().session.role);
+  const pkg = meta?.priceModel === "package" ? (meta.pkgNames[tier] ?? Object.values(meta.pkgNames)[0]) : undefined;
+  const o = await apiPost<ApiOrder>("/orders", { listingId: raw(listing.id), packageName: pkg, requirements: note || undefined, acceptTerms: true });
+  await syncOrders();
+  return useApp.getState().orders.find((x) => x.id === `srv_${o.id}`)!;
+}
+
+/** EP-099 + DEMO gateway: a new intent, then the simulator sends a signed callback; only that callback marks the order paid. */
+export async function serverPayOrder(orderId: string, outcome: "succeeded" | "failed" | "cancelled") {
+  if (outcome === "cancelled") return;
+  const intent = await apiPost<ApiIntent>("/payments/intents", { orderId: raw(orderId) }, { "Idempotency-Key": `web_${raw(orderId)}_${Date.now()}` });
+  await apiPost(`/payments/intents/${intent.id}/simulate`, { outcome: outcome === "succeeded" ? "paid" : "failed" });
+  await syncOrders();
+}
+
+/** The web's order actions mapped onto the server's state machine (EP-090). "Start" on a paid order accepts it first. */
+export async function serverOrderAction(orderId: string, action: string, note?: string) {
+  await apiEnsureRole(useApp.getState().session.role);
+  const id = raw(orderId);
+  const go = (a: string, n?: string) => apiPost(`/orders/${id}/transition`, { action: a, note: n });
+  const s = orderStatus.get(id);
+  if (action === "start") {
+    if (s === "paid_confirmed") await go("accept");
+    await go("start");
+  } else if (action === "accept") await go("confirm", note);
+  else if (action === "revision") await go("request_revision", note || "Revision requested");
+  else if (action === "decline") await go("decline", note || "Seller declined");
+  else if (action === "cancel") await go("cancel", note || "Buyer cancelled");
+  else await go(action, note);
+  await syncOrders();
+}
+
+const REASON: Record<string, string> = { not_delivered: "not_delivered", quality: "not_as_described", unresponsive: "other", payment: "payment" };
+export async function serverOpenDispute(orderId: string, reasonKey: string, detail: string) {
+  const r = await apiPost<{ id: string }>(`/orders/${raw(orderId)}/disputes`, { reasonCode: REASON[reasonKey] ?? "other", details: detail });
+  await syncOrders();
+  return code("DSP", r.id);
+}
+
+export async function serverReview(orderId: string, rating: number, text: string) {
+  await apiPost(`/orders/${raw(orderId)}/reviews`, { rating, body: text });
+  await syncOrders();
+}
+
+// ---------- Academy: my enrolments, course content, lesson progress, certificates (EP-050/051) ----------
+
+type ApiEnrolmentRow = { id: string; status: string; cohortId: string; cohortName: string | null; courseId: string; titleEn: string; titleBn: string; version: number; certificateCode: string | null };
+type ApiEnrolment = {
+  enrolment: { id: string; status: string; cohortId: string };
+  modules: { id: string; title: string | null; lessons: { id: string; kind: string; title: string; body: string | null; url: string | null; completed: boolean }[] }[];
+  certificate: { verificationCode: string; issuedAt: string | null; revokedAt: string | null } | null;
+};
+const LESSON_KIND: Record<string, Lesson["kind"]> = { text: "reading", video_embed: "video", resource: "reading", link: "reading", activity: "assignment", live: "live" };
+/** Web course id -> server enrolment id, for recording progress. */
+const enrolmentOf = new Map<string, string>();
+
+/** The signed-in learner's server courses (content of the enrolled version) and progress. Assessments stay on the server for now. */
+export async function syncLearning() {
+  if (!apiActive()) return;
+  const me = useApp.getState().session.userId;
+  if (!me) return;
+  const rows = (await apiGet<ApiEnrolmentRow[]>("/me/enrolments")).filter((r) => r.status === "enrolled" || r.status === "completed");
+  const full = await Promise.all(rows.map((r) => apiGet<ApiEnrolment>(`/me/enrolments/${r.id}`)));
+  const now = new Date().toISOString();
+  const courses: Course[] = [];
+  const enrollments: Enrollment[] = [];
+  const certificates: Certificate[] = [];
+  rows.forEach((r, i) => {
+    const d = full[i];
+    const cid = `srv_${r.courseId}`;
+    enrolmentOf.set(cid, r.id);
+    const lessons = d.modules.flatMap((m) => m.lessons);
+    courses.push({
+      id: cid,
+      slug: cid,
+      title: { en: r.titleEn, bn: r.titleBn || r.titleEn },
+      summary: { en: r.cohortName ?? "Course on the DEMO server", bn: r.cohortName ?? "ডেমো সার্ভারের কোর্স" },
+      category: "business",
+      level: "beginner",
+      language: "both",
+      hours: Math.max(1, Math.round((lessons.length * 10) / 60)),
+      price: 0,
+      trainerId: "SYSTEM",
+      hue: 160,
+      rating: 0,
+      learners: 0,
+      outcomes: [],
+      modules: d.modules.map((m, mi) => ({ id: m.id, title: { en: m.title ?? `Module ${mi + 1}`, bn: m.title ?? `মডিউল ${mi + 1}` }, lessons: m.lessons.map((l) => ({ id: l.id, title: { en: l.title, bn: l.title }, kind: LESSON_KIND[l.kind] ?? "reading", minutes: 10, body: l.body || l.url ? { en: [l.body, l.url].filter(Boolean).join("\n\n"), bn: [l.body, l.url].filter(Boolean).join("\n\n") } : undefined })) })),
+      status: "published",
+      version: r.version,
+      liveVersion: r.version,
+      updatedAt: now,
+    });
+    enrollments.push({ id: `srv_${r.id}`, userId: me, courseId: cid, status: r.status === "completed" ? "completed" : "active", enrolledAt: now, completedLessons: lessons.filter((l) => l.completed).map((l) => l.id), attendance: {} });
+    if (d.certificate) certificates.push({ id: `srv_cert_${r.id}`, code: d.certificate.verificationCode, userId: me, courseId: cid, issuedAt: d.certificate.issuedAt ?? now, status: d.certificate.revokedAt ? "revoked" : "valid" });
+  });
+  const st = useApp.getState();
+  st.setDb({
+    courses: [...courses, ...st.courses.filter((c) => !isServerId(c.id))],
+    enrollments: [...enrollments, ...st.enrollments.filter((e) => !isServerId(e.id))],
+    certificates: [...certificates, ...st.certificates.filter((c) => !isServerId(c.id))],
+  });
+}
+
+/** EP-051: the server decides completion and issues the certificate under its working-assumption rule (TBD-07). */
+export async function serverLessonDone(courseId: string, lessonId: string) {
+  const id = enrolmentOf.get(courseId);
+  if (!id) return;
+  await apiPost(`/me/enrolments/${id}/progress`, { lessonId });
+  await syncLearning();
+}
+
+// ---------- Business Studio: workspace, canvas, persona, offers (EP-057..062) ----------
+
+type ApiOffer = { id: string; name: string; description: string | null; deliverables: string[]; priceBdt: number | null; leadTimeDays: number | null; aiAssisted: boolean; status: "draft" | "submitted" | "approved" | "returned" | "published" };
+type ApiWorkspace = { id: string; name: string; stage: StudioWorkspace["stage"]; canvas: { fields: Record<string, string> } | null; personas: { id: string; name: string; fields: Record<string, string | undefined> }[]; offers: ApiOffer[] };
+/** Web canvas keys <-> the server's canvas blocks (FR-BIZ-002). */
+const CANVAS: Record<string, string> = { segments: "customerSegments", value: "valuePropositions", channels: "channels", relationships: "customerRelationships", revenue: "revenueStreams", resources: "keyResources", activities: "keyActivities", partners: "keyPartners", costs: "costStructure" };
+/** Web persona fields <-> server persona fields (FR-BIZ-003). */
+const PERSONA: Record<string, string> = { job: "location", goal: "needs", pain: "pains", channel: "buyingHabits" };
+const OFFER_STATUS: Record<ApiOffer["status"], Offer["status"]> = { draft: "draft", submitted: "submitted", approved: "approved", returned: "changes", published: "published" };
+const personaOf = new Map<string, string>();
+
+function toWorkspace(w: ApiWorkspace, ownerId: string, base: StudioWorkspace | undefined): StudioWorkspace {
+  const canvas = Object.fromEntries(Object.entries(CANVAS).map(([web, api]) => [web, w.canvas?.fields[api] ?? ""]));
+  const p = w.personas[0];
+  personaOf.set(w.id, p?.id ?? crypto.randomUUID());
+  const persona = p ? { name: p.name, ...Object.fromEntries(Object.entries(PERSONA).map(([web, api]) => [web, p.fields[api] ?? ""])) } : {};
+  const now = new Date().toISOString();
+  return {
+    plan: PLAN_SECTIONS.map((x) => ({ id: x.id, title: x.title, body: "", done: false })),
+    pricing: { cost: 500, hours: 2, margin: 30, competitor: 1000 },
+    readiness: { profile: true },
+    documents: [],
+    setupData: { name: w.name },
+    sector: "business",
+    district: "Dhaka",
+    ...base,
+    id: `srv_${w.id}`,
+    ownerId,
+    orgId: base?.orgId ?? "o_platform",
+    businessName: w.name,
+    stage: w.stage,
+    setupStep: 4,
+    canvas,
+    persona,
+    savedAt: now,
+  };
+}
+
+function toOffer(o: ApiOffer, wsId: string, ownerId: string): Offer {
+  return {
+    id: `srv_${o.id}`,
+    workspaceId: wsId,
+    ownerId,
+    title: { en: o.name, bn: o.name },
+    summary: { en: o.description ?? "", bn: o.description ?? "" },
+    category: "business",
+    packages: [{ tier: "standard", name: { en: "Standard", bn: "স্ট্যান্ডার্ড" }, price: o.priceBdt ?? 0, days: o.leadTimeDays ?? 0, revisions: 1, features: o.deliverables.map((d) => ({ en: d, bn: d })) }],
+    status: OFFER_STATUS[o.status],
+    aiAssisted: o.aiAssisted,
+    updatedAt: new Date().toISOString(),
+  };
+}
+
+/** The signed-in owner's server workspace, if they have one. Plan, pricing and readiness stay in this browser for now. */
+let pendingBase: StudioWorkspace | undefined;
+export async function syncStudio() {
+  if (!apiActive()) return;
+  const me = useApp.getState().session.userId;
+  if (!me) return;
+  const list = await apiGet<{ items: { id: string }[] }>("/me/workspaces");
+  if (!list.items.length) return;
+  const w = await apiGet<ApiWorkspace>(`/workspaces/${list.items[0].id}`);
+  const st = useApp.getState();
+  const base = st.studios.find((x) => x.id === `srv_${w.id}`) ?? pendingBase ?? st.studios.find((x) => x.ownerId === me);
+  pendingBase = undefined;
+  const ws = toWorkspace(w, me, base);
+  // Local offers not yet sent to the server stay; they are created there when submitted.
+  const localDrafts = st.offers.filter((o) => o.workspaceId === ws.id && !isServerId(o.id));
+  st.setDb({
+    studios: [ws, ...st.studios.filter((x) => !isServerId(x.id))],
+    offers: [...w.offers.map((o) => toOffer(o, ws.id, me)), ...localDrafts, ...st.offers.filter((o) => !isServerId(o.workspaceId))],
+  });
+}
+
+/** EP-058 from the setup wizard; the local workspace is replaced by the server one. */
+export async function serverCreateWorkspace(name: string, stage: string, base: StudioWorkspace) {
+  pendingBase = base;
+  await apiEnsureRole(useApp.getState().session.role);
+  await apiPost("/workspaces", { name, stage: ["idea", "validation", "launch", "growth"].includes(stage) ? stage : "idea" });
+  await syncStudio();
+}
+
+const saveTimers = new Map<string, ReturnType<typeof setTimeout>>();
+/** Autosave of canvas and persona to the server (each canvas save is a new version there), debounced. */
+export function serverSaveStudio(id: string) {
+  clearTimeout(saveTimers.get(id));
+  saveTimers.set(
+    id,
+    setTimeout(() => {
+      const w = useApp.getState().studios.find((x) => x.id === id);
+      if (!w) return;
+      const fields = Object.fromEntries(Object.entries(CANVAS).map(([web, api]) => [api, (w.canvas[web] ?? "").slice(0, 2000)]));
+      const pf = Object.fromEntries(Object.entries(PERSONA).map(([web, api]) => [api, w.persona[web] || undefined]));
+      const calls: Promise<unknown>[] = [apiPost(`/workspaces/${raw(id)}/canvas`, { fields }, undefined, "PUT")];
+      if (w.persona.name?.trim()) calls.push(apiPost(`/workspaces/${raw(id)}/personas/${personaOf.get(raw(id)) ?? crypto.randomUUID()}`, { name: w.persona.name.trim().slice(0, 80), fields: pf }, undefined, "PUT"));
+      void Promise.all(calls).catch(() => undefined);
+    }, 1200),
+  );
+}
+
+/** EP-061/062: the offer is created (or updated) on the server from what was written here, then submitted for mentor review. */
+export async function serverSubmitOffer(offer: Offer) {
+  const p = offer.packages.find((x) => x.tier === "standard") ?? offer.packages[0];
+  const body = {
+    name: offer.title.en.slice(0, 120),
+    description: (offer.summary.en || offer.title.en).slice(0, 3000),
+    deliverables: (p?.features ?? []).map((f) => f.en.slice(0, 200)).slice(0, 20),
+    priceBdt: p?.price ?? 0,
+    leadTimeDays: p?.days ?? 0,
+    aiAssisted: offer.aiAssisted,
+  };
+  let id = raw(offer.id);
+  if (isServerId(offer.id)) await apiPost(`/offers/${id}`, body, undefined, "PUT");
+  else id = (await apiPost<ApiOffer>(`/workspaces/${raw(offer.workspaceId)}/offers`, body)).id;
+  await apiPost(`/offers/${id}/submit`);
+  useApp.getState().setDb({ offers: useApp.getState().offers.filter((o) => o.id !== offer.id) });
+  await syncStudio();
+}
+
+// ---------- Mentorship (appendix-only, working assumption AP-05) ----------
+
+type ApiMentor = { userId: string; name: string | null; expertise: string[]; bio: string | null; isVerified: boolean };
+type ApiSession = { id: string; mentor: { userId: string; name: string | null } | null; mentee: { userId: string; name: string | null }; topic: string; scheduledAt: string; mode: string; status: "requested" | "confirmed" | "declined" | "completed" | "cancelled"; notes: string | null };
+const SESSION_STATUS: Record<ApiSession["status"], MentorRequest["status"]> = { requested: "requested", confirmed: "accepted", declined: "declined", completed: "completed", cancelled: "declined" };
+
+/** Next free-looking slots in Dhaka time (DEMO: the server has no mentor calendar yet). */
+function demoSlots() {
+  const at = (days: number, hour: number) => {
+    const d = new Date(Date.now() + days * 86400000);
+    return new Date(`${d.toISOString().slice(0, 10)}T${String(hour).padStart(2, "0")}:00:00+06:00`).toISOString();
+  };
+  return [at(1, 16), at(2, 11), at(4, 15)];
+}
+
+export async function syncMentoring() {
+  if (!apiActive()) return;
+  const [ms, ss] = await Promise.all([apiGet<{ items: ApiMentor[] }>("/mentors"), apiGet<{ items: ApiSession[] }>("/me/mentorship/sessions")]);
+  const mentors: Mentor[] = ms.items.map((m) => ({ id: `srv_${m.userId}`, userId: localUser(m.userId, m.name), expertise: m.expertise, bio: { en: m.bio ?? "", bn: m.bio ?? "" }, sessions: 0, rating: 0, languages: ["bn", "en"], slots: demoSlots() }));
+  const reqs: MentorRequest[] = ss.items.map((x) => ({ id: `srv_${x.id}`, mentorId: `srv_${x.mentor?.userId ?? ""}`, menteeId: localUser(x.mentee.userId, x.mentee.name), topic: x.topic, message: x.notes ?? "", slot: x.scheduledAt, status: SESSION_STATUS[x.status], createdAt: x.scheduledAt, notes: x.status === "completed" ? (x.notes ?? undefined) : undefined }));
+  const st = useApp.getState();
+  st.setDb({ mentors: [...mentors, ...st.mentors.filter((m) => !isServerId(m.id))], mentorRequests: [...reqs, ...st.mentorRequests.filter((r) => !isServerId(r.id))] });
+}
+
+export async function serverRequestSession(mentorId: string, topic: string, message: string, slot: string) {
+  const s = await apiPost<ApiSession>("/mentorship/sessions", { mentorUserId: raw(mentorId), topic: [topic, message].filter(Boolean).join(": ").slice(0, 200), scheduledAt: new Date(slot).toISOString(), mode: "online" });
+  await syncMentoring();
+  return useApp.getState().mentorRequests.find((r) => r.id === `srv_${s.id}`)!;
+}
+
+/** Mentor confirms, declines or completes; errors are shown as the server's message. */
+export function serverSessionAction(id: string, action: "confirm" | "decline" | "complete", note?: string) {
+  return apiPost(`/mentorship/sessions/${raw(id)}/actions`, { action, note: note || (action === "decline" ? "Not available at this time" : undefined) })
+    .then(() => syncMentoring())
+    .catch((e: unknown) => {
+      toast.error(serverError(e) ?? "Couldn't update the session");
+    });
+}
+
 /** Loads a module's server records when a page opens (no-op without a server session). */
 export function useServerSync(sync: () => Promise<void>, deps: unknown[] = []) {
   useEffect(() => {
     void sync().catch(() => undefined);
   }, deps); // eslint-disable-line react-hooks/exhaustive-deps
+}
+
+/** The server's own message for a refused action (problem+json detail), when there is one. */
+export function serverError(e: unknown): string | null {
+  return e && typeof e === "object" && "detail" in e && typeof (e as { detail: unknown }).detail === "string" ? (e as { detail: string }).detail : null;
 }

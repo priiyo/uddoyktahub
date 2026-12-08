@@ -4,6 +4,7 @@ import { actor, audit, guard, latency, nextCode, notify, outbox } from "./core";
 import { canOpenDispute, respondBy, runPolicySweep } from "./policy";
 import { daysFromNow, uid } from "@/lib/utils";
 import type { Listing, Order, OrderStatus, Payment, Pkg, RFQ } from "@/data/types";
+import { isServerId, serverOrderAction, serverPayOrder, serverPlaceOrder, serverReview } from "./server-sync";
 
 type Method = Payment["method"];
 const now = () => new Date().toISOString();
@@ -29,6 +30,7 @@ const TRANSITIONS: Record<OrderStatus, { action: string; to: OrderStatus; by: "b
 
 /** Q-05 step 1: create an order awaiting payment (FR-ORD-005). Payment is a separate, verified step. */
 export async function placeOrder(listing: Listing, tier: Pkg["tier"], buyerId: string, buyerOrgId: string, note: string) {
+  if (isServerId(listing.id)) return serverPlaceOrder(listing, tier, note);
   await latency(400);
   const s = st();
   const p = listing.packages.find((x) => x.tier === tier)!;
@@ -58,6 +60,7 @@ export async function orderFromQuote(rfq: RFQ, quoteId: string) {
  * Only a verified succeeded callback moves the order to paid (FR-PAY-003, BR-009). No wallet, no stored value.
  */
 export async function recordOrderPayment(orderId: string, method: Method, outcome: "succeeded" | "failed" | "cancelled") {
+  if (isServerId(orderId)) return serverPayOrder(orderId, outcome);
   const s = st();
   const o = s.orders.find((x) => x.id === orderId)!;
   const pay: Payment = { id: uid("pay"), code: nextCode("PAY-2026", s.payments), orderId, payerId: o.buyerId, amount: o.amount, fee: Math.round((o.amount * o.feePct) / 100), method, status: outcome, createdAt: now(), callbacks: [{ at: now(), event: `payment.${outcome}`, verified: true }], pspRef: `DEMO-PSP-${Math.floor(Math.random() * 1e7)}`, reconciled: false };
@@ -87,7 +90,8 @@ export function applyOrderPaid(pay: Payment) {
   if (buyer) { const m = renderTemplate("payment_receipt", { order: o.code, invoice: inv.code }); outbox("email", buyer.email, "payment_receipt", m.subject, m.body); }
 }
 
-export function orderAction(orderId: string, action: string, note?: string, files?: string[]) {
+export function orderAction(orderId: string, action: string, note?: string, files?: string[]): Promise<void> | void {
+  if (isServerId(orderId)) return serverOrderAction(orderId, action, note);
   const s = st();
   const o = s.orders.find((x) => x.id === orderId)!;
   // FR-ORD-007 (Boss decision 08 Dec 2026): a paid order not accepted or declined within the window has expired.
@@ -132,7 +136,8 @@ export function raiseDispute(orderId: string, reason: string, detail: string) {
   return code;
 }
 
-export function leaveReview(orderId: string, rating: number, text: string) {
+export function leaveReview(orderId: string, rating: number, text: string): Promise<void> | void {
+  if (isServerId(orderId)) return serverReview(orderId, rating, text);
   const s = st();
   const o = s.orders.find((x) => x.id === orderId)!;
   s.add("reviews", { id: uid("rv"), orderId, listingId: o.listingId, authorId: o.buyerId, sellerId: o.sellerId, rating, text, createdAt: now(), status: "published" });

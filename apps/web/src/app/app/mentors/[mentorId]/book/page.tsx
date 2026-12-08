@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { Check } from "lucide-react";
 import { useApp } from "@/store";
+import { syncMentoring, useServerSync } from "@/services/server-sync";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { PageHeader } from "@/components/shared/page-header";
@@ -23,6 +24,7 @@ export default function BookMentor() {
   const { tx, L, dateTime } = useI18n();
   const { user } = useSession();
   const st = useApp();
+  useServerSync(syncMentoring, []);
   const router = useRouter();
   const m = st.mentors.find((x) => x.id === mentorId);
   const [slot, setSlot] = useState("");

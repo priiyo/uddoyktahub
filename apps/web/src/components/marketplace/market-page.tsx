@@ -14,6 +14,7 @@ import { Sheet } from "@/components/ui/dialog";
 import { DISTRICTS, DISTRICTS_BN } from "@/data/seed/people";
 import { cn } from "@/lib/utils";
 import { MarketHero, CategoryTiles } from "@/components/marketplace/market-parts";
+import { syncListings, useServerSync } from "@/services/server-sync";
 
 /** P-03 Marketplace search & browse (FR-MKT-006/007). */
 export function MarketPage() {
@@ -21,6 +22,7 @@ export function MarketPage() {
   const reduce = useReducedMotion();
   const resultsRef = useRef<HTMLDivElement>(null);
   const sp = useSearchParams();
+  useServerSync(syncListings, []);
   const all = useApp((s) => s.listings);
   const cats = useApp((s) => s.categories).filter((c) => c.active);
   const listings = all.filter((l) => l.status === "published");

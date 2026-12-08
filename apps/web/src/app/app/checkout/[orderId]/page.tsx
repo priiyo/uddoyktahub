@@ -15,6 +15,8 @@ import { EmptyState } from "@/components/ui/empty";
 import { PaymentSimulator } from "@/components/shared/payment-simulator";
 import { Celebrate } from "@/components/academy/celebrate";
 import { recordOrderPayment } from "@/services/market";
+import { serverError, syncOrders, useServerSync } from "@/services/server-sync";
+import { toast } from "@/components/ui/toast";
 
 /** Q-05 Checkout: pay a pending order through the simulated PSP (FR-PAY-002…004, SIM-11). */
 export default function Checkout() {
@@ -25,6 +27,7 @@ export default function Checkout() {
   const st = useApp();
   const o = st.orders.find((x) => x.id === orderId);
   const [party, setParty] = useState(false);
+  useServerSync(syncOrders, []);
   if (!o || o.buyerId !== user?.id) return <EmptyState title={tx("Order not found", "অর্ডার পাওয়া যায়নি")} action={<Link href="/app/orders"><Button size="sm">{tx("My orders", "আমার অর্ডার")}</Button></Link>} />;
   const seller = st.users.find((u) => u.id === o.sellerId)!;
   const attempts = st.payments.filter((p) => p.orderId === o.id);
@@ -42,7 +45,7 @@ export default function Checkout() {
               <Button className="mt-5" onClick={() => router.push(`/app/orders/${o.id}`)}>{tx("Track order", "অর্ডার ট্র্যাক করুন")}</Button>
             </motion.div>
           ) : (
-            <PaymentSimulator amount={o.amount} onCancel={() => router.push(`/app/orders/${o.id}`)} onResult={async (m, outcome) => { await recordOrderPayment(o.id, m, outcome); if (outcome === "succeeded") { setParty(true); setTimeout(() => { setParty(false); router.push(`/app/orders/${o.id}`); }, 1600); } }} />
+            <PaymentSimulator amount={o.amount} onCancel={() => router.push(`/app/orders/${o.id}`)} onResult={async (m, outcome) => { try { await recordOrderPayment(o.id, m, outcome); } catch (e) { return toast.error(serverError(e) ?? "Payment could not be recorded"); } if (outcome === "succeeded") { setParty(true); setTimeout(() => { setParty(false); router.push(`/app/orders/${o.id}`); }, 1600); } }} />
           )}
           {attempts.length > 0 && <p className="mt-4 text-[12px] text-ink-500">{tx(`${attempts.length} previous payment attempt(s) on this order.`, `এই অর্ডারে আগের ${num(attempts.length)}টি পেমেন্ট চেষ্টা।`)}</p>}
         </Card>

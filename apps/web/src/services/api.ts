@@ -19,11 +19,11 @@ export type ApiMe = {
 };
 export type ApiError = { status: number; detail: string };
 
-async function call<T>(path: string, init?: { method?: string; body?: unknown }): Promise<T> {
+async function call<T>(path: string, init?: { method?: string; body?: unknown; headers?: Record<string, string> }): Promise<T> {
   const res = await fetch(BASE + path, {
     method: init?.method ?? (init?.body ? "POST" : "GET"),
     credentials: "same-origin",
-    headers: init?.body ? { "content-type": "application/json" } : undefined,
+    headers: init?.body ? { "content-type": "application/json", ...init.headers } : init?.headers,
     body: init?.body ? JSON.stringify(init.body) : undefined,
   });
   const data = await res.json().catch(() => ({}));
@@ -72,7 +72,7 @@ export function apiSwitchRole(role: RoleCode, orgName?: string) {
 // ---------- Server data for signed-in pages (backend plan step 4) ----------
 
 export const apiGet = <T>(path: string) => call<T>(path);
-export const apiPost = <T>(path: string, body: unknown = {}) => call<T>(path, { body });
+export const apiPost = <T>(path: string, body: unknown = {}, headers?: Record<string, string>, method?: "PUT" | "PATCH") => call<T>(path, { body, headers, method });
 
 /** True when this browser holds a real API session, so pages can show server data next to the DEMO data. */
 export const apiActive = () => API_ENABLED && !!apiSession();

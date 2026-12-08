@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRight, Compass, PlayCircle } from "lucide-react";
 import { useApp } from "@/store";
+import { syncLearning, useServerSync } from "@/services/server-sync";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { Cover } from "@/components/shared/cards";
@@ -49,6 +50,7 @@ export function MyCourses() {
   const { tx, num } = useI18n();
   const { user } = useSession();
   const st = useApp();
+  useServerSync(syncLearning, []);
   const [tab, setTab] = useState<"active" | "completed" | "waitlist">("active");
   if (!user) return null;
   const mine = st.enrollments.filter((e) => e.userId === user.id && e.status !== "withdrawn");
