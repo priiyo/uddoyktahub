@@ -53,7 +53,7 @@ export function AcademyHero({ q, setQ, cat, setCat, counts, total, next, nextCou
   const reduce = useReducedMotion();
   const cats = useCats();
   return (
-    <section className="relative overflow-hidden rounded-b-[28px] bg-night-900 text-white sm:rounded-b-[48px]">
+    <section className="hero-under-nav relative overflow-hidden rounded-b-[28px] bg-night-900 text-white sm:rounded-b-[48px]">
       <div className="spot-dots pointer-events-none absolute inset-0 opacity-70" aria-hidden />
       <div className="relative mx-auto grid grid-cols-1 max-w-[1240px] items-center gap-10 px-4 pt-12 pb-14 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:pt-16 lg:pb-20">
         <div className="min-w-0">

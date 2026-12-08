@@ -1,11 +1,11 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import * as Pop from "@radix-ui/react-popover";
 import * as D from "@radix-ui/react-dialog";
 import { AnimatePresence, motion } from "motion/react";
-import { Bell, CheckCheck, CornerDownLeft, Languages, LogOut, Menu as MenuIcon, RotateCcw, Search, Settings, User as UserIcon, UserRoundCog } from "lucide-react";
+import { Bell, CheckCheck, Home, CornerDownLeft, Languages, LogOut, Menu as MenuIcon, RotateCcw, Search, Settings, User as UserIcon, UserRoundCog } from "lucide-react";
 import { useApp } from "@/store";
 import { useSession } from "@/hooks/use-session";
 import { useI18n } from "@/i18n";
@@ -21,23 +21,25 @@ import { DemoBadge } from "@/components/ui/demo";
 import { toast } from "@/components/ui/toast";
 import { Logo } from "@/components/shared/logo";
 import { NavList } from "./sidebar";
+import { Dock, type DockItem } from "./dock";
+import { useScrolled } from "@/hooks/use-scrolled";
 import { WorkspaceSwitcher } from "./workspace-switcher";
 import { audit } from "@/services/core";
 import { isLive } from "@/services/academy";
 
-export function LangToggle({ className }: { className?: string }) {
+export function LangToggle({ className, tone = "light" }: { className?: string; tone?: "light" | "dark" }) {
   const lang = useApp((s) => s.lang);
   const setLang = useApp((s) => s.setLang);
   return (
     <button
       onClick={() => setLang(lang === "en" ? "bn" : "en")}
-      className={cn("relative inline-flex h-8 items-center gap-0.5 rounded-md border border-line bg-surface p-0.5 text-[12px] font-semibold shadow-xs", className)}
+      className={cn("relative inline-flex h-8 items-center gap-0.5 rounded-full border p-0.5 text-[12px] font-semibold", tone === "dark" ? "border-white/20 bg-white/10 text-white" : "border-line bg-surface shadow-xs", className)}
       aria-label={lang === "en" ? "বাংলায় দেখুন" : "Switch to English"}
     >
-      <Languages className="mx-1 hidden h-3.5 w-3.5 text-ink-400 min-[360px]:block" aria-hidden />
+      <Languages className={cn("mx-1 h-3.5 w-3.5 max-[400px]:hidden", tone === "dark" ? "text-white/75" : "text-ink-400")} aria-hidden />
       {(["en", "bn"] as const).map((l) => (
-        <span key={l} className={cn("relative flex h-6.5 items-center rounded-[5px] px-2 transition-colors", lang === l ? "text-white" : "text-ink-500")}>
-          {lang === l && <motion.span layoutId="lang-pill" className="absolute inset-0 rounded-[5px] bg-brand-600" transition={{ type: "spring", stiffness: 500, damping: 36 }} />}
+        <span key={l} className={cn("relative flex h-6.5 items-center rounded-full px-2 transition-colors", lang === l ? (tone === "dark" ? "text-night-900" : "text-white") : tone === "dark" ? "text-white/85" : "text-ink-600")}>
+          {lang === l && <motion.span layoutId={`lang-pill-${tone}`} className={cn("absolute inset-0 rounded-full", tone === "dark" ? "bg-lime-300" : "bg-brand-600")} transition={{ type: "spring", stiffness: 500, damping: 36 }} />}
           <span className="relative">{l === "en" ? "EN" : "বাং"}</span>
         </span>
       ))}
@@ -295,31 +297,67 @@ function UserMenu() {
   );
 }
 
+/** Short dock label: "Programmes & cohorts" -> "Programmes", "Business Studio" -> "Studio". */
+function shortLabel(t: string) {
+  const a = t.split(" & ")[0].split(" ও ")[0].trim();
+  if (a.length <= 12) return a;
+  const w = a.split(" ");
+  const last = w[w.length - 1];
+  return last.charAt(0).toUpperCase() + last.slice(1);
+}
+
+/** G4 bottom dock for the workspace on phones/tablets: Home, two key areas for the role, inbox, menu. */
+function AppDock({ onMenu }: { onMenu: () => void }) {
+  const { tx, L } = useI18n();
+  const pathname = usePathname();
+  const { role } = useSession();
+  const show = useFlagFilter();
+  const userId = useApp((s) => s.session.userId);
+  const unread = useApp((s) => s.notifications.filter((n) => n.userId === userId && !n.read).length);
+  if (!role || role === "VIS") return null;
+  const sections = NAV[role].map((x) => ({ ...x, items: x.items.filter((it) => show(it.href)) })).filter((x) => x.items.length > 0);
+  const home = sections[0]?.items[0];
+  const picks = sections.slice(1).map((x) => x.items[0]).filter((it) => it && it.href !== home?.href).slice(0, 2);
+  const on = (href: string, exact?: boolean) => pathname === href || (!exact && pathname.startsWith(href + "/"));
+  const items: DockItem[] = [
+    ...(home ? [{ href: home.href, label: tx("Home", "হোম"), icon: Home, on: on(home.href, true) }] : []),
+    ...picks.map((it) => ({ href: it.href, label: shortLabel(L(it.label)), icon: it.icon, on: on(it.href, it.exact) })),
+    { href: "/app/notifications", label: tx("Inbox", "ইনবক্স"), icon: Bell, on: on("/app/notifications"), badge: unread },
+  ];
+  return <Dock items={items} onMenu={onMenu} menuLabel={tx("Menu", "মেনু")} menuAria={tx("Open menu", "মেনু খুলুন")} ariaLabel={tx("Quick navigation", "দ্রুত নেভিগেশন")} />;
+}
+
 export function Topbar() {
   const [mobile, setMobile] = useState(false);
   const { tx } = useI18n();
+  const scrolled = useScrolled();
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-line bg-canvas/85 px-3 backdrop-blur-md sm:px-5">
-      <button onClick={() => setMobile(true)} className="flex h-9 w-9 items-center justify-center rounded-md text-ink-600 hover:bg-ink-100 lg:hidden" aria-label={tx("Open menu", "মেনু খুলুন")}>
-        <MenuIcon className="h-5 w-5" />
-      </button>
-      <Link href="/" className="lg:hidden" aria-label="UddoyktaHub">
-        <Logo className="[&_svg]:h-7 [&_svg]:w-7 max-[420px]:[&>span:last-child]:hidden" />
-      </Link>
-      <div className="hidden lg:block">
-        <CommandPalette />
-      </div>
-      <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
-        <div className="lg:hidden">
-          <CommandPalette />
+    <>
+      {/* G1 in the workspace: light glass bar floating inside the content column (light pages need dark text). */}
+      <header className="pointer-events-none sticky top-0 z-30 px-2.5 pt-[calc(8px+env(safe-area-inset-top,0px))] sm:px-4 lg:px-6 lg:pt-3">
+        <div data-scrolled={scrolled} className="glass-light pointer-events-auto flex h-12 items-center gap-2 rounded-2xl px-2 sm:px-3 lg:h-14 lg:rounded-full lg:px-3">
+          <Link href="/" className="pl-1 lg:hidden" aria-label="UddoyktaHub">
+            <Logo className="[&_svg]:h-7 [&_svg]:w-7 max-[420px]:[&>span:last-child]:hidden" />
+          </Link>
+          <div className="hidden lg:block">
+            <CommandPalette />
+          </div>
+          <div className="ml-auto flex items-center gap-1 sm:gap-2">
+            <div className="lg:hidden">
+              <CommandPalette />
+            </div>
+            <span className="hidden sm:inline-flex">
+              <DemoBadge />
+            </span>
+            <LangToggle />
+            <span className="hidden lg:inline-flex">
+              <NotificationsBell />
+            </span>
+            <UserMenu />
+          </div>
         </div>
-        <span className="hidden sm:inline-flex">
-          <DemoBadge />
-        </span>
-        <LangToggle />
-        <NotificationsBell />
-        <UserMenu />
-      </div>
+      </header>
+      <AppDock onMenu={() => setMobile(true)} />
       <Sheet open={mobile} onOpenChange={setMobile} title={tx("Navigation", "নেভিগেশন")}>
         <div className="flex h-14 items-center px-4">
           <Logo />
@@ -331,6 +369,6 @@ export function Topbar() {
           <NavList onNavigate={() => setMobile(false)} />
         </div>
       </Sheet>
-    </header>
+    </>
   );
 }

@@ -32,7 +32,7 @@ export function MarketHero({ q, setQ, listings }: { q: string; setQ: (v: string)
   const tags = [tx("logo", "লোগো"), tx("nakshi kantha", "নকশিকাঁথা"), tx("bookkeeping", "হিসাবরক্ষণ"), tx("photography", "ফটোগ্রাফি")];
 
   return (
-    <section ref={ref} className="relative overflow-hidden rounded-b-[28px] bg-night-900 text-white sm:rounded-b-[48px]">
+    <section ref={ref} className="hero-under-nav relative overflow-hidden rounded-b-[28px] bg-night-900 text-white sm:rounded-b-[48px]">
       <div className="spot-dots pointer-events-none absolute inset-0" aria-hidden />
       <div className="glow-pulse pointer-events-none absolute top-[-30%] left-[20%] h-[560px] w-[760px] rounded-full bg-[radial-gradient(closest-side,rgba(63,209,161,0.22),transparent)]" aria-hidden />
       <div className="relative mx-auto grid grid-cols-1 max-w-[1240px] items-center gap-10 px-4 pt-12 pb-16 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:pt-16 lg:pb-20">

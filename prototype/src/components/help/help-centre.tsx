@@ -78,7 +78,7 @@ export function HelpCentre() {
   return (
     <div className="pb-16">
       {/* Hero: dark green like the landing, with a big search */}
-      <section className="relative overflow-hidden rounded-b-[28px] bg-night-900 text-white sm:rounded-b-[48px]">
+      <section className="hero-under-nav relative overflow-hidden rounded-b-[28px] bg-night-900 text-white sm:rounded-b-[48px]">
         <div className="spot-dots pointer-events-none absolute inset-0" aria-hidden />
         <div className="glow-pulse pointer-events-none absolute top-[-40%] left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(63,209,161,0.25),transparent)]" aria-hidden />
         <div className="relative mx-auto max-w-3xl px-4 pt-14 pb-24 text-center sm:px-6 sm:pt-20 sm:pb-28">

@@ -3,12 +3,12 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowLeft, Building2, Check, GraduationCap, ShoppingBag, Store } from "lucide-react";
+import { ArrowLeft, Check } from "lucide-react";
 import { z } from "zod";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { Button } from "@/components/ui/button";
-import { Checkbox, Field, Input, RadioCards, Select } from "@/components/ui/form";
+import { Checkbox, Field, Input, Select } from "@/components/ui/form";
 import { SimNotice } from "@/components/ui/demo";
 import { OtpInput } from "@/components/shared/otp-input";
 import { toast } from "@/components/ui/toast";
@@ -18,6 +18,7 @@ import { DISTRICTS, DISTRICTS_BN } from "@/data/seed/people";
 import { BD_PHONE, cn } from "@/lib/utils";
 import { DEMO_OTP } from "@/data/seed/people";
 
+import { IntentCards } from "@/components/auth/intent-cards";
 import { ACCENT, EMPTY_DETAILS, INTENT_HEAD, IntentForm, IntentPreview, detailsValid, useAuthPanel, type Intent, type IntentDetails } from "@/components/auth/intent";
 
 function strength(pw: string) {
@@ -100,10 +101,10 @@ export default function RegisterPage() {
   }
 
   const intents = [
-    { value: "learn" as const, label: tx("Learn & start a business", "শিখুন ও ব্যবসা শুরু করুন"), description: tx("Courses, Business Studio, mentors", "কোর্স, বিজনেস স্টুডিও, মেন্টর"), icon: <GraduationCap className="h-5 w-5" /> },
-    { value: "sell" as const, label: tx("Sell services or products", "সেবা বা পণ্য বিক্রি"), description: tx("List offers, answer RFQs", "অফার তালিকাভুক্ত করুন, আরএফকিউর উত্তর দিন"), icon: <Store className="h-5 w-5" /> },
-    { value: "buy" as const, label: tx("Buy for my business", "ব্যবসার জন্য কিনুন"), description: tx("Find providers, post RFQs", "সেবাদাতা খুঁজুন, আরএফকিউ দিন"), icon: <ShoppingBag className="h-5 w-5" /> },
-    { value: "institution" as const, label: tx("Run programmes", "কর্মসূচি পরিচালনা"), description: tx("Institutions, NGOs, sponsors", "প্রতিষ্ঠান, এনজিও, স্পনসর"), icon: <Building2 className="h-5 w-5" /> },
+    { value: "learn" as const, label: tx("Learn & start a business", "শিখুন ও ব্যবসা শুরু করুন"), description: tx("Courses, Business Studio, mentors", "কোর্স, বিজনেস স্টুডিও, মেন্টর") },
+    { value: "sell" as const, label: tx("Sell services or products", "সেবা বা পণ্য বিক্রি"), description: tx("List offers, answer RFQs", "অফার তালিকাভুক্ত করুন, আরএফকিউর উত্তর দিন") },
+    { value: "buy" as const, label: tx("Buy for my business", "ব্যবসার জন্য কিনুন"), description: tx("Find providers, post RFQs", "সেবাদাতা খুঁজুন, আরএফকিউ দিন") },
+    { value: "institution" as const, label: tx("Run programmes", "কর্মসূচি পরিচালনা"), description: tx("Institutions, NGOs, sponsors", "প্রতিষ্ঠান, এনজিও, স্পনসর") },
   ];
 
   return (
@@ -121,7 +122,7 @@ export default function RegisterPage() {
             <h1 className="text-[26px] font-semibold tracking-[-0.02em]">{tx("What brings you to UddoyktaHub?", "উদ্যোক্তাহাবে কেন এসেছেন?")}</h1>
             <p className="mt-1 text-[14px] text-ink-500">{tx("You can add more roles later. One account can hold several.", "পরে আরও ভূমিকা যোগ করা যাবে। একটি অ্যাকাউন্টে একাধিক ভূমিকা থাকতে পারে।")}</p>
             <div className="mt-6">
-              <RadioCards name="intent" value={intent} onChange={setIntent} options={intents} columns={1} />
+              <IntentCards value={intent} onChange={setIntent} options={intents} />
             </div>
             <Button size="lg" className="mt-6 w-full" onClick={() => setStep(1)}>
               {tx("Continue", "এগিয়ে যান")}
