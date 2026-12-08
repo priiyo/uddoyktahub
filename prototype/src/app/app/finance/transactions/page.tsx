@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Undo2 } from "lucide-react";
 import { useApp } from "@/store";
-import { useI18n } from "@/i18n";
+import { useI18n, Code } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { PageHeader } from "@/components/shared/page-header";
 import { DataTable } from "@/components/shared/data-table";
@@ -40,7 +40,7 @@ export default function Transactions() {
           { key: "r", label: tx("Reconciled", "রিকনসাইলড"), options: [{ value: "y", label: tx("Yes", "হ্যাঁ") }, { value: "n", label: tx("No", "না") }], test: (p, v) => p.reconciled === (v === "y") },
         ]}
         columns={[
-          { key: "c", header: tx("Payment", "পেমেন্ট"), cell: (p) => <span><span className="font-medium text-ink-900">{p.code}</span><span className="block font-mono text-[11px] text-ink-400">{p.pspRef}</span></span> },
+          { key: "c", header: tx("Payment", "পেমেন্ট"), cell: (p) => <span><span className="font-medium text-ink-900">{<Code v={p.code} />}</span><span className="block font-mono text-[11px] text-ink-400">{p.pspRef}</span></span> },
           { key: "f", header: tx("For", "যার জন্য"), cell: (p) => ref(p), hideOnMobile: true },
           { key: "p", header: tx("Payer", "প্রদানকারী"), cell: (p) => name(p.payerId), hideOnMobile: true },
           { key: "a", header: tx("Amount", "পরিমাণ"), cell: (p) => <span className="tabular">{bdt(p.amount)}</span>, sort: (p) => p.amount },

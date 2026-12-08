@@ -213,6 +213,95 @@ export const courses: Course[] = [
     updatedAt: daysFromNow(-15),
   },
   {
+    id: "c_ai_tools",
+    slug: "ai-tools-for-small-business",
+    title: { en: "AI Tools for Small Business", bn: "ক্ষুদ্র ব্যবসার জন্য এআই টুল" },
+    summary: { en: "Use free AI tools to write posts, reply to buyers and plan your week, in Bangla.", bn: "বাংলায় পোস্ট লেখা, ক্রেতাকে উত্তর ও সপ্তাহের পরিকল্পনায় ফ্রি এআই টুল ব্যবহার।" },
+    category: "ai",
+    level: "beginner",
+    language: "both",
+    hours: 4,
+    price: 1500,
+    trainerId: "u_tanvir",
+    hue: 190,
+    rating: 4.6,
+    learners: 640,
+    outcomes: [{ en: "Set up three AI helpers for daily work", bn: "দৈনন্দিন কাজে তিনটি এআই সহায়ক চালু করা" }],
+    modules: [
+      mod("c_ai_tools-m1", "What AI can and cannot do", "এআই কী পারে, কী পারে না", [
+        ["AI in plain words", "সহজ ভাষায় এআই", "video", 12],
+        ["Writing good prompts in Bangla", "বাংলায় ভালো প্রম্পট লেখা", "reading", 10],
+        ["Quiz: AI basics", "কুইজ: এআই-এর মূল কথা", "quiz", 5]
+      ]),
+      mod("c_ai_tools-m2", "AI for daily work", "দৈনন্দিন কাজে এআই", [
+        ["Drafting buyer replies", "ক্রেতার উত্তরের খসড়া", "video", 14],
+        ["Checking AI answers before you send", "পাঠানোর আগে এআই-এর উত্তর যাচাই", "reading", 8],
+        ["Assignment: your AI toolkit", "অ্যাসাইনমেন্ট: আপনার এআই টুলকিট", "assignment", 20]
+      ]),
+    ],
+    status: "published",
+    version: 1,
+    updatedAt: daysFromNow(-6),
+  },
+  {
+    id: "c_ai_marketing",
+    slug: "ai-marketing-and-content",
+    title: { en: "AI for Marketing and Content", bn: "মার্কেটিং ও কনটেন্টে এআই" },
+    summary: { en: "Plan a month of Facebook posts, product photos and captions with AI help.", bn: "এআই-এর সাহায্যে এক মাসের ফেসবুক পোস্ট, পণ্যের ছবি ও ক্যাপশন পরিকল্পনা।" },
+    category: "ai",
+    level: "intermediate",
+    language: "both",
+    hours: 5,
+    price: 2400,
+    trainerId: "u_tanvir",
+    hue: 280,
+    rating: 4.7,
+    learners: 410,
+    outcomes: [{ en: "Publish a 30-day content calendar", bn: "৩০ দিনের কনটেন্ট ক্যালেন্ডার প্রকাশ" }],
+    modules: [
+      mod("c_ai_marketing-m1", "Content with AI", "এআই দিয়ে কনটেন্ট", [
+        ["A month of posts in one hour", "এক ঘণ্টায় এক মাসের পোস্ট", "video", 15],
+        ["Captions that sound like you", "আপনার মতো শোনায় এমন ক্যাপশন", "reading", 9]
+      ]),
+      mod("c_ai_marketing-m2", "Photos and ads", "ছবি ও বিজ্ঞাপন", [
+        ["Better product photos with a phone and AI", "ফোন ও এআই দিয়ে ভালো পণ্যের ছবি", "video", 13],
+        ["Quiz: honest marketing", "কুইজ: সৎ মার্কেটিং", "quiz", 5]
+      ]),
+    ],
+    status: "published",
+    version: 1,
+    updatedAt: daysFromNow(-6),
+  },
+  {
+    id: "c_ai_service",
+    slug: "ai-customer-service",
+    title: { en: "AI Customer Service and Chat Replies", bn: "এআই দিয়ে গ্রাহকসেবা ও চ্যাট উত্তর" },
+    summary: { en: "Answer common buyer questions faster with saved replies and an AI draft you check first.", bn: "সংরক্ষিত উত্তর ও যাচাই করা এআই খসড়ায় ক্রেতার সাধারণ প্রশ্নের দ্রুত উত্তর।" },
+    category: "ai",
+    level: "intermediate",
+    language: "both",
+    hours: 4,
+    price: 3000,
+    trainerId: "u_tanvir",
+    hue: 320,
+    rating: 4.5,
+    learners: 270,
+    outcomes: [{ en: "Build a reply library for your top 20 questions", bn: "শীর্ষ ২০টি প্রশ্নের উত্তর-লাইব্রেরি তৈরি" }],
+    modules: [
+      mod("c_ai_service-m1", "Reply faster", "দ্রুত উত্তর", [
+        ["Your top 20 buyer questions", "ক্রেতার শীর্ষ ২০টি প্রশ্ন", "video", 11],
+        ["AI drafts, human checks", "এআই খসড়া, মানুষের যাচাই", "reading", 9]
+      ]),
+      mod("c_ai_service-m2", "Keep buyers happy", "ক্রেতা সন্তুষ্ট রাখা", [
+        ["Handling complaints politely", "ভদ্রভাবে অভিযোগ সামলানো", "video", 12],
+        ["Assignment: reply library", "অ্যাসাইনমেন্ট: উত্তর-লাইব্রেরি", "assignment", 20]
+      ]),
+    ],
+    status: "published",
+    version: 1,
+    updatedAt: daysFromNow(-6),
+  },
+  {
     id: "c_export",
     slug: "export-readiness",
     title: { en: "Export Readiness for Craft SMEs", bn: "হস্তশিল্প এসএমই-র রপ্তানি প্রস্তুতি" },
@@ -277,11 +366,11 @@ export const programmes: Programme[] = [
 ];
 
 export const cohorts: Cohort[] = [
-  { id: "ch_raj1", programmeId: "p_youth26", orgId: "o_sonar", courseId: "c_found", name: { en: "Rajshahi Cohort 1", bn: "রাজশাহী ব্যাচ ১" }, trainerId: "u_tanvir", startDate: daysFromNow(-70), endDate: daysFromNow(20), capacity: 40, status: "running", schedule: { en: "Sat & Tue, 3–5 pm", bn: "শনি ও মঙ্গল, বিকাল ৩–৫টা" }, venue: { en: "Hybrid · Rajshahi city centre + online", bn: "হাইব্রিড · রাজশাহী শহর কেন্দ্র + অনলাইন" } },
-  { id: "ch_rng1", programmeId: "p_youth26", orgId: "o_sonar", courseId: "c_digital", name: { en: "Rangpur Cohort 1", bn: "রংপুর ব্যাচ ১" }, trainerId: "u_tanvir", startDate: daysFromNow(-40), endDate: daysFromNow(35), capacity: 40, status: "running", schedule: { en: "Sun & Wed, 4–6 pm", bn: "রবি ও বুধ, বিকাল ৪–৬টা" }, venue: { en: "Online", bn: "অনলাইন" } },
+  { id: "ch_raj1", programmeId: "p_youth26", orgId: "o_sonar", courseId: "c_found", name: { en: "Rajshahi Cohort 1", bn: "রাজশাহী ব্যাচ ১" }, trainerId: "u_tanvir", startDate: daysFromNow(-70), endDate: daysFromNow(20), capacity: 40, offRoster: 32, status: "running", schedule: { en: "Sat & Tue, 3–5 pm", bn: "শনি ও মঙ্গল, বিকাল ৩–৫টা" }, venue: { en: "Hybrid · Rajshahi city centre + online", bn: "হাইব্রিড · রাজশাহী শহর কেন্দ্র + অনলাইন" } },
+  { id: "ch_rng1", programmeId: "p_youth26", orgId: "o_sonar", courseId: "c_digital", name: { en: "Rangpur Cohort 1", bn: "রংপুর ব্যাচ ১" }, trainerId: "u_tanvir", startDate: daysFromNow(-40), endDate: daysFromNow(35), capacity: 40, offRoster: 31, status: "running", schedule: { en: "Sun & Wed, 4–6 pm", bn: "রবি ও বুধ, বিকাল ৪–৬টা" }, venue: { en: "Online", bn: "অনলাইন" } },
   { id: "ch_bog1", programmeId: "p_youth26", orgId: "o_sonar", courseId: "c_agri", name: { en: "Bogura Agri Cohort", bn: "বগুড়া কৃষি ব্যাচ" }, trainerId: "u_hasan", startDate: daysFromNow(10), endDate: daysFromNow(80), capacity: 40, status: "planned", schedule: { en: "Fri, 10 am–1 pm", bn: "শুক্র, সকাল ১০টা–দুপুর ১টা" }, venue: { en: "Bogura training hall", bn: "বগুড়া প্রশিক্ষণ হল" } },
-  { id: "ch_jam1", programmeId: "p_campus", orgId: "o_jamuna", courseId: "c_found", name: { en: "Launchpad Spring", bn: "লঞ্চপ্যাড বসন্ত" }, trainerId: "u_tanvir", startDate: daysFromNow(-115), endDate: daysFromNow(-10), capacity: 50, status: "completed", schedule: { en: "Thu, 2–5 pm", bn: "বৃহঃ, দুপুর ২–৫টা" }, venue: { en: "Business School room 304", bn: "বিজনেস স্কুল কক্ষ ৩০৪" } },
-  { id: "ch_jam2", programmeId: "p_campus", orgId: "o_jamuna", courseId: "c_freelance", name: { en: "Launchpad Freelance Track", bn: "লঞ্চপ্যাড ফ্রিল্যান্স ট্র্যাক" }, trainerId: "u_tanvir", startDate: daysFromNow(-30), endDate: daysFromNow(25), capacity: 50, status: "running", schedule: { en: "Mon, 6–8 pm", bn: "সোম, সন্ধ্যা ৬–৮টা" }, venue: { en: "Online", bn: "অনলাইন" } },
+  { id: "ch_jam1", programmeId: "p_campus", orgId: "o_jamuna", courseId: "c_found", name: { en: "Launchpad Spring", bn: "লঞ্চপ্যাড বসন্ত" }, trainerId: "u_tanvir", startDate: daysFromNow(-115), endDate: daysFromNow(-10), capacity: 40, offRoster: 36, status: "completed", schedule: { en: "Thu, 2–5 pm", bn: "বৃহঃ, দুপুর ২–৫টা" }, venue: { en: "Business School room 304", bn: "বিজনেস স্কুল কক্ষ ৩০৪" } },
+  { id: "ch_jam2", programmeId: "p_campus", orgId: "o_jamuna", courseId: "c_freelance", name: { en: "Launchpad Freelance Track", bn: "লঞ্চপ্যাড ফ্রিল্যান্স ট্র্যাক" }, trainerId: "u_tanvir", startDate: daysFromNow(-30), endDate: daysFromNow(25), capacity: 50, offRoster: 27, status: "running", schedule: { en: "Mon, 6–8 pm", bn: "সোম, সন্ধ্যা ৬–৮টা" }, venue: { en: "Online", bn: "অনলাইন" } },
 ];
 
 const L = (cid: string) => courses.find((c) => c.id === cid)!.modules.flatMap((m) => m.lessons.map((l) => l.id));

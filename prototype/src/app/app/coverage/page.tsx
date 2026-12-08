@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, CircleDashed, Layers, ListChecks, MonitorSmartphone, Scale } from "lucide-react";
-import { useI18n } from "@/i18n";
+import { useI18n, Code } from "@/i18n";
 import { Lock } from "lucide-react";
 import { useSession } from "@/hooks/use-session";
 import { allowedRoles } from "@/lib/rbac";
@@ -85,7 +85,7 @@ export default function Coverage() {
         {tab === "screens" && <DataTable<Screen> rows={SCREENS} pageSize={20} search={(s) => `${s.code} ${s.route} ${s.workspace}`}
           filters={[{ key: "b", label: tx("Build", "তৈরি"), options: [{ value: "page", label: tx("Page exists", "পেজ আছে") }, { value: "embedded", label: tx("Dialog / layout part", "ডায়ালগ / লেআউট অংশ") }, { value: "missing", label: tx("Not built", "তৈরি হয়নি") }], test: (s, v) => s.built === v }]}
           columns={[
-            { key: "c", header: tx("Code", "কোড"), cell: (s) => <span className="font-mono text-[12px] font-medium">{s.code}</span>, sort: (s) => s.code },
+            { key: "c", header: tx("Code", "কোড"), cell: (s) => <span className="font-mono text-[12px] font-medium">{<Code v={s.code} />}</span>, sort: (s) => s.code },
             { key: "r", header: tx("Route", "রুট"), cell: (s) => (s.built === "page" && !s.route.includes("[") && open(s.route) ? <Link href={s.route} className="font-mono text-[12px] text-brand-700 hover:underline">{s.route}</Link> : <span className="font-mono text-[12px] text-ink-600">{s.route}</span>) },
             { key: "w", header: tx("Workspace", "ওয়ার্কস্পেস"), cell: (s) => s.workspace, hideOnMobile: true },
             { key: "b", header: tx("Build", "তৈরি"), cell: (s) => (s.built === "missing" ? <span className="inline-flex items-center gap-1 text-[12px] text-danger-600"><CircleDashed className="h-3.5 w-3.5" />{tx("Not built", "তৈরি হয়নি")}</span> : <span className="inline-flex items-center gap-1 text-[12px] text-success-600"><CheckCircle2 className="h-3.5 w-3.5" />{s.built === "page" ? tx("Page", "পেজ") : tx("In parent page", "মূল পেজে")}</span>) },

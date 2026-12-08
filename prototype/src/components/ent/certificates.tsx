@@ -4,7 +4,7 @@ import Link from "next/link";
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { Award, Check, Copy, Download, FileText, Lock, Search, ShieldCheck } from "lucide-react";
 import { useApp } from "@/store";
-import { useI18n } from "@/i18n";
+import { useI18n, Code } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
@@ -119,7 +119,7 @@ export function Certificates() {
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 <button type="button" onClick={() => share(c)} className="inline-flex items-center gap-1.5 rounded-full bg-ink-50 px-3 py-1.5 font-mono text-[12px] text-ink-700 transition hover:bg-ink-100">
                   <AnimatePresence mode="wait" initial={false}>{copied === c.id ? <motion.span key="ok" initial={{ scale: 0 }} animate={{ scale: 1 }}><Check className="h-3.5 w-3.5 text-success-600" /></motion.span> : <motion.span key="cp" initial={{ scale: 0 }} animate={{ scale: 1 }}><Copy className="h-3.5 w-3.5" /></motion.span>}</AnimatePresence>
-                  {c.code}
+                  {<Code v={c.code} />}
                 </button>
                 <Link href={`/verify-certificate?code=${c.code}`} className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("Verify", "যাচাই")}</Link>
                 <Button size="xs" variant="secondary" className="ml-auto" onClick={() => setView(c)}><Download className="h-3 w-3" />{tx("Download", "ডাউনলোড")}</Button>

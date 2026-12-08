@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { AlertTriangle, ArrowRight, CheckCircle2, CreditCard, Percent, Receipt, RefreshCcw, Zap } from "lucide-react";
 import { useApp } from "@/store";
-import { useI18n } from "@/i18n";
+import { useI18n, Code } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { PlaceholderPanel } from "@/components/shared/dashboard";
 import { Button } from "@/components/ui/button";
@@ -84,7 +84,7 @@ export function FinanceHome() {
           <ul className="-mx-2 space-y-1">{[...st.payments].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 6).map((p) => (
             <li key={p.id}><Link href={`/app/payments/${p.id}`} className="flex items-center gap-3 rounded-xl px-2 py-2.5 text-[13px] hover:bg-ink-50">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-ink-50 text-[10px] font-bold text-ink-600">{L(METHOD_LABEL[p.method]).slice(0, 2).toUpperCase()}</span>
-              <span className="min-w-0 flex-1"><b className="block font-medium text-ink-900">{p.code}</b><span className="block truncate text-[11.5px] text-ink-400">{L(METHOD_LABEL[p.method])} · {dateTime(p.createdAt)}</span></span>
+              <span className="min-w-0 flex-1"><b className="block font-medium text-ink-900">{<Code v={p.code} />}</b><span className="block truncate text-[11.5px] text-ink-400">{L(METHOD_LABEL[p.method])} · {dateTime(p.createdAt)}</span></span>
               <span className="font-semibold tabular text-ink-900">{bdt(p.amount)}</span><StatusBadge status={p.status} />
             </Link></li>))}</ul>
         </Panel>
@@ -93,7 +93,7 @@ export function FinanceHome() {
           <p className="mt-1.5 text-[12.5px] text-white/60">{tx("Send a provider callback for a pending payment.", "অপেক্ষমাণ পেমেন্টে প্রোভাইডার কলব্যাক পাঠান।")}</p>
           {pending.length === 0 ? <p className="mt-3 flex items-center gap-2 text-[13px] text-mint-400"><CheckCircle2 className="h-4 w-4" />{tx("No pending payments.", "কোনো অপেক্ষমাণ পেমেন্ট নেই।")}</p> : (
             <div className="mt-3 space-y-2">
-              <select aria-label={tx("Pending payment", "অপেক্ষমাণ পেমেন্ট")} className="h-9 w-full rounded-lg border border-white/15 bg-white/[0.06] px-2 text-[13px] text-white [&>option]:text-ink-900" value={pick || pending[0].id} onChange={(e) => setPick(e.target.value)}>{pending.map((p) => <option key={p.id} value={p.id}>{p.code} · {bdt(p.amount)} · {dateTime(p.createdAt)}</option>)}</select>
+              <select aria-label={tx("Pending payment", "অপেক্ষমাণ পেমেন্ট")} className="h-9 w-full rounded-lg border border-white/15 bg-white/[0.06] px-2 text-[13px] text-white [&>option]:text-ink-900" value={pick || pending[0].id} onChange={(e) => setPick(e.target.value)}>{pending.map((p) => <option key={p.id} value={p.id}>{<Code v={p.code} />} · {bdt(p.amount)} · {dateTime(p.createdAt)}</option>)}</select>
               <div className="flex gap-2">
                 <Button size="sm" variant="lime" disabled={ro} onClick={() => { simulatePspEvent(pick || pending[0].id, "succeeded"); setPick(""); toast.success(tx("Callback payment.succeeded applied", "payment.succeeded কলব্যাক প্রয়োগ হয়েছে")); }}>{tx("Send success", "সফল পাঠান")}</Button>
                 <Button size="sm" variant="ghost" className={ghostOnDark} disabled={ro} onClick={() => { simulatePspEvent(pick || pending[0].id, "failed"); setPick(""); toast.info(tx("Callback payment.failed applied", "payment.failed কলব্যাক প্রয়োগ হয়েছে")); }}>{tx("Send failure", "ব্যর্থ পাঠান")}</Button>

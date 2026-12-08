@@ -3,7 +3,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Award, Briefcase, FileText, Plus, Sparkles, Trash2 } from "lucide-react";
 import { useApp } from "@/store";
-import { useI18n } from "@/i18n";
+import { useI18n, Code } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { EntHero } from "@/components/ent/kit";
 import { Card } from "@/components/ui/card";
@@ -87,7 +87,7 @@ export default function Portfolio() {
       {certs.length > 0 && (
         <div className="mt-8">
           <h2 className="mb-3 text-[15px] font-semibold">{tx("UddoyktaHub certificates", "উদ্যোক্তাহাব সনদ")}</h2>
-          <div className="flex flex-wrap gap-2">{certs.map((c) => <span key={c.id} className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-[12.5px]"><Award className="h-3.5 w-3.5 text-gold-500" />{L(st.courses.find((x) => x.id === c.courseId)?.title)} · {c.code}</span>)}</div>
+          <div className="flex flex-wrap gap-2">{certs.map((c) => <span key={c.id} className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-[12.5px]"><Award className="h-3.5 w-3.5 text-gold-500" />{L(st.courses.find((x) => x.id === c.courseId)?.title)} · {<Code v={c.code} />}</span>)}</div>
         </div>
       )}
       <Dialog open={open} onOpenChange={setOpen} title={tx("Add portfolio item", "পোর্টফোলিও আইটেম যোগ")} footer={<><Button variant="secondary" onClick={() => setOpen(false)}>{tx("Cancel", "বাতিল")}</Button><Button onClick={() => {

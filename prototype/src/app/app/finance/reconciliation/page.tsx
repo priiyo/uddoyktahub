@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { CheckCircle2, FileSpreadsheet, RefreshCcw } from "lucide-react";
 import { useApp } from "@/store";
-import { useI18n } from "@/i18n";
+import { useI18n, Code } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { PageHeader } from "@/components/shared/page-header";
 import { Card } from "@/components/ui/card";
@@ -51,7 +51,7 @@ export default function Reconciliation() {
             <tbody className="divide-y divide-line">{open.map((p) => { const f = file.find((x) => x.id === p.id)!; const m = match(p.id); return (
               <tr key={p.id}>
                 <td className="px-5 py-2.5"><Checkbox checked={sel.includes(p.id)} disabled={ro || !loaded || !m} onChange={(v) => setSel(v ? [...sel, p.id] : sel.filter((x) => x !== p.id))} /></td>
-                <td className="px-3 py-2.5"><b className="font-medium text-ink-900">{p.code}</b><span className="block text-[11.5px] text-ink-400">{L(METHOD_LABEL[p.method])} · {date(p.createdAt)}</span></td>
+                <td className="px-3 py-2.5"><b className="font-medium text-ink-900">{<Code v={p.code} />}</b><span className="block text-[11.5px] text-ink-400">{L(METHOD_LABEL[p.method])} · {date(p.createdAt)}</span></td>
                 <td className="px-3 py-2.5 tabular">{bdt(p.amount)}</td>
                 <td className="px-3 py-2.5 tabular">{loaded ? bdt(f.amount) : "—"}</td>
                 <td className="px-3 py-2.5">{!loaded ? <span className="text-ink-400">{tx("Load file", "ফাইল লোড করুন")}</span> : m ? <StatusBadge status="matched" /> : <span className="rounded bg-danger-50 px-1.5 py-0.5 text-[12px] font-medium text-danger-700">{tx(`Mismatch ${bdt(p.amount - f.amount)} · raise with provider`, `অমিল ${bdt(p.amount - f.amount)} · প্রোভাইডারকে জানান`)}</span>}</td>

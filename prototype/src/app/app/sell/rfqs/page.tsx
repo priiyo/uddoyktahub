@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useApp } from "@/store";
-import { useI18n } from "@/i18n";
+import { useI18n, Code } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { EntHero, HeroStats } from "@/components/ent/kit";
 import { DataTable } from "@/components/shared/data-table";
@@ -35,7 +35,7 @@ export default function SellerRfqInbox() {
       <div className="mt-4">
         <DataTable rows={groups[tab]} onRowClick={(r) => router.push(`/app/sell/rfqs/${r.id}/quote`)} search={(r) => `${r.code} ${r.title}`} empty={{ title: tx("Nothing here", "এখানে কিছু নেই") }}
           columns={[
-            { key: "t", header: tx("Request", "অনুরোধ"), cell: (r) => <span><span className="font-medium text-ink-900">{r.title}</span><span className="block text-[11.5px] text-ink-400">{r.code} · {st.users.find((u) => u.id === r.buyerId)?.name} · {rel(r.createdAt)}</span></span> },
+            { key: "t", header: tx("Request", "অনুরোধ"), cell: (r) => <span><span className="font-medium text-ink-900">{r.title}</span><span className="block text-[11.5px] text-ink-400">{<Code v={r.code} />} · {st.users.find((u) => u.id === r.buyerId)?.name} · {rel(r.createdAt)}</span></span> },
             { key: "b", header: tx("Budget", "বাজেট"), cell: (r) => `${bdt(r.budgetMin)}–${bdt(r.budgetMax)}` },
             { key: "v", header: tx("Type", "ধরন"), cell: (r) => (r.visibility === "invited" ? tx("Invited", "আমন্ত্রিত") : tx("Open", "খোলা")), hideOnMobile: true },
             { key: "d", header: tx("Closes", "বন্ধ"), cell: (r) => date(r.deadline), sort: (r) => r.deadline, hideOnMobile: true },

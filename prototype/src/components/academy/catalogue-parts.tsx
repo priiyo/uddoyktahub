@@ -38,6 +38,7 @@ export function useCats() {
     ["digital", tx("Digital & freelancing", "ডিজিটাল ও ফ্রিল্যান্সিং")],
     ["craft", tx("Craft & brand", "হস্তশিল্প ও ব্র্যান্ড")],
     ["agri", tx("Agri & food", "কৃষি ও খাদ্য")],
+    ["ai", tx("AI for business", "ব্যবসায় এআই")],
   ] as const;
 }
 
@@ -153,7 +154,7 @@ function NextCohortCard({ h, c, trainer, seats }: { h: Cohort; c: Course; traine
 
 /* ───────────────────────── Card B (compact, running cohorts) ───────────────────────── */
 
-export function RunningCohortCard({ h, c, joined, i }: { h: Cohort; c: Course; joined: User[]; i: number }) {
+export function RunningCohortCard({ h, c, joined, count, i }: { h: Cohort; c: Course; joined: User[]; count: number; i: number }) {
   const { tx, L, lang, num } = useI18n();
   const reduce = useReducedMotion();
   const now = useNow(60_000);
@@ -161,7 +162,7 @@ export function RunningCohortCard({ h, c, joined, i }: { h: Cohort; c: Course; j
   const e = new Date(h.endDate).getTime();
   const weeks = Math.max(1, Math.round((e - s) / (7 * DAY)));
   const week = now === null ? 1 : Math.min(weeks, Math.max(1, Math.ceil((now - s) / (7 * DAY))));
-  const pct = Math.round((joined.length / h.capacity) * 100);
+  const pct = Math.round((count / h.capacity) * 100);
   return (
     <motion.div initial={reduce ? false : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ delay: i * 0.08, duration: 0.6, ease: EASE }} whileHover={reduce ? undefined : { y: -4 }} className="min-w-0">
       <Link href={`/programmes/${c.slug}`} className="group flex h-full flex-col rounded-[20px] bg-night-900 p-5 text-white ring-1 ring-black/5 transition-shadow hover:shadow-[0_24px_48px_-24px_rgba(12,38,32,0.6)]">
@@ -182,9 +183,9 @@ export function RunningCohortCard({ h, c, joined, i }: { h: Cohort; c: Course; j
                 <Avatar src={u.photo} name={lang === "bn" ? u.nameBn : u.name} hue={u.avatarHue} size={28} />
               </motion.span>
             ))}
-            {joined.length > 4 && <span className="-ml-2 flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-[10.5px] font-semibold ring-2 ring-night-900">+{num(joined.length - 4)}</span>}
+            {count > 4 && <span className="-ml-2 flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-[10.5px] font-semibold ring-2 ring-night-900">+{num(count - Math.min(4, joined.length))}</span>}
           </div>
-          <span className="text-[12px] text-white/55 tabular">{tx(`${joined.length}/${h.capacity} joined`, `${num(joined.length)}/${num(h.capacity)} যোগ দিয়েছেন`)} · {num(pct)}%</span>
+          <span className="text-[12px] text-white/55 tabular">{tx(`${count}/${h.capacity} joined`, `${num(count)}/${num(h.capacity)} যোগ দিয়েছেন`)} · {num(pct)}%</span>
         </div>
       </Link>
     </motion.div>

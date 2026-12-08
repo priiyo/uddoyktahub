@@ -14,6 +14,7 @@ import { useI18n } from "@/i18n";
 import { useHydrated, useSession } from "@/hooks/use-session";
 import { ROLES } from "@/lib/rbac";
 import { cn } from "@/lib/utils";
+import { TAGLINE_TEXT } from "@/data/demo-facts";
 
 export function PublicShell({ children }: { children: React.ReactNode }) {
   const { tx } = useI18n();
@@ -129,7 +130,7 @@ function PublicDock({ onMenu, isOn, workspace }: { onMenu: () => void; isOn: (h:
 }
 
 function Footer() {
-  const { tx } = useI18n();
+  const { tx, L } = useI18n();
   const p = usePathname();
   const dark = p === "/";
   const cols = [
@@ -143,7 +144,7 @@ function Footer() {
         <div>
           <Logo light sub={tx("Bangladesh · DEMO", "বাংলাদেশ · ডেমো")} />
           <p className="mt-4 max-w-xs text-[13.5px] leading-relaxed">
-            {tx("Learn → Build → Launch → Earn → Scale. A connected path from skills to verified income for Bangladeshi entrepreneurs.", "শিখুন → গড়ুন → চালু করুন → আয় করুন → বড় হোন। বাংলাদেশি উদ্যোক্তাদের দক্ষতা থেকে যাচাইকৃত আয়ের সংযুক্ত পথ।")}
+            {L(TAGLINE_TEXT)}{tx(". A connected path from skills to verified income for Bangladeshi entrepreneurs.", "। বাংলাদেশি উদ্যোক্তাদের দক্ষতা থেকে যাচাইকৃত আয়ের সংযুক্ত পথ।")}
           </p>
           <p className="mt-4 text-[12px] text-white/45">{tx("Prototype for review. Brand, figures and policies are working assumptions, not approved.", "পর্যালোচনার জন্য প্রোটোটাইপ। ব্র্যান্ড, পরিসংখ্যান ও নীতি কার্যকরী অনুমান, অনুমোদিত নয়।")}</p>
         </div>

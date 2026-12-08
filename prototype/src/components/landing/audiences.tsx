@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/rea
 import { BadgeCheck, BookOpenCheck, ClipboardCheck, FileText, MessageSquareText, ShieldCheck, Users } from "lucide-react";
 import { useI18n } from "@/i18n";
 import { cn } from "@/lib/utils";
+import { OUTCOME_COHORT } from "@/data/demo-facts";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -162,7 +163,7 @@ export function LandingAudiences() {
   const reduce = useReducedMotion();
   const [instRef, it] = useTick(2600);
   const barSets = [[32, 44, 38, 52, 46, 71], [28, 36, 48, 42, 58, 64], [40, 34, 46, 56, 50, 78]];
-  const pctSet = [46, 41, 52];
+  const pctSet = [OUTCOME_COHORT.soldPct];
   const cohortBars = barSets[it % barSets.length];
   const paidCount = (it % 4) as number;
 

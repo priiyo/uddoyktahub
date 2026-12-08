@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { MessageSquarePlus, Scale } from "lucide-react";
 import { useApp } from "@/store";
-import { useI18n } from "@/i18n";
+import { useI18n, Code } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { PageHeader, KeyValue } from "@/components/shared/page-header";
 import { Card } from "@/components/ui/card";
@@ -44,13 +44,13 @@ export default function Disputes() {
       <Tabs id="dsp" value={tab} onChange={(t) => { setTab(t); setSel(null); }} tabs={[{ value: "open", label: tx("Open", "খোলা"), count: st.disputes.filter((x) => x.status === "open" || x.status === "investigating").length }, { value: "done", label: tx("Resolved", "নিষ্পত্তি") }]} />
       {rows.length === 0 || !d || !o ? <EmptyState title={tx("No disputes here", "এখানে কোনো বিরোধ নেই")} /> : (
         <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[300px_1fr]">
-          <ul className="space-y-2">{rows.map((x) => <li key={x.id}><button onClick={() => setSel(x.id)} className={cn("w-full rounded-lg border p-3 text-left", d.id === x.id ? "border-brand-500 bg-brand-50/50" : "border-line bg-surface hover:bg-ink-50")}><div className="flex items-center justify-between gap-2"><b className="text-[13.5px] font-medium text-ink-900">{x.code}</b><StatusBadge status={x.status} /></div><p className="text-[12.5px] text-ink-600">{x.reason}</p><p className="text-[12px] text-ink-400">{rel(x.createdAt)}</p>{(x.status === "open" || x.status === "investigating") && !x.sellerRespondedAt && Date.now() > sellerReplyBy(x).getTime() && <span className="mt-1 inline-block rounded bg-danger-50 px-1.5 text-[11px] font-semibold text-danger-700">{tx("Seller reply overdue", "বিক্রেতার উত্তর বিলম্বিত")}</span>}</button></li>)}</ul>
+          <ul className="space-y-2">{rows.map((x) => <li key={x.id}><button onClick={() => setSel(x.id)} className={cn("w-full rounded-lg border p-3 text-left", d.id === x.id ? "border-brand-500 bg-brand-50/50" : "border-line bg-surface hover:bg-ink-50")}><div className="flex items-center justify-between gap-2"><b className="text-[13.5px] font-medium text-ink-900">{<Code v={x.code} />}</b><StatusBadge status={x.status} /></div><p className="text-[12.5px] text-ink-600">{x.reason}</p><p className="text-[12px] text-ink-400">{rel(x.createdAt)}</p>{(x.status === "open" || x.status === "investigating") && !x.sellerRespondedAt && Date.now() > sellerReplyBy(x).getTime() && <span className="mt-1 inline-block rounded bg-danger-50 px-1.5 text-[11px] font-semibold text-danger-700">{tx("Seller reply overdue", "বিক্রেতার উত্তর বিলম্বিত")}</span>}</button></li>)}</ul>
           <div className="space-y-4">
             <Card className="p-5">
-              <div className="flex flex-wrap items-center gap-2"><Scale className="h-5 w-5 text-ink-500" /><p className="text-[17px] font-semibold text-ink-900">{d.code} · {d.reason}</p><StatusBadge status={d.status} /></div>
+              <div className="flex flex-wrap items-center gap-2"><Scale className="h-5 w-5 text-ink-500" /><p className="text-[17px] font-semibold text-ink-900">{<Code v={d.code} />} · {d.reason}</p><StatusBadge status={d.status} /></div>
               <p className="mt-2 text-[13.5px] text-ink-700">“{d.detail}”</p>
               <div className="mt-4"><KeyValue cols={3} items={[
-                { k: tx("Order", "অর্ডার"), v: <Link className="text-brand-700 hover:underline" href={`/app/orders/${o.id}`}>{o.code}</Link> },
+                { k: tx("Order", "অর্ডার"), v: <Link className="text-brand-700 hover:underline" href={`/app/orders/${o.id}`}>{<Code v={o.code} />}</Link> },
                 { k: tx("Amount", "পরিমাণ"), v: bdt(o.amount) },
                 { k: tx("Raised by", "উত্থাপনকারী"), v: name(d.raisedBy) },
                 { k: tx("Buyer", "ক্রেতা"), v: name(o.buyerId) },

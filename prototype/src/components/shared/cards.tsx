@@ -18,6 +18,7 @@ import { photoFor, photoUrl, type Photo } from "@/data/photos";
  */
 export function Cover({ hue, seed = 1, className, label, children, photoId, photo, width = 800, priority, src }: { src?: string; hue: number; seed?: number; className?: string; label?: string; children?: React.ReactNode; photoId?: string; photo?: Photo; width?: number; priority?: boolean }) {
   const ph = photo ?? photoFor(photoId);
+  const { lang } = useI18n();
   const [failed, setFailed] = useState(false);
   const r = (n: number) => ((Math.sin(seed * 9301 + n * 49297) + 1) / 2) % 1;
   return (
@@ -31,7 +32,7 @@ export function Cover({ hue, seed = 1, className, label, children, photoId, phot
       ) : ph && !failed ? (
         <>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={photoUrl(ph, width)} srcSet={`${photoUrl(ph, Math.round(width / 2))} ${Math.round(width / 2)}w, ${photoUrl(ph, width)} ${width}w, ${photoUrl(ph, width * 2)} ${width * 2}w`} sizes="(max-width: 640px) 100vw, 50vw" alt={label ?? ph.alt} loading={priority ? "eager" : "lazy"} decoding="async" onError={() => setFailed(true)} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+          <img src={photoUrl(ph, width)} srcSet={`${photoUrl(ph, Math.round(width / 2))} ${Math.round(width / 2)}w, ${photoUrl(ph, width)} ${width}w, ${photoUrl(ph, width * 2)} ${width * 2}w`} sizes="(max-width: 640px) 100vw, 50vw" alt={label ?? (lang === "bn" && ph.bn ? ph.bn : ph.alt)} loading={priority ? "eager" : "lazy"} decoding="async" onError={() => setFailed(true)} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-900/25 via-transparent to-transparent" aria-hidden />
         </>
       ) : (
@@ -96,7 +97,7 @@ export function ListingCard({ l, compact }: { l: Listing; compact?: boolean }) {
           </div>
           <div className="absolute bottom-2.5 left-2.5 flex gap-1.5">
 
-            <span className="rounded-full bg-market-50/95 px-2 py-0.5 text-[10.5px] font-semibold text-market-600 backdrop-blur">{l.kind === "service" ? tx("Service", "সেবা") : l.kind === "product" ? tx("Product", "পণ্য") : tx("Digital", "ডিজিটাল")}</span>
+            <span className="rounded-full bg-market-50/95 px-2 py-0.5 text-[10.5px] font-semibold text-market-600 backdrop-blur">{l.kind === "service" ? tx("Service", "সেবা") : l.kind === "product" ? tx("Product · Phase 2", "পণ্য · ধাপ ২") : tx("Digital · Phase 3", "ডিজিটাল · ধাপ ৩")}</span>
           </div>
         </Cover>
         <div className="flex flex-1 flex-col p-3.5">

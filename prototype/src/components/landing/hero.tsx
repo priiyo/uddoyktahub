@@ -3,10 +3,13 @@ import Link from "next/link";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { animate, AnimatePresence, motion, useInView, useMotionValue, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { ArrowRight, BadgeCheck, CheckCircle2, Circle, GraduationCap, Lightbulb, Store } from "lucide-react";
-import { useI18n } from "@/i18n";
+import { useI18n, Code } from "@/i18n";
 import dynamic from "next/dynamic";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { TAGLINE_TEXT, HERO_ORDER, heroOrderTotal, OUTCOME_COHORT, RUNNING_COHORT } from "@/data/demo-facts";
+import { cohortHeadcount } from "@/lib/cohort";
+import { useApp } from "@/store";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -122,7 +125,7 @@ function CountUp({ to, run, fmt }: { to: number; run: number; fmt: (n: number) =
 
 /** The four looping sample cards. Own component so the 1.9 s loop re-renders only the cards, never the headline. */
 function HeroCards({ scroll }: { scroll: MotionValue<number> }) {
-  const { tx, bdt, num } = useI18n();
+  const { tx, L, bdt, num } = useI18n();
   const reduce = useReducedMotion();
   const rich = useRichMotion();
   const ref = useRef<HTMLDivElement>(null);
@@ -131,7 +134,9 @@ function HeroCards({ scroll }: { scroll: MotionValue<number> }) {
   const y3 = useTransform(scroll, [0, 1], [0, -50]);
   const y4 = useTransform(scroll, [0, 1], [0, -120]);
   const barSets = [[28, 41, 36, 58, 72, 66], [22, 35, 48, 44, 63, 80], [34, 30, 52, 61, 58, 74], [26, 44, 40, 66, 70, 88]];
-  const pcts = [56, 64, 73, 81];
+  const pcts = [56, 64, 73, RUNNING_COHORT.avgProgress];
+  const raj = useApp((s) => s.cohorts.find((c) => c.id === RUNNING_COHORT.id));
+  const rajCount = useApp((s) => (raj ? cohortHeadcount(raj, s.enrollments) : 0));
   const inView = useInView(ref, { margin: "-40px 0px" });
   const near = useInView(ref, { once: true, margin: "200px 0px" });
   const [phase, setPhase] = useState(0);
@@ -143,7 +148,7 @@ function HeroCards({ scroll }: { scroll: MotionValue<number> }) {
   }, [reduce, inView]);
   const ph = reduce ? 3 : phase;
   const bars = barSets[ph];
-  const pct = reduce ? 56 : pcts[ph];
+  const pct = reduce ? RUNNING_COHORT.avgProgress : pcts[ph];
 
   return (
         <div ref={ref} className="relative h-[660px] sm:h-[720px] min-[1600px]:h-[470px]" aria-label={tx("Sample screens from the platform", "প্ল্যাটফর্মের নমুনা স্ক্রিন")} role="img">
@@ -153,15 +158,15 @@ function HeroCards({ scroll }: { scroll: MotionValue<number> }) {
           </div>
           <Float y={y1} delay={0.35} rotate={-2} bob={0} parallax={rich} className="top-0 left-0 w-[78%] sm:w-[55%]">
             <div className="flex items-center gap-2 text-[11.5px] text-white/60">
-              <GraduationCap className="h-3.5 w-3.5 text-[#9aa6ff]" /> {tx("Academy · Rajshahi Cohort 1", "একাডেমি · রাজশাহী ব্যাচ ১")}
+              <GraduationCap className="h-3.5 w-3.5 text-[#9aa6ff]" /> {tx("Academy", "একাডেমি")} · {L(RUNNING_COHORT.name)}
             </div>
             <p className="mt-2 text-[15px] font-semibold">{tx("Business Foundations", "ব্যবসার ভিত্তি")}</p>
             <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10">
-              <motion.div className="relative h-full overflow-hidden rounded-full bg-[#9aa6ff]" initial={{ width: reduce ? "56%" : 0 }} animate={{ width: `${pct}%` }} transition={{ duration: ph === 0 ? 0.6 : 1.2, ease: EASE }}>
+              <motion.div className="relative h-full overflow-hidden rounded-full bg-[#9aa6ff]" initial={{ width: reduce ? `${RUNNING_COHORT.avgProgress}%` : 0 }} animate={{ width: `${pct}%` }} transition={{ duration: ph === 0 ? 0.6 : 1.2, ease: EASE }}>
                 {!reduce && <span className="bar-shine absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/60 to-transparent" />}
               </motion.div>
             </div>
-            <div className="mt-2 flex justify-between text-[11.5px] text-white/55"><span className="tabular">{num(pct)}% {tx("done", "সম্পন্ন")}</span><span>{tx("38 learners", "৩৮ জন")}</span></div>
+            <div className="mt-2 flex justify-between text-[11.5px] text-white/55"><span className="tabular">{num(pct)}% {tx("done", "সম্পন্ন")}</span><span>{tx(`${rajCount} learners`, `${num(rajCount)} জন`)}</span></div>
           </Float>
 
           <Float y={y2} delay={0.55} rotate={2} bob={1} parallax={rich} className="top-[140px] right-0 w-[70%] sm:top-[92px] sm:w-[44%]">
@@ -170,7 +175,7 @@ function HeroCards({ scroll }: { scroll: MotionValue<number> }) {
             </div>
             <ul className="mt-2.5 space-y-1.5 text-[12.5px]">
               {[
-                [true, tx("Price set: ৳2,200 per set", "দাম: সেটপ্রতি ৳২,২০০")],
+                [true, tx(`Price set: ${bdt(HERO_ORDER.unit)} per set`, `দাম: সেটপ্রতি ${bdt(HERO_ORDER.unit)}`)],
                 [true, tx("Delivery in 5 days", "৫ দিনে ডেলিভারি")],
                 [ph >= 2, tx("Add 3 sample photos", "৩টি নমুনা ছবি দিন")],
               ].map(([ok, t]) => (
@@ -192,11 +197,11 @@ function HeroCards({ scroll }: { scroll: MotionValue<number> }) {
 
           <Float y={y3} delay={0.75} rotate={-1} bob={2} parallax={rich} className="top-[300px] left-[4%] w-[72%] sm:top-[258px] sm:left-[1%] sm:w-[53%]">
             <div className="flex items-center gap-2 text-[11.5px] text-white/60">
-              <Store className="h-3.5 w-3.5 text-mint-400" /> ORD-2026-1175
+              <Store className="h-3.5 w-3.5 text-mint-400" /> <Code v={HERO_ORDER.code} />
             </div>
             <div className="mt-2 flex items-end justify-between">
-              <p className="text-[13px] text-white/75">{tx("Cushion covers ×4", "কুশন কভার ×৪")}</p>
-              <p className="text-[20px] font-semibold tabular"><CountUp to={7050} run={loop} fmt={(n) => bdt(n)} /></p>
+              <p className="text-[13px] text-white/75">{tx(`Cushion cover sets ×${HERO_ORDER.qty}`, `কুশন কভার সেট ×${num(HERO_ORDER.qty)}`)}</p>
+              <p className="text-[20px] font-semibold tabular"><CountUp to={heroOrderTotal} run={loop} fmt={(n) => bdt(n)} /></p>
             </div>
             <div className="mt-2 h-[22px]">
               <AnimatePresence mode="wait" initial={false}>
@@ -227,7 +232,7 @@ function HeroCards({ scroll }: { scroll: MotionValue<number> }) {
 
 /** Dark hero with grid, glow, split headline and floating product cards that drift at different speeds on scroll. */
 export function LandingHero() {
-  const { tx, bdt, num } = useI18n();
+  const { tx, L, bdt, num } = useI18n();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const rich = useRichMotion();
@@ -243,12 +248,12 @@ export function LandingHero() {
         <div>
           <div style={{ animationDelay: "0s" }} className="hero-fade inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] py-1 pr-3 pl-1 text-[12.5px] text-white/75">
             <span className="rounded-full bg-lime-300 px-2 py-0.5 text-[11px] font-semibold text-night-900">DEMO</span>
-            {tx("Learn → Build → Launch → Earn → Scale", "শিখুন → গড়ুন → চালু → আয় → বড় হোন")}
+            {L(TAGLINE_TEXT)}
           </div>
           <div className="mt-6">
             <SplitHeadline
               parts={[
-                { text: tx("Training that ends with a", "প্রশিক্ষণের শেষে শুধু সনদ নয়,") },
+                { text: tx("Training built to reach a", "প্রশিক্ষণ, যার লক্ষ্য") },
                 { text: tx("paying customer.", "সত্যিকারের ক্রেতা।"), accent: true },
               ]}
             />
@@ -280,9 +285,9 @@ export function LandingHero() {
               <dl style={{ animationDelay: "0.9s" }} className="hero-fade mt-9 max-w-md border-t border-white/10 pt-5">
                 <div className="grid grid-cols-3 gap-4">
                   {[
-                    [`${num(48)}%`, tx("sold something within 12 weeks", "১২ সপ্তাহে কিছু বিক্রি করেছেন")],
-                    [bdt(2200), tx("typical first order", "সাধারণ প্রথম অর্ডার")],
-                    [`${num(33)}/${num(40)}`, tx("finished the course", "কোর্স শেষ করেছেন")],
+                    [`${num(OUTCOME_COHORT.soldPct)}%`, tx("sold something within 12 weeks", "১২ সপ্তাহে কিছু বিক্রি করেছেন")],
+                    [bdt(OUTCOME_COHORT.typicalFirstOrder), tx("typical first order", "সাধারণ প্রথম অর্ডার")],
+                    [`${num(OUTCOME_COHORT.finished)}/${num(OUTCOME_COHORT.funded)}`, tx("finished the course", "কোর্স শেষ করেছেন")],
                   ].map(([v, l]) => (
                     <div key={String(l)}>
                       <dt className="text-[24px] font-semibold tracking-tight text-white tabular">{v}</dt>
@@ -290,7 +295,7 @@ export function LandingHero() {
                     </div>
                   ))}
                 </div>
-                <p className="mt-3 text-[11px] text-white/40">{tx("One sample cohort · DEMO figures, not results", "একটি নমুনা ব্যাচ · ডেমো সংখ্যা, প্রকৃত ফল নয়")}</p>
+                <p className="mt-3 text-[11px] text-white/40">{tx(`Sample cohort: ${OUTCOME_COHORT.name.en} · DEMO figures, not results`, `নমুনা ব্যাচ: ${OUTCOME_COHORT.name.bn} · ডেমো সংখ্যা, প্রকৃত ফল নয়`)}</p>
               </dl>
             </>
         </div>

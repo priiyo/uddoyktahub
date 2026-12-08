@@ -1,6 +1,6 @@
 "use client";
 import { useApp } from "@/store";
-import { useI18n } from "@/i18n";
+import { useI18n, Code } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { EntHero } from "@/components/ent/kit";
 import { Card, CardHeader } from "@/components/ui/card";
@@ -48,7 +48,7 @@ export default function Earnings() {
         <div className="px-1 pb-2">
           <DataTable rows={orders} exportName="earnings" search={(o) => `${o.code} ${o.title.en}`} empty={{ title: tx("No paid orders yet", "এখনো পরিশোধিত অর্ডার নেই") }}
             columns={[
-              { key: "o", header: tx("Order", "অর্ডার"), cell: (o) => <span><span className="font-medium text-ink-900">{o.code}</span><span className="block text-[11.5px] text-ink-400">{L(o.title)} · {date(o.createdAt)}</span></span>, sort: (o) => o.createdAt },
+              { key: "o", header: tx("Order", "অর্ডার"), cell: (o) => <span><span className="font-medium text-ink-900">{<Code v={o.code} />}</span><span className="block text-[11.5px] text-ink-400">{L(o.title)} · {date(o.createdAt)}</span></span>, sort: (o) => o.createdAt },
               { key: "g", header: tx("Amount", "পরিমাণ"), cell: (o) => <span className="tabular">{bdt(o.amount)}</span> },
               { key: "f", header: tx("Fee", "ফি"), cell: (o) => <span className="tabular text-ink-500">−{bdt(Math.round((o.amount * o.feePct) / 100))} ({num(o.feePct)}%)</span>, hideOnMobile: true },
               { key: "n", header: tx("Net", "নিট"), cell: (o) => <span className="tabular font-medium">{o.status === "refunded" ? bdt(0) : bdt(o.amount - Math.round((o.amount * o.feePct) / 100))}</span> },
@@ -59,7 +59,7 @@ export default function Earnings() {
       <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2">
         <Card>
           <CardHeader title={tx("Settlement statements", "সেটেলমেন্ট বিবরণী")} />
-          {stmts.length === 0 ? <p className="px-5 pb-5 text-[13px] text-ink-500">{tx("No statements yet.", "এখনো কোনো বিবরণী নেই।")}</p> : <ul className="divide-y divide-line">{stmts.map((s) => <li key={s.id} className="flex items-center gap-3 px-5 py-2.5 text-[13px]"><span className="flex-1"><b className="font-medium text-ink-900">{s.period}</b><span className="block text-[11.5px] text-ink-400">{s.code} · {tx(`${s.orders.length} orders`, `${num(s.orders.length)}টি অর্ডার`)}</span></span><span className="tabular">{bdt(s.net)}</span><StatusBadge status={s.status} /></li>)}</ul>}
+          {stmts.length === 0 ? <p className="px-5 pb-5 text-[13px] text-ink-500">{tx("No statements yet.", "এখনো কোনো বিবরণী নেই।")}</p> : <ul className="divide-y divide-line">{stmts.map((s) => <li key={s.id} className="flex items-center gap-3 px-5 py-2.5 text-[13px]"><span className="flex-1"><b className="font-medium text-ink-900">{s.period}</b><span className="block text-[11.5px] text-ink-400">{<Code v={s.code} />} · {tx(`${s.orders.length} orders`, `${num(s.orders.length)}টি অর্ডার`)}</span></span><span className="tabular">{bdt(s.net)}</span><StatusBadge status={s.status} /></li>)}</ul>}
         </Card>
         <PlaceholderPanel status="E" title={tx("Payouts", "পেআউট")} note={tx("Moving money to sellers is out of scope for the MVP (BR-012, C-02) and pending AP-02. Statements show what is owed; any transfer happens outside the platform.", "বিক্রেতাদের কাছে টাকা পাঠানো এমভিপির বাইরে (BR-012, C-02) এবং AP-02-এর অপেক্ষায়। বিবরণীতে প্রাপ্য দেখায়; যেকোনো স্থানান্তর প্ল্যাটফর্মের বাইরে হয়।")} />
       </div>

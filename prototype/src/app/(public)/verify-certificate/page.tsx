@@ -5,7 +5,7 @@ import { useHydrated } from "@/hooks/use-session";
 import { AnimatePresence, motion } from "motion/react";
 import { BadgeCheck, Search, ShieldAlert } from "lucide-react";
 import { useApp } from "@/store";
-import { useI18n } from "@/i18n";
+import { useI18n, Code } from "@/i18n";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/form";
 import { Card } from "@/components/ui/card";
@@ -42,7 +42,7 @@ function Verify() {
         <Input value={code} onChange={(e) => setCode(e.target.value)} placeholder="UH-CRT-0001" aria-label={tx("Certificate code", "সনদ কোড")} leading={<Search className="h-4 w-4" />} />
         <Button type="submit" loading={busy}>{tx("Verify", "যাচাই")}</Button>
       </form>
-      <p className="mt-2 text-center text-[12px] text-ink-400">{tx("Try a sample code:", "নমুনা কোড:")} {st.certificates.slice(0, 2).map((c) => <button key={c.id} className="mx-1 font-mono text-brand-700 underline" onClick={() => { setCode(c.code); check(c.code); }}>{c.code}</button>)}</p>
+      <p className="mt-2 text-center text-[12px] text-ink-400">{tx("Try a sample code:", "নমুনা কোড:")} {st.certificates.slice(0, 2).map((c) => <button key={c.id} className="mx-1 font-mono text-brand-700 underline" onClick={() => { setCode(c.code); check(c.code); }}>{<Code v={c.code} />}</button>)}</p>
       <AnimatePresence mode="wait">
         {res !== "none" && (
           <motion.div key={res + found} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-8 space-y-4">

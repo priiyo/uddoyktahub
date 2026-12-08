@@ -20,6 +20,7 @@ import { PaymentSimulator } from "@/components/shared/payment-simulator";
 import { toast } from "@/components/ui/toast";
 import { enrol, lessonsOf, recordCoursePayment, resumeLesson } from "@/services/academy";
 import { cn } from "@/lib/utils";
+import { cohortHeadcount } from "@/lib/cohort";
 
 const KIND_ICON = { video: PlayCircle, reading: BookOpen, quiz: FileQuestion, assignment: PenLine, live: Radio };
 
@@ -67,7 +68,7 @@ function CourseDetailInner() {
             <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[13.5px] text-ink-600">
               {c.rating > 0 && <span className="flex items-center gap-1.5"><Star className="h-4 w-4 fill-gold-400 text-gold-400" /><b className="text-ink-900">{dec(c.rating)}</b></span>}
               <span className="flex items-center gap-1.5"><Users className="h-4 w-4" />{num(c.learners)} {tx("learners", "শিক্ষার্থী")}</span>
-              <span className="flex items-center gap-1.5"><Clock className="h-4 w-4" />{num(c.hours)} {tx("hours", "ঘণ্টা")}</span>
+              <span className="flex items-center gap-1.5"><Clock className="h-4 w-4" />{tx(`${c.hours} hours total`, `মোট ${num(c.hours)} ঘণ্টা`)}</span>
               <span className="flex items-center gap-1.5"><Globe2 className="h-4 w-4" />{c.language === "both" ? "বাংলা + English" : c.language === "bn" ? "বাংলা" : "English"}</span>
               <span>{tx("Version", "সংস্করণ")} {num(c.version)} · {tx("updated", "হালনাগাদ")} {date(c.updatedAt)}</span>
             </div>
@@ -99,7 +100,7 @@ function CourseDetailInner() {
       <div className="mx-auto grid grid-cols-1 max-w-[1240px] gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[1.4fr_1fr]">
         <div>
           <h2 className="text-[20px] font-semibold">{tx("Curriculum", "পাঠ্যক্রম")}</h2>
-          <p className="mt-1 text-[13px] text-ink-500">{tx(`${c.modules.length} modules · ${lessons.length} lessons · ${Math.round(mins / 60 * 10) / 10} hrs of content`, `${num(c.modules.length)}টি মডিউল · ${num(lessons.length)}টি পাঠ · ${num(Math.round(mins))} মিনিট কনটেন্ট`)}</p>
+          <p className="mt-1 text-[13px] text-ink-500">{tx(`${c.modules.length} modules · ${lessons.length} lessons · ${Math.round(mins / 60 * 10) / 10} hrs recorded, the other ${Math.max(0, Math.round((c.hours - mins / 60) * 10) / 10)} hrs are live sessions and practice`, `${num(c.modules.length)}টি মডিউল · ${num(lessons.length)}টি পাঠ · ${dec(Math.round(mins / 60 * 10) / 10)} ঘণ্টা রেকর্ড করা, বাকি ${dec(Math.max(0, Math.round((c.hours - mins / 60) * 10) / 10))} ঘণ্টা লাইভ সেশন ও অনুশীলন`)}</p>
           <div className="mt-4 overflow-hidden rounded-lg border border-line bg-surface">
             {c.modules.map((m, mi) => (
               <div key={m.id} className={cn(mi > 0 && "border-t border-line")}>
@@ -130,15 +131,15 @@ function CourseDetailInner() {
           )}
         </div>
         <div>
-          <h2 className="text-[20px] font-semibold">{tx("Upcoming cohorts", "আসন্ন ব্যাচ")}</h2>
+          <h2 className="text-[20px] font-semibold">{tx("Cohorts", "ব্যাচ")}</h2>
           <div className="mt-4 space-y-3">
             {cohorts.length === 0 && <p className="text-[13px] text-ink-500">{tx("No cohorts scheduled. You can learn self-paced.", "কোনো ব্যাচ নির্ধারিত নেই। নিজের গতিতে শিখতে পারেন।")}</p>}
             {cohorts.map((h) => {
               const org = st.orgs.find((o) => o.id === h.orgId)!;
-              const seats = st.enrollments.filter((e) => e.cohortId === h.id && e.status === "active").length;
+              const seats = cohortHeadcount(h, st.enrollments);
               return (
                 <Card key={h.id} className="p-4">
-                  <div className="flex items-start justify-between gap-3"><p className="text-[14px] font-semibold">{L(h.name)}</p><span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-700">{h.status === "running" ? tx("Running", "চলমান") : tx("Planned", "পরিকল্পিত")}</span></div>
+                  <div className="flex items-start justify-between gap-3"><p className="text-[14px] font-semibold">{L(h.name)}</p><span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-700">{h.status === "running" ? tx("Running now", "এখন চলছে") : tx("Upcoming", "আসন্ন")}</span></div>
                   <p className="mt-1 text-[12.5px] text-ink-500">{L(org.name)}</p>
                   <div className="mt-3 space-y-1.5 text-[12.5px] text-ink-600">
                     <p className="flex items-center gap-2"><CalendarDays className="h-3.5 w-3.5" />{date(h.startDate)} – {date(h.endDate)} · {L(h.schedule)}</p>

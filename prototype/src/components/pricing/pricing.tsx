@@ -6,7 +6,7 @@ import { ArrowRight, Building2, Check, ChevronDown, Minus, Percent, Sparkles, St
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { Button } from "@/components/ui/button";
-import { PLANS, planPrice } from "@/data/plans";
+import { ACCELERATOR, PLANS, planPrice } from "@/data/plans";
 import { cn } from "@/lib/utils";
 import type { Subscription } from "@/data/types";
 
@@ -32,13 +32,13 @@ export function Pricing() {
   // Comparison rows, taken from the plan feature lists (higher tiers include lower-tier features).
   const Y = true, N = false;
   const rows: { l: string; v: (string | boolean)[] }[] = [
-    { l: tx("Open courses", "উন্মুক্ত কোর্স"), v: [Y, Y, Y, Y] },
+    { l: tx("Courses included", "অন্তর্ভুক্ত কোর্স"), v: [tx("Free only", "শুধু ফ্রি"), tx("Beginner", "প্রাথমিক"), tx("+ Intermediate", "+ মধ্যম"), tx("All + AI track", "সব + এআই ট্র্যাক")] },
     { l: tx("Live listings", "সক্রিয় লিস্টিং"), v: [num(1), num(5), num(15), tx("Unlimited", "সীমাহীন")] },
-    { l: tx("Business Studio", "বিজনেস স্টুডিও"), v: [tx("Basics", "মৌলিক"), tx("Full templates", "সম্পূর্ণ টেমপ্লেট"), tx("Full templates", "সম্পূর্ণ টেমপ্লেট"), tx("Full templates", "সম্পূর্ণ টেমপ্লেট")] },
-    { l: tx("AI assist", "এআই সহায়তা"), v: [tx("5 a day", "দিনে ৫"), tx("20 a day", "দিনে ২০"), tx("20 a day", "দিনে ২০"), tx("20 a day", "দিনে ২০")] },
-    { l: tx("RFQ inbox", "আরএফকিউ ইনবক্স"), v: [N, Y, Y, Y] },
+    { l: tx("Marketplaces", "মার্কেটপ্লেস"), v: [tx("Services", "সেবা"), tx("Services", "সেবা"), tx("Services", "সেবা"), tx("All three", "তিনটিই")] },
+    { l: tx("AI assistant", "এআই সহায়ক"), v: [tx("5 a day", "দিনে ৫"), tx("20 a day", "দিনে ২০"), tx("50 a day", "দিনে ৫০"), tx("200 a day", "দিনে ২০০")] },
+    { l: tx("RFQ inbox", "আরএফকিউ ইনবক্স"), v: [N, N, Y, Y] },
+    { l: tx("Mentorship", "মেন্টরশিপ"), v: [N, N, N, tx("1 a month", "মাসে ১")] },
     { l: tx("Team members", "টিম সদস্য"), v: [N, N, num(5), num(20)] },
-    { l: tx("Sales and order reports", "বিক্রি ও অর্ডার রিপোর্ট"), v: [N, N, Y, Y] },
   ];
 
   return (
@@ -121,6 +121,21 @@ export function Pricing() {
             </motion.div>
           );
         })}
+      </div>
+
+      {/* Accelerator (by application, price range) */}
+      <div className="mx-auto mt-8 max-w-[1180px] px-4 sm:px-6">
+        <div data-testid="plan-accelerator" className="grid grid-cols-1 gap-5 rounded-[24px] bg-night-900 p-6 text-white sm:p-7 md:grid-cols-[1fr_1.3fr_auto] md:items-center">
+          <div className="min-w-0">
+            <p className="text-[17px] font-semibold">{L(ACCELERATOR.name)}</p>
+            <p className="mt-1 text-[13px] text-white/65">{L(ACCELERATOR.tagline)}</p>
+            <p className="mt-3 text-[26px] leading-none font-semibold tabular">{bdt(ACCELERATOR.from)}–{bdt(ACCELERATOR.to)}<span className="ml-1 text-[13px] font-normal text-white/60">/{tx("month", "মাস")}</span></p>
+          </div>
+          <ul className="min-w-0 space-y-2 text-[13.5px] text-white/85">
+            {ACCELERATOR.features.map((f, k) => <li key={k} className="flex gap-2.5"><Check className="mt-0.5 h-4 w-4 shrink-0 text-lime-300" strokeWidth={3} />{L(f)}</li>)}
+          </ul>
+          <Link href="/contact?topic=institution"><Button variant="lime" className="w-full md:w-auto">{tx("Apply", "আবেদন করুন")}<ArrowRight className="h-4 w-4" /></Button></Link>
+        </div>
       </div>
 
       {/* Seller fee + institutions */}

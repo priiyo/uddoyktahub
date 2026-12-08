@@ -6,15 +6,15 @@ import permissions from "@/data/trace/permissions.json";
 export const ROLES: Record<RoleCode, { name: Bi; short: Bi; home: string; tone: string; dashboards: string[] }> = {
   VIS: { name: { en: "Visitor", bn: "দর্শনার্থী" }, short: { en: "Visitor", bn: "দর্শনার্থী" }, home: "/", tone: "#7a8199", dashboards: [] },
   ENT: { name: { en: "Entrepreneur / learner", bn: "উদ্যোক্তা / শিক্ষার্থী" }, short: { en: "Entrepreneur", bn: "উদ্যোক্তা" }, home: "/app/start", tone: "#0f5c4d", dashboards: ["D06", "D05", "D09", "D12"] },
-  TRN: { name: { en: "Trainer / mentor", bn: "প্রশিক্ষক / মেন্টর" }, short: { en: "Trainer", bn: "প্রশিক্ষক" }, home: "/app/train", tone: "#2563a8", dashboards: ["D04"] },
-  INS: { name: { en: "Institution admin", bn: "প্রতিষ্ঠান অ্যাডমিন" }, short: { en: "Institution", bn: "প্রতিষ্ঠান" }, home: "/app/institution", tone: "#6b4ab0", dashboards: ["D03", "D15", "D12"] },
+  TRN: { name: { en: "Trainer / course instructor / mentor", bn: "প্রশিক্ষক / কোর্স ইনস্ট্রাক্টর / মেন্টর" }, short: { en: "Trainer", bn: "প্রশিক্ষক" }, home: "/app/train", tone: "#2563a8", dashboards: ["D04"] },
+  INS: { name: { en: "Institution / training provider", bn: "প্রতিষ্ঠান / প্রশিক্ষণ প্রদানকারী" }, short: { en: "Institution", bn: "প্রতিষ্ঠান" }, home: "/app/institution", tone: "#6b4ab0", dashboards: ["D03", "D15", "D12"] },
   SME: { name: { en: "SME client", bn: "এসএমই ক্লায়েন্ট" }, short: { en: "SME", bn: "এসএমই" }, home: "/app/sme", tone: "#9a5b00", dashboards: ["D08", "D09"] },
   SEL: { name: { en: "Seller / service provider", bn: "বিক্রেতা / সেবা প্রদানকারী" }, short: { en: "Seller", bn: "বিক্রেতা" }, home: "/app/sell", tone: "#16794a", dashboards: ["D10", "D07"] },
   BUY: { name: { en: "Buyer / corporate buyer", bn: "ক্রেতা / কর্পোরেট ক্রেতা" }, short: { en: "Buyer", bn: "ক্রেতা" }, home: "/app/buy", tone: "#1f5fbf", dashboards: ["D11"] },
   OPS: { name: { en: "Marketplace operations", bn: "মার্কেটপ্লেস অপারেশনস" }, short: { en: "Operations", bn: "অপারেশনস" }, home: "/app/ops", tone: "#0c4b3f", dashboards: ["D02", "D15"] },
   FIN: { name: { en: "Finance", bn: "ফাইন্যান্স" }, short: { en: "Finance", bn: "ফাইন্যান্স" }, home: "/app/finance", tone: "#7a4800", dashboards: ["D13"] },
   SUP: { name: { en: "Support", bn: "সাপোর্ট" }, short: { en: "Support", bn: "সাপোর্ট" }, home: "/app/support/dashboard", tone: "#434a60", dashboards: ["D14"] },
-  ADM: { name: { en: "Platform admin", bn: "প্ল্যাটফর্ম অ্যাডমিন" }, short: { en: "Admin", bn: "অ্যাডমিন" }, home: "/app/admin", tone: "#14213d", dashboards: ["D01", "D02", "D13", "D15", "D16", "D17", "D18", "D19", "D20"] },
+  ADM: { name: { en: "Super admin (platform)", bn: "সুপার অ্যাডমিন (প্ল্যাটফর্ম)" }, short: { en: "Admin", bn: "অ্যাডমিন" }, home: "/app/admin", tone: "#14213d", dashboards: ["D01", "D02", "D13", "D15", "D16", "D17", "D18", "D19", "D20"] },
   AUD: { name: { en: "Auditor", bn: "নিরীক্ষক" }, short: { en: "Auditor", bn: "নিরীক্ষক" }, home: "/app/audit", tone: "#5a6178", dashboards: ["D19", "D15"] },
 };
 

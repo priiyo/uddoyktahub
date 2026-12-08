@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Copy, RefreshCcw } from "lucide-react";
 import { useApp } from "@/store";
-import { useI18n } from "@/i18n";
+import { useI18n, Code } from "@/i18n";
 import { PageHeader } from "@/components/shared/page-header";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -33,7 +33,7 @@ export default function Integrations() {
         <ul className="divide-y divide-line">{callbacks.slice(0, n).map((c) => (
           <li key={c.key} className="flex flex-wrap items-center gap-3 px-5 py-2.5 text-[13px]">
             {c.duplicate ? <Copy className="h-4 w-4 text-warning-600" /> : <RefreshCcw className="h-4 w-4 text-ink-400" />}
-            <span className="min-w-0 flex-1"><span className="font-mono text-[12.5px] text-ink-900">{c.event}</span><span className="block text-[12px] text-ink-500">{c.p.code} · {c.p.pspRef} · {dateTime(c.at)}{c.duplicate ? tx(" · duplicate ignored", " · ডুপ্লিকেট উপেক্ষিত") : ""}</span></span>
+            <span className="min-w-0 flex-1"><span className="font-mono text-[12.5px] text-ink-900">{c.event}</span><span className="block text-[12px] text-ink-500">{<Code v={c.p.code} />} · {c.p.pspRef} · {dateTime(c.at)}{c.duplicate ? tx(" · duplicate ignored", " · ডুপ্লিকেট উপেক্ষিত") : ""}</span></span>
             {!c.duplicate && c.event.endsWith("succeeded") && <Button size="sm" variant="ghost" onClick={() => { const before = st.orders.find((o) => o.id === c.p.orderId)?.status; replayCallback(c.p.id); toast.success(tx(`Duplicate logged and ignored. Order status unchanged (${before ?? "n/a"}).`, `ডুপ্লিকেট লগ হয়ে উপেক্ষিত। অর্ডারের অবস্থা অপরিবর্তিত (${before ?? "n/a"})।`)); }}>{tx("Replay duplicate", "ডুপ্লিকেট রিপ্লে")}</Button>}
           </li>))}</ul>
         {callbacks.length > n && <div className="border-t border-line p-3 text-center"><Button size="sm" variant="ghost" onClick={() => setN(n + 10)}>{tx("Show more", "আরও দেখুন")}</Button></div>}

@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useApp } from "@/store";
-import { useI18n } from "@/i18n";
+import { useI18n, Code } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { EntHero } from "@/components/ent/kit";
 import { OrderTrackMini } from "@/components/market/order-track";
@@ -57,7 +57,7 @@ export default function OrdersList() {
         <DataTable rows={rows} onRowClick={(o) => router.push(`/app/orders/${o.id}`)} search={(o) => `${o.code} ${o.title.en} ${o.title.bn} ${counter(o)?.name ?? ""}`} exportName="orders" initialSort={{ key: "c", dir: "desc" }}
           empty={{ title: tx("No orders here", "এখানে কোনো অর্ডার নেই") }}
           columns={[
-            { key: "code", header: tx("Order", "অর্ডার"), cell: (o) => <span className="font-mono text-[12.5px]">{o.code}</span> },
+            { key: "code", header: tx("Order", "অর্ডার"), cell: (o) => <span className="font-mono text-[12.5px]">{<Code v={o.code} />}</span> },
             { key: "t", header: tx("Item", "আইটেম"), cell: (o) => <span className="font-medium text-ink-900">{L(o.title)}</span> },
             { key: "p", header: backOffice ? tx("Buyer → seller", "ক্রেতা → বিক্রেতা") : role === "SEL" ? tx("Buyer", "ক্রেতা") : tx("Seller", "বিক্রেতা"), cell: (o) => backOffice ? <span className="text-[12.5px]">{st.users.find((u) => u.id === o.buyerId)?.name} → {st.users.find((u) => u.id === o.sellerId)?.name}</span> : (() => { const u = counter(o); return u ? <span className="flex items-center gap-2"><Avatar src={u.photo} name={u.name} hue={u.avatarHue} size={22} />{u.name}</span> : null; })(), hideOnMobile: true },
             { key: "a", header: tx("Amount", "পরিমাণ"), cell: (o) => bdt(o.amount), sort: (o) => o.amount, align: "right" },

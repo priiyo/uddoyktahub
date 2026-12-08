@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Check, Play, X } from "lucide-react";
 import { useApp } from "@/store";
-import { useI18n } from "@/i18n";
+import { useI18n, Code } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { PageHeader } from "@/components/shared/page-header";
 import { Card } from "@/components/ui/card";
@@ -46,9 +46,9 @@ export default function Refunds() {
           return (
             <Card key={r.id} className="flex flex-wrap items-center gap-4 p-4">
               <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-2"><p className="font-semibold text-ink-900">{r.code}</p><StatusBadge status={r.status} /></div>
+                <div className="flex flex-wrap items-center gap-2"><p className="font-semibold text-ink-900">{<Code v={r.code} />}</p><StatusBadge status={r.status} /></div>
                 <p className="text-[13px] text-ink-700">{r.reason}</p>
-                <p className="text-[12px] text-ink-500">{tx("Requested by", "অনুরোধকারী")} {name(r.requestedBy)} · {rel(r.createdAt)}{r.approvedBy ? ` · ${tx("checked by", "যাচাইকারী")} ${name(r.approvedBy)}` : ""} · {p && <Link href={`/app/payments/${p.id}`} className="text-brand-700 hover:underline">{p.code}</Link>}{o ? ` · ${o.code}` : ""}</p>
+                <p className="text-[12px] text-ink-500">{tx("Requested by", "অনুরোধকারী")} {name(r.requestedBy)} · {rel(r.createdAt)}{r.approvedBy ? ` · ${tx("checked by", "যাচাইকারী")} ${name(r.approvedBy)}` : ""} · {p && <Link href={`/app/payments/${p.id}`} className="text-brand-700 hover:underline">{<Code v={p.code} />}</Link>}{o ? ` · ${o.code}` : ""}</p>
               </div>
               <p className="text-[18px] font-semibold tabular">{bdt(r.amount)}{p && r.amount < p.amount && <span className="block text-right text-[11px] font-normal text-ink-500">{tx("partial", "আংশিক")}</span>}</p>
               {r.status === "requested" && !ro && (own ? <span className="rounded bg-ink-100 px-2 py-1 text-[12px] text-ink-600">{tx("You requested this. Another approver is needed.", "আপনি অনুরোধ করেছেন। অন্য অনুমোদনকারী দরকার।")}</span> : <div className="flex gap-2"><Button size="sm" variant="secondary" onClick={() => { setAct({ r, approve: false }); setNote(""); }}><X className="h-4 w-4" />{tx("Reject", "নাকচ")}</Button><Button size="sm" onClick={() => { setAct({ r, approve: true }); setNote(""); }}><Check className="h-4 w-4" />{tx("Approve", "অনুমোদন")}</Button></div>)}

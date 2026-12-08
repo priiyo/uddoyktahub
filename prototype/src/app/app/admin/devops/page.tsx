@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { AlertTriangle, DatabaseBackup, Plus, Rocket } from "lucide-react";
-import { useI18n } from "@/i18n";
+import { useI18n, Code } from "@/i18n";
 import { PageHeader } from "@/components/shared/page-header";
 import { DataTable } from "@/components/shared/data-table";
 import { StatusBadge } from "@/components/shared/status";
@@ -56,7 +56,7 @@ export default function DevopsConsole() {
           { key: "a", header: "", cell: (b) => <Button size="sm" variant="ghost" onClick={() => { audit("backup.restore_test", "backup", b.id, { severity: "notice", detail: "Simulated restore test" }); toast.info(tx("Restore test simulated. RPO/RTO targets are TBD in the SRS.", "রিস্টোর পরীক্ষা সিমুলেট হয়েছে। RPO/RTO লক্ষ্য SRS-এ এখনো ঠিক হয়নি।")); }}>{tx("Test restore", "রিস্টোর পরীক্ষা")}</Button> },
         ]} />}
         {tab === "incident" && <DataTable rows={incidents} empty={{ title: tx("No incidents", "কোনো ইনসিডেন্ট নেই") }} columns={[
-          { key: "c", header: tx("Incident", "ইনসিডেন্ট"), cell: (i) => <span><b className="block font-medium text-ink-900">{i.title}</b><span className="font-mono text-[11.5px] text-ink-400">{i.code} · {i.service}</span></span> },
+          { key: "c", header: tx("Incident", "ইনসিডেন্ট"), cell: (i) => <span><b className="block font-medium text-ink-900">{i.title}</b><span className="font-mono text-[11.5px] text-ink-400">{<Code v={i.code} />} · {i.service}</span></span> },
           { key: "v", header: tx("Severity", "তীব্রতা"), cell: (i) => <Badge tone={i.severity === "SEV1" ? "danger" : i.severity === "SEV2" ? "warning" : "neutral"}><AlertTriangle className="h-3 w-3" />{i.severity}</Badge> },
           { key: "t", header: tx("Opened", "খোলা হয়েছে"), cell: (i) => rel(i.openedAt), sort: (i) => i.openedAt, hideOnMobile: true },
           { key: "s", header: tx("Status", "অবস্থা"), cell: (i) => <StatusBadge status={i.status} /> },

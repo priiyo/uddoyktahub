@@ -51,7 +51,7 @@ export type Course = {
   slug: string;
   title: Bi;
   summary: Bi;
-  category: "business" | "digital" | "finance" | "marketing" | "craft" | "agri";
+  category: "business" | "digital" | "finance" | "marketing" | "craft" | "agri" | "ai";
   level: "beginner" | "intermediate" | "advanced";
   language: "bn" | "en" | "both";
   hours: number;
@@ -119,6 +119,8 @@ export type Cohort = {
   status: "planned" | "running" | "completed";
   schedule: Bi;
   venue: Bi;
+  /** Learners in the cohort who are not modelled as demo accounts (sample headcount). DEMO. */
+  offRoster?: number;
   /** People invited by the institution who have not joined yet (status "Invited"). */
   invites?: { id: string; phone: string; name?: string; userId?: string; at: string; by: string }[];
 };

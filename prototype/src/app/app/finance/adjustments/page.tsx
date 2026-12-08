@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { FileDown, PauseCircle, PlayCircle, PlusCircle } from "lucide-react";
 import { useApp } from "@/store";
-import { useI18n } from "@/i18n";
+import { useI18n, Code } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { PageHeader } from "@/components/shared/page-header";
 import { DataTable } from "@/components/shared/data-table";
@@ -36,7 +36,7 @@ export default function Adjustments() {
       <DataTable rows={st.settlements} search={(s) => `${s.code} ${name(s.sellerId)} ${s.period}`} exportName="settlements"
         filters={[{ key: "s", label: tx("Status", "অবস্থা"), options: ["scheduled", "processing", "settled", "on_hold"].map((v) => ({ value: v, label: v })), test: (s, v) => s.status === v }]}
         columns={[
-          { key: "c", header: tx("Statement", "বিবরণী"), cell: (s) => <span><span className="font-medium text-ink-900">{s.code}</span><span className="block text-[11.5px] text-ink-400">{name(s.sellerId)} · {s.period} · {tx(`${s.orders.length} orders`, `${num(s.orders.length)}টি অর্ডার`)}</span></span> },
+          { key: "c", header: tx("Statement", "বিবরণী"), cell: (s) => <span><span className="font-medium text-ink-900">{<Code v={s.code} />}</span><span className="block text-[11.5px] text-ink-400">{name(s.sellerId)} · {s.period} · {tx(`${s.orders.length} orders`, `${num(s.orders.length)}টি অর্ডার`)}</span></span> },
           { key: "g", header: tx("Gross", "মোট"), cell: (s) => <span className="tabular">{bdt(s.gross)}</span>, hideOnMobile: true },
           { key: "f", header: tx("Fee", "ফি"), cell: (s) => <span className="tabular text-ink-500">{bdt(s.fee)}</span>, hideOnMobile: true },
           { key: "n", header: tx("Net owed", "নিট প্রাপ্য"), cell: (s) => <span className="tabular font-medium">{bdt(s.net)}</span>, sort: (s) => s.net },

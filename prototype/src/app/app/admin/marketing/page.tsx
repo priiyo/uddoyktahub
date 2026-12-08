@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Megaphone, Plus } from "lucide-react";
 import { useApp } from "@/store";
-import { useI18n } from "@/i18n";
+import { useI18n, Code } from "@/i18n";
 import { PageHeader } from "@/components/shared/page-header";
 import { DataTable } from "@/components/shared/data-table";
 import { StatusBadge } from "@/components/shared/status";
@@ -50,7 +50,7 @@ export default function MarketingConsole() {
         {tab === "leads" && <DataTable<Lead> rows={st.leads} exportName="enquiries" search={(l) => `${l.name} ${l.org ?? ""} ${l.message}`} empty={{ title: tx("No enquiries yet", "এখনো কোনো জিজ্ঞাসা নেই"), body: tx("Messages from the public contact form appear here.", "পাবলিক যোগাযোগ ফর্মের বার্তা এখানে দেখা যাবে।") }}
           filters={[{ key: "s", label: tx("Status", "অবস্থা"), options: ["new", "contacted", "qualified", "closed"].map((v) => ({ value: v, label: v })), test: (l, v) => l.status === v }]}
           columns={[
-            { key: "n", header: tx("From", "প্রেরক"), cell: (l) => <span><b className="block font-medium text-ink-900">{l.name}</b><span className="text-[11.5px] text-ink-400">{l.org ?? "—"} · {l.code}</span></span> },
+            { key: "n", header: tx("From", "প্রেরক"), cell: (l) => <span><b className="block font-medium text-ink-900">{l.name}</b><span className="text-[11.5px] text-ink-400">{l.org ?? "—"} · {<Code v={l.code} />}</span></span> },
             { key: "t", header: tx("Topic", "বিষয়"), cell: (l) => <Badge>{l.topic}</Badge> },
             { key: "m", header: tx("Message", "বার্তা"), cell: (l) => <span className="line-clamp-2 max-w-sm text-ink-600">{l.message}</span>, hideOnMobile: true },
             { key: "c", header: tx("Consent", "সম্মতি"), cell: (l) => (l.consent ? tx("Yes", "হ্যাঁ") : tx("No, do not market", "না, মার্কেটিং নয়")), hideOnMobile: true },

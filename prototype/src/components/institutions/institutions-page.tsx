@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, animate, motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { ArrowRight, BadgeCheck, BarChart3, Building2, FileSpreadsheet, GraduationCap, MapPin, Rocket, ShieldCheck, Sparkles, Users } from "lucide-react";
+import { ArrowRight, BadgeCheck, BarChart3, Briefcase, Building2, FileSpreadsheet, GraduationCap, MapPin, Rocket, ShieldCheck, Sparkles, Users } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,8 @@ import { DemoBadge } from "@/components/ui/demo";
 import { Cover } from "@/components/shared/cards";
 import { isPaidOrder } from "@/services/metrics";
 import { cn } from "@/lib/utils";
+import { heroOrderTotal, OUTCOME_COHORT } from "@/data/demo-facts";
+import { cohortHeadcount } from "@/lib/cohort";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const PLUM = "#7a3670";
@@ -42,18 +44,18 @@ function Count({ to }: { to: number }) {
 
 /** Hero mock: an impact dashboard whose funnel re-fills and whose event feed ticks (sample data). */
 function ImpactDashboard() {
-  const { tx, bdt, num } = useI18n();
+  const { tx, L, bdt, num } = useI18n();
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const tick = useLoop(2200, 4, ref);
   const funnel = [
-    { l: tx("Funded", "অর্থায়িত"), v: 40, c: "#d08ac6" },
-    { l: tx("Trained", "প্রশিক্ষিত"), v: 33, c: "#8f9bff" },
-    { l: tx("Offer live", "অফার লাইভ"), v: 28, c: "#3fd1a1" },
-    { l: tx("First paid order", "প্রথম পরিশোধিত অর্ডার"), v: 19, c: "#c8f169" },
+    { l: tx("Funded", "অর্থায়িত"), v: OUTCOME_COHORT.funded, c: "#d08ac6" },
+    { l: tx("Trained", "প্রশিক্ষিত"), v: OUTCOME_COHORT.finished, c: "#8f9bff" },
+    { l: tx("Offer live", "অফার লাইভ"), v: OUTCOME_COHORT.offersLive, c: "#3fd1a1" },
+    { l: tx("First paid order", "প্রথম পরিশোধিত অর্ডার"), v: OUTCOME_COHORT.paidSellers, c: "#c8f169" },
   ];
   const events = [
-    { i: "RA", t: tx("First paid order", "প্রথম পরিশোধিত অর্ডার"), a: 7050, c: "#c8f169" },
+    { i: "RA", t: tx("First paid order", "প্রথম পরিশোধিত অর্ডার"), a: heroOrderTotal, c: "#c8f169" },
     { i: "FA", t: tx("Offer approved", "অফার অনুমোদিত"), a: 3500, c: "#3fd1a1" },
     { i: "SD", t: tx("Capstone submitted", "ক্যাপস্টোন জমা"), a: 0, c: "#8f9bff" },
     { i: "PS", t: tx("First paid order", "প্রথম পরিশোধিত অর্ডার"), a: 4000, c: "#c8f169" },
@@ -62,7 +64,7 @@ function ImpactDashboard() {
   return (
     <div ref={ref} className="relative rounded-[24px] border border-white/10 bg-night-800/80 p-5 text-white shadow-[0_40px_80px_-30px_rgba(0,0,0,0.7)] backdrop-blur-xl sm:p-6">
       <div className="flex items-center justify-between">
-        <p className="text-[12.5px] text-white/60">{tx("Cohort impact · Rajshahi", "ব্যাচের প্রভাব · রাজশাহী")}</p>
+        <p className="text-[12.5px] text-white/60">{tx("Cohort impact", "ব্যাচের প্রভাব")} · {L(OUTCOME_COHORT.name)}</p>
         <span className="flex items-center gap-1.5 rounded-full bg-lime-300/15 px-2 py-0.5 text-[11px] font-medium text-lime-200"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-lime-300" />{tx("Live sample", "লাইভ নমুনা")}</span>
       </div>
       <div className="mt-4 space-y-3">
@@ -106,10 +108,12 @@ export function InstitutionsPage() {
   const reportRef = useRef<HTMLDivElement>(null);
   const repTick = useLoop(2600, 3, reportRef);
 
-  const learners = st.enrollments.length;
+  const learners = st.cohorts.reduce((a, c) => a + cohortHeadcount(c, st.enrollments), 0);
+  const enrolledIn = (pid: string) => st.cohorts.filter((c) => c.programmeId === pid).reduce((a, c) => a + cohortHeadcount(c, st.enrollments), 0);
   const certs = st.certificates.length;
-  const studios = st.studios.length;
-  const earners = new Set(st.orders.filter((o) => isPaidOrder(o.status)).map((o) => o.sellerId)).size;
+  const earnerIds = new Set(st.orders.filter((o) => isPaidOrder(o.status)).map((o) => o.sellerId));
+  const studios = new Set([...st.listings.filter((l) => l.status === "published").map((l) => l.sellerId), ...earnerIds]).size;
+  const earners = earnerIds.size;
   const active = st.programmes.filter((p) => p.status === "active");
   const districts = Array.from(new Set(st.programmes.flatMap((p) => p.districts)));
 
@@ -130,7 +134,7 @@ export function InstitutionsPage() {
         <div className="glow-pulse pointer-events-none absolute bottom-[-30%] left-[-10%] h-[500px] w-[600px] rounded-full bg-[radial-gradient(closest-side,rgba(63,209,161,0.18),transparent)]" aria-hidden />
         <div className="relative mx-auto grid grid-cols-1 max-w-[1240px] items-center gap-12 px-4 pt-14 pb-20 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:pt-20 lg:pb-24">
           <div>
-            <motion.p initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.05] px-3 py-1 text-[12.5px] text-white/75"><Sparkles className="h-3.5 w-3.5 text-[#d08ac6]" />{tx("For CSR teams, NGOs, universities and development partners", "সিএসআর টিম, এনজিও, বিশ্ববিদ্যালয় ও উন্নয়ন সহযোগীদের জন্য")}</motion.p>
+            <motion.p initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.05] px-3 py-1 text-[12.5px] text-white/75"><Sparkles className="h-3.5 w-3.5 text-[#d08ac6]" />{tx("For CSR teams, NGOs, universities, companies and development partners", "সিএসআর টিম, এনজিও, বিশ্ববিদ্যালয়, কোম্পানি ও উন্নয়ন সহযোগীদের জন্য")}</motion.p>
             <motion.h1 initial={reduce ? false : { opacity: 0, y: 18, filter: "blur(8px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.8, ease: EASE }} className="mt-5 text-[38px] leading-[1.04] font-semibold tracking-[-0.035em] sm:text-[58px]">
               {tx("Fund entrepreneurs.", "উদ্যোক্তাদের অর্থায়ন করুন।")} <span className="font-display font-normal text-lime-300 italic">{tx("Report income, not attendance.", "উপস্থিতি নয়, আয়ের রিপোর্ট।")}</span>
             </motion.h1>
@@ -146,7 +150,7 @@ export function InstitutionsPage() {
             <ImpactDashboard />
             <motion.div animate={reduce ? undefined : { y: [0, -8, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }} className="absolute -top-6 -left-5 hidden rounded-2xl bg-lime-300 px-4 py-3 text-night-900 shadow-[0_20px_40px_-16px_rgba(200,241,105,0.6)] sm:block">
               <p className="text-[11px] font-medium opacity-70">{tx("Sold within 12 weeks", "১২ সপ্তাহে বিক্রি")}</p>
-              <p className="text-[24px] leading-none font-semibold tabular">{num(48)}%</p>
+              <p className="text-[24px] leading-none font-semibold tabular">{num(OUTCOME_COHORT.soldPct)}%</p>
             </motion.div>
           </motion.div>
         </div>
@@ -188,7 +192,7 @@ export function InstitutionsPage() {
               <DemoBadge />
             </div>
             <div className="grid grid-cols-3 gap-3 p-5">
-              {[[tx("Learners", "শিক্ষার্থী"), 40], [tx("Offers live", "অফার লাইভ"), 28], [tx("Paid sellers", "পরিশোধিত বিক্রেতা"), 19]].map(([l, v], k) => (
+              {[[tx("Learners", "শিক্ষার্থী"), OUTCOME_COHORT.funded], [tx("Offers live", "অফার লাইভ"), OUTCOME_COHORT.offersLive], [tx("Paid sellers", "পরিশোধিত বিক্রেতা"), OUTCOME_COHORT.paidSellers]].map(([l, v], k) => (
                 <div key={k} className="rounded-xl bg-[#f6f8f7] p-3">
                   <p className="text-[22px] font-semibold tabular text-ink-900"><Count to={v as number} /></p>
                   <p className="text-[11.5px] text-ink-500">{l}</p>
@@ -241,7 +245,7 @@ export function InstitutionsPage() {
           <DemoBadge label={tx("Counted live from sample data in this browser. Not real programme results.", "এই ব্রাউজারের নমুনা ডেটা থেকে সরাসরি গণনা। আসল কর্মসূচির ফলাফল নয়।")} />
         </div>
         <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
-          {[[tx("Enrolments", "ভর্তি"), learners, "#3c4aa8"], [tx("Certificates", "সনদ"), certs, "#7a3670"], [tx("Business workspaces", "বিজনেস ওয়ার্কস্পেস"), studios, "#b04a1e"], [tx("Sellers with a paid order", "পরিশোধিত অর্ডারসহ বিক্রেতা"), earners, "#1d7340"]].map(([l, v, c], k) => (
+          {[[tx("Learners in cohorts", "ব্যাচে শিক্ষার্থী"), learners, "#3c4aa8"], [tx("Certificates", "সনদ"), certs, "#7a3670"], [tx("Sellers with a live offer", "লাইভ অফারসহ বিক্রেতা"), studios, "#b04a1e"], [tx("Sellers with a paid order", "পরিশোধিত অর্ডারসহ বিক্রেতা"), earners, "#1d7340"]].map(([l, v, c], k) => (
             <motion.div key={k} initial={reduce ? false : { opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: k * 0.08 }} className="relative overflow-hidden rounded-2xl border border-black/[0.06] bg-white p-5">
               <span className="absolute inset-x-0 top-0 h-1" style={{ background: c as string }} />
               <p className="text-[34px] font-semibold tracking-[-0.03em] text-ink-900 tabular"><Count to={v as number} /></p>
@@ -258,7 +262,7 @@ export function InstitutionsPage() {
                 <div className="p-4">
                   <p className="text-[12px] font-medium text-[#7a3670]">{L(p.sponsor)}</p>
                   <p className="mt-0.5 font-semibold text-ink-900">{L(p.name)}</p>
-                  <p className="mt-1 text-[12.5px] text-ink-500">{tx(`${p.target} learners`, `${num(p.target)} জন শিক্ষার্থী`)}</p>
+                  <p className="mt-1 text-[12.5px] text-ink-500">{tx(`${enrolledIn(p.id)} of ${p.target} learners enrolled`, `${num(p.target)} জনের মধ্যে ${num(enrolledIn(p.id))} জন ভর্তি`)}</p>
                 </div>
               </motion.div>
             ))}
@@ -276,6 +280,31 @@ export function InstitutionsPage() {
             </ul>
             <p className="relative mt-5 text-[12.5px] text-white/55">{tx("Cohorts can run in any of Bangladesh's 64 districts.", "বাংলাদেশের ৬৪ জেলার যেকোনোটিতে ব্যাচ চালানো যায়।")}</p>
           </div>
+        </div>
+      </section>
+
+      {/* Corporate training (QA G6, SRS §9 revenue line). Packages and price are SAMPLE values. */}
+      <section id="corporate" className="mx-auto mt-16 max-w-[1240px] scroll-mt-24 px-4 sm:px-6">
+        <div className="grid grid-cols-1 gap-6 rounded-[24px] border border-black/[0.06] bg-white p-6 sm:p-8 lg:grid-cols-[1fr_1.3fr] lg:items-center">
+          <div className="min-w-0">
+            <p className="flex items-center gap-2 text-[13px] font-medium text-[#7a3670]"><Briefcase className="h-4 w-4" />{tx("Corporate training", "কর্পোরেট প্রশিক্ষণ")}</p>
+            <h2 className="mt-2 text-[26px] leading-tight font-semibold tracking-[-0.03em] text-ink-900 sm:text-[32px]">{tx("Train your staff as a private cohort.", "আপনার কর্মীদের নিজস্ব ব্যাচে প্রশিক্ষণ দিন।")}</h2>
+            <p className="mt-2 text-[14px] text-ink-600">{tx("Same trainers and progress reports, built for company teams.", "একই প্রশিক্ষক ও অগ্রগতি রিপোর্ট, কোম্পানির টিমের জন্য।")}</p>
+            <Link href="/contact?topic=corporate" className="mt-4 inline-block"><Button>{tx("Ask for a proposal", "প্রস্তাব চান")}<ArrowRight className="h-4 w-4" /></Button></Link>
+          </div>
+          <ul className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-3">
+            {[
+              [tx("Sales and customer service", "বিক্রি ও গ্রাহকসেবা"), 4000],
+              [tx("Digital marketing", "ডিজিটাল মার্কেটিং"), 5000],
+              [tx("AI tools for teams", "টিমের জন্য এআই টুল"), 6000],
+            ].map(([t, p]) => (
+              <li key={t as string} className="rounded-xl bg-[#f6f8f7] p-4">
+                <p className="text-[14px] font-semibold text-ink-900">{t}</p>
+                <p className="mt-2 text-[12.5px] text-ink-500">{tx("from", "শুরু")} <b className="text-ink-900 tabular">{bdt(p as number)}</b> {tx("per person", "জনপ্রতি")}</p>
+              </li>
+            ))}
+            <li className="sm:col-span-3"><DemoBadge label={tx("Sample prices, not a quote.", "নমুনা মূল্য, কোটেশন নয়।")} /></li>
+          </ul>
         </div>
       </section>
 

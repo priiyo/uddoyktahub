@@ -1,7 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useApp } from "@/store";
-import { useI18n } from "@/i18n";
+import { useI18n, Code } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { PageHeader } from "@/components/shared/page-header";
 import { DataTable } from "@/components/shared/data-table";
@@ -25,7 +25,7 @@ export default function MyPayments() {
       <DataTable rows={rows} onRowClick={(p) => router.push(`/app/payments/${p.id}`)} search={(p) => `${p.code} ${what(p)} ${p.pspRef}`} exportName="my-payments" empty={{ title: tx("No payments yet", "এখনো কোনো পেমেন্ট নেই") }}
         filters={[{ key: "s", label: tx("Status", "অবস্থা"), options: ["succeeded", "pending", "failed", "cancelled", "refunded"].map((v) => ({ value: v, label: v })), test: (p, v) => p.status === v }]}
         columns={[
-          { key: "c", header: tx("Payment", "পেমেন্ট"), cell: (p) => <span><span className="font-medium text-ink-900">{p.code}</span><span className="block max-w-[280px] truncate text-[11.5px] text-ink-400">{what(p)}</span></span> },
+          { key: "c", header: tx("Payment", "পেমেন্ট"), cell: (p) => <span><span className="font-medium text-ink-900">{<Code v={p.code} />}</span><span className="block max-w-[280px] truncate text-[11.5px] text-ink-400">{what(p)}</span></span> },
           { key: "m", header: tx("Method", "পদ্ধতি"), cell: (p) => L(METHOD_LABEL[p.method]), hideOnMobile: true },
           { key: "a", header: tx("Amount", "পরিমাণ"), cell: (p) => <span className="tabular">{bdt(p.amount)}</span>, sort: (p) => p.amount },
           { key: "d", header: tx("When", "কখন"), cell: (p) => dateTime(p.createdAt), sort: (p) => p.createdAt, hideOnMobile: true },

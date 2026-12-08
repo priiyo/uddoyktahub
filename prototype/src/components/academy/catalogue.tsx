@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "@/components/ui/toast";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { Course, User } from "@/data/types";
 import { AcademyHero, CatalogueCard, ContinueCard, EASE, RunningCohortCard, useCats, useLevel } from "./catalogue-parts";
+import { cohortHeadcount } from "@/lib/cohort";
 
 /** P-02 public course & programme catalogue (FR-LMS-001/002). */
 export function Catalogue() {
@@ -27,6 +28,7 @@ export function Catalogue() {
   const userById = (id: string) => st.users.find((u) => u.id === id);
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("");
+  useEffect(() => { const c = new URLSearchParams(window.location.search).get("cat"); if (c) setCat(c); }, []);
   const [level, setLevel] = useState("");
   const [lang, setLang] = useState("");
   const [price, setPrice] = useState("");
@@ -54,7 +56,7 @@ export function Catalogue() {
   const byStart = [...st.cohorts].sort((a, b) => +new Date(a.startDate) - +new Date(b.startDate));
   const next = byStart.find((h) => h.status === "planned");
   const nextCourse = next && st.courses.find((c) => c.id === next.courseId);
-  const seatsOf = (id: string) => st.enrollments.filter((e) => e.cohortId === id && e.status === "active").length;
+  const seatsOf = (id: string) => { const h = st.cohorts.find((x) => x.id === id); return h ? cohortHeadcount(h, st.enrollments) : 0; };
   const running = byStart.filter((h) => h.status === "running").slice(0, 3);
 
   const mine = hydrated && user ? st.enrollments.filter((e) => e.userId === user.id && e.status === "active").slice(0, 3) : [];
@@ -87,7 +89,7 @@ export function Catalogue() {
           <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
             {running.map((h, i) => {
               const joined = st.enrollments.filter((e) => e.cohortId === h.id && e.status === "active").map((e) => userById(e.userId)).filter(Boolean) as User[];
-              return <RunningCohortCard key={h.id} h={h} c={st.courses.find((c) => c.id === h.courseId)!} joined={joined} i={i} />;
+              return <RunningCohortCard key={h.id} h={h} c={st.courses.find((c) => c.id === h.courseId)!} joined={joined} count={cohortHeadcount(h, st.enrollments)} i={i} />;
             })}
           </div>
         </section>
@@ -114,6 +116,12 @@ export function Catalogue() {
             {cat && <Chip onClear={() => setCat("")}>{catList.find(([k]) => k === cat)?.[1]}</Chip>}
             <Button size="xs" variant="ghost" onClick={() => { setQ(""); setCat(""); setLevel(""); setLang(""); setPrice(""); }}>{tx("Clear filters", "ফিল্টার মুছুন")}</Button>
           </div>
+        )}
+        {cat === "ai" && (
+          <p data-testid="ai-track-note" className="mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-academy-50 px-3 py-2 text-[13px] text-ink-700">
+            <span className="rounded-full bg-gold-300 px-2 py-0.5 text-[11px] font-semibold text-ink-900">{tx("Roadmap", "রোডম্যাপ")}</span>
+            {tx(`AI-powered entrepreneurship track: ${counts.ai ?? 0} sample courses now, ${Math.max(0, 10 - (counts.ai ?? 0))} more planned.`, `এআই-চালিত উদ্যোক্তা ট্র্যাক: এখন ${num(counts.ai ?? 0)}টি নমুনা কোর্স, আরও ${num(Math.max(0, 10 - (counts.ai ?? 0)))}টি পরিকল্পিত।`)}
+          </p>
         )}
         <motion.div layout className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">

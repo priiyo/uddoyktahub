@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { FileText, Plus } from "lucide-react";
 import { useApp } from "@/store";
-import { useI18n } from "@/i18n";
+import { useI18n, Code } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { PageHeader } from "@/components/shared/page-header";
 import { DataTable } from "@/components/shared/data-table";
@@ -42,7 +42,7 @@ export default function OrgContracts() {
       <PageHeader title={tx("Contracts", "চুক্তি")} subtitle={L(org.name)} actions={role === "INS" && <Button onClick={() => setOpen(true)}><Plus className="h-4 w-4" />{tx("Add contract", "চুক্তি যোগ")}</Button>} />
       <DataTable rows={rows} search={(c) => `${c.code} ${c.title.en}`} exportName="contracts"
         columns={[
-          { key: "c", header: tx("Code", "কোড"), cell: (c) => <span className="font-mono text-[12.5px]">{c.code}</span> },
+          { key: "c", header: tx("Code", "কোড"), cell: (c) => <span className="font-mono text-[12.5px]">{<Code v={c.code} />}</span> },
           { key: "t", header: tx("Contract", "চুক্তি"), cell: (c) => <span className="font-medium text-ink-900">{L(c.title)}{c.file && <span className="flex items-center gap-1 text-[11.5px] font-normal text-ink-400"><FileText className="h-3 w-3" />{c.file}</span>}</span> },
           { key: "v", header: tx("Value (sample)", "মূল্য (নমুনা)"), cell: (c) => bdt(c.value), sort: (c) => c.value, align: "right" },
           { key: "d", header: tx("Term", "মেয়াদ"), cell: (c) => `${date(c.startDate)} – ${date(c.endDate)}`, hideOnMobile: true },

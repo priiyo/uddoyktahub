@@ -12,6 +12,7 @@ import { ProgressBar } from "@/components/ui/progress";
 import { StatusBadge } from "@/components/shared/status";
 import { Cover } from "@/components/shared/cards";
 import { attendanceRate, coursePct } from "@/services/academy";
+import { cohortHeadcount } from "@/lib/cohort";
 
 /** Trainer cohort list (FR-LMS-004/005). */
 export default function TrainerCohorts() {
@@ -38,7 +39,7 @@ export default function TrainerCohorts() {
                   <div className="space-y-1 text-[12.5px] text-ink-600">
                     <p className="flex items-center gap-1.5"><CalendarDays className="h-3.5 w-3.5 text-ink-400" />{date(c.startDate)} – {date(c.endDate)} · {L(c.schedule)}</p>
                     <p className="flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5 text-ink-400" />{L(c.venue)}</p>
-                    <p className="flex items-center gap-1.5"><Users className="h-3.5 w-3.5 text-ink-400" />{tx(`${es.length}/${c.capacity} seats`, `${num(es.length)}/${num(c.capacity)} আসন`)} · {org ? L(org.name) : ""}</p>
+                    <p className="flex items-center gap-1.5"><Users className="h-3.5 w-3.5 text-ink-400" />{tx(`${cohortHeadcount(c, st.enrollments)}/${c.capacity} seats`, `${num(cohortHeadcount(c, st.enrollments))}/${num(c.capacity)} আসন`)} · {org ? L(org.name) : ""}</p>
                   </div>
                   <div className="grid grid-cols-2 gap-3"><div><p className="text-[11px] text-ink-500">{tx("Progress", "অগ্রগতি")}</p><ProgressBar value={prog} size="sm" label={tx("Progress", "অগ্রগতি")} /><p className="text-[11.5px] font-medium tabular">{num(prog)}%</p></div><div><p className="text-[11px] text-ink-500">{tx("Attendance", "উপস্থিতি")}</p><ProgressBar value={att} size="sm" tone="info" label={tx("Attendance", "উপস্থিতি")} /><p className="text-[11.5px] font-medium tabular">{num(att)}%</p></div></div>
                   <div className="flex gap-2"><Link href={`/app/train/cohorts/${c.id}/attendance`} className="flex-1"><Button size="sm" className="w-full">{tx("Take attendance", "উপস্থিতি নিন")}</Button></Link><Link href={`/app/train/marking?cohort=${c.id}`}><Button size="sm" variant="secondary">{tx("Marking", "মূল্যায়ন")}</Button></Link></div>

@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { CreditCard, Printer } from "lucide-react";
 import { useApp } from "@/store";
-import { useI18n } from "@/i18n";
+import { useI18n, Code } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { EntHero } from "@/components/ent/kit";
 import { DataTable } from "@/components/shared/data-table";
@@ -57,7 +57,7 @@ export default function Invoices() {
         <DataTable rows={groups[tab]} onRowClick={(i) => { setOpen(i); setPaying(false); }} search={(i) => `${i.code} ${i.description.en} ${i.description.bn}`} exportName="invoices" empty={{ title: tab === "due" ? tx("Nothing to pay", "পরিশোধের কিছু নেই") : tx("No invoices", "কোনো ইনভয়েস নেই") }}
           rowClassName={(i) => (i.status === "overdue" ? "bg-danger-50/40" : undefined)}
           columns={[
-            { key: "c", header: tx("Invoice", "ইনভয়েস"), cell: (i) => <span><span className="font-medium text-ink-900">{i.code}</span><span className="block text-[11.5px] text-ink-400">{L(i.description)}</span></span> },
+            { key: "c", header: tx("Invoice", "ইনভয়েস"), cell: (i) => <span><span className="font-medium text-ink-900">{<Code v={i.code} />}</span><span className="block text-[11.5px] text-ink-400">{L(i.description)}</span></span> },
             { key: "k", header: tx("Type", "ধরন"), cell: (i) => ({ subscription: tx("Subscription", "সাবস্ক্রিপশন"), cohort: tx("Programme", "কর্মসূচি"), order: tx("Order", "অর্ডার"), package: tx("Package", "প্যাকেজ") })[i.kind], hideOnMobile: true },
             { key: "a", header: tx("Total", "মোট"), cell: (i) => <span className="tabular">{bdt(i.amount + i.vat)}</span>, sort: (i) => i.amount + i.vat },
             { key: "d", header: tx("Due", "নির্ধারিত"), cell: (i) => date(i.dueAt), sort: (i) => i.dueAt, hideOnMobile: true },

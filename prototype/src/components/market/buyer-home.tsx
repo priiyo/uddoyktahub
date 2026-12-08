@@ -3,7 +3,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, ClipboardList, Heart, Receipt, Search, Store, Truck } from "lucide-react";
 import { useApp } from "@/store";
-import { useI18n } from "@/i18n";
+import { useI18n, Code } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/shared/status";
@@ -70,7 +70,7 @@ export function BuyerHome() {
               <>
                 <Link href={lead.status === "pending_payment" ? `/app/checkout/${lead.id}` : `/app/orders/${lead.id}`} className="block rounded-2xl border border-black/[0.06] bg-[#f3f7f4] p-4 transition hover:border-brand-600/30">
                   <div className="mb-5 flex items-start justify-between gap-3">
-                    <div className="min-w-0"><p className="truncate text-[15px] font-semibold text-ink-900">{L(lead.title)}</p><p className="text-[12px] text-ink-500">{lead.code} · {seller(lead.sellerId)?.name} · {bdt(lead.amount)}</p></div>
+                    <div className="min-w-0"><p className="truncate text-[15px] font-semibold text-ink-900">{L(lead.title)}</p><p className="text-[12px] text-ink-500">{<Code v={lead.code} />} · {seller(lead.sellerId)?.name} · {bdt(lead.amount)}</p></div>
                     <StatusBadge status={lead.status} />
                   </div>
                   <OrderTrack o={lead} />
@@ -80,7 +80,7 @@ export function BuyerHome() {
                     {rest.map((o) => (
                       <li key={o.id}><Link href={o.status === "pending_payment" ? `/app/checkout/${o.id}` : `/app/orders/${o.id}`} className="block py-3">
                         <div className="flex items-center justify-between gap-3"><p className="min-w-0 truncate text-[13.5px] font-medium text-ink-900">{L(o.title)}</p><span className="shrink-0 text-[12.5px] font-medium tabular">{bdt(o.amount)}</span></div>
-                        <p className="mb-2 text-[12px] text-ink-500">{o.code} · {seller(o.sellerId)?.name} · {tx("due", "নির্ধারিত")} {date(o.dueAt)}</p>
+                        <p className="mb-2 text-[12px] text-ink-500">{<Code v={o.code} />} · {seller(o.sellerId)?.name} · {tx("due", "নির্ধারিত")} {date(o.dueAt)}</p>
                         <OrderTrackMini o={o} />
                       </Link></li>
                     ))}
@@ -95,7 +95,7 @@ export function BuyerHome() {
               <ul className="space-y-2.5">
                 {rfqs.slice(0, 4).map((r) => { const qs = st.quotes.filter((q) => q.rfqId === r.id && q.status !== "withdrawn"); return (
                   <li key={r.id}><Link href={`/app/buy/rfqs/${r.id}`} className="flex items-center gap-3 rounded-xl border border-black/[0.06] p-3 transition hover:bg-[#f3f7f4]">
-                    <div className="min-w-0 flex-1"><p className="truncate text-[13.5px] font-semibold text-ink-900">{r.title}</p><p className="text-[12px] text-ink-500">{r.code}</p></div>
+                    <div className="min-w-0 flex-1"><p className="truncate text-[13.5px] font-semibold text-ink-900">{r.title}</p><p className="text-[12px] text-ink-500">{<Code v={r.code} />}</p></div>
                     <span className="flex -space-x-2">{qs.slice(0, 3).map((q, i) => <span key={q.id} className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-white text-[10px] font-semibold text-white" style={{ background: HUES[i % HUES.length] }}>{ini(seller(q.sellerId)?.name)}</span>)}</span>
                     <span className="w-16 text-right text-[12px] text-ink-500">{tx(`${qs.length} quote${qs.length === 1 ? "" : "s"}`, `${num(qs.length)}টি কোট`)}</span>
                     <StatusBadge status={r.status} />

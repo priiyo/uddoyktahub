@@ -2,7 +2,7 @@
 
 import { forwardRef, useId } from "react";
 import { useApp } from "@/store";
-import { useI18n } from "@/i18n";
+import { useI18n, Code } from "@/i18n";
 import { LOGO } from "@/components/shared/logo";
 import type { Certificate } from "@/data/types";
 import { CERT_H, CERT_W, certFontCss } from "./certificate-export";
@@ -188,7 +188,7 @@ export const CertificateArt = forwardRef<SVGSVGElement, { c: Certificate; big?: 
       {/* verify box */}
       <rect x="1520" y="1112" width="330" height="148" rx="14" fill={u("box")} stroke="#D9B66A" strokeWidth="1.5" filter={u("soft")} />
       <text x="1546" y="1148" fontFamily={lblFont} fontWeight="600" fontSize={bn ? 18 : 14} letterSpacing={bn ? 0 : 4} fill="#8A6A2A">{label("Certificate ID", "সনদ আইডি")}</text>
-      <text x="1546" y="1186" fontFamily="ui-monospace, 'JetBrains Mono', Menlo, monospace" fontWeight="600" fontSize="25" letterSpacing="1" fill="#0F3D33">{c.code}</text>
+      <text x="1546" y="1186" fontFamily="ui-monospace, 'JetBrains Mono', Menlo, monospace" fontWeight="600" fontSize="25" letterSpacing="1" fill="#0F3D33">{<Code v={c.code} />}</text>
       <text x="1546" y="1214" fontFamily={lblFont} fontWeight="500" fontSize="15" fill="#5F6F6A">{tx("Verify at", "যাচাই করুন")}</text>
       <text x="1546" y="1236" fontFamily={F.sans} fontWeight="600" fontSize="14.5" fill="#0F5C4D">uddoyktahub.vercel.app/verify-certificate</text>
 

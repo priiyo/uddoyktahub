@@ -8,6 +8,7 @@ import { LangToggle } from "./topbar";
 import { useI18n } from "@/i18n";
 import { WelcomeArt } from "@/components/auth/welcome-art";
 import { AuthPanelCtx, IntentPreview, type Intent, type IntentDetails } from "@/components/auth/intent";
+import { TAGLINE_TEXT } from "@/data/demo-facts";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -44,14 +45,13 @@ function IntentStage({ intent, d, name }: { intent: Intent; d: IntentDetails; na
 const TABS = [
   { href: "/login", en: "Sign in", bn: "সাইন ইন" },
   { href: "/register", en: "Sign up", bn: "সাইন আপ" },
-  { href: "/reset-password", en: "Password", bn: "পাসওয়ার্ড" },
 ];
 
 function AuthTabs() {
   const { tx } = useI18n();
   const path = usePathname() || "";
   return (
-    <nav aria-label={tx("Account", "অ্যাকাউন্ট")} className="-mx-5 -mt-5 mb-6 grid grid-cols-3 border-b border-white/70 sm:-mx-8 sm:-mt-7">
+    <nav aria-label={tx("Account", "অ্যাকাউন্ট")} className="-mx-5 -mt-5 mb-6 grid grid-cols-2 border-b border-white/70 sm:-mx-8 sm:-mt-7">
       {TABS.map((t) => {
         const on = path.startsWith(t.href);
         return (
@@ -66,7 +66,7 @@ function AuthTabs() {
 }
 
 export function AuthShell({ children }: { children: React.ReactNode }) {
-  const { tx } = useI18n();
+  const { tx, L } = useI18n();
   const [panel, setPanel] = useState<{ intent: Intent; d: IntentDetails; name: string } | null>(null);
   return (
     <AuthPanelCtx.Provider value={{ panel, setPanel }}>
@@ -84,7 +84,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
         <div className="grid grid-cols-1 flex-1 items-start gap-8 pt-2 pb-8 lg:grid-cols-[minmax(0,480px)_minmax(0,1fr)] lg:gap-12 lg:pt-6">
           <div className="px-1 lg:hidden">
             <p className="text-[22px] leading-tight font-semibold tracking-[-0.02em] text-night-900">{tx("Welcome to UddoyktaHub", "উদ্যোক্তাহাবে স্বাগতম")}</p>
-            <p className="mt-1 text-[13.5px] text-brand-700">{tx("Learn → Earn → Grow", "শিখুন → আয় করুন → এগিয়ে যান")}</p>
+            <p className="mt-1 text-[13.5px] text-brand-700">{L(TAGLINE_TEXT)}</p>
           </div>
           <section className="auth-glass min-w-0 rounded-[26px] p-5 sm:p-8 sm:pt-7">
             <AuthTabs />
@@ -95,7 +95,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
               <div className="w-full max-w-[460px] text-left text-night-900"><IntentStage {...panel} /></div>
             ) : (
               <>
-                <p className="mt-4 text-[13px] font-semibold tracking-[0.14em] text-brand-600 uppercase">{tx("Learn → Earn → Grow", "শিখুন → আয় করুন → এগিয়ে যান")}</p>
+                <p className="mt-4 text-[13px] font-semibold tracking-[0.14em] text-brand-600 uppercase">{L(TAGLINE_TEXT)}</p>
                 <h2 className="mt-3 max-w-[520px] text-[38px] leading-[1.08] font-semibold tracking-[-0.03em] text-night-900 xl:text-[44px]">{tx("Welcome to UddoyktaHub", "উদ্যোক্তাহাবে স্বাগতম")}</h2>
                 <p className="mt-3 max-w-[440px] text-[15px] text-ink-600">{tx("Learn a skill in Bangla, sell what you make, and get paid by bKash, Nagad or card, all in one place.", "বাংলায় দক্ষতা শিখুন, নিজের তৈরি জিনিস বিক্রি করুন, আর বিকাশ, নগদ বা কার্ডে টাকা পান, সব এক জায়গায়।")}</p>
                 <WelcomeArt className="mt-2 w-full max-w-[560px]" />

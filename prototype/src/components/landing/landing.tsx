@@ -10,6 +10,7 @@ import { LandingBento } from "@/components/landing/bento";
 import { LandingAudiences } from "@/components/landing/audiences";
 import { LandingCtaBanner } from "@/components/landing/extras";
 import { LandingAnswers } from "@/components/landing/answers";
+import { LandingRoadmap } from "@/components/landing/roadmap";
 import { isLive } from "@/services/academy";
 
 const H2 = "text-[30px] leading-[1.08] font-semibold tracking-[-0.03em] text-ink-900 sm:text-[42px]";
@@ -72,6 +73,9 @@ export function Landing() {
           </div>
         </div>
       </section>
+
+      {/* 9b scope: live vs roadmap (QA G1/G3/G5/G6) */}
+      <div className="bg-[#eaf2ee]"><LandingRoadmap /></div>
 
       {/* 10 answers, cost first */}
       <LandingAnswers h2={H2} pill={PILL} />

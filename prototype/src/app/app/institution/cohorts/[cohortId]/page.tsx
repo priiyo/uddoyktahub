@@ -17,6 +17,7 @@ import { useSession } from "@/hooks/use-session";
 import { BarChart } from "@/components/charts";
 import { programmeMetrics } from "@/services/outcomes";
 import { attendanceRate, coursePct } from "@/services/academy";
+import { cohortHeadcount } from "@/lib/cohort";
 
 /** L-32 Cohort overview for sponsors (FR-LMS-004/005, FR-ANL-002). */
 export default function CohortOverview() {
@@ -42,7 +43,7 @@ export default function CohortOverview() {
       <PageHeader crumbs={[{ label: tx("Programmes", "কর্মসূচি"), href: "/app/institution/programmes" }, { label: p ? L(p.name) : "" }, { label: L(c.name) }]} title={L(c.name)} meta={<StatusBadge status={c.status} />}
         actions={<Link href={`/app/institution/cohorts/${c.id}/learners`}><Button><Users className="h-4 w-4" />{tx("Learners", "শিক্ষার্থী")}</Button></Link>} />
       <Stagger className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard label={tx("Enrolled", "নিবন্ধিত")} value={ens.filter((e) => e.status !== "withdrawn").length} format={num} hint={tx(`of ${c.capacity} seats`, `${num(c.capacity)} আসনের`)} icon={<Users />} />
+        <StatCard label={tx("Enrolled", "নিবন্ধিত")} value={cohortHeadcount(c, st.enrollments)} format={num} hint={tx(`of ${c.capacity} seats`, `${num(c.capacity)} আসনের`)} icon={<Users />} />
         <StatCard label={tx("Attendance", "উপস্থিতি")} value={ens.length ? Math.round(ens.reduce((a, e) => a + attendanceRate(e.attendance), 0) / ens.length) : 0} format={(n) => pct(n)} icon={<CalendarCheck />} tone="#2563a8" />
         <StatCard label={tx("Selling", "বিক্রি করছেন")} value={sellers} format={num} icon={<Store />} tone="#9a5b00" />
         <StatCard label={tx("First verified sale", "প্রথম যাচাইকৃত বিক্রি")} value={first} format={num} icon={<BadgeCheck />} tone="#16794a" />

@@ -146,7 +146,7 @@ function LoginInner() {
                     <span className="flex w-full justify-between">
                       {tx("Password", "পাসওয়ার্ড")}
                       <Link href="/reset-password" className="text-[12.5px] font-medium text-brand-600 hover:underline">
-                        {tx("Forgot?", "ভুলে গেছেন?")}
+                        {tx("Forgot password?", "পাসওয়ার্ড ভুলে গেছেন?")}
                       </Link>
                     </span>
                   }
@@ -224,6 +224,13 @@ function LoginInner() {
                     </button>
                   );
                 })}
+                <div data-testid="persona-investor" className="flex min-w-0 items-center gap-2 rounded-xl border border-dashed border-line p-2 text-left opacity-80">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink-100 text-[11px] font-semibold text-ink-500">IP</span>
+                  <span className="min-w-0">
+                    <span className="block truncate text-[13px] font-medium">{tx("Investor / partner", "বিনিয়োগকারী / অংশীদার")}</span>
+                    <span className="block truncate text-[11.5px] text-ink-500">{tx("Coming soon", "শীঘ্রই আসছে")}</span>
+                  </span>
+                </div>
               </div>
               <Link href="/" className="mt-2 inline-block text-[12.5px] font-medium text-ink-500 hover:text-ink-900">
                 {tx("or continue as a Visitor (no sign-in) →", "অথবা দর্শনার্থী হিসেবে চালিয়ে যান (সাইন ইন ছাড়া) →")}

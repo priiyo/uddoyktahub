@@ -17,6 +17,8 @@ type I18n = {
   date: (d: string | number | Date, style?: "short" | "medium" | "long" | "month") => string;
   dateTime: (d: string | number | Date) => string;
   rel: (d: string | number | Date) => string;
+  /** Reference codes (order, invoice, ticket IDs) with Bangla digits in BN mode. */
+  code: (s: string | undefined) => string;
 };
 
 const Ctx = createContext<I18n | null>(null);
@@ -38,6 +40,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
       date: (d, s) => fmtDate(d, lang, s),
       dateTime: (d) => fmtDateTime(d, lang),
       rel: (d) => fmtRelative(d, lang),
+      code: (s) => (s == null ? "" : lang === "bn" ? s.replace(/\d/g, (x) => "০১২৩৪৫৬৭৮৯"[+x]) : s),
     }),
     [lang],
   );
@@ -48,4 +51,9 @@ export function useI18n() {
   const v = useContext(Ctx);
   if (!v) throw new Error("useI18n outside provider");
   return v;
+}
+
+/** Renders a reference code (e.g. ORD-2026-1175) with Bangla digits in BN mode. */
+export function Code({ v }: { v: string | undefined }) {
+  return <>{useI18n().code(v)}</>;
 }

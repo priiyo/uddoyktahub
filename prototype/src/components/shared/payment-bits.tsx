@@ -1,7 +1,7 @@
 "use client";
 import { CheckCircle2, CircleDashed, Copy, XCircle } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import { useI18n } from "@/i18n";
+import { useI18n, Code } from "@/i18n";
 import type { Invoice, Order, Payment } from "@/data/types";
 import { useApp } from "@/store";
 
@@ -47,7 +47,7 @@ export function InvoiceDoc({ inv, payment }: { inv: Invoice; payment?: Payment }
   return (
     <div className="relative overflow-hidden rounded-2xl border border-black/[0.07] bg-white text-[13px] print:border-0">
       <div className="flex items-start justify-between gap-4 bg-night-900 px-5 py-4 text-white">
-        <div><p className="text-[11.5px] tracking-wide text-white/55 uppercase">{paid ? tx("Receipt", "রসিদ") : tx("Invoice", "ইনভয়েস")}</p><p className="mt-0.5 font-mono text-[15px] font-semibold">{inv.code}</p><p className="mt-1 text-[12px] text-white/60">{kind}</p></div>
+        <div><p className="text-[11.5px] tracking-wide text-white/55 uppercase">{paid ? tx("Receipt", "রসিদ") : tx("Invoice", "ইনভয়েস")}</p><p className="mt-0.5 font-mono text-[15px] font-semibold">{<Code v={inv.code} />}</p><p className="mt-1 text-[12px] text-white/60">{kind}</p></div>
         <div className="text-right"><p className="font-semibold text-lime-300">UddoyktaHub</p><p className="text-[11.5px] text-white/55">eHut Limited · {tx("sample address", "নমুনা ঠিকানা")}</p><span className="mt-1 inline-block rounded bg-gold-100 px-1.5 text-[10px] font-bold text-gold-800">DEMO</span></div>
       </div>
       <div className="relative p-5">
@@ -76,7 +76,7 @@ export function InvoiceDoc({ inv, payment }: { inv: Invoice; payment?: Payment }
               </li>
             ))}
           </ol>
-          {pay && <p className="mt-3 text-[12px] text-ink-600">{L(METHOD_LABEL[pay.method])} · {pay.code} · {tx("ref", "রেফ")} <span className="font-mono">{pay.pspRef}</span> · {dateTime(pay.createdAt)}</p>}
+          {pay && <p className="mt-3 text-[12px] text-ink-600">{L(METHOD_LABEL[pay.method])} · {<Code v={pay.code} />} · {tx("ref", "রেফ")} <span className="font-mono">{pay.pspRef}</span> · {dateTime(pay.createdAt)}</p>}
         </div>
         <p className="mt-3 text-[11px] text-ink-400">{tx("Sample document for the prototype. VAT treatment and legal invoice format are pending finance approval.", "প্রোটোটাইপের নমুনা নথি। ভ্যাট ও আইনি ইনভয়েস ফরম্যাট আর্থিক অনুমোদনের অপেক্ষায়।")}</p>
       </div>

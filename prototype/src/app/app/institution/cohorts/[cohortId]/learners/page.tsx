@@ -105,6 +105,7 @@ export default function CohortLearners() {
       <div className="mb-3 flex flex-wrap gap-2 text-[12.5px]">
         <span className="rounded-full bg-white px-3 py-1 ring-1 ring-ink-100">{tx("Enrolled", "ভর্তি")} <b className="tabular">{num(rows.length - invites.length)}</b></span>
         <span className="rounded-full bg-sky-50 px-3 py-1 text-sky-800 ring-1 ring-sky-100"><MailCheck className="mr-1 inline h-3.5 w-3.5" />{tx("Invited", "আমন্ত্রিত")} <b className="tabular">{num(invites.length)}</b></span>
+        {(c.offRoster ?? 0) > 0 && <span className="rounded-full bg-white px-3 py-1 text-ink-500 ring-1 ring-ink-100">{tx("Not listed in demo", "ডেমোতে তালিকাভুক্ত নয়")} <b className="tabular">{num(c.offRoster!)}</b></span>}
         <span className="rounded-full bg-white px-3 py-1 ring-1 ring-ink-100">{tx("Seats", "আসন")} <b className="tabular">{num(c.capacity)}</b></span>
       </div>
       <DataTable rows={rows} exportName={`cohort-${c.id}-learners`} search={(r) => r.e ? st.users.find((u) => u.id === r.e!.userId)?.name ?? "" : `${r.i!.name ?? ""} ${r.i!.phone}`}

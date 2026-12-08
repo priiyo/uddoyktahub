@@ -104,7 +104,7 @@ export function HelpCentre() {
       {/* Category cards, overlapping the hero edge */}
       <div className="relative z-10 mx-auto -mt-14 max-w-[1180px] px-4 sm:px-6">
         <div className="flex gap-3 overflow-x-auto pb-2 [scrollbar-width:none] lg:grid lg:grid-cols-7 lg:overflow-visible">
-          {CATS.map((c, i) => {
+          {CATS.filter((c) => count(c.id) > 0).map((c, i) => {
             const on = cat === c.id;
             return (
               <motion.button

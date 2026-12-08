@@ -23,6 +23,7 @@ import { uid, daysFromNow } from "@/lib/utils";
 import type { Programme } from "@/data/types";
 import { CoverPicker } from "@/components/academy/lesson-media";
 import { Cover } from "@/components/shared/cards";
+import { cohortHeadcount } from "@/lib/cohort";
 
 function Programmes() {
   const { tx, L, num, bdt, date } = useI18n();
@@ -98,7 +99,7 @@ function Programmes() {
                 <ul className="space-y-2">
                   <AnimatePresence initial={false}>
                     {m.cohorts.map((c) => {
-                      const n = st.enrollments.filter((e) => e.cohortId === c.id && e.status !== "withdrawn").length;
+                      const n = cohortHeadcount(c, st.enrollments);
                       return (
                         <motion.li key={c.id} layout initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
                           <Link href={`/app/institution/cohorts/${c.id}`} className="flex items-center gap-3 rounded-lg border border-line p-3 hover:bg-ink-50">

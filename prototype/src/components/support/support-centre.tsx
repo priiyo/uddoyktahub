@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, Check, ChevronDown, CreditCard, GraduationCap, LifeBuoy, Package, Plus, Search, ThumbsUp, UserRound, Wrench, X, HelpCircle } from "lucide-react";
 import { useApp } from "@/store";
-import { useI18n } from "@/i18n";
+import { useI18n, Code } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select, Textarea } from "@/components/ui/form";
@@ -71,7 +71,7 @@ function HeroArt({ t, onOpen }: { t?: Ticket; onOpen: (id: string) => void }) {
     <motion.div initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.6, ease: EASE }} className="card-bob ml-auto max-w-[420px] rounded-2xl border border-white/10 bg-white/[0.05] p-4 backdrop-blur-sm">
       {t ? (
         <button type="button" onClick={() => onOpen(t.id)} className="block w-full text-left">
-          <p className="flex items-center justify-between gap-2 text-[11.5px] text-white/55"><span>{tx("Your latest ticket", "আপনার সর্বশেষ টিকিট")} · {t.code}</span><span>{rel(t.createdAt)}</span></p>
+          <p className="flex items-center justify-between gap-2 text-[11.5px] text-white/55"><span>{tx("Your latest ticket", "আপনার সর্বশেষ টিকিট")} · {<Code v={t.code} />}</span><span>{rel(t.createdAt)}</span></p>
           <p className="mt-1 truncate text-[15px] font-semibold text-white">{t.subject}</p>
           <div className="mt-4"><TicketTrack t={t} dark /></div>
         </button>
@@ -109,7 +109,7 @@ export function SupportCentre() {
   if (open) return (
     <div className="mx-auto max-w-3xl">
       <button onClick={() => go("home")} className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-3 py-1.5 text-[13px] font-medium text-ink-700 hover:text-ink-900"><ArrowLeft className="h-4 w-4" />{tx("Back to support", "সহায়তায় ফিরুন")}</button>
-      <EntHero eyebrow={<span className="flex items-center gap-2">{open.code} · {rel(open.createdAt)} <StatusBadge status={open.status} /></span>} title={open.subject} sub={<div className="mt-3 max-w-md"><TicketTrack t={open} dark /></div>} />
+      <EntHero eyebrow={<span className="flex items-center gap-2">{<Code v={open.code} />} · {rel(open.createdAt)} <StatusBadge status={open.status} /></span>} title={open.subject} sub={<div className="mt-3 max-w-md"><TicketTrack t={open} dark /></div>} />
       <Panel icon="life" tone="#2563a8" title={tx("Conversation", "কথোপকথন")}><TicketThread t={open} /></Panel>
     </div>
   );
@@ -251,7 +251,7 @@ export function SupportCentre() {
                       <div className="flex items-center justify-between gap-2"><b className="truncate text-[13.5px] font-semibold text-ink-900">{t.subject}</b><StatusBadge status={t.status} /></div>
                       <div className="mt-1.5 flex items-center gap-2">
                         <span className="flex flex-1 gap-1" aria-hidden>{[0, 1, 2, 3].map((k) => <span key={k} className={cn("h-1 flex-1 rounded-full", k <= stageOf(t) ? "bg-brand-600" : "bg-ink-100")} />)}</span>
-                        <span className="shrink-0 text-[11.5px] text-ink-400">{t.code} · {rel(t.createdAt)}</span>
+                        <span className="shrink-0 text-[11.5px] text-ink-400">{<Code v={t.code} />} · {rel(t.createdAt)}</span>
                       </div>
                     </button>
                   </motion.li>

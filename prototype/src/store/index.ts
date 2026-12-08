@@ -158,7 +158,20 @@ export const useApp = create<AppState>()(
     }),
     {
       name: "uddoyktahub-demo-v1",
-      version: 1,
+      version: 2,
+      migrate: (persisted, from) => {
+        const p = persisted as Partial<Db>;
+        // v2: cohorts carry offRoster headcount + aligned capacity (QA B1–B7).
+        if (from < 2 && Array.isArray(p.cohorts)) {
+          p.cohorts = p.cohorts.map((c) => { const s = cohorts.find((x) => x.id === c.id); return s ? { ...c, capacity: s.capacity, offRoster: s.offRoster } : c; });
+        }
+        // v2: sample AI-track courses (QA G1).
+        if (from < 2 && Array.isArray(p.courses)) {
+          const have = new Set(p.courses.map((c) => c.id));
+          p.courses = [...p.courses, ...courses.filter((c) => !have.has(c.id))];
+        }
+        return p as AppState;
+      },
       storage: createJSONStorage(() => localStorage),
       partialize: (s) => {
         // Persist data + session + preferences, not functions.

@@ -37,7 +37,7 @@ export function AdminHome() {
   return (
     <div className="mx-auto max-w-[1180px]">
       <EntHero
-        eyebrow={<span className="flex items-center gap-2">{tx("Platform admin", "প্ল্যাটফর্ম অ্যাডমিন")}</span>}
+        eyebrow={<span className="flex items-center gap-2">{tx("Super admin", "সুপার অ্যাডমিন")}</span>}
         title={pending ? tx(`${pending} approval${pending === 1 ? "" : "s"} need you`, `${num(pending)}টি অনুমোদন আপনার অপেক্ষায়`) : tx("Platform settings, people and governance", "প্ল্যাটফর্ম সেটিং, মানুষ ও শাসন")}
         sub={tx("Configuration, people and roles, and every sensitive change on record.", "কনফিগারেশন, মানুষ ও ভূমিকা, আর প্রতিটি সংবেদনশীল পরিবর্তনের রেকর্ড।")}
         actions={<><Link href="/app/admin/approvals"><Button variant="lime"><ListChecks className="h-4 w-4" />{tx("Approvals", "অনুমোদন")}</Button></Link><Link href="/app/admin/configuration"><Button variant="ghost" className={ghostOnDark}><Settings2 className="h-4 w-4" />{tx("Settings", "সেটিং")}</Button></Link></>}

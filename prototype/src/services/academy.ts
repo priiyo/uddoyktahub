@@ -2,6 +2,7 @@ import { useApp } from "@/store";
 import { audit, latency, notify, nextCode, guard } from "./core";
 import { uid } from "@/lib/utils";
 import type { Course } from "@/data/types";
+import { cohortHeadcount } from "@/lib/cohort";
 
 export const lessonsOf = (c: Course) => c.modules.flatMap((m) => m.lessons);
 /** Quizzes and assignments are "work", kept out of the lesson flow. */
@@ -29,7 +30,7 @@ export async function enrol(userId: string, courseId: string, cohortId?: string)
   const ex = st.enrollments.find((e) => e.userId === userId && e.courseId === courseId && e.status !== "withdrawn");
   if (ex) return ex;
   const cohort = cohortId ? st.cohorts.find((c) => c.id === cohortId) : undefined;
-  const seats = cohort ? st.enrollments.filter((e) => e.cohortId === cohortId && e.status === "active").length : 0;
+  const seats = cohort ? cohortHeadcount(cohort, st.enrollments) : 0;
   const e = {
     id: uid("e"),
     userId,

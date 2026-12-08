@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { AlarmClock, ArrowRight, Flag, LifeBuoy, Scale } from "lucide-react";
 import { useApp } from "@/store";
-import { useI18n } from "@/i18n";
+import { useI18n, Code } from "@/i18n";
 import { PlaceholderPanel } from "@/components/shared/dashboard";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/shared/status";
@@ -64,7 +64,7 @@ export function SupportHome() {
 
       <div className="mt-5 grid grid-cols-1 items-start gap-5 md:grid-cols-3">
         <Panel icon="scale" tone="#9a5b00" title={tx("Disputes", "বিরোধ")} action={<Link href="/app/ops/disputes" className={linkCls}>{tx("Open", "খুলুন")}</Link>}>
-          <ul className="space-y-2">{disputes.map((d) => <li key={d.id} className="flex items-center gap-2 text-[13px]"><Scale className="h-3.5 w-3.5 text-gold-600" /><span className="min-w-0 flex-1 truncate">{d.code} · {d.reason}</span><StatusBadge status={d.status} /></li>)}{disputes.length === 0 && <li className="text-[13px] text-ink-500">{tx("None open", "খোলা নেই")}</li>}</ul>
+          <ul className="space-y-2">{disputes.map((d) => <li key={d.id} className="flex items-center gap-2 text-[13px]"><Scale className="h-3.5 w-3.5 text-gold-600" /><span className="min-w-0 flex-1 truncate">{<Code v={d.code} />} · {d.reason}</span><StatusBadge status={d.status} /></li>)}{disputes.length === 0 && <li className="text-[13px] text-ink-500">{tx("None open", "খোলা নেই")}</li>}</ul>
         </Panel>
         <Panel icon="flag" tone="#b42318" title={tx("Complaints", "অভিযোগ")} action={<Link href="/app/ops/reports" className={linkCls}>{tx("Open", "খুলুন")}</Link>} delay={0.05}>
           <ul className="space-y-2">{complaints.map((m) => <li key={m.id} className="flex items-center gap-2 text-[13px]"><Flag className="h-3.5 w-3.5 text-danger-600" /><span className="min-w-0 flex-1 truncate">{m.title}</span><ArrowRight className="h-3.5 w-3.5 text-ink-300" /></li>)}{complaints.length === 0 && <li className="text-[13px] text-ink-500">{tx("None open", "খোলা নেই")}</li>}</ul>
