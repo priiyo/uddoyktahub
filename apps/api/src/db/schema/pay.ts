@@ -213,6 +213,7 @@ export const refunds = pgTable(
     ),
     status: text('status'),
     pspReference: text('psp_reference'),
+    decidedBy: uuid('decided_by').references((): AnyPgColumn => users.id), // not in workbook: see gen-schema.py
   },
   (t) => [
     index('refunds_org_id_idx').on(t.orgId),

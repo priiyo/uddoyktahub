@@ -3,6 +3,7 @@ import type { Database } from '../database.module.js';
 import { orgMembers, organizations, permissions, roleAssignments, rolePermissions, roles, userIdentities, users } from '../schema/index.js';
 import { normalizeBdMobile } from '../../iam/phone.js';
 import { seedDemoAcademy } from './demo-academy.js';
+import { seedDemoMarket } from './demo-market.js';
 import { DEMO_ORGS, DEMO_PEOPLE, ROLE_DEFS } from './demo-data.js';
 import { PERMISSION_MATRIX } from './permission-matrix.js';
 
@@ -40,8 +41,10 @@ export async function seedDemo(db: Database) {
       address: { district: o.district, country: 'BD' },
       verifiedAt: o.status === 'verified' ? new Date() : null,
     };
+    // Re-seeding keeps a status that operations changed since (e.g. a seller verified in the demo).
+    const { status: _status, verifiedAt: _verifiedAt, ...keep } = values;
     const id = found
-      ? (await db.update(organizations).set(values).where(eq(organizations.id, found.id)).returning({ id: organizations.id }))[0].id
+      ? (await db.update(organizations).set(keep).where(eq(organizations.id, found.id)).returning({ id: organizations.id }))[0].id
       : (await db.insert(organizations).values(values).returning({ id: organizations.id }))[0].id;
     orgIds.set(o.key, id);
   }
@@ -78,5 +81,6 @@ export async function seedDemo(db: Database) {
     }
   }
   await seedDemoAcademy(db, orgIds);
+  await seedDemoMarket(db, orgIds);
   return { orgs: DEMO_ORGS.length, people: DEMO_PEOPLE.length };
 }

@@ -80,6 +80,17 @@ AUTH_OVERRIDES["course_versions"] = {
     "indexes": "status",
 }
 
+# Marketplace (FR-ORD-012, BR-011): a dispute needs the raiser's description and the operations decision note,
+# and a refund records its checker (maker-checker, FR-PAY-008) separately from the requester.
+AUTH_OVERRIDES["disputes"] = {
+    "add": [
+        ("details", "text", ""),
+        ("resolution_note", "text", ""),
+        ("resolved_at", "timestamptz", ""),
+    ],
+}
+AUTH_OVERRIDES["refunds"] = {"add": [("decided_by", "uuid", "FK users NULL")]}
+
 GENERATED = {("cost_worksheets", "margin"): "coalesce(revenue, 0) - coalesce(direct_cost, 0) - coalesce(overhead, 0)"}
 
 
