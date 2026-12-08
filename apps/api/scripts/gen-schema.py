@@ -91,6 +91,20 @@ AUTH_OVERRIDES["disputes"] = {
 }
 AUTH_OVERRIDES["refunds"] = {"add": [("decided_by", "uuid", "FK users NULL")]}
 
+# Incubation (Appendix only, no FRs; selection rules pending AP-05): an application needs its applicant, pitch,
+# reviewer scores and the decision note, so the institution can select and the applicant can see the outcome.
+AUTH_OVERRIDES["incubation_applications"] = {
+    "add": [
+        ("applicant_user_id", "uuid", "FK users NULL"),
+        ("pitch", "text", ""),
+        ("scores", "jsonb", ""),
+        ("total_score", "int", ""),
+        ("decision_note", "text", ""),
+        ("reviewed_by", "uuid", "FK users NULL"),
+        ("decided_at", "timestamptz", ""),
+    ],
+}
+
 GENERATED = {("cost_worksheets", "margin"): "coalesce(revenue, 0) - coalesce(direct_cost, 0) - coalesce(overhead, 0)"}
 
 

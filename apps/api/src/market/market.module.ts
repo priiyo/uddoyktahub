@@ -12,5 +12,6 @@ import { VerificationController, VerificationService } from './verification.js';
   imports: [IamModule],
   controllers: [VerificationController, ListingsController, RfqsController, OrdersController, PaymentsController],
   providers: [MarketPolicy, VerificationService, ListingsService, RfqsService, OrdersService, PaymentsService],
+  exports: [PaymentsService, MarketPolicy],
 })
 export class MarketModule {}
