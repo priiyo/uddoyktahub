@@ -1,5 +1,6 @@
 "use client";
 import { LiveAlert } from "@/components/academy/live-classes";
+import { AiEntryCard } from "@/components/academy/ai-entry";
 import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -183,6 +184,8 @@ export function EntHome() {
         }
         art={<StageTrack at={stageIdx} />}
       />
+
+      <AiEntryCard context="home" />
 
       {firstRun && <GettingStarted hasProfile={!!prof?.completed} hasCourse={active.length > 0} hasStudio={!!ws} />}
 

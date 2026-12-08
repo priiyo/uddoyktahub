@@ -33,6 +33,7 @@ const RULES: [string, RoleCode[] | "any"][] = [
   ["/app/support", "any"],
   ["/app/coverage", "any"],
   ["/app/start", ["ENT"]],
+  ["/app/assistant", ["ENT"]],
   ["/app/portfolio", ["ENT", "SEL"]],
   ["/app/milestones", ["ENT"]],
   ["/app/learn", ["ENT"]],

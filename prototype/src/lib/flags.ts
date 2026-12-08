@@ -3,7 +3,7 @@ import type { Db } from "@/store";
 
 /** Which pages/menus each flag controls (FR-ADM-007). Turning a flag off removes these from menus and blocks the pages. */
 export const FLAG_PATHS: Record<string, string[]> = {
-  "ai.assistant": [],
+  "ai.assistant": ["/app/assistant"],
   rfq: ["/app/buy/rfqs", "/app/sell/rfqs"],
   mentorship: ["/app/mentors", "/app/mentoring"],
   incubation: ["/app/incubation"],
@@ -13,7 +13,7 @@ export const FLAG_PATHS: Record<string, string[]> = {
 
 /** Places a flag controls that are not whole pages (shown to the admin). */
 export const FLAG_SPOTS: Record<string, { en: string; bn: string }> = {
-  "ai.assistant": { en: "Assistant buttons in lessons, Business Studio and offers", bn: "পাঠ, বিজনেস স্টুডিও ও অফারে সহকারী বোতাম" },
+  "ai.assistant": { en: "Learning assistant page, home cards, dock item and buttons in lessons, Business Studio and offers", bn: "শেখার সহকারী পেজ, হোমের কার্ড, ডক আইটেম এবং পাঠ, বিজনেস স্টুডিও ও অফারে সহকারী বোতাম" },
   "digital.goods": { en: "Digital option in the listing type", bn: "লিস্টিং ধরনে ডিজিটাল অপশন" },
   wallet: { en: "Nothing: locked off", bn: "কিছুই না: বন্ধ রাখা" },
 };

@@ -11,12 +11,11 @@ import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { CourseFrame, KIND_ICON, lessonHref } from "@/components/academy/course-frame";
 import { Celebrate } from "@/components/academy/celebrate";
-import { AiTutor } from "@/components/academy/ai-tutor";
+import { useAssistant } from "@/hooks/use-assistant";
 import { Cover } from "@/components/shared/cards";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Sheet } from "@/components/ui/dialog";
 import { SimNotice } from "@/components/ui/demo";
 import { toast } from "@/components/ui/toast";
 import { completeLesson, lessonsOf, learnLessons, nextLearnAfter } from "@/services/academy";
@@ -67,7 +66,7 @@ export default function LessonPlayer() {
   const { user } = useSession();
   const router = useRouter();
   const [party, setParty] = useState<string | null>(null);
-  const [tutor, setTutor] = useState(false);
+  const showAi = useAssistant((s) => s.show);
   const aiOn = useFlag("ai.assistant");
   const [tab, setTab] = useState<(typeof TABS)[number]>("overview");
   useEffect(() => setTab("overview"), [lessonId]);
@@ -142,7 +141,7 @@ export default function LessonPlayer() {
                 <div className="mt-2 flex flex-wrap gap-2"><Badge tone="neutral"><Icon className="mr-1 inline h-3 w-3" />{{ video: tx("Video", "ভিডিও"), reading: tx("Reading", "পাঠ্য"), live: tx("Live session", "লাইভ সেশন"), quiz: tx("Quiz", "কুইজ"), assignment: tx("Assignment", "অ্যাসাইনমেন্ট") }[l.kind]}</Badge><Badge tone="neutral">{tx(`${l.minutes} min`, `${num(l.minutes)} মিনিট`)}</Badge>{done && <Badge tone="success" dot>{tx("Completed", "সম্পন্ন")}</Badge>}</div>
               </div>
               <div className="flex items-center gap-2">
-                {aiOn && <AiButton size="sm" onClick={() => setTutor(true)} />}
+                {aiOn && <AiButton size="sm" label={tx("Ask about this lesson", "এই পাঠ নিয়ে জিজ্ঞেস করুন")} onClick={() => showAi({ context: `${courseId}/${lessonId}` })} />}
                 <button onClick={() => toast.info(tx("Thanks, feedback noted", "ধন্যবাদ, মতামত নেওয়া হয়েছে"), tx("Learner feedback (FR-LMS-017). In the real product this goes to the course team.", "শিক্ষার্থীর মতামত (FR-LMS-017)। আসল পণ্যে এটি কোর্স টিমের কাছে যাবে।"), true)} className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink-500 hover:bg-ink-50" aria-label={tx("Report a problem with this lesson", "এই পাঠে সমস্যা জানান")}><Flag className="h-4 w-4" /></button>
               </div>
             </div>
@@ -210,7 +209,6 @@ export default function LessonPlayer() {
               )}
               {next ? <Button onClick={() => router.push(lessonHref(c, next))}><span className="sm:hidden">{tx("Next", "পরের")}</span><span className="hidden sm:inline">{tx("Next lesson", "পরের পাঠ")}</span><ArrowRight className="h-4 w-4" /></Button> : <Link href={`/app/learn/${c.id}/capstone`}><Button>{tx("Capstone", "ক্যাপস্টোন")}<ArrowRight className="h-4 w-4" /></Button></Link>}
             </div>
-            <Sheet open={tutor} onOpenChange={setTutor} side="right" title={tx("Learning assistant", "শেখার সহকারী")} widthClass="w-[380px]"><div className="h-screen"><AiTutor context={`${c.id}/${l.id}`} /></div></Sheet>
           </motion.div>
         );
       }}

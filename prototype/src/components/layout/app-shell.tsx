@@ -1,6 +1,7 @@
 "use client";
 import "@/lib/test-hooks";
 import { ensureLiveSchedule } from "@/services/live";
+import { AiLauncher, AssistantSheet } from "@/components/academy/ai-entry";
 import { runPolicySweep } from "@/services/policy";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -244,6 +245,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </main>
       </div>
+      <AssistantSheet />
+      <AiLauncher />
     </div>
   );
 }

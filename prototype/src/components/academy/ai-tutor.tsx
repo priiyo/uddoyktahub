@@ -1,81 +1,168 @@
 "use client";
-import { AiMark } from "@/components/shared/ai-mark";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Bot, Send, ThumbsDown, ThumbsUp } from "lucide-react";
+import { Flag, Send, ThumbsDown, ThumbsUp } from "lucide-react";
 import { useApp } from "@/store";
 import { aiQuotaReached } from "@/services/studio";
-import { quotaToast } from "@/components/shared/ai-mark";
+import { AI_EXAMPLES, aiUsedToday, askAssistant, redact, reportAi } from "@/services/assistant";
+import { AiMark, quotaToast } from "@/components/shared/ai-mark";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/form";
 import { DemoBadge } from "@/components/ui/demo";
-import { latency } from "@/services/core";
-import { uid } from "@/lib/utils";
+import { toast } from "@/components/ui/toast";
+import { cn, uid } from "@/lib/utils";
 
-const CANNED = [
-  { en: "Short answer: start from a real customer's problem, then test a small paid offer before investing more. Try writing down three people you could ask this week.", bn: "সংক্ষেপে: সত্যিকারের গ্রাহকের সমস্যা থেকে শুরু করুন, তারপর বেশি বিনিয়োগের আগে ছোট একটি পেইড অফার পরীক্ষা করুন। এই সপ্তাহে জিজ্ঞেস করতে পারেন এমন তিনজনের নাম লিখুন।" },
-  { en: "Think of it as cost + effort + a margin you can defend. Compare with two local competitors, then round to a price your buyers recognise.", bn: "এটাকে খরচ + পরিশ্রম + যুক্তিসংগত মুনাফা হিসেবে ভাবুন। দুইজন স্থানীয় প্রতিযোগীর সঙ্গে তুলনা করে ক্রেতার কাছে পরিচিত একটি দামে নিন।" },
-  { en: "A good example from this lesson: a tailoring service in Mymensingh offering a fixed 3-day blouse package with one free fitting.", bn: "এই পাঠের একটি ভালো উদাহরণ: ময়মনসিংহের একটি দর্জি সেবা যেখানে একটি ফিটিংসহ ৩ দিনের নির্দিষ্ট ব্লাউজ প্যাকেজ।" },
-];
+const INTRO_KEY = "uh-ai-intro-seen";
 
-/** SIM-14 AI learning assistant. Advisory only (FR-AI-001/004): canned responses, labelled, logged, never authoritative. */
-export function AiTutor({ context }: { context: string }) {
-  const { tx, L } = useI18n();
+/** First-use intro: what the assistant is, in three plain steps. Shown once per device. */
+export function AiIntro({ onDone, compact }: { onDone: () => void; compact?: boolean }) {
+  const { tx } = useI18n();
+  const steps = [
+    { t: tx("Ask in your own words", "নিজের ভাষায় জিজ্ঞেস করুন"), d: tx("Bangla or English. About a lesson, a word you don't understand, or what to do next.", "বাংলা বা ইংরেজিতে। কোনো পাঠ, না বোঝা কোনো শব্দ, বা এরপর কী করবেন।") },
+    { t: tx("Read the answer as advice", "উত্তরকে পরামর্শ হিসেবে নিন"), d: tx("It explains and suggests. It can be wrong, so check with your trainer when it matters.", "এটি বোঝায় ও পরামর্শ দেয়। ভুলও হতে পারে, তাই জরুরি হলে প্রশিক্ষকের সঙ্গে মিলিয়ে নিন।") },
+    { t: tx("You stay in charge", "সিদ্ধান্ত আপনার"), d: tx("It never submits work, publishes, or pays for you. Mark answers helpful or report a wrong one.", "এটি কখনো আপনার হয়ে কাজ জমা, প্রকাশ বা পেমেন্ট করে না। উত্তর সহায়ক বলুন বা ভুল হলে রিপোর্ট করুন।") },
+  ];
+  return (
+    <div className={cn("rounded-2xl border border-brand-200 bg-brand-50/70 p-4", compact && "p-3.5")}>
+      <p className="flex items-center gap-2 text-[13.5px] font-semibold text-ink-900"><AiMark className="h-5 w-5 text-brand-700" />{tx("How the assistant works", "সহকারী কীভাবে কাজ করে")}</p>
+      <ol className="mt-3 space-y-2.5">
+        {steps.map((s, i) => (
+          <li key={i} className="flex gap-3">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-600 text-[12px] font-bold text-white">{i + 1}</span>
+            <span className="min-w-0"><span className="block text-[13px] font-semibold text-ink-900">{s.t}</span><span className="block text-[12.5px] leading-relaxed text-ink-600">{s.d}</span></span>
+          </li>
+        ))}
+      </ol>
+      <Button size="sm" className="mt-3.5" onClick={onDone}>{tx("Got it, let me ask", "বুঝেছি, জিজ্ঞেস করি")}</Button>
+    </div>
+  );
+}
+
+type Msg = { id: string; who: "me" | "ai"; text: string; logId?: string; rated?: "up" | "down"; reported?: boolean; hid?: boolean };
+
+/** SIM-14 learning assistant (FR-AI-001..008). Advisory only: canned DEMO replies, labelled, redacted, logged, reportable. */
+export function AiTutor({ context, seed, tall }: { context: string; seed?: string | null; tall?: boolean }) {
+  const { tx, L, num, lang } = useI18n();
   const { user } = useSession();
-  const st = useApp();
+  const quota = useApp((s) => s.config.aiQuotaPerDay);
+  const logs = useApp((s) => s.aiLogs);
+  const used = user ? aiUsedToday(user.id) : 0;
+  void logs;
   const [q, setQ] = useState("");
   const [busy, setBusy] = useState(false);
-  const [msgs, setMsgs] = useState<{ id: string; who: "me" | "ai"; text: string; logId?: string; rated?: boolean }[]>([]);
-  async function ask(e: React.FormEvent) {
-    e.preventDefault();
-    if (!q.trim() || !user) return;
+  const [msgs, setMsgs] = useState<Msg[]>([]);
+  const [intro, setIntro] = useState(false);
+  const [reporting, setReporting] = useState<string | null>(null);
+  const seeded = useRef<string | null>(null);
+  const end = useRef<HTMLDivElement>(null);
+
+  useEffect(() => { try { setIntro(!localStorage.getItem(INTRO_KEY)); } catch { /* private mode */ } }, []);
+  function doneIntro() { try { localStorage.setItem(INTRO_KEY, "1"); } catch { /* ignore */ } setIntro(false); }
+  useEffect(() => { end.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, [msgs.length, busy]);
+
+  async function send(raw: string) {
+    const text = raw.trim();
+    if (!text || !user || busy) return;
     if (aiQuotaReached(user.id)) return quotaToast();
-    const text = q.trim();
+    if (intro) doneIntro();
+    const r = redact(text);
     setQ("");
-    setMsgs((m) => [...m, { id: uid("m"), who: "me", text }]);
+    setMsgs((m) => [...m, { id: uid("m"), who: "me", text: r.text, hid: r.changed }]);
     setBusy(true);
-    await latency(900);
-    const out = L(CANNED[(text.length + msgs.length) % CANNED.length]);
-    const logId = uid("ai");
-    st.add("aiLogs", { id: logId, userId: user.id, feature: "learning-assistant", prompt: `${context}: ${text}`, output: out, at: new Date().toISOString(), accepted: false });
-    setMsgs((m) => [...m, { id: uid("m"), who: "ai", text: out, logId }]);
+    const res = await askAssistant(user.id, context, text, lang);
+    setMsgs((m) => [...m, { id: uid("m"), who: "ai", text: res.out, logId: res.id }]);
     setBusy(false);
   }
-  function rate(id: string, logId: string, good: boolean) {
-    st.patch("aiLogs", logId, { accepted: good });
-    setMsgs((m) => m.map((x) => (x.id === id ? { ...x, rated: true } : x)));
+  useEffect(() => {
+    if (seed && user && seeded.current !== seed) { seeded.current = seed; send(seed); }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [seed, user]);
+
+  function rate(m: Msg, good: boolean) {
+    useApp.getState().patch("aiLogs", m.logId!, { accepted: good });
+    setMsgs((all) => all.map((x) => (x.id === m.id ? { ...x, rated: good ? "up" : "down" } : x)));
   }
+  function report(m: Msg, reason: string) {
+    reportAi(m.logId!, reason);
+    setMsgs((all) => all.map((x) => (x.id === m.id ? { ...x, reported: true } : x)));
+    setReporting(null);
+    toast.success(tx("Report sent", "রিপোর্ট পাঠানো হয়েছে"), tx("The AI review team will check this answer.", "এআই পর্যালোচনা দল উত্তরটি দেখবে।"));
+  }
+  const REASONS = [tx("Wrong or misleading", "ভুল বা বিভ্রান্তিকর"), tx("Unsafe or offensive", "অনিরাপদ বা আপত্তিকর"), tx("Not about my question", "প্রশ্নের সঙ্গে মিল নেই")];
+
   return (
-    <div className="flex h-full flex-col">
+    <div className={cn("flex h-full min-h-0 flex-col", tall && "min-h-[520px]")}>
       <div className="flex items-center gap-2 border-b border-line px-4 py-3">
-        <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#6b4ab0]/10 text-[#6b4ab0]"><AiMark className="h-4 w-4" /></span>
-        <p className="text-[13.5px] font-semibold text-ink-900">{tx("Learning assistant", "শেখার সহকারী")}</p>
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-night-900"><AiMark dark className="h-5 w-5" /></span>
+        <div className="min-w-0">
+          <p className="text-[13.5px] font-semibold text-ink-900">{tx("Learning assistant", "শেখার সহকারী")}</p>
+          <p className="text-[11.5px] text-ink-500">{tx(`${used} of ${quota} questions used today`, `আজ ${num(quota)}টির মধ্যে ${num(used)}টি প্রশ্ন ব্যবহার হয়েছে`)}</p>
+        </div>
         <DemoBadge className="ml-auto" label="AI · DEMO" />
       </div>
-      <p className="border-b border-line bg-ink-50/60 px-4 py-2 text-[11.5px] text-ink-500">{tx("Simulated AI with fixed sample replies. Advice only; check with your trainer. Prompts are logged for AI governance review.", "নির্দিষ্ট নমুনা উত্তরসহ সিমুলেটেড AI। শুধু পরামর্শ; প্রশিক্ষকের সঙ্গে যাচাই করুন। AI তদারকির জন্য প্রশ্ন লগ হয়।")}</p>
-      <div className="scrollbar-thin flex-1 space-y-3 overflow-y-auto p-4" aria-live="polite">
-        {msgs.length === 0 && <p className="text-[12.5px] text-ink-400">{tx("Ask about this lesson, e.g. “How do I price my first package?”", "এই পাঠ নিয়ে প্রশ্ন করুন, যেমন “প্রথম প্যাকেজের দাম কীভাবে ঠিক করব?”")}</p>}
+
+      <div className="scrollbar-thin min-h-0 flex-1 space-y-3 overflow-y-auto p-4" aria-live="polite">
+        {intro && msgs.length === 0 && <AiIntro onDone={doneIntro} compact />}
+        {msgs.length === 0 && (
+          <div>
+            <p className="text-[12.5px] font-medium text-ink-500">{tx("Try one of these:", "এগুলোর একটি চেষ্টা করুন:")}</p>
+            <div className="mt-2 flex flex-col gap-2">
+              {AI_EXAMPLES.map((ex) => (
+                <button key={ex.key} type="button" onClick={() => send(L(ex))} className="rounded-xl border border-line bg-surface px-3 py-2 text-left text-[13px] text-ink-800 transition-colors hover:border-brand-300 hover:bg-brand-50">{L(ex)}</button>
+              ))}
+            </div>
+          </div>
+        )}
         <AnimatePresence initial={false}>
           {msgs.map((m) => (
-            <motion.div key={m.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className={m.who === "me" ? "ml-8 rounded-lg rounded-br-sm bg-brand-600 px-3 py-2 text-[13px] text-white" : "mr-6 rounded-lg rounded-bl-sm border border-line bg-surface px-3 py-2 text-[13px] text-ink-800"}>
-              {m.who === "ai" && <span className="mb-1 flex items-center gap-1 text-[10.5px] font-bold text-[#6b4ab0]"><Bot className="h-3 w-3" />AI · DEMO</span>}
-              {m.text}
-              {m.who === "ai" && m.logId && !m.rated && (
-                <span className="mt-2 flex gap-1">
-                  <button aria-label={tx("Helpful", "সহায়ক")} onClick={() => rate(m.id, m.logId!, true)} className="rounded p-1 text-ink-400 hover:bg-ink-100 hover:text-success-600"><ThumbsUp className="h-3.5 w-3.5" /></button>
-                  <button aria-label={tx("Not helpful", "সহায়ক নয়")} onClick={() => rate(m.id, m.logId!, false)} className="rounded p-1 text-ink-400 hover:bg-ink-100 hover:text-danger-600"><ThumbsDown className="h-3.5 w-3.5" /></button>
-                </span>
+            <motion.div key={m.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className={m.who === "me" ? "ml-8" : "mr-4"}>
+              {m.who === "me" ? (
+                <div className="rounded-2xl rounded-br-sm bg-brand-600 px-3 py-2 text-[13px] text-white">
+                  {m.text}
+                  {m.hid && <span className="mt-1 block text-[11px] text-white/75">{tx("We hid long numbers (phone, NID, account) before asking.", "জিজ্ঞেস করার আগে লম্বা নম্বর (ফোন, এনআইডি, অ্যাকাউন্ট) লুকানো হয়েছে।")}</span>}
+                </div>
+              ) : (
+                <div className="rounded-2xl rounded-bl-sm border border-line bg-surface px-3 py-2.5 text-[13px] leading-relaxed text-ink-800">
+                  <span className="mb-1 flex items-center gap-1.5 text-[10.5px] font-bold tracking-wide text-brand-700"><AiMark className="h-3.5 w-3.5" />{tx("AI-GENERATED · ADVICE ONLY", "এআই-তৈরি · শুধু পরামর্শ")}</span>
+                  {m.text}
+                  <span className="mt-2 block border-t border-line pt-2 text-[11px] text-ink-500">{tx("Check before you use it. You are responsible for what you submit or publish.", "ব্যবহারের আগে যাচাই করুন। আপনি যা জমা বা প্রকাশ করবেন তার দায় আপনার।")}</span>
+                  <span className="mt-1.5 flex flex-wrap items-center gap-1">
+                    {m.rated ? (
+                      <span className="text-[11.5px] text-ink-500">{m.rated === "up" ? tx("Marked helpful", "সহায়ক বলা হয়েছে") : tx("Marked not helpful", "সহায়ক নয় বলা হয়েছে")}</span>
+                    ) : (
+                      <>
+                        <button aria-label={tx("Helpful", "সহায়ক")} onClick={() => rate(m, true)} className="rounded-md p-1.5 text-ink-400 hover:bg-ink-100 hover:text-success-600"><ThumbsUp className="h-3.5 w-3.5" /></button>
+                        <button aria-label={tx("Not helpful", "সহায়ক নয়")} onClick={() => rate(m, false)} className="rounded-md p-1.5 text-ink-400 hover:bg-ink-100 hover:text-danger-600"><ThumbsDown className="h-3.5 w-3.5" /></button>
+                      </>
+                    )}
+                    {m.reported ? (
+                      <span className="ml-auto text-[11.5px] font-medium text-ink-500">{tx("Reported", "রিপোর্ট করা হয়েছে")}</span>
+                    ) : (
+                      <button onClick={() => setReporting(reporting === m.id ? null : m.id)} className="ml-auto flex items-center gap-1 rounded-md px-1.5 py-1 text-[11.5px] font-medium text-ink-500 hover:bg-ink-100 hover:text-danger-600"><Flag className="h-3.5 w-3.5" />{tx("Report", "রিপোর্ট")}</button>
+                    )}
+                  </span>
+                  {reporting === m.id && (
+                    <span className="mt-2 flex flex-wrap gap-1.5">
+                      {REASONS.map((r) => <button key={r} onClick={() => report(m, r)} className="rounded-full border border-line px-2.5 py-1 text-[11.5px] text-ink-700 hover:border-danger-600/40 hover:bg-danger-50">{r}</button>)}
+                    </span>
+                  )}
+                </div>
               )}
             </motion.div>
           ))}
-          {busy && <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mr-6 flex w-16 gap-1 rounded-lg border border-line bg-surface px-3 py-3">{[0, 1, 2].map((i) => <motion.span key={i} className="h-1.5 w-1.5 rounded-full bg-ink-400" animate={{ y: [0, -3, 0] }} transition={{ repeat: Infinity, duration: 0.8, delay: i * 0.12 }} />)}</motion.div>}
+          {busy && <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mr-6 flex w-16 gap-1 rounded-2xl border border-line bg-surface px-3 py-3">{[0, 1, 2].map((i) => <motion.span key={i} className="h-1.5 w-1.5 rounded-full bg-ink-400" animate={{ y: [0, -3, 0] }} transition={{ repeat: Infinity, duration: 0.8, delay: i * 0.12 }} />)}</motion.div>}
         </AnimatePresence>
+        <div ref={end} />
       </div>
-      <form onSubmit={ask} className="flex gap-2 border-t border-line p-3">
-        <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder={tx("Ask a question…", "প্রশ্ন লিখুন…")} aria-label={tx("Question for the assistant", "সহকারীর জন্য প্রশ্ন")} />
-        <Button type="submit" size="icon" aria-label={tx("Send", "পাঠান")} disabled={!q.trim() || busy}><Send className="h-4 w-4" /></Button>
+
+      <form onSubmit={(e) => { e.preventDefault(); send(q); }} className="border-t border-line p-3">
+        <div className="flex gap-2">
+          <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder={tx("Type your question…", "আপনার প্রশ্ন লিখুন…")} aria-label={tx("Question for the assistant", "সহকারীর জন্য প্রশ্ন")} />
+          <Button type="submit" size="icon" aria-label={tx("Send", "পাঠান")} disabled={!q.trim() || busy}><Send className="h-4 w-4" /></Button>
+        </div>
+        <p className="mt-1.5 text-[11px] text-ink-400">{tx("Don't type phone, NID or bank numbers. Sample replies; no real AI is called.", "ফোন, এনআইডি বা ব্যাংক নম্বর লিখবেন না। নমুনা উত্তর; আসল এআই কল হয় না।")}</p>
       </form>
     </div>
   );
