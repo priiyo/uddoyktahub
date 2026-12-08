@@ -397,3 +397,20 @@
     radial-gradient(120% 90% at 100% 0%, rgb(238 188 99 / 0.22), transparent 55%),
     linear-gradient(150deg, var(--color-brand-500) 0%, var(--color-brand-600) 100%);
 }
+
+/* Landing hero entrances (CSS, start at first paint, no JS gating).
+   Phones and reduced motion: headline and copy are there at once; only the cards fade in. */
+@keyframes hero-word { from { transform: translateY(105%); opacity: 0; filter: blur(8px); } to { transform: none; opacity: 1; filter: none; } }
+@keyframes hero-fade { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes hero-card { from { opacity: 0; transform: translateY(40px) scale(.94) rotate(calc(var(--r, 0deg) * 2)); } to { opacity: 1; transform: rotate(var(--r, 0deg)); } }
+@keyframes hero-card-sm { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-card { animation: hero-card-sm .5s ease-out both; }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .hero-word { animation: hero-word .9s cubic-bezier(.22,1,.36,1) both; }
+  .hero-fade { animation: hero-fade .8s cubic-bezier(.22,1,.36,1) both; }
+  .hero-card { animation: hero-card 1s cubic-bezier(.22,1,.36,1) both; }
+}
+/* Phones/tablets: the moving spotlight mask and the glow pulse repaint the whole hero every frame. Keep them still. */
+@media (max-width: 1023px) { .spot-dots, .glow-pulse { animation: none !important; } }
