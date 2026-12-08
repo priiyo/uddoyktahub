@@ -37,7 +37,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
       <header className="pub-header pointer-events-none sticky top-0 z-40 px-3 pt-[calc(10px+env(safe-area-inset-top,0px))] sm:px-4 lg:pt-[calc(14px+env(safe-area-inset-top,0px))]">
         <div data-scrolled={scrolled} className="glass-dark pointer-events-auto mx-auto flex h-12 max-w-[1180px] items-center gap-3 rounded-2xl pr-2 pl-3 text-white lg:h-[60px] lg:gap-4 lg:rounded-full lg:pr-2.5 lg:pl-5">
           <Link href="/" aria-label="UddoyktaHub home" className="shrink-0 rounded-md focus-visible:outline-lime-300">
-            <Logo light className="[&_svg]:h-7 [&_svg]:w-7 lg:[&_svg]:h-[30px] lg:[&_svg]:w-[30px]" />
+            <Logo light className="max-[359px]:[&>span]:hidden [&_svg]:h-7 [&_svg]:w-7 lg:[&_svg]:h-[30px] lg:[&_svg]:w-[30px]" />
           </Link>
           <nav className="mx-auto hidden items-center gap-0.5 lg:flex" aria-label="Main">
             {links.map((l) => {

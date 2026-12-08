@@ -85,7 +85,11 @@ for (const { name, dev } of PROFILES) {
       const sizes = await dlg.locator("input:not([type=checkbox]):not([type=radio]):not([type=file]), select, textarea").evaluateAll((els) => els.map((el) => parseFloat(getComputedStyle(el).fontSize)));
       expect(sizes.length).toBeGreaterThan(0);
       for (const s of sizes) expect(s).toBeGreaterThanOrEqual(16);
-      await dlg.getByRole("button", { name: "Cancel" }).tap();
+      // Nothing (such as the bottom dock) may sit on top of the dialog's buttons.
+      const cancel = dlg.getByRole("button", { name: "Cancel" });
+      const cb = (await cancel.boundingBox())!;
+      expect(await page.evaluate(([x, y]) => !!document.elementFromPoint(x, y)?.closest("[role=dialog]"), [cb.x + cb.width / 2, cb.y + cb.height / 2])).toBe(true);
+      await cancel.tap();
       await expect(page.getByRole("dialog")).toHaveCount(0);
       e.assertNone();
     });
@@ -120,7 +124,11 @@ for (const { name, dev } of PROFILES) {
       await expect(box).toBeVisible();
       await box.scrollIntoViewIfNeeded();
       const b = (await box.boundingBox())!;
-      expect(b.y + b.height).toBeLessThanOrEqual(page.viewportSize()!.height + 1);
+      expect(Math.floor(b.y + b.height)).toBeLessThanOrEqual(page.viewportSize()!.height + 1);
+      // The mobile bottom dock must not cover the message box once the page is scrolled to the end.
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+      const over = await page.evaluate(() => { const i = document.querySelector("main form input:not([type=file])")!.getBoundingClientRect(); const d = document.querySelector(".dock-nav")?.getBoundingClientRect(); return d && d.height > 0 ? i.bottom - d.top : -1; });
+      expect(over).toBeLessThanOrEqual(0);
       await noSideScroll(page);
       e.assertNone();
     });
