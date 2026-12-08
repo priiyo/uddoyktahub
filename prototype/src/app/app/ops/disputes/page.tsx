@@ -43,7 +43,7 @@ export default function Disputes() {
       <PageHeader title={tx("Disputes", "বিরোধ")} subtitle={tx("Hear both sides, check the order record, then decide. Refunds go to Finance for a second approval.", "দুই পক্ষ শুনুন, অর্ডারের রেকর্ড দেখুন, তারপর সিদ্ধান্ত নিন। রিফান্ড দ্বিতীয় অনুমোদনের জন্য ফাইন্যান্সে যায়।")} />
       <Tabs id="dsp" value={tab} onChange={(t) => { setTab(t); setSel(null); }} tabs={[{ value: "open", label: tx("Open", "খোলা"), count: st.disputes.filter((x) => x.status === "open" || x.status === "investigating").length }, { value: "done", label: tx("Resolved", "নিষ্পত্তি") }]} />
       {rows.length === 0 || !d || !o ? <EmptyState title={tx("No disputes here", "এখানে কোনো বিরোধ নেই")} /> : (
-        <div className="mt-4 grid gap-4 lg:grid-cols-[300px_1fr]">
+        <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[300px_1fr]">
           <ul className="space-y-2">{rows.map((x) => <li key={x.id}><button onClick={() => setSel(x.id)} className={cn("w-full rounded-lg border p-3 text-left", d.id === x.id ? "border-brand-500 bg-brand-50/50" : "border-line bg-surface hover:bg-ink-50")}><div className="flex items-center justify-between gap-2"><b className="text-[13.5px] font-medium text-ink-900">{x.code}</b><StatusBadge status={x.status} /></div><p className="text-[12.5px] text-ink-600">{x.reason}</p><p className="text-[12px] text-ink-400">{rel(x.createdAt)}</p>{(x.status === "open" || x.status === "investigating") && !x.sellerRespondedAt && Date.now() > sellerReplyBy(x).getTime() && <span className="mt-1 inline-block rounded bg-danger-50 px-1.5 text-[11px] font-semibold text-danger-700">{tx("Seller reply overdue", "বিক্রেতার উত্তর বিলম্বিত")}</span>}</button></li>)}</ul>
           <div className="space-y-4">
             <Card className="p-5">
@@ -59,7 +59,7 @@ export default function Disputes() {
                 { k: tx("Seller reply", "বিক্রেতার উত্তর"), v: <span data-testid="ops-reply-status">{d.sellerRespondedAt ? tx(`Replied ${dateTime(d.sellerRespondedAt)}`, `উত্তর ${dateTime(d.sellerRespondedAt)}`) : Date.now() > sellerReplyBy(d).getTime() ? <span className="text-danger-700">{tx(`Overdue since ${dateTime(sellerReplyBy(d).toISOString())}`, `${dateTime(sellerReplyBy(d).toISOString())} থেকে বিলম্বিত`)}</span> : tx(`Due by ${dateTime(sellerReplyBy(d).toISOString())}`, `${dateTime(sellerReplyBy(d).toISOString())}-এর মধ্যে`)}</span> },
               ]} /></div>
             </Card>
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <Card className="p-5"><p className="mb-3 font-semibold text-ink-900">{tx("Order record", "অর্ডারের রেকর্ড")}</p><Timeline items={o.timeline.map((t, i) => ({ state: t.status === "disputed" ? "error" as const : i === o.timeline.length - 1 ? "current" as const : "done" as const, title: t.status === "note" ? tx("Note", "নোট") : statusLabel(t.status, lang), meta: `${dateTime(t.at)} · ${t.by === "SYSTEM" ? "SYSTEM" : name(t.by)}`, body: t.note }))} /><p className="mt-3 text-[12px] text-ink-500">{L(o.title)}{thread ? tx(` · ${thread.messages.length} messages in order chat`, ` · অর্ডার চ্যাটে ${thread.messages.length}টি বার্তা`) : ""}</p></Card>
               <Card className="p-5">
                 <p className="mb-3 font-semibold text-ink-900">{tx("Case notes", "কেস নোট")}</p>

@@ -305,3 +305,10 @@
 @keyframes nav-pending { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
 .nav-pending { animation: nav-pending 0.8s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .page-in, .nav-pending { animation: none; } }
+
+/* Phones/tablets: iOS Safari zooms the whole page when a field under 16px gets focus. Keep fields at 16px on touch screens. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]),
+  select,
+  textarea { font-size: 16px !important; }
+}

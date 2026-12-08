@@ -47,7 +47,7 @@ export default function CohortOverview() {
         <StatCard label={tx("Selling", "বিক্রি করছেন")} value={sellers} format={num} icon={<Store />} tone="#9a5b00" />
         <StatCard label={tx("First verified sale", "প্রথম যাচাইকৃত বিক্রি")} value={first} format={num} icon={<BadgeCheck />} tone="#16794a" />
       </Stagger>
-      <div className="mt-5 grid gap-5 lg:grid-cols-3">
+      <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-3">
         <Card className="p-5 lg:col-span-2"><p className="mb-3 text-[14px] font-semibold">{tx("Progress distribution", "অগ্রগতির বণ্টন")}</p><BarChart labels={["0–24%", "25–49%", "50–74%", "75–100%"]} series={[{ name: tx("Learners", "শিক্ষার্থী"), values: dist, color: "#0f5c4d" }]} height={190} format={num} /></Card>
         <Card><CardHeader title={tx("Details", "বিবরণ")} /><div className="px-5 pb-5"><KeyValue cols={1} items={[{ k: tx("Course", "কোর্স"), v: L(course.title) }, { k: tx("Trainer", "প্রশিক্ষক"), v: trainer?.name }, { k: tx("Dates", "তারিখ"), v: `${date(c.startDate)} – ${date(c.endDate)}` }, { k: tx("Schedule", "সময়সূচি"), v: L(c.schedule) }, { k: tx("Venue", "স্থান"), v: L(c.venue) }, { k: tx("Certificates", "সনদ"), v: <span className="inline-flex items-center gap-1"><Award className="h-3.5 w-3.5 text-gold-500" />{num(st.certificates.filter((x) => ens.some((e) => e.userId === x.userId) && x.courseId === c.courseId).length)}</span> }]} /></div></Card>
       </div>

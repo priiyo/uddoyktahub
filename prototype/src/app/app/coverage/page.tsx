@@ -43,7 +43,7 @@ export default function Coverage() {
         <StatCard label={tx("Blueprint screens with a page", "পেজসহ ব্লুপ্রিন্ট স্ক্রিন")} value={built} format={(n) => `${num(n)}/${num(SCREENS.length)}`} hint={tx(`${ROUTE_COUNT} routes in the app`, `অ্যাপে ${num(ROUTE_COUNT)}টি রুট`)} icon={<MonitorSmartphone />} tone="#1d7a65" />
         <StatCard label={tx("Decisions still open", "এখনো খোলা সিদ্ধান্ত")} value={APPROVALS.filter((a) => a.id !== "AP-20").length} format={(n) => `${num(n)}/${num(APPROVALS.length)}`} icon={<Scale />} tone="#9a5b00" />
       </Stagger>
-      <div className="mt-5 grid gap-5 md:grid-cols-2">
+      <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
         {[{ t: tx("Dashboard functions by status", "স্ট্যাটাস অনুযায়ী ড্যাশবোর্ড ফাংশন"), v: fnStatus, total: fnCount, note: tx("91 App F functions only; the 3 additions are listed separately below.", "শুধু পরিশিষ্ট F-এর ৯১টি ফাংশন; ৩টি সংযোজন নিচে আলাদা দেখানো।") }, { t: tx("SRS items by status", "স্ট্যাটাস অনুযায়ী SRS আইটেম"), v: reqStatus, total: REQS.length, note: tx("FRs, business rules and NFRs from the traceability matrix.", "ট্রেসেবিলিটি ম্যাট্রিক্সের FR, ব্যবসায়িক নিয়ম ও NFR।") }].map((c) => (
           <Card key={c.t} className="p-5">
             <p className="font-semibold text-ink-900">{c.t}</p><p className="text-[12px] text-ink-500">{c.note}</p>
@@ -62,7 +62,7 @@ export default function Coverage() {
                 {open(d.route) ? <Link href={d.route} className="font-semibold text-ink-900 hover:text-brand-700 hover:underline">{dashName(d.id, lang)}</Link> : <span className="font-semibold text-ink-900" title={tx("Open it from a role that has this dashboard", "যে রোলের এই ড্যাশবোর্ড আছে সেখান থেকে খুলুন")}>{dashName(d.id, lang)} <Lock className="inline h-3 w-3 text-ink-400" /></span>}
                 <span className="text-[12px] text-ink-400">{d.route}</span>
               </div>
-              <ul className="mt-2 grid gap-1.5 text-[12.5px] md:grid-cols-2">
+              <ul className="mt-2 grid grid-cols-1 gap-1.5 text-[12.5px] md:grid-cols-2">
                 {d.functions.map((f) => <li key={f.name} className="flex items-start gap-2"><StatusTag status={f.status} /><span className="text-ink-700">{f.name}<span className="text-ink-400"> · {f.refs}</span></span></li>)}
                 {DASH_ADDITIONS.filter((a) => a.dashboard === d.id).map((a) => <li key={a.name} className="flex items-start gap-2 rounded bg-gold-50 px-1.5 py-0.5"><StatusTag status={a.status} /><span className="text-ink-700">{a.name} <Badge tone="gold">{tx("Blueprint addition, not SRS", "ব্লুপ্রিন্ট সংযোজন, SRS নয়")}</Badge></span></li>)}
               </ul>

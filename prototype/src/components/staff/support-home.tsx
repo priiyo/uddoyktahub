@@ -47,7 +47,7 @@ export function SupportHome() {
         }
       />
 
-      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         <Panel icon="life" tone="#2563a8" title={tx("Tickets needing a reply", "উত্তর বাকি টিকিট")} sub={tx("Bar = share of the response time used (targets are assumptions)", "বার = সাড়ার সময়ের কতটা গেছে (লক্ষ্যমাত্রা অনুমান)")} action={<Link href="/app/support/console" className={linkCls}>{tx("Console", "কনসোল")}</Link>}>
           {active.length === 0 ? <p className="text-[13px] text-ink-500">{tx("All replied.", "সবগুলোর উত্তর দেওয়া হয়েছে।")}</p> : (
             <ul className="-mx-2 space-y-1">{active.map((t) => { const u = used(t); const late = u >= 1; return (
@@ -62,7 +62,7 @@ export function SupportHome() {
         </Panel>
       </div>
 
-      <div className="mt-5 grid items-start gap-5 md:grid-cols-3">
+      <div className="mt-5 grid grid-cols-1 items-start gap-5 md:grid-cols-3">
         <Panel icon="scale" tone="#9a5b00" title={tx("Disputes", "বিরোধ")} action={<Link href="/app/ops/disputes" className={linkCls}>{tx("Open", "খুলুন")}</Link>}>
           <ul className="space-y-2">{disputes.map((d) => <li key={d.id} className="flex items-center gap-2 text-[13px]"><Scale className="h-3.5 w-3.5 text-gold-600" /><span className="min-w-0 flex-1 truncate">{d.code} · {d.reason}</span><StatusBadge status={d.status} /></li>)}{disputes.length === 0 && <li className="text-[13px] text-ink-500">{tx("None open", "খোলা নেই")}</li>}</ul>
         </Panel>

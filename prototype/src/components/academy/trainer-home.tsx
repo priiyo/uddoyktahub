@@ -61,9 +61,9 @@ export function TrainerHome() {
       />
 
       <div className="mb-5"><LiveClassesPanel trainerId={user.id} /></div>
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         <Panel icon="users" tone="#3c4aa8" title={tx("My cohorts", "আমার ব্যাচ")} action={<Link href="/app/train/cohorts" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("All cohorts", "সব ব্যাচ")}</Link>}>
-          <ul className="grid gap-3 sm:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {myCohorts.map((c) => {
               const es = st.enrollments.filter((e) => e.cohortId === c.id && e.status !== "withdrawn");
               const course = st.courses.find((x) => x.id === c.courseId)!;

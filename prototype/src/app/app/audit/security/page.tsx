@@ -44,7 +44,7 @@ export default function SecurityEvents() {
           { key: "w", header: tx("Latest", "সর্বশেষ"), cell: (a) => rel(a.at), hideOnMobile: true },
           { key: "s", header: tx("Severity", "তীব্রতা"), cell: (a) => <Badge tone={a.severity === "critical" ? "danger" : "warning"}>{a.severity} · DEMO</Badge> },
         ]} />}
-        {tab === "mfa" && <div className="grid gap-5 lg:grid-cols-[280px_1fr]">
+        {tab === "mfa" && <div className="grid grid-cols-1 gap-5 lg:grid-cols-[280px_1fr]">
           <Card className="flex flex-col items-center p-5">
             <Donut data={[{ label: tx("MFA on", "MFA চালু"), value: on, color: "#1d7a65" }, { label: tx("MFA off", "MFA বন্ধ"), value: privileged.length - on, color: "#d9a441" }]} center={<span className="text-center"><b className="block text-[20px] text-ink-900">{num(on)}/{num(privileged.length)}</b><span className="text-[11px] text-ink-500">{tx("privileged", "সুবিধাপ্রাপ্ত")}</span></span>} />
             <div className="mt-3"><Legend items={[{ label: tx("MFA on", "MFA চালু"), color: "#1d7a65" }, { label: tx("MFA off", "MFA বন্ধ"), color: "#d9a441" }]} /></div>

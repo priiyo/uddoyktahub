@@ -50,7 +50,7 @@ export default function SellerOnboarding() {
         <ApprovalTracker className="mb-5" state={v.status === "approved" ? "approved" : "waiting"} reviewer={tx("Marketplace ops", "মার্কেটপ্লেস অপস")} outcome={tx("Verified", "যাচাইকৃত")} submittedAt={v.submittedAt} decidedAt={v.decidedAt} decidedBy={v.reviewer} note={v.note}
           title={v.status === "approved" ? tx("Approved: verified badge is live", "অনুমোদিত: যাচাইকৃত ব্যাজ চালু") : tx("Waiting for ops approval", "অপস অনুমোদনের অপেক্ষায়")}
           body={v.status === "approved" ? tx("You can now publish listings.", "এখন লিস্টিং প্রকাশ করতে পারবেন।") : tx("You'll get a notification when it is decided.", "সিদ্ধান্ত হলে নোটিফিকেশন পাবেন।")} />
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           <Panel icon="map" tone="#0f5c4d" title={tx("Where you are", "আপনি কোথায়")}>
             <ol className="space-y-3">
               {[[tx("Documents sent", "ডকুমেন্ট পাঠানো"), true], [tx("Reviewed by Marketplace Ops", "মার্কেটপ্লেস অপস পর্যালোচনা"), v.status === "approved"], [tx("Verified badge live", "যাচাইকৃত ব্যাজ চালু"), v.status === "approved"]].map(([l, on], i) => (
@@ -97,7 +97,7 @@ export default function SellerOnboarding() {
         {step === 2 && (
           <div className="space-y-4">
             <SimNotice tone="info">{tx("Payouts are not part of this release (AP-02). We record where you would like to be paid for later; the platform holds no money for you.", "এই রিলিজে পেআউট নেই (AP-02)। পরে কোথায় টাকা নিতে চান তা শুধু লিখে রাখা হয়; প্ল্যাটফর্ম আপনার কোনো টাকা রাখে না।")}</SimNotice>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field label={tx("Preferred method", "পছন্দের মাধ্যম")}><Select value={payout.method} onChange={(e) => setPayout({ ...payout, method: e.target.value })}><option value="bkash">bKash</option><option value="nagad">Nagad</option><option value="bank">{tx("Bank account", "ব্যাংক অ্যাকাউন্ট")}</option></Select></Field>
               <Field label={tx("Account (sample only)", "অ্যাকাউন্ট (শুধু নমুনা)")} hint={tx("Use a made-up value like DEMO-1234.", "DEMO-1234 এর মতো বানানো মান দিন।")}><Input value={payout.account} onChange={(e) => setPayout({ ...payout, account: e.target.value })} placeholder="DEMO-1234" /></Field>
             </div>

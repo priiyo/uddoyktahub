@@ -63,7 +63,7 @@ function ListingDetailInner() {
     <div className="mx-auto max-w-[1240px] px-4 py-8 sm:px-6">
       <nav className="mb-4 text-[12.5px] text-ink-500"><Link href="/marketplace" className="hover:text-ink-900">{tx("Marketplace", "মার্কেটপ্লেস")}</Link> / <Link href={`/marketplace?cat=${l.category}`} className="hover:text-ink-900">{L(st.categories.find((c) => c.id === l.category)?.name ?? { en: l.category, bn: l.category })}</Link></nav>
       {l.status !== "published" && <SimNotice className="mb-4">{tx(`Status: ${l.status}. Only you and marketplace operations can see this.`, `অবস্থা: ${l.status}। শুধু আপনি ও মার্কেটপ্লেস অপারেশনস দেখতে পারেন।`)}</SimNotice>}
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
         <div className="min-w-0 space-y-6">
           <div>
             <h1 className="text-[26px] leading-tight font-semibold tracking-[-0.03em] text-ink-900 sm:text-[30px]">{L(l.title)}</h1>
@@ -88,13 +88,13 @@ function ListingDetailInner() {
           <Card className="p-5 sm:p-6">
             <h2 className="mb-4 text-[16px] font-semibold">{tx("Reviews", "রিভিউ")}</h2>
             {reviews.length === 0 ? <p className="text-[13.5px] text-ink-500">{tx("No reviews yet. Reviews come only from completed, paid orders.", "এখনো রিভিউ নেই। রিভিউ শুধু সম্পন্ন ও পরিশোধিত অর্ডার থেকে আসে।")}</p> : (
-              <div className="grid gap-6 sm:grid-cols-[180px_1fr]">
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-[180px_1fr]">
                 <div><p className="text-[36px] font-semibold tabular">{dec(l.rating)}</p><div className="mt-2 space-y-1">{dist.map((n, i) => <div key={i} className="flex items-center gap-2 text-[12px]"><span className="w-3 tabular">{num(5 - i)}</span><div className="h-1.5 flex-1 overflow-hidden rounded-full bg-ink-100"><motion.div className="h-full bg-gold-400" initial={{ width: 0 }} whileInView={{ width: `${reviews.length ? (n / reviews.length) * 100 : 0}%` }} viewport={{ once: true }} /></div></div>)}</div></div>
                 <ul className="space-y-4">{reviews.map((r) => { const a = st.users.find((u) => u.id === r.authorId)!; return <li key={r.id} className="border-b border-line pb-4 last:border-0"><div className="flex items-center gap-2"><Avatar src={a.photo} name={a.name} hue={a.avatarHue} size={28} /><div className="text-[13px]"><p className="font-medium">{a.name}</p><p className="text-ink-400">{date(r.createdAt)}</p></div><span className="ml-auto flex">{Array.from({ length: 5 }).map((_, i) => <Star key={i} className={cn("h-3.5 w-3.5", i < r.rating ? "fill-gold-400 text-gold-400" : "text-ink-200")} />)}</span></div><p className="mt-2 text-[13.5px] text-ink-700">{r.text}</p>{r.reply && <p className="mt-2 rounded-md bg-ink-50 px-3 py-2 text-[12.5px] text-ink-600"><b>{tx("Seller reply:", "বিক্রেতার উত্তর:")}</b> {r.reply}</p>}<button onClick={() => { if (!user) return toast.info(tx("Sign in to report", "রিপোর্ট করতে সাইন ইন করুন")); reportContent("review", r.id, `Review on ${l.title.en}`, "inappropriate"); toast.success(tx("Review reported", "রিভিউ রিপোর্ট হয়েছে")); }} className="mt-1 text-[11.5px] text-ink-400 hover:text-danger-600">{tx("Report", "রিপোর্ট")}</button></li>; })}</ul>
               </div>
             )}
           </Card>
-          {similar.length > 0 && <div><h2 className="mb-3 text-[16px] font-semibold">{tx("Similar", "অনুরূপ")}</h2><div className="grid gap-4 sm:grid-cols-3">{similar.map((x) => <ListingCard key={x.id} l={x} compact />)}</div></div>}
+          {similar.length > 0 && <div><h2 className="mb-3 text-[16px] font-semibold">{tx("Similar", "অনুরূপ")}</h2><div className="grid grid-cols-1 gap-4 sm:grid-cols-3">{similar.map((x) => <ListingCard key={x.id} l={x} compact />)}</div></div>}
         </div>
         <div className="lg:sticky lg:top-24 lg:h-fit">
           <Card className="overflow-hidden">

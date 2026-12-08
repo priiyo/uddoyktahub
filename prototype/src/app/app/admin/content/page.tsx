@@ -24,7 +24,7 @@ export default function AdminContent() {
       <PageHeader title={tx("Platform content", "প্ল্যাটফর্ম কনটেন্ট")} subtitle={tx("Announcements shown across the app. Courses and help articles are managed in Content & knowledge.", "অ্যাপজুড়ে দেখানো ঘোষণা। কোর্স ও সহায়তা লেখা কনটেন্ট ও জ্ঞানভান্ডারে পরিচালিত হয়।")} actions={<Link href="/app/content"><Button variant="secondary">{tx("Content & knowledge", "কনটেন্ট ও জ্ঞানভান্ডার")}</Button></Link>} />
       <Card className="space-y-3 p-5">
         <p className="flex items-center gap-2 font-semibold text-ink-900"><Megaphone className="h-4 w-4" />{tx("New announcement", "নতুন ঘোষণা")}</p>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label={tx("Title (English)", "শিরোনাম (ইংরেজি)")}><Input value={f.en} onChange={(e) => setF({ ...f, en: e.target.value })} /></Field>
           <Field label={tx("Title (Bangla)", "শিরোনাম (বাংলা)")}><Input value={f.bn} onChange={(e) => setF({ ...f, bn: e.target.value })} /></Field>
           <Field label={tx("Message (English)", "বার্তা (ইংরেজি)")}><Textarea rows={2} value={f.ben} onChange={(e) => setF({ ...f, ben: e.target.value })} /></Field>

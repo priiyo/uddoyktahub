@@ -81,7 +81,7 @@ export function LearnDashboard() {
         <Stat i={3} icon={Award} label={tx("Certificates", "সনদ")} value={certs.length} tone="#c27a12" />
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[1.5fr_1fr]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.5fr_1fr]">
         <Panel icon="book" tone="#3c4aa8" title={tx("Your courses", "আপনার কোর্স")} action={<Link href="/app/learn" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("All", "সব")}</Link>}>
           <ul className="space-y-3">
             {enr.map((e, i) => {

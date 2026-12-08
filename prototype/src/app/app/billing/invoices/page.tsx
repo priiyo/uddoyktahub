@@ -61,7 +61,7 @@ export default function Invoices() {
         }
       />
       {mine.length > 0 && (
-        <div className="mb-5 grid gap-5 md:grid-cols-2">
+        <div className="mb-5 grid grid-cols-1 gap-5 md:grid-cols-2">
           <Panel icon="chart" tone="#0f5c4d" title={tx("Paid by month", "মাস অনুযায়ী পরিশোধ")} sub={tx("Last six months", "গত ছয় মাস")}>
             <div className="flex h-28 items-end gap-2">
               {byMonth.map((v, i) => (

@@ -114,7 +114,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
   return (
     <AuthPanelCtx.Provider value={{ panel, setPanel }}>
     <div className="min-h-dvh bg-[#eaf2ee] p-0 sm:p-3 lg:p-4">
-      <div className="grid min-h-dvh overflow-hidden bg-surface sm:min-h-[calc(100dvh-24px)] sm:rounded-[28px] sm:shadow-[0_30px_80px_-40px_rgba(16,48,42,0.35)] lg:min-h-[calc(100dvh-32px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+      <div className="grid grid-cols-1 min-h-dvh overflow-hidden bg-surface sm:min-h-[calc(100dvh-24px)] sm:rounded-[28px] sm:shadow-[0_30px_80px_-40px_rgba(16,48,42,0.35)] lg:min-h-[calc(100dvh-32px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
         <aside className="relative m-2.5 hidden overflow-hidden rounded-[22px] bg-night-900 text-white lg:sticky lg:top-[26px] lg:flex lg:h-[calc(100dvh-52px)] lg:flex-col lg:self-start">
           <div className="spot-dots pointer-events-none absolute inset-0 opacity-60" aria-hidden />
           <div className="relative flex flex-1 flex-col p-9 xl:p-11">

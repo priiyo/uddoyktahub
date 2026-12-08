@@ -83,7 +83,7 @@ export function LiveRoom({ courseId, lessonId }: { courseId: string; lessonId: s
           <span className="rounded-full bg-lime-300 px-2.5 py-1 text-[10.5px] font-bold text-night-900">DEMO</span>
         </div>
 
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
           <div className="min-w-0 space-y-3">
             <div className="relative">
               <Tile big name={host ? `${user.name} (${tx("you", "আপনি")})` : trainer?.name ?? "Trainer"} hue={trainer?.avatarHue ?? 160} talking={isLive && (host ? mic : true)} muted={host && !mic} label={tx("Trainer", "প্রশিক্ষক")} />

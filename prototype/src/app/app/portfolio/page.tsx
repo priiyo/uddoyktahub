@@ -57,7 +57,7 @@ export default function Portfolio() {
         }
       />
       <Tabs id="pf" value={tab} onChange={setTab} tabs={[{ value: "all", label: tx("All", "সব"), count: mine.length }, ...(["skill", "credential", "project", "sample"] as const).map((k) => ({ value: k, label: label[k], count: mine.filter((p) => p.kind === k).length }))]} />
-      <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence>
           {view.map((p) => {
             const I = ICON[p.kind];
@@ -75,7 +75,7 @@ export default function Portfolio() {
                       {p.file && <p className="mt-2 flex items-center gap-2 text-[12px] text-ink-600"><FileText className="h-3.5 w-3.5" />{p.file} <StatusBadge status={p.scan ?? "clean"} /></p>}
                       <p className="mt-2 text-[11.5px] text-ink-400">{date(p.createdAt)}</p>
                     </div>
-                    <button onClick={() => { st.remove("portfolio", p.id); audit("portfolio.remove", "portfolio", p.id); toast.info(tx("Item removed", "আইটেম সরানো হয়েছে")); }} className="rounded p-1 text-ink-300 opacity-0 transition-opacity group-hover:opacity-100 hover:text-danger-600 focus:opacity-100" aria-label={tx("Delete", "মুছুন")}><Trash2 className="h-4 w-4" /></button>
+                    <button onClick={() => { st.remove("portfolio", p.id); audit("portfolio.remove", "portfolio", p.id); toast.info(tx("Item removed", "আইটেম সরানো হয়েছে")); }} className="rounded p-1 text-ink-300 transition-opacity group-hover:opacity-100 hover:text-danger-600 focus:opacity-100 [@media(hover:hover)]:opacity-0" aria-label={tx("Delete", "মুছুন")}><Trash2 className="h-4 w-4" /></button>
                   </div>
                 </Card>
               </motion.div>

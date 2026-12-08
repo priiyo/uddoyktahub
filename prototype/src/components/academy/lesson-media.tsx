@@ -106,7 +106,7 @@ export function VideoPicker({ value, onChange, disabled, hue = 160 }: { value?: 
           </button>
         )
       ) : (
-        <div className="grid gap-2 sm:grid-cols-[1fr_110px_auto] sm:items-end">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_110px_auto] sm:items-end">
           <Field label={tx("Video link", "ভিডিও লিংক")}><Input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://youtube.com/watch?v=…" /></Field>
           <Field label={tx("Minutes", "মিনিট")}><Input inputMode="numeric" value={mins} onChange={(e) => setMins(Math.max(0, Math.round(Number(e.target.value)) || 0))} /></Field>
           <Button disabled={!/^https?:\/\/\S+\.\S+/.test(url) || mins < 1} onClick={() => onChange({ source: "link", name: `${linkKind(url)} video`, url, seconds: mins * 60 })}>{tx("Add", "যোগ")}</Button>
@@ -124,7 +124,7 @@ export function LiveEditor({ value, onChange, disabled }: { value?: LessonLive; 
   const set = (p: Partial<LessonLive>) => onChange({ ...v, ...p });
   const badLink = v.link && !/^https:\/\/\S+\.\S+/.test(v.link);
   return (
-    <div className="grid gap-3 rounded-xl border border-line bg-surface p-3 sm:grid-cols-2">
+    <div className="grid grid-cols-1 gap-3 rounded-xl border border-line bg-surface p-3 sm:grid-cols-2">
       <Field label={tx("Date and time", "তারিখ ও সময়")}><Input type="datetime-local" disabled={disabled} value={local(v.at)} onChange={(e) => e.target.value && set({ at: new Date(e.target.value).toISOString() })} leading={<CalendarClock className="h-4 w-4" />} /></Field>
       <div className="grid grid-cols-[1fr_1.4fr] gap-3">
         <Field label={tx("Minutes", "মিনিট")}><Input disabled={disabled} inputMode="numeric" value={v.minutes} onChange={(e) => set({ minutes: Math.max(0, Math.round(Number(e.target.value)) || 0) })} /></Field>

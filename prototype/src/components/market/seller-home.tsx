@@ -100,7 +100,7 @@ export function SellerHome() {
         ))}
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[1.25fr_1fr]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.25fr_1fr]">
         <Panel icon="box" tone="#1d7340" title={tx("Orders", "অর্ডার")} sub={tx("The ones that need you come first", "যেগুলোতে আপনার কাজ, সেগুলো আগে")} action={<Link href="/app/orders" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("All orders", "সব অর্ডার")}</Link>}>
           {orders.length === 0 ? <p className="text-[13px] text-ink-500">{tx("No orders yet. Share your listing link to get the first one.", "এখনো অর্ডার নেই। প্রথম অর্ডার পেতে লিস্টিং লিংক শেয়ার করুন।")}</p> : (
             <ul className="space-y-2.5">
@@ -131,7 +131,7 @@ export function SellerHome() {
         </Panel>
       </div>
 
-      <div className="mt-5 grid gap-5 md:grid-cols-2">
+      <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
         <PlaceholderPanel status="E" title={tx("Enquiries", "এনকোয়ারি")} note={tx("Pre-order enquiries need decision AP-15. Until then, buyer RFQs are the working assumption.", "অর্ডারের আগের এনকোয়ারি AP-15 সিদ্ধান্তের অপেক্ষায়। ততদিন আরএফকিউ কার্যকর অনুমান।")}>
           <Link href="/app/sell/rfqs"><Button size="sm" variant="secondary"><Inbox className="h-4 w-4" />{tx(`RFQ inbox (${openRfqs.length} open)`, `আরএফকিউ ইনবক্স (${num(openRfqs.length)}টি খোলা)`)}</Button></Link>
         </PlaceholderPanel>

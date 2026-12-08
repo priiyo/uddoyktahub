@@ -22,7 +22,7 @@ export default function TrainerCohorts() {
   return (
     <div>
       <PageHeader title={tx("My cohorts", "আমার ব্যাচ")} subtitle={tx("Cohorts you teach across programmes and sponsors.", "বিভিন্ন কর্মসূচি ও স্পনসরের যে ব্যাচগুলো আপনি পড়ান।")} />
-      <Stagger className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <Stagger className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         {list.map((c) => {
           const course = st.courses.find((x) => x.id === c.courseId)!;
           const es = st.enrollments.filter((e) => e.cohortId === c.id && e.status !== "withdrawn");

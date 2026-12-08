@@ -37,7 +37,7 @@ export default function Templates() {
               { key: "st", header: tx("Status", "অবস্থা"), cell: (m) => <StatusBadge status={m.status} /> },
             ]} />
         ) : (
-          <div className="grid gap-3 md:grid-cols-2">{TEMPLATES.map((t) => <TemplateCard key={t.id} t={t} onEdit={() => setEditing(t.id)} />)}</div>
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">{TEMPLATES.map((t) => <TemplateCard key={t.id} t={t} onEdit={() => setEditing(t.id)} />)}</div>
         )}
       </div>
       <TemplateEditor id={editing} onClose={() => setEditing(null)} />

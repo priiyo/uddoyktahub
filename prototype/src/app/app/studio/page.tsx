@@ -38,7 +38,7 @@ export default function StudioHome() {
         return (
           <div className="space-y-5">
             <Card className="overflow-hidden rounded-[22px] p-0">
-              <div className="grid gap-6 p-5 sm:p-6 lg:grid-cols-[auto_1fr] lg:items-center">
+              <div className="grid grid-cols-1 gap-6 p-5 sm:p-6 lg:grid-cols-[auto_1fr] lg:items-center">
                 <div className="flex items-center gap-5">
                   <Ring value={pct} size={104} stroke={10} color="#b04a1e" track="#fbefe8"><span className="text-[22px] font-semibold tabular">{num(pct)}%</span></Ring>
                   <div className="min-w-0">
@@ -68,7 +68,7 @@ export default function StudioHome() {
 
             <Card className="rounded-[22px] p-0">
               <div className="flex items-center justify-between px-5 pt-5"><p className="text-[15px] font-semibold text-ink-900">{tx("Your offers", "আপনার অফার")}</p><Button size="sm" variant="secondary" onClick={() => { const o = createOffer(w, tx("New offer", "নতুন অফার")); router.push(`/app/studio/offers/${o.id}`); }}><Plus className="h-3.5 w-3.5" />{tx("New offer", "নতুন অফার")}</Button></div>
-              <div className="grid gap-3 p-5 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-3 p-5 sm:grid-cols-2 lg:grid-cols-3">
                 {offers.map((o) => (
                   <Link key={o.id} href={`/app/studio/offers/${o.id}`} className="group overflow-hidden rounded-2xl border border-line transition-shadow hover:shadow-[0_16px_32px_-20px_rgba(16,24,40,0.35)]">
                     <Cover hue={30} photoId={o.id} src={o.cover} width={400} className="h-28"><span className="absolute top-2 right-2"><StatusBadge status={o.status} /></span></Cover>

@@ -48,11 +48,11 @@ export default function RfqDetail() {
       <PageHeader crumbs={[{ label: tx("RFQs", "আরএফকিউ"), href: "/app/buy/rfqs" }, { label: r.code }]} title={r.title} meta={<><StatusBadge status={r.status} /><span className="text-[12.5px] text-ink-500">{tx(`Quotes close ${date(r.deadline)}`, `কোটেশন বন্ধ ${date(r.deadline)}`)}</span></>}
         actions={owner && <>{r.status === "draft" && <Button onClick={() => { st.patch("rfqs", r.id, { status: "open" }); audit("rfq.publish", "rfq", r.code); toast.success(tx("Published", "প্রকাশিত")); }}>{tx("Publish", "প্রকাশ")}</Button>}{["open", "quoted", "draft"].includes(r.status) && <Button variant="ghost" onClick={() => { st.patch("rfqs", r.id, { status: "cancelled" }); audit("rfq.cancel", "rfq", r.code); toast.info(tx("RFQ cancelled", "আরএফকিউ বাতিল")); }}><XCircle className="h-4 w-4" />{tx("Cancel RFQ", "আরএফকিউ বাতিল")}</Button>}</>} />
       <SimNotice tone="info" className="mb-4">{tx("Working assumption pending AP-15 (RFQ in pilot?).", "AP-15 বাকি থাকা কার্যকর অনুমান (পাইলটে আরএফকিউ?)।")}</SimNotice>
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div>
           <p className="mb-3 text-[15px] font-semibold text-ink-900">{tx(`Quotations (${qs.length})`, `কোটেশন (${num(qs.length)})`)}</p>
           {qs.length === 0 ? <Card><EmptyState kind="inbox" title={tx("No quotes yet", "এখনো কোটেশন নেই")} body={tx("Sellers have been notified. Tip: sign in as Rahima or Farhan to send one.", "বিক্রেতাদের জানানো হয়েছে। টিপ: কোট পাঠাতে রহিমা বা ফারহান হিসেবে সাইন ইন করুন।")} /></Card> : (
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
               <AnimatePresence>
                 {qs.sort((a, b) => a.amount - b.amount).map((q, i) => {
                   const s = st.users.find((u) => u.id === q.sellerId)!;

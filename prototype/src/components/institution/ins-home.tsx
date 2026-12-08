@@ -51,7 +51,7 @@ export function InstitutionHome() {
         }
       />
 
-      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0 space-y-5">
         <Panel icon="layers" tone="#7a3670" title={tx("Programmes", "কর্মসূচি")} action={<Link href="/app/institution/programmes" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("Manage", "পরিচালনা")}</Link>}>
           {progs.length === 0 ? <EmptyState kind="growth" title={tx("No programmes yet", "এখনো কোনো কর্মসূচি নেই")} /> : (
@@ -62,7 +62,7 @@ export function InstitutionHome() {
                 return (
                   <li key={p.id}><Link href={`/app/institution/programmes?open=${p.id}`} className="group block rounded-2xl border border-black/[0.06] p-4 transition hover:bg-[#f3f7f4]">
                     <div className="flex items-start justify-between gap-3"><div className="min-w-0"><p className="font-semibold text-ink-900">{L(p.name)}</p><p className="text-[12px] text-ink-500">{date(p.startDate, "short")} – {date(p.endDate, "short")} · {p.districts.join(", ")}</p></div><span className="flex items-center gap-2"><StatusBadge status={p.status} /><ArrowRight className="h-4 w-4 text-ink-300 transition-transform group-hover:translate-x-0.5" /></span></div>
-                    <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                    <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
                       {bars.map(([l, f, v, c], k) => (
                         <div key={k}>
                           <div className="flex justify-between text-[11.5px]"><span className="text-ink-500">{l}</span><span className="text-ink-700 tabular">{v}</span></div>

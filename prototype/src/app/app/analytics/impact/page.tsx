@@ -40,7 +40,7 @@ export default function ImpactDashboard() {
           <AreaChart labels={k.months.map(mLabel)} series={[{ name: "GMV", values: k.gmvSeries, color: "#2563a8" }, { name: tx("Revenue", "আয়"), values: k.revSeries, color: "#0f5c4d" }]} format={bdt} height={240} />
         </Card>
       )}
-      <div className="mt-5 grid gap-5 lg:grid-cols-3">
+      <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-3">
         <Card className="p-5 lg:col-span-2"><p className="mb-3 text-[14px] font-semibold text-ink-900">{tx("Outcome chain", "ফলাফল শৃঙ্খল")}</p><Funnel format={num} steps={[{ label: tx("Enrolled", "নিবন্ধিত"), value: om.enrolled }, { label: tx("Completed", "সম্পন্ন"), value: om.completed }, { label: tx("Certified", "সনদপ্রাপ্ত"), value: om.certified }, { label: tx("Listed", "লিস্টেড"), value: om.listed }, { label: tx("First verified sale", "প্রথম যাচাইকৃত বিক্রি"), value: om.firstTxn }]} /></Card>
         <Card className="p-5"><p className="mb-3 text-[14px] font-semibold text-ink-900">{tx("Participation by role", "ভূমিকাভিত্তিক অংশগ্রহণ")}</p><div className="flex justify-center"><Donut data={roleMix.map((x, i) => ({ label: x.r, value: x.n, color: colors[i] }))} center={<span className="text-[20px] font-semibold tabular">{num(k.users)}</span>} /></div><div className="mt-3"><Legend items={roleMix.map((x, i) => ({ label: x.r, value: num(x.n), color: colors[i] }))} /></div></Card>
       </div>
@@ -48,7 +48,7 @@ export default function ImpactDashboard() {
         <Card className="mt-5 p-5">
           <p className="text-[14px] font-semibold text-ink-900">{tx("KPIs against FS Year-1 targets", "FS প্রথম বছরের লক্ষ্যের বিপরীতে KPI")}</p>
           <p className="mb-4 text-[12.5px] text-ink-500">{tx("Targets are Feasibility Study projections. Prototype counts are tiny sample data.", "লক্ষ্যগুলো সম্ভাব্যতা সমীক্ষার প্রক্ষেপণ। প্রোটোটাইপের সংখ্যা ক্ষুদ্র নমুনা ডেটা।")}</p>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {([["users", tx("Users", "ব্যবহারকারী"), k.users], ["learners", tx("Learners", "শিক্ষার্থী"), k.learners], ["sellers", tx("Sellers", "বিক্রেতা"), k.sellers], ["revSellers", tx("Revenue-generating", "আয়কারী"), k.revSellers], ["contracts", tx("Institutional contracts", "প্রাতিষ্ঠানিক চুক্তি"), k.contracts]] as const).map(([key, label, v]) => (
               <div key={key}><p className="text-[12.5px] text-ink-500">{label}</p><p className="text-[18px] font-semibold tabular">{num(v)} <span className="text-[12px] font-normal text-ink-400">/ {num(FS_Y1[key])}</span></p><ProgressBar value={(v / FS_Y1[key]) * 100} size="sm" label={label} /></div>
             ))}

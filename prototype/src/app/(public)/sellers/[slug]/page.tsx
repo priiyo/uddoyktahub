@@ -33,7 +33,7 @@ function SellerProfileInner() {
           <Avatar src={u.photo} name={u.name} hue={u.avatarHue} size={112} ring />
           <div className="flex-1 pb-2"><h1 className="flex items-center gap-2 text-[26px] font-semibold tracking-[-0.03em]">{lang === "bn" ? u.nameBn : u.name}<BadgeCheck className="h-6 w-6 text-brand-600" /></h1><p className="text-ink-600">{L(u.headline)}</p></div>
         </motion.div>
-        <div className="mt-6 grid gap-6 pb-16 lg:grid-cols-[300px_1fr]">
+        <div className="mt-6 grid grid-cols-1 gap-6 pb-16 lg:grid-cols-[300px_1fr]">
           <Card className="h-fit space-y-3 p-5 text-[13.5px]">
             <p className="flex items-center gap-2"><Star className="h-4 w-4 fill-gold-400 text-gold-400" /><b>{dec(rating)}</b><span className="text-ink-500">{tx(`(${reviews.length} reviews)`, `(${num(reviews.length)}টি রিভিউ)`)}</span></p>
             <p className="flex items-center gap-2"><MapPin className="h-4 w-4 text-ink-400" />{lang === "bn" ? DISTRICTS_BN[u.district] ?? u.district : u.district}</p>
@@ -41,7 +41,7 @@ function SellerProfileInner() {
             <p className="flex items-center gap-2"><Clock className="h-4 w-4 text-ink-400" />{tx(`Member since ${date(u.createdAt)}`, `${date(u.createdAt)} থেকে সদস্য`)}</p>
             {certs.length > 0 && <div className="border-t border-line pt-3"><p className="mb-1 text-[12px] font-semibold text-ink-500 uppercase">{tx("UddoyktaHub certificates", "উদ্যোক্তাহাব সনদ")}</p>{certs.map((c) => <Link key={c.id} href={`/verify-certificate?code=${c.code}`} className="block text-brand-700 hover:underline">{L(st.courses.find((x) => x.id === c.courseId)?.title ?? { en: "", bn: "" })}</Link>)}</div>}
           </Card>
-          <div><h2 className="mb-3 text-[16px] font-semibold">{tx("Services & products", "সেবা ও পণ্য")}</h2><div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{ls.map((l) => <ListingCard key={l.id} l={l} />)}</div></div>
+          <div><h2 className="mb-3 text-[16px] font-semibold">{tx("Services & products", "সেবা ও পণ্য")}</h2><div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">{ls.map((l) => <ListingCard key={l.id} l={l} />)}</div></div>
         </div>
       </div>
     </div>

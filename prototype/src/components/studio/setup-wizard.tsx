@@ -36,13 +36,13 @@ export function SetupWizard() {
           <motion.div key={step} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.2 }} className="space-y-4">
             {step === 0 && <>
               <Field label={tx("Business name", "ব্যবসার নাম")} required error={err} htmlFor="bn"><Input id="bn" autoFocus value={d.name} onChange={(e) => setD({ ...d, name: e.target.value })} placeholder={tx("e.g. Paba Handloom House", "যেমন পাবা তাঁত ঘর")} /></Field>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Field label={tx("Sector", "খাত")}><Select value={d.sector} onChange={(e) => setD({ ...d, sector: e.target.value })}>{[["craft", tx("Craft & handloom", "হস্তশিল্প ও তাঁত")], ["food", tx("Food & agro", "খাদ্য ও কৃষি")], ["digital", tx("Digital services", "ডিজিটাল সেবা")], ["beauty", tx("Beauty & fashion", "সৌন্দর্য ও ফ্যাশন")], ["repair", tx("Repair & technical", "মেরামত ও কারিগরি")], ["education", tx("Education & training", "শিক্ষা ও প্রশিক্ষণ")]].map(([v, l]) => <option key={v} value={v}>{l}</option>)}</Select></Field>
                 <Field label={tx("District", "জেলা")}><Select value={d.district} onChange={(e) => setD({ ...d, district: e.target.value })}>{DISTRICTS.map((x) => <option key={x}>{x}</option>)}</Select></Field>
               </div>
             </>}
             {step === 1 && <RadioCards name="stage" value={d.stage} onChange={(v) => setD({ ...d, stage: v })} options={[{ value: "idea", label: tx("Just an idea", "শুধু ধারণা"), description: tx("Not selling yet", "এখনো বিক্রি নেই"), icon: <Lightbulb className="h-4 w-4" /> }, { value: "validation", label: tx("Testing", "পরীক্ষা"), description: tx("A few customers", "কয়েকজন গ্রাহক"), icon: <Sprout className="h-4 w-4" /> }, { value: "launch", label: tx("Launching", "চালু হচ্ছে"), description: tx("Ready to sell regularly", "নিয়মিত বিক্রির জন্য প্রস্তুত"), icon: <Rocket className="h-4 w-4" /> }, { value: "growth", label: tx("Growing", "বাড়ছে"), description: tx("Steady sales, want more", "নিয়মিত বিক্রি, আরও চাই"), icon: <TrendingUp className="h-4 w-4" /> }]} />}
-            {step === 2 && <div className="grid gap-4 sm:grid-cols-2">
+            {step === 2 && <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field label={tx("Legal structure", "আইনি কাঠামো")}><Select value={d.structure} onChange={(e) => setD({ ...d, structure: e.target.value })}><option value="sole">{tx("Sole proprietor", "একক মালিকানা")}</option><option value="partnership">{tx("Partnership", "অংশীদারি")}</option><option value="ltd">{tx("Private limited", "প্রাইভেট লিমিটেড")}</option><option value="none">{tx("Not registered yet", "এখনো নিবন্ধিত নয়")}</option></Select></Field>
               <Field label={tx("Team size", "টিমের আকার")}><Input inputMode="numeric" value={d.team} onChange={(e) => setD({ ...d, team: e.target.value })} /></Field>
             </div>}

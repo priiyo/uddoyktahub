@@ -15,7 +15,7 @@ export default function LegalDoc() {
   const { doc } = useParams<{ doc: string }>();
   const d = LEGAL_DOCS.find((x) => x.id === doc);
   return (
-    <div className="mx-auto grid max-w-5xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[220px_1fr]">
+    <div className="mx-auto grid grid-cols-1 max-w-5xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[220px_1fr]">
       <nav aria-label={tx("Legal documents", "আইনি নথি")} className="md:sticky md:top-20 md:self-start">
         <p className="mb-2 text-[12px] font-semibold tracking-wide text-ink-500 uppercase">{tx("Policies", "নীতিমালা")}</p>
         <ul className="flex flex-wrap gap-1 md:flex-col">{LEGAL_DOCS.map((x) => (

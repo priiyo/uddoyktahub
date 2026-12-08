@@ -34,7 +34,7 @@ export default function Reconciliation() {
       <PageHeader title={tx("Reconciliation", "রিকনসিলিয়েশন")} subtitle={tx("Match verified payments with what the provider settled. Differences are flagged for review.", "যাচাইকৃত পেমেন্ট প্রোভাইডারের সেটেলমেন্টের সাথে মেলান। পার্থক্য পর্যালোচনার জন্য চিহ্নিত হয়।")}
         actions={<Button variant="secondary" onClick={() => { setLoaded(true); toast.success(tx("Provider file loaded (DEMO)", "প্রোভাইডার ফাইল লোড হয়েছে (ডেমো)")); }}><FileSpreadsheet className="h-4 w-4" />{tx("Load provider file", "প্রোভাইডার ফাইল লোড")}</Button>} />
       <SimNotice className="mb-4">{tx("The provider settlement file is generated in the browser. One line has a deliberate ৳1 difference to show mismatch handling.", "প্রোভাইডার সেটেলমেন্ট ফাইল ব্রাউজারে তৈরি। অমিল দেখাতে একটি লাইনে ইচ্ছাকৃত ৳১ পার্থক্য রাখা হয়েছে।")}</SimNotice>
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <Card className="p-4"><p className="text-[12.5px] text-ink-500">{tx("To reconcile", "রিকনসাইল বাকি")}</p><p className="text-[22px] font-semibold tabular">{num(open.length)}</p></Card>
         <Card className="p-4"><p className="text-[12.5px] text-ink-500">{tx("Reconciled", "রিকনসাইলড")}</p><p className="text-[22px] font-semibold tabular">{num(st.payments.filter((p) => p.reconciled).length)}</p></Card>
         <Card className="p-4"><p className="text-[12.5px] text-ink-500">{tx("Duplicate callbacks ignored", "উপেক্ষিত ডুপ্লিকেট কলব্যাক")}</p><p className="text-[22px] font-semibold tabular">{num(dupes.length)}</p></Card>

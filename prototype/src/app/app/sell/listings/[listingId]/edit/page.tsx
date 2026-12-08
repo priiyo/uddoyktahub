@@ -68,7 +68,7 @@ export default function ListingEditor() {
       {orig.status === "published" && editLive && <SimNotice tone="info" className="mb-4">{tx("Submitting changes sends this listing back to review and hides it until approved (working assumption).", "পরিবর্তন পাঠালে লিস্টিং আবার পর্যালোচনায় যাবে ও অনুমোদন পর্যন্ত লুকানো থাকবে (কার্যকর ধারণা)।")}</SimNotice>}
       {orig.status === "changes" && <ApprovalTracker className="mb-5" state="changes" reviewer={reviewer} submittedAt={rv?.createdAt} decidedAt={rv?.decidedAt} decidedBy={rv?.decidedBy} note={rv?.note} title={tx("Ops asked for changes", "অপস পরিবর্তন চেয়েছে")} body={tx("Update the listing, then submit again.", "লিস্টিং হালনাগাদ করে আবার জমা দিন।")} />}
       {orig.status === "suspended" && <ApprovalTracker className="mb-5" state="rejected" reviewer={reviewer} submittedAt={rv?.createdAt} decidedAt={rv?.decidedAt} decidedBy={rv?.decidedBy} note={rv?.note} title={tx("Listing is not live", "লিস্টিং চালু নেই")} body={tx("It was paused or removed. Resume it from your listings, or contact support.", "এটি থামানো বা সরানো হয়েছে। লিস্টিং পেজ থেকে আবার চালু করুন বা সাপোর্টে যোগাযোগ করুন।")} />}
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
         {user && sellerVerification(d.sellerId)?.status !== "approved" && <SimNotice tone="info" className="mb-4">{tx("Your seller verification is not approved yet. You can submit this listing for review, but it goes public only after verification (BR-003).", "আপনার বিক্রেতা যাচাই এখনো অনুমোদিত হয়নি। লিস্টিং পর্যালোচনায় পাঠাতে পারবেন, তবে যাচাইয়ের পরেই প্রকাশ হবে (BR-003)।")} <a className="font-medium underline" href="/app/sell/onboarding">{tx("Get verified", "যাচাই করুন")}</a></SimNotice>}
         <fieldset disabled={locked} className={`min-w-0 space-y-5 ${locked ? "opacity-80" : ""}`}>
           <Card className="p-5">
@@ -77,7 +77,7 @@ export default function ListingEditor() {
           </Card>
           <Card className="space-y-4 p-5">
             <p className="font-semibold text-ink-900">{tx("Basics", "মৌলিক তথ্য")}</p>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field label={tx("Title (English)", "শিরোনাম (ইংরেজি)")} required error={errs.title}><Input value={d.title.en} maxLength={80} onChange={(e) => set({ title: { ...d.title, en: e.target.value } })} /></Field>
               <Field label={tx("Title (Bangla)", "শিরোনাম (বাংলা)")} optional={tx("recommended", "প্রস্তাবিত")}><Input value={d.title.bn} maxLength={80} onChange={(e) => set({ title: { ...d.title, bn: e.target.value } })} /></Field>
               <Field label={tx("Summary (English)", "সারাংশ (ইংরেজি)")} required error={errs.summary}><Textarea rows={2} value={d.summary.en} onChange={(e) => set({ summary: { ...d.summary, en: e.target.value } })} /></Field>
@@ -88,7 +88,7 @@ export default function ListingEditor() {
           </Card>
           <Card className="space-y-4 p-5">
             <p className="font-semibold text-ink-900">{tx("Category and delivery", "ক্যাটাগরি ও ডেলিভারি")}</p>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field label={tx("Category", "ক্যাটাগরি")}><Select value={d.category} onChange={(e) => set({ category: e.target.value })}>{st.categories.filter((c) => c.active).map((c) => <option key={c.id} value={c.id}>{L(c.name)}</option>)}</Select></Field>
               <Field label={tx("Listing type", "লিস্টিংয়ের ধরন")} hint={tx("Products and digital goods are deferred (status D).", "পণ্য ও ডিজিটাল পণ্য পরবর্তীতে (স্ট্যাটাস D)।")}><Select value={d.kind} onChange={(e) => set({ kind: e.target.value as Listing["kind"] })}><option value="service">{tx("Service", "সেবা")}</option><option value="product" disabled>{tx("Product (later release)", "পণ্য (পরবর্তী রিলিজ)")}</option><option value="digital" disabled>{tx("Digital (later release)", "ডিজিটাল (পরবর্তী রিলিজ)")}</option></Select></Field>
               <Field label={tx("District", "জেলা")}><Select value={d.district} onChange={(e) => set({ district: e.target.value })}>{DISTRICTS.map((x) => <option key={x} value={x}>{lang === "bn" ? DISTRICTS_BN[x] ?? x : x}</option>)}</Select></Field>
@@ -104,7 +104,7 @@ export default function ListingEditor() {
             <div className="flex flex-wrap items-center gap-2"><p className="font-semibold text-ink-900">{tx("Packages and pricing", "প্যাকেজ ও মূল্য")}</p><StatusTag status="A" /></div>
             <p className="mt-1 text-[12.5px] text-ink-500">{tx(`Prices in BDT. A ${commission}% platform fee applies to paid orders (from platform configuration).`, `দাম টাকায়। পরিশোধিত অর্ডারে ${commission}% প্ল্যাটফর্ম ফি প্রযোজ্য (প্ল্যাটফর্ম কনফিগারেশন থেকে)।`)}</p>
             {errs.price && <p role="alert" className="mt-2 text-[12.5px] text-danger-600">{errs.price}</p>}
-            <div className="mt-4 grid gap-3 md:grid-cols-3">
+            <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
               {d.packages.map((p, i) => (
                 <div key={p.tier} className="rounded-lg border border-line p-3">
                   <p className="text-[13px] font-semibold text-ink-900 capitalize">{L(p.name)}</p>

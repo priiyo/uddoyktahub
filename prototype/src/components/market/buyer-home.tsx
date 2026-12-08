@@ -62,7 +62,7 @@ export function BuyerHome() {
         }
       />
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="min-w-0 space-y-5">
           <Panel icon="truck" tone="#1d7340" title={tx("Live order tracking", "লাইভ অর্ডার ট্র্যাকিং")} action={<Link href="/app/orders" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("All orders", "সব অর্ডার")}</Link>}>
             {!lead ? (
@@ -128,7 +128,7 @@ export function BuyerHome() {
 
       {recs.length > 0 && (
         <Panel className="mt-5" icon="store" tone="#1d7340" title={tx("Suppliers you may need", "আপনার প্রয়োজন হতে পারে")} sub={tx("Based on what you ordered before", "আগের অর্ডারের ভিত্তিতে")} delay={0.05}>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{recs.map((l) => <ListingCard key={l.id} l={l} />)}</div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{recs.map((l) => <ListingCard key={l.id} l={l} />)}</div>
         </Panel>
       )}
       <FnFooter id="D11" />

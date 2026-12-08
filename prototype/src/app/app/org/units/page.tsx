@@ -40,7 +40,7 @@ export default function OrgUnits() {
     <div>
       <PageHeader title={tx("Units", "ইউনিট")} subtitle={tx("Departments, faculties or regional offices inside your organization.", "প্রতিষ্ঠানের ভেতরের বিভাগ, অনুষদ বা আঞ্চলিক অফিস।")} />
       {can && <form onSubmit={add} className="mb-4 flex max-w-md gap-2"><Input value={name} onChange={(e) => setName(e.target.value)} placeholder={tx("New unit name", "নতুন ইউনিটের নাম")} aria-label={tx("New unit name", "নতুন ইউনিটের নাম")} /><Button type="submit"><Plus className="h-4 w-4" />{tx("Add", "যোগ")}</Button></form>}
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence initial={false}>
           {units.map((u) => {
             const n = st.memberships.filter((m) => m.orgId === org.id && m.unit === u).length;

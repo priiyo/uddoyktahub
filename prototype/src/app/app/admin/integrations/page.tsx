@@ -22,7 +22,7 @@ export default function Integrations() {
     <div>
       <PageHeader title={tx("Integrations", "ইন্টিগ্রেশন")} subtitle={tx("Payment, SMS, email, storage and AI providers.", "পেমেন্ট, এসএমএস, ইমেইল, স্টোরেজ ও এআই প্রোভাইডার।")} actions={<Link href="/app/admin/integrations/dashboard"><Button variant="secondary">{tx("Monitoring dashboard", "পর্যবেক্ষণ ড্যাশবোর্ড")}</Button></Link>} />
       <SimNotice className="mb-4">{tx("No real provider is connected. Status can be changed here to rehearse incidents. Which providers to use is pending a decision.", "কোনো আসল প্রোভাইডার সংযুক্ত নয়। ঘটনার মহড়ার জন্য এখানে অবস্থা বদলানো যায়। কোন প্রোভাইডার ব্যবহার হবে তা সিদ্ধান্তের অপেক্ষায়।")}</SimNotice>
-      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">{st.apiServices.map((s) => (
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">{st.apiServices.map((s) => (
         <Card key={s.id} className="p-4">
           <div className="flex items-center justify-between gap-2"><p className="text-[14px] font-medium text-ink-900">{s.name}</p><StatusBadge status={s.status} /></div>
           <p className="mt-1 text-[12.5px] text-ink-500">{tx(`${num(s.latencyMs)} ms · ${dec(s.errorRate, 1)}% errors · ${num(s.calls24h)} calls/24h`, `${num(s.latencyMs)} মি.সে · ${dec(s.errorRate, 1)}% ত্রুটি · ২৪ ঘণ্টায় ${num(s.calls24h)} কল`)}</p>

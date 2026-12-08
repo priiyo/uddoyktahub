@@ -39,7 +39,7 @@ export default function StudioFeedbackPage() {
         const list = all.filter((f) => (tab === "open" ? !f.resolved : f.resolved) && (!filter || f.section === filter));
         const openN = all.filter((f) => !f.resolved).length;
         return (
-          <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
             <div>
               <div className="mb-4 flex flex-wrap items-center gap-4 rounded-[20px] border border-black/[0.06] bg-surface p-4">
                 <MiniRing value={all.length ? (all.length - openN) / all.length : 0} color="#1d7340" size={56}><span className="text-[12px] font-bold tabular">{num(all.length - openN)}/{num(all.length)}</span></MiniRing>

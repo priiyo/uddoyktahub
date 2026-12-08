@@ -42,7 +42,7 @@ export function ModerationQueue({ kinds }: { kinds: ModerationItem["kind"][] }) 
     <>
       <Tabs id={`mq-${kinds.join("")}`} value={tab} onChange={(t) => { setTab(t); setSel(null); }} tabs={[{ value: "pending", label: tx("Pending", "অপেক্ষমাণ"), count: all.filter((x) => x.status === "pending").length }, { value: "done", label: tx("Decided", "সিদ্ধান্ত হয়েছে") }]} />
       {rows.length === 0 ? <EmptyState title={tx("Nothing to review", "পর্যালোচনার কিছু নেই")} /> : (
-        <div className="mt-4 grid gap-4 lg:grid-cols-[340px_1fr]">
+        <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[340px_1fr]">
           <ul className="space-y-2">{rows.map((x) => <li key={x.id}><button onClick={() => setSel(x.id)} className={cn("w-full rounded-lg border p-3 text-left transition-colors", m?.id === x.id ? "border-brand-500 bg-brand-50/50" : "border-line bg-surface hover:bg-ink-50")}><div className="flex items-center gap-2"><span className="text-[11px] font-semibold text-ink-500 uppercase">{kindLabel(x.kind)}</span>{x.aiFlag && <AlertTriangle className="h-3.5 w-3.5 text-warning-600" aria-label={tx("AI flag", "এআই ফ্ল্যাগ")} />}<span className="ml-auto"><StatusBadge status={x.status} /></span></div><p className="mt-1 line-clamp-2 text-[13.5px] font-medium text-ink-900">{x.title}</p><p className="text-[12px] text-ink-500">{x.reason} · {rel(x.createdAt)}</p></button></li>)}</ul>
           {m && (
             <Card className="p-5">

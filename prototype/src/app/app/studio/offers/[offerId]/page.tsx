@@ -59,11 +59,11 @@ export default function OfferEditor() {
             if (o.status === "changes") return <ApprovalTracker state="changes" reviewer={reviewer} submittedAt={rv?.createdAt} decidedAt={rv?.decidedAt} decidedBy={rv?.decidedBy} note={rv?.note} title={tx("Ops asked for changes", "অপস পরিবর্তন চেয়েছে")} body={tx("Fix the points below, then submit again.", "নিচের বিষয়গুলো ঠিক করে আবার জমা দিন।")} />;
             return null;
           })()}
-          <Card className="grid gap-4 p-5 sm:grid-cols-[220px_1fr] sm:items-start">
+          <Card className="grid grid-cols-1 gap-4 p-5 sm:grid-cols-[220px_1fr] sm:items-start">
             <div><p className="mb-2 text-[13px] font-semibold text-ink-900">{tx("Thumbnail", "থাম্বনেইল")}</p><CoverPicker hue={30} title={L(o.title)} value={o.cover} disabled={locked} onChange={(v) => up({ cover: v })} note={tx("Used on the listing when this offer is published.", "অফার প্রকাশ হলে লিস্টিংয়ে ব্যবহার হয়।")} /></div>
             <p className="text-[13px] leading-relaxed text-ink-500 sm:pt-7">{tx("A clear photo of your work helps buyers trust the offer. Use your own photo; no contact details on the image.", "কাজের স্পষ্ট ছবি ক্রেতার আস্থা বাড়ায়। নিজের ছবি দিন; ছবিতে যোগাযোগের তথ্য নয়।")}</p>
           </Card>
-          <Card className="grid gap-4 p-5 sm:grid-cols-2">
+          <Card className="grid grid-cols-1 gap-4 p-5 sm:grid-cols-2">
             <Field label={tx("Offer title (English)", "অফারের শিরোনাম (ইংরেজি)")} required><Input disabled={locked} value={o.title.en} onChange={(e) => up({ title: { ...o.title, en: e.target.value } })} /></Field>
             <Field label={tx("Offer title (Bangla)", "অফারের শিরোনাম (বাংলা)")} required><Input lang="bn" disabled={locked} value={o.title.bn} onChange={(e) => up({ title: { ...o.title, bn: e.target.value } })} /></Field>
             <Field label={tx("Description", "বিবরণ")} className="sm:col-span-2" hint={aiOn && <button type="button" disabled={locked || busy} onClick={async () => { setBusy(true); const r = await aiSuggest(o.ownerId, "summary", o.title.en, lang); setBusy(false); if (!r) return quotaToast(); up({ summary: { ...o.summary, [lang]: r.out }, aiAssisted: true }); toast.info(tx("AI draft inserted (DEMO). Edit before publishing.", "এআই খসড়া যোগ (DEMO)। প্রকাশের আগে সম্পাদনা করুন।")); }} className="inline-flex items-center gap-1 font-medium text-[#6b4ab0] hover:underline disabled:opacity-50"><AiMark className="h-3 w-3" />{busy ? tx("Writing…", "লিখছে…") : tx("Draft with AI (DEMO)", "এআই দিয়ে খসড়া (DEMO)")}</button>}>
@@ -71,7 +71,7 @@ export default function OfferEditor() {
             </Field>
             <Field label={tx("Category", "বিভাগ")}><Select disabled={locked} value={o.category} onChange={(e) => up({ category: e.target.value })}>{st.categories.filter((c) => c.active).map((c) => <option key={c.id} value={c.id}>{L(c.name)}</option>)}<option value={o.category}>{o.category}</option></Select></Field>
           </Card>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {o.packages.map((p, i) => (
               <motion.div key={p.tier} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }}>
                 <Card className={cn("relative space-y-3 p-4", p.tier === "standard" && "ring-2 ring-brand-500")}>

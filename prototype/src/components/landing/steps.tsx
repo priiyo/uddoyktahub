@@ -50,7 +50,7 @@ export function LandingSteps() {
               transition={{ duration: 0.9, ease: EASE }}
             />
           </div>
-          <ol className="grid gap-4 lg:grid-cols-5">
+          <ol className="grid grid-cols-1 gap-4 lg:grid-cols-5">
             {steps.map((s, i) => {
               const on = !reduce && i === active;
               const done = !reduce && i < active;

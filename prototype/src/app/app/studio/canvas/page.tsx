@@ -54,7 +54,7 @@ export default function CanvasPage() {
         return (
           <div>
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><h1 className="text-[20px] font-semibold text-ink-900">{tx("Business model canvas", "বিজনেস মডেল ক্যানভাস")}</h1><div className="flex items-center gap-2"><div className="flex gap-1" aria-label={tx(`${filled} of 9 filled`, `৯টির ${filled}টি পূরণ`)}>{BLOCKS.map((b) => <span key={b.k} className="h-2.5 w-5 rounded-full transition-colors" style={{ background: w.canvas[b.k]?.trim() ? b.color : "#e3e7ea" }} />)}</div><span className="text-[12.5px] font-semibold tabular text-ink-700">{filled}/9</span></div></div>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5 lg:grid-rows-[repeat(3,minmax(150px,auto))]">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5 lg:grid-rows-[repeat(3,minmax(150px,auto))]">
               {BLOCKS.map((b, i) => {
                 const v = w.canvas[b.k] ?? "";
                 return (

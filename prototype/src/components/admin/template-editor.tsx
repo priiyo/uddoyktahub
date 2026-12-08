@@ -67,7 +67,7 @@ export function TemplateEditor({ id, onClose }: { id: string | null; onClose: ()
         <Button variant="secondary" onClick={onClose}>{tx("Cancel", "বাতিল")}</Button>
         <Button disabled={!d.en.trim() || !d.bn.trim() || bad.length > 0} onClick={() => { saveTemplate(t.id, { en: d.en.trim(), bn: d.bn.trim(), subject: t.ch === "email" ? d.subject.trim() : undefined }); toast.success(tx("Template saved", "টেমপ্লেট সংরক্ষিত"), tx("New messages use it from now on. Logged to audit.", "এখন থেকে নতুন বার্তায় এটি ব্যবহার হবে। অডিটে লেখা হয়েছে।")); onClose(); }}><Save className="h-4 w-4" />{tx("Save new version", "নতুন সংস্করণ সংরক্ষণ")}</Button>
       </>}>
-      <div className="grid gap-5 md:grid-cols-[1fr_260px]">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-[1fr_260px]">
         <div className="space-y-3">
           <div>
             <p className="mb-1.5 text-[12px] font-semibold text-ink-600">{tx("Insert a variable", "ভেরিয়েবল যোগ করুন")}</p>

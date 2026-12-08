@@ -35,7 +35,7 @@ export function MarketHero({ q, setQ, listings }: { q: string; setQ: (v: string)
     <section ref={ref} className="relative overflow-hidden rounded-b-[28px] bg-night-900 text-white sm:rounded-b-[48px]">
       <div className="spot-dots pointer-events-none absolute inset-0" aria-hidden />
       <div className="glow-pulse pointer-events-none absolute top-[-30%] left-[20%] h-[560px] w-[760px] rounded-full bg-[radial-gradient(closest-side,rgba(63,209,161,0.22),transparent)]" aria-hidden />
-      <div className="relative mx-auto grid max-w-[1240px] items-center gap-10 px-4 pt-12 pb-16 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:pt-16 lg:pb-20">
+      <div className="relative mx-auto grid grid-cols-1 max-w-[1240px] items-center gap-10 px-4 pt-12 pb-16 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:pt-16 lg:pb-20">
         <div>
           <motion.p initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.05] px-3 py-1 text-[12.5px] text-white/75"><Sparkles className="h-3.5 w-3.5 text-lime-300" />{tx("Made and run by local entrepreneurs", "স্থানীয় উদ্যোক্তাদের তৈরি ও পরিচালিত")}</motion.p>
           <motion.h1 initial={reduce ? false : { opacity: 0, y: 16, filter: "blur(8px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.8, ease: EASE }} className="mt-5 text-[36px] leading-[1.05] font-semibold tracking-[-0.035em] sm:text-[54px]">
@@ -88,7 +88,7 @@ export function MarketHero({ q, setQ, listings }: { q: string; setQ: (v: string)
       </div>
       {/* promise strip */}
       <div className="relative border-t border-white/8 bg-night-950/50">
-        <div className="mx-auto grid max-w-[1240px] gap-3 px-4 py-4 text-[13px] text-white/75 sm:grid-cols-3 sm:px-6">
+        <div className="mx-auto grid grid-cols-1 max-w-[1240px] gap-3 px-4 py-4 text-[13px] text-white/75 sm:grid-cols-3 sm:px-6">
           {[[ShieldCheck, tx("Every listing checked by a person", "প্রতিটি লিস্টিং একজন মানুষ দেখেন")], [PackageCheck, tx("Fixed-price packages", "নির্দিষ্ট দামের প্যাকেজ")], [BadgeDollarSign, tx("Paid only on provider confirmation", "প্রোভাইডার নিশ্চিত করলেই পরিশোধিত")]].map(([I, t], k) => {
             const Icon = I as typeof ShieldCheck;
             return <motion.p key={k} initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 + k * 0.1 }} className="flex items-center gap-2"><Icon className="h-4 w-4 text-lime-300" />{t as string}</motion.p>;

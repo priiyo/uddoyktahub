@@ -72,7 +72,7 @@ function Programmes() {
           const m = programmeMetrics(st, [p.id]);
           return (
             <motion.button key={p.id} layout whileHover={{ y: -2 }} onClick={() => setOpenId(p.id)} className="block w-full text-left">
-              <Card className="grid gap-3 p-4 transition-shadow hover:shadow-raised md:grid-cols-[1.5fr_1fr_1fr_auto] md:items-center">
+              <Card className="grid grid-cols-1 gap-3 p-4 transition-shadow hover:shadow-raised md:grid-cols-[1.5fr_1fr_1fr_auto] md:items-center">
                 <div className="flex min-w-0 items-center gap-3"><span className="relative h-14 w-20 shrink-0 overflow-hidden rounded-xl"><Cover hue={290} photoId={p.id} src={p.cover} width={200} className="h-full w-full" /></span><div className="min-w-0"><div className="flex items-center gap-2"><p className="font-semibold text-ink-900">{L(p.name)}</p><StatusBadge status={p.status} /></div><p className="text-[12.5px] text-ink-500">{L(p.sponsor)}</p></div></div>
                 <div className="text-[12.5px]"><p className="text-ink-500">{tx("Cohorts / learners", "ব্যাচ / শিক্ষার্থী")}</p><p className="font-medium tabular">{num(m.cohorts.length)} / {num(m.enrolled)}</p></div>
                 <div><ProgressBar value={(m.enrolled / p.target) * 100} size="sm" label={tx("Target", "লক্ষ্য")} /><p className="mt-1 text-[11.5px] text-ink-500 tabular">{tx(`${m.enrolled} of ${p.target} target`, `লক্ষ্য ${num(p.target)}-এর ${num(m.enrolled)}`)}</p></div>
@@ -118,7 +118,7 @@ function Programmes() {
       </Sheet>
 
       <Dialog open={creating} onOpenChange={setCreating} title={tx("New programme", "নতুন কর্মসূচি")} footer={<Button onClick={create}>{tx("Create draft", "খসড়া তৈরি")}</Button>}>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field label={tx("Name (English)", "নাম (ইংরেজি)")} required error={err.name} className="sm:col-span-2"><Input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></Field>
           <Field label={tx("Name (Bangla)", "নাম (বাংলা)")} className="sm:col-span-2"><Input lang="bn" value={f.nameBn} onChange={(e) => setF({ ...f, nameBn: e.target.value })} /></Field>
           <Field label={tx("Sponsor", "স্পনসর")}><Input value={f.sponsor} onChange={(e) => setF({ ...f, sponsor: e.target.value })} placeholder={org ? L(org.name) : ""} /></Field>
@@ -129,7 +129,7 @@ function Programmes() {
         </div>
       </Dialog>
       <Dialog open={!!cohortFor} onOpenChange={(v) => !v && setCohortFor(null)} title={tx("Add cohort", "ব্যাচ যোগ")} footer={<Button onClick={addCohort}>{tx("Add cohort", "ব্যাচ যোগ")}</Button>}>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field label={tx("Cohort name", "ব্যাচের নাম")} required error={err.cname} className="sm:col-span-2"><Input value={cf.name} onChange={(e) => setCf({ ...cf, name: e.target.value })} /></Field>
           <Field label={tx("Course", "কোর্স")}><Select value={cf.courseId} onChange={(e) => setCf({ ...cf, courseId: e.target.value })}>{st.courses.filter((c) => c.status === "published").map((c) => <option key={c.id} value={c.id}>{L(c.title)}</option>)}</Select></Field>
           <Field label={tx("Trainer", "প্রশিক্ষক")}><Select value={cf.trainerId} onChange={(e) => setCf({ ...cf, trainerId: e.target.value })}>{trainers.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}</Select></Field>

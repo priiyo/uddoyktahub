@@ -31,7 +31,7 @@ export default function SmeReadiness() {
   return (
     <div>
       <PageHeader title={tx("SME readiness", "এসএমই প্রস্তুতি")} subtitle={tx("A quick self-check to find where support would help most.", "কোথায় সহায়তা সবচেয়ে কাজে লাগবে তা খুঁজতে দ্রুত স্ব-যাচাই।")} />
-      <div className="grid gap-5 lg:grid-cols-[300px_1fr]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[300px_1fr]">
         <Card className="flex h-fit flex-col items-center p-6 text-center lg:sticky lg:top-20"><ProgressRing value={total} size={130} stroke={11}><span className="text-[28px] font-semibold tabular">{num(total)}</span></ProgressRing><p className="mt-3 font-semibold">{total >= 75 ? tx("Growth-ready", "প্রবৃদ্ধির জন্য প্রস্তুত") : total >= 45 ? tx("Building foundations", "ভিত্তি গড়ছে") : tx("Early stage", "প্রাথমিক পর্যায়")}</p>
           <div className="mt-4 w-full space-y-2">{AREAS.map((a) => <div key={a.k} className="text-left text-[12.5px]"><div className="flex justify-between"><span>{L(a)}</span><span className="tabular">{num(areaScore(a))}%</span></div><div className="mt-1 h-1.5 overflow-hidden rounded-full bg-ink-100"><motion.div className="h-full rounded-full bg-brand-600" animate={{ width: `${areaScore(a)}%` }} /></div></div>)}</div>
         </Card>

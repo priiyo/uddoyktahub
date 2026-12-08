@@ -70,7 +70,7 @@ export function Pricing() {
       </section>
 
       {/* Plan cards overlapping the hero */}
-      <div className="relative z-10 mx-auto -mt-28 grid max-w-[1180px] gap-4 px-4 sm:-mt-32 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
+      <div className="relative z-10 mx-auto -mt-28 grid grid-cols-1 max-w-[1180px] gap-4 px-4 sm:-mt-32 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
         {PLANS.map((p, i) => {
           const hot = !!p.popular;
           const price = planPrice(p.id, cycle);
@@ -123,7 +123,7 @@ export function Pricing() {
       </div>
 
       {/* Seller fee + institutions */}
-      <div className="mx-auto mt-8 grid max-w-[1180px] gap-4 px-4 sm:px-6 md:grid-cols-2">
+      <div className="mx-auto mt-8 grid grid-cols-1 max-w-[1180px] gap-4 px-4 sm:px-6 md:grid-cols-2">
         <div className="flex gap-4 rounded-[20px] border border-black/[0.06] bg-white p-5">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#d98a1c] text-white"><Percent className="h-5 w-5" /></span>
           <div><p className="font-semibold text-ink-900">{tx(`Sellers: ${commission}% per paid order`, `বিক্রেতা: প্রতি পরিশোধিত অর্ডারে ${num(commission)}%`)}</p><p className="mt-0.5 text-[13px] text-ink-600">{tx("No listing fee. Taken only from orders the payment provider confirms.", "লিস্টিং ফি নেই। শুধু প্রোভাইডার-নিশ্চিত অর্ডার থেকে।")}</p></div>
@@ -172,7 +172,7 @@ export function Pricing() {
       </section>
 
       {/* FAQ */}
-      <section className="mx-auto mt-16 grid max-w-[1180px] gap-8 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr]">
+      <section className="mx-auto mt-16 grid grid-cols-1 max-w-[1180px] gap-8 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
           <h2 className="text-[28px] font-semibold tracking-[-0.02em] text-ink-900 sm:text-[36px]">{tx("Pricing questions", "মূল্য নিয়ে প্রশ্ন")}</h2>
           <p className="mt-2 text-[14.5px] text-ink-600">{tx("More answers in the help centre.", "আরও উত্তর সহায়তা কেন্দ্রে।")} <Link href="/help" className="font-semibold text-brand-700 hover:underline">{tx("Visit help", "সহায়তা দেখুন")}</Link></p>

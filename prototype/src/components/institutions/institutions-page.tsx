@@ -128,7 +128,7 @@ export function InstitutionsPage() {
         <div className="spot-dots pointer-events-none absolute inset-0" aria-hidden />
         <div className="glow-pulse pointer-events-none absolute top-[-30%] right-[-10%] h-[600px] w-[700px] rounded-full bg-[radial-gradient(closest-side,rgba(208,138,198,0.22),transparent)]" aria-hidden />
         <div className="glow-pulse pointer-events-none absolute bottom-[-30%] left-[-10%] h-[500px] w-[600px] rounded-full bg-[radial-gradient(closest-side,rgba(63,209,161,0.18),transparent)]" aria-hidden />
-        <div className="relative mx-auto grid max-w-[1240px] items-center gap-12 px-4 pt-14 pb-20 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:pt-20 lg:pb-24">
+        <div className="relative mx-auto grid grid-cols-1 max-w-[1240px] items-center gap-12 px-4 pt-14 pb-20 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:pt-20 lg:pb-24">
           <div>
             <motion.p initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.05] px-3 py-1 text-[12.5px] text-white/75"><Sparkles className="h-3.5 w-3.5 text-[#d08ac6]" />{tx("For CSR teams, NGOs, universities and development partners", "সিএসআর টিম, এনজিও, বিশ্ববিদ্যালয় ও উন্নয়ন সহযোগীদের জন্য")}</motion.p>
             <motion.h1 initial={reduce ? false : { opacity: 0, y: 18, filter: "blur(8px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.8, ease: EASE }} className="mt-5 text-[38px] leading-[1.04] font-semibold tracking-[-0.035em] sm:text-[58px]">
@@ -166,7 +166,7 @@ export function InstitutionsPage() {
           <div className="absolute top-7 right-[12.5%] left-[12.5%] hidden h-[3px] rounded-full bg-ink-100 md:block" aria-hidden>
             <motion.div className="h-full origin-left rounded-full bg-gradient-to-r from-[#7a3670] via-[#3c4aa8] to-[#c27a12]" animate={{ scaleX: reduce ? 1 : Math.max(activeStep / 3, 0.02) }} transition={{ duration: 0.8, ease: EASE }} />
           </div>
-          <ol className="grid gap-4 md:grid-cols-4">
+          <ol className="grid grid-cols-1 gap-4 md:grid-cols-4">
             {steps.map((s, i) => {
               const on = !reduce && i === activeStep;
               return (
@@ -188,7 +188,7 @@ export function InstitutionsPage() {
 
       {/* Report preview + what you get */}
       <section className="mt-20 bg-[#eaf2ee] py-16">
-        <div className="mx-auto grid max-w-[1240px] items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1.15fr_1fr]">
+        <div className="mx-auto grid grid-cols-1 max-w-[1240px] items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1.15fr_1fr]">
           <motion.div ref={reportRef} initial={reduce ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, ease: EASE }} className="min-w-0 overflow-hidden rounded-[24px] border border-black/[0.06] bg-white shadow-[0_40px_80px_-40px_rgba(16,48,42,0.45)]">
             <div className="flex items-center justify-between border-b border-black/[0.06] bg-[#f6f8f7] px-5 py-3">
               <p className="text-[13px] font-semibold text-ink-900">{tx("Sponsor outcome report", "স্পনসর ফলাফল রিপোর্ট")}</p>
@@ -257,8 +257,8 @@ export function InstitutionsPage() {
           ))}
         </div>
 
-        <div className="mt-8 grid gap-4 lg:grid-cols-[1.4fr_1fr]">
-          <div className="grid gap-4 sm:grid-cols-2">
+        <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-[1.4fr_1fr]">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {active.map((p, k) => (
               <motion.div key={p.id} initial={reduce ? false : { opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: k * 0.08 }} whileHover={reduce ? undefined : { y: -4 }} className="min-w-0 overflow-hidden rounded-2xl border border-black/[0.06] bg-white">
                 <Cover hue={150} photoId={p.id} src={p.cover} width={600} className="h-36" />

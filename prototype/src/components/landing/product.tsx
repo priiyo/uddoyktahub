@@ -46,7 +46,7 @@ export function LandingProduct() {
           <p className="max-w-sm text-[15px] text-ink-600">{tx("One account, three very different screens. These are sample views of the prototype.", "একটি অ্যাকাউন্ট, তিনটি আলাদা স্ক্রিন। এগুলো প্রোটোটাইপের নমুনা ভিউ।")}</p>
         </div>
 
-        <div ref={ref} className="mt-10 grid gap-6 lg:grid-cols-[300px_1fr]" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+        <div ref={ref} className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-[300px_1fr]" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
           {/* tabs */}
           <div role="tablist" aria-label={tx("Product views", "প্রোডাক্ট ভিউ")} className="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible">
             {tabs.map((t) => {
@@ -125,7 +125,7 @@ function LearnerView({ accent }: { accent: string }) {
     [tx("Capstone: your first offer", "ক্যাপস্টোন: প্রথম অফার"), false],
   ] as const;
   return (
-    <div className="grid gap-4 md:grid-cols-[1.3fr_1fr]">
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-[1.3fr_1fr]">
       <motion.div {...pop(0.05)} className={card}>
         <p className="text-[12px] font-medium" style={{ color: accent }}>{tx("Youth Enterprise cohort · week 4", "ইয়ুথ এন্টারপ্রাইজ ব্যাচ · সপ্তাহ ৪")}</p>
         <p className="mt-1 text-[18px] font-semibold text-ink-900">{tx("Start a small business", "ছোট ব্যবসা শুরু")}</p>
@@ -167,7 +167,7 @@ function SellerView({ accent }: { accent: string }) {
   ] as const;
   const bars = [30, 45, 38, 62, 55, 80, 72];
   return (
-    <div className="grid gap-4 md:grid-cols-[1fr_1.3fr]">
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-[1fr_1.3fr]">
       <div className="grid gap-4">
         <motion.div {...pop(0.05)} className={card}>
           <p className="text-[12px] text-ink-500">{tx("Paid this month", "এই মাসে পরিশোধিত")}</p>
@@ -214,7 +214,7 @@ function SponsorView({ accent }: { accent: string }) {
     [tx("First paid order", "প্রথম পরিশোধিত অর্ডার"), 19],
   ] as const;
   return (
-    <div className="grid gap-4 md:grid-cols-[1.4fr_1fr]">
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-[1.4fr_1fr]">
       <motion.div {...pop(0.05)} className={card}>
         <p className="text-[12px] font-medium" style={{ color: accent }}>{tx("Women's Craft cohort · Rajshahi", "নারী কারুশিল্প ব্যাচ · রাজশাহী")}</p>
         <p className="mt-1 text-[17px] font-semibold text-ink-900">{tx("From enrolment to first sale", "ভর্তি থেকে প্রথম বিক্রি")}</p>

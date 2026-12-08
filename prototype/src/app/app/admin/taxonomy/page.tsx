@@ -21,7 +21,7 @@ export default function Taxonomy() {
       <PageHeader title={tx("Categories", "ক্যাটাগরি")} subtitle={tx("Categories sellers pick from. Hiding one keeps existing listings but stops new ones.", "বিক্রেতারা যেখান থেকে বাছেন। লুকালে পুরোনো লিস্টিং থাকে, নতুন বন্ধ হয়।")} />
       <Card className="divide-y divide-line">
         {st.categories.map((c) => (
-          <div key={c.id} className="grid items-center gap-3 px-5 py-3 sm:grid-cols-[1fr_1fr_90px_60px]">
+          <div key={c.id} className="grid grid-cols-1 items-center gap-3 px-5 py-3 sm:grid-cols-[1fr_1fr_90px_60px]">
             <Input aria-label={tx("Name in English", "ইংরেজি নাম")} defaultValue={c.name.en} onBlur={(e) => { const v = e.target.value.trim(); if (v === c.name.en) return; if (v.length < 3 || dupName(v, c.id)) { e.target.value = c.name.en; return void toast.error(tx("Name too short or already used", "নাম খুব ছোট বা আগেই আছে")); } saveCategory({ id: c.id, name: { ...c.name, en: v } }); toast.success(tx("Saved", "সংরক্ষিত")); }} />
             <Input aria-label={tx("Name in Bangla", "বাংলা নাম")} defaultValue={c.name.bn} onBlur={(e) => { const v = e.target.value.trim(); if (v === c.name.bn) return; if (v.length < 2 || dupName(v, c.id)) { e.target.value = c.name.bn; return void toast.error(tx("Name too short or already used", "নাম খুব ছোট বা আগেই আছে")); } saveCategory({ id: c.id, name: { ...c.name, bn: v } }); toast.success(tx("Saved", "সংরক্ষিত")); }} />
             <span className="text-[12.5px] text-ink-500">{tx(`${st.listings.filter((l) => l.category === c.id).length} listings`, `${num(st.listings.filter((l) => l.category === c.id).length)}টি লিস্টিং`)}</span>

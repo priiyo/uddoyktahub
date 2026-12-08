@@ -79,7 +79,7 @@ export function FreelancerHome() {
         }
       />
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0 space-y-5">
           <Panel icon="spark" tone="#b04a1e" title={tx("Skills", "দক্ষতা")} sub={tx("Clients search by these words.", "ক্লায়েন্ট এই শব্দ দিয়ে খোঁজেন।")}>
             <div id="skills" className="flex flex-wrap gap-2">
@@ -119,7 +119,7 @@ export function FreelancerHome() {
 
           <Panel icon="image" tone="#b04a1e" title={tx("Work samples", "কাজের নমুনা")} action={<Link href="/app/portfolio" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("Manage", "পরিচালনা")}</Link>} delay={0.05}>
             {work.length === 0 ? <p className="text-[13px] text-ink-500">{tx("No samples yet. Add a past project or work sample.", "এখনো কোনো নমুনা নেই। আগের প্রজেক্ট বা কাজের নমুনা যোগ করুন।")}</p> : (
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {work.slice(0, 4).map((p, i) => { const [I, c] = KIND[p.kind]; return (
                   <motion.div key={p.id} initial={reduce ? false : { opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.07, ease: EASE }} className="relative overflow-hidden rounded-2xl border border-black/[0.06] p-4">
                     <span className="absolute inset-y-0 left-0 w-1" style={{ background: c }} />

@@ -119,7 +119,7 @@ export function LandingCtaBanner() {
           <span className="cta-ring pointer-events-none absolute -top-24 -right-16 h-72 w-72 rounded-full border-[28px] border-white/25" aria-hidden />
           <span className="cta-ring-slow pointer-events-none absolute -bottom-28 left-[30%] h-64 w-64 rounded-full border-[20px] border-night-900/[0.06]" aria-hidden />
           <span className="cta-shine pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-gradient-to-r from-transparent via-white/35 to-transparent" aria-hidden />
-          <div className="relative grid gap-8 md:grid-cols-[1.4fr_1fr] md:items-center">
+          <div className="relative grid grid-cols-1 gap-8 md:grid-cols-[1.4fr_1fr] md:items-center">
             <div>
               <h2 className="text-[32px] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-[48px]">
                 {tx("Ready for the first", "প্রথম")} <span className="font-display font-normal italic">{tx("paid order?", "পরিশোধিত অর্ডারের জন্য প্রস্তুত?")}</span>

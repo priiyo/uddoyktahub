@@ -59,7 +59,7 @@ function CourseDetailInner() {
   return (
     <div>
       <section className="border-b border-line">
-        <div className="mx-auto grid max-w-[1240px] gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1.4fr_1fr]">
+        <div className="mx-auto grid grid-cols-1 max-w-[1240px] gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1.4fr_1fr]">
           <div>
             <nav className="mb-4 text-[12.5px] text-ink-500"><Link href="/programmes" className="hover:text-ink-900">{tx("Academy", "একাডেমি")}</Link> / <span className="text-ink-700">{L(c.title)}</span></nav>
             <h1 className="text-[30px] leading-tight font-semibold tracking-[-0.03em] sm:text-[36px]">{L(c.title)}</h1>
@@ -96,7 +96,7 @@ function CourseDetailInner() {
         </div>
       </section>
 
-      <div className="mx-auto grid max-w-[1240px] gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[1.4fr_1fr]">
+      <div className="mx-auto grid grid-cols-1 max-w-[1240px] gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[1.4fr_1fr]">
         <div>
           <h2 className="text-[20px] font-semibold">{tx("Curriculum", "পাঠ্যক্রম")}</h2>
           <p className="mt-1 text-[13px] text-ink-500">{tx(`${c.modules.length} modules · ${lessons.length} lessons · ${Math.round(mins / 60 * 10) / 10} hrs of content`, `${num(c.modules.length)}টি মডিউল · ${num(lessons.length)}টি পাঠ · ${num(Math.round(mins))} মিনিট কনটেন্ট`)}</p>

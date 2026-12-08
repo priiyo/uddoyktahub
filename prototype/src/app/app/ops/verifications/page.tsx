@@ -38,7 +38,7 @@ export default function Verifications() {
       <SimNotice className="mb-4">{tx("Documents are file names only (DEMO). Real identity checks (NID, trade licence) need a provider decision.", "নথি শুধু ফাইলের নাম (ডেমো)। আসল পরিচয় যাচাই (এনআইডি, ট্রেড লাইসেন্স) প্রোভাইডার সিদ্ধান্তের অপেক্ষায়।")}</SimNotice>
       <Tabs id="ver" value={tab} onChange={(t) => { setTab(t); setSel(null); }} tabs={[{ value: "open", label: tx("To review", "পর্যালোচনা বাকি"), count: st.verifications.filter((x) => x.status === "pending" || x.status === "info_requested").length }, { value: "done", label: tx("Decided", "সিদ্ধান্ত হয়েছে") }]} />
       {rows.length === 0 ? <EmptyState title={tx("Queue is empty", "সারি খালি")} /> : (
-        <div className="mt-4 grid gap-4 lg:grid-cols-[320px_1fr]">
+        <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[320px_1fr]">
           <ul className="space-y-2">{rows.map((x) => <li key={x.id}><button onClick={() => setSel(x.id)} className={cn("flex w-full items-center gap-3 rounded-lg border p-3 text-left transition-colors", v?.id === x.id ? "border-brand-500 bg-brand-50/50" : "border-line bg-surface hover:bg-ink-50")}>{x.subjectType === "org" ? <Building2 className="h-4 w-4 text-ink-400" /> : <User className="h-4 w-4 text-ink-400" />}<span className="min-w-0 flex-1"><b className="block truncate text-[13.5px] font-medium text-ink-900">{subject(x)}</b><span className="text-[12px] text-ink-500">{x.subjectType === "org" ? tx("Organisation", "প্রতিষ্ঠান") : tx("Seller", "বিক্রেতা")} · {rel(x.submittedAt)}</span></span><StatusBadge status={x.status} /></button></li>)}</ul>
           {v && (
             <Card className="p-5">
@@ -52,7 +52,7 @@ export default function Verifications() {
                 ...(v.note ? [{ k: tx("Note", "নোট"), v: v.note }] : []),
               ]} /></div>
               <p className="mt-5 text-[12.5px] font-semibold text-ink-700">{tx("Documents", "নথি")}</p>
-              <ul className="mt-2 grid gap-2 sm:grid-cols-2">{v.docs.map((d) => <li key={d} className="flex items-center gap-2 rounded-md border border-line px-3 py-2 text-[13px]"><FileText className="h-4 w-4 text-ink-400" /><span className="flex-1 truncate">{d}</span><span className="rounded bg-success-50 px-1.5 text-[11px] text-success-700">{tx("scan clean", "স্ক্যান পরিষ্কার")}</span></li>)}</ul>
+              <ul className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">{v.docs.map((d) => <li key={d} className="flex items-center gap-2 rounded-md border border-line px-3 py-2 text-[13px]"><FileText className="h-4 w-4 text-ink-400" /><span className="flex-1 truncate">{d}</span><span className="rounded bg-success-50 px-1.5 text-[11px] text-success-700">{tx("scan clean", "স্ক্যান পরিষ্কার")}</span></li>)}</ul>
               <div className="mt-5 rounded-md bg-ink-50 p-3 text-[12.5px] text-ink-600"><b className="font-medium text-ink-800">{tx("Checklist: ", "চেকলিস্ট: ")}</b>{tx("name matches documents · licence not expired · no duplicate account · district matches profile", "নাম নথির সাথে মেলে · লাইসেন্সের মেয়াদ আছে · ডুপ্লিকেট অ্যাকাউন্ট নেই · জেলা প্রোফাইলের সাথে মেলে")}</div>
               {!ro && (v.status === "pending" || v.status === "info_requested") && (
                 <div className="mt-5 flex flex-wrap justify-end gap-2">

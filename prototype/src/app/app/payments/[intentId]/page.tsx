@@ -29,7 +29,7 @@ export default function PaymentDetail() {
     <div className="mx-auto max-w-4xl">
       <PageHeader crumbs={[{ label: tx("Payments", "পেমেন্ট"), href: staff ? "/app/finance/transactions" : "/app/payments" }, { label: p.code }]} title={p.code} meta={<StatusBadge status={p.status} />}
         actions={o && o.status === "pending_payment" && p.status !== "succeeded" && o.buyerId === user?.id ? <Link href={`/app/checkout/${o.id}`}><Button><RotateCcw className="h-4 w-4" />{tx("Try again", "আবার চেষ্টা")}</Button></Link> : undefined} />
-      <div className="grid gap-5 md:grid-cols-[1fr_340px]">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-[1fr_340px]">
         <div className="space-y-5">
           <Card className="p-5">
             <KeyValue items={[

@@ -29,7 +29,7 @@ function Inner() {
   const ok = !errs.name && !errs.email && !errs.message;
   const topicLabel: Record<Lead["topic"], string> = { institution: tx("Sponsor a cohort (institution)", "ব্যাচ স্পনসর (প্রতিষ্ঠান)"), corporate: tx("Corporate buying", "কর্পোরেট ক্রয়"), seller: tx("Selling on UddoyktaHub", "উদ্যোক্তাহাবে বিক্রি"), press: tx("Press & partnerships", "প্রেস ও অংশীদারিত্ব"), other: tx("Something else", "অন্য কিছু") };
   return (
-    <div className="mx-auto grid max-w-5xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1fr_1.3fr]">
+    <div className="mx-auto grid grid-cols-1 max-w-5xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1fr_1.3fr]">
       <div>
         <h1 className="text-[30px] font-semibold tracking-[-0.03em] text-ink-900">{tx("Talk to us", "আমাদের সাথে কথা বলুন")}</h1>
         <p className="mt-2 text-[15px] text-ink-600">{tx("Institutions, corporate buyers, sellers and partners. We reply within two working days.", "প্রতিষ্ঠান, কর্পোরেট ক্রেতা, বিক্রেতা ও অংশীদার। আমরা দুই কর্মদিবসের মধ্যে উত্তর দিই।")}</p>
@@ -51,7 +51,7 @@ function Inner() {
             </motion.div>
           ) : (
             <motion.form key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }} noValidate className="space-y-4" onSubmit={async (e) => { e.preventDefault(); setTouched(true); if (!ok) return; setBusy(true); const code = await submitLead({ name: f.name.trim(), org: f.org.trim() || undefined, email: f.email.trim(), phone: f.phone.trim() || undefined, topic: f.topic, message: f.message.trim(), source: initial === "institution" ? "institutions" : "contact", consent: f.consent }); setBusy(false); setDone(code); }}>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Field label={tx("Your name", "আপনার নাম")} required error={touched && errs.name}><Input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} autoComplete="name" /></Field>
                 <Field label={tx("Organisation", "প্রতিষ্ঠান")} optional={tx("optional", "ঐচ্ছিক")}><Input value={f.org} onChange={(e) => setF({ ...f, org: e.target.value })} autoComplete="organization" /></Field>
                 <Field label={tx("Email", "ইমেইল")} required error={touched && errs.email}><Input type="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} autoComplete="email" /></Field>

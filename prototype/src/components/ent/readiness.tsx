@@ -48,11 +48,11 @@ export function ReadinessPage() {
         }
       />
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0 space-y-5">
           <Panel icon="list" tone="#c27a12" title={tx("Still to do", "বাকি আছে")} sub={tx("Tap a step to go where you finish it.", "যেখানে শেষ করবেন সেখানে যেতে ধাপে চাপুন।")}>
             {left.length === 0 ? <p className="text-[13.5px] text-ink-500">{tx("Every step is done.", "সব ধাপ শেষ।")}</p> : (
-              <ul className="grid gap-2.5 sm:grid-cols-2">
+              <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {left.map((c, i) => (
                   <motion.li key={c.key} initial={reduce ? false : { opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.06, duration: 0.45, ease: EASE }}>
                     <Link href={c.href} className={cn("group flex h-full items-center gap-3 rounded-2xl border p-3.5 transition hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-20px_rgba(16,48,42,0.5)]", i === 0 ? "border-brand-600/40 bg-brand-50/60" : "border-black/[0.07] bg-white")}>

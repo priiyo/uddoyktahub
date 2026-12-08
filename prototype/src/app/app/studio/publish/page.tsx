@@ -41,12 +41,12 @@ function Publish() {
         const mod = st.moderation.find((m) => m.refId === o.id);
         const can = (o.status === "draft" || o.status === "changes") && issues.length === 0 && agree;
         return (
-          <div className="grid gap-5 lg:grid-cols-[280px_1fr]">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-[280px_1fr]">
             <Celebrate show={party} label={tx("Sent for review 🚀", "পর্যালোচনায় পাঠানো হয়েছে 🚀")} />
             <Card className="h-fit p-2">{offers.map((x) => <button key={x.id} onClick={() => setSel(x.id)} className={cn("flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-[13px]", x.id === o.id ? "bg-brand-50 text-brand-800" : "hover:bg-ink-50")}><span className="flex-1 truncate">{L(x.title)}</span><StatusBadge status={x.status} /></button>)}</Card>
             <div className="space-y-5">
               <Card className="overflow-hidden rounded-[22px] p-0">
-                <div className="grid sm:grid-cols-[240px_1fr]">
+                <div className="grid grid-cols-1 sm:grid-cols-[240px_1fr]">
                   <Cover hue={30} photoId={o.id} src={o.cover} width={500} className="h-40 sm:h-full"><span className="absolute top-3 left-3 rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-semibold text-ink-700">{tx("Preview", "প্রিভিউ")}</span></Cover>
                   <div className="p-5">
                     <div className="flex flex-wrap items-center justify-between gap-2"><h1 className="text-[18px] font-semibold text-ink-900">{L(o.title)}</h1><StatusBadge status={o.status} /></div>

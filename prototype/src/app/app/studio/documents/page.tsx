@@ -24,7 +24,7 @@ export default function DocumentsPage() {
   return (
     <StudioShell>
       {({ w }) => (
-        <div className="grid gap-5 lg:grid-cols-[360px_1fr]">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[360px_1fr]">
           <Card className="h-fit space-y-3 p-5">
             <p className="font-semibold text-ink-900">{tx("Upload a document", "ডকুমেন্ট আপলোড")}</p>
             <Select aria-label={tx("Document type", "ডকুমেন্টের ধরন")} value={kind} onChange={(e) => setKind(e.target.value as StudioDoc["kind"])}>{Object.entries(kinds).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</Select>

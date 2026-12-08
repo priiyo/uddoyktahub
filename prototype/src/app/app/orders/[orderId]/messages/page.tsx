@@ -48,7 +48,7 @@ export default function OrderMessages() {
   return (
     <div className="mx-auto max-w-3xl">
       <PageHeader crumbs={[{ label: tx("Orders", "অর্ডার"), href: "/app/orders" }, { label: o.code, href: `/app/orders/${o.id}` }, { label: tx("Messages", "বার্তা") }]} title={other.name} subtitle={L(o.title)} />
-      <Card className="flex h-[calc(100vh-240px)] min-h-[420px] flex-col">
+      <Card className="flex h-[calc(100dvh-240px)] min-h-[420px] flex-col">
         <div className="scrollbar-thin flex-1 space-y-3 overflow-y-auto p-4" aria-live="polite">
           {!th?.messages.length && <p className="py-10 text-center text-[13px] text-ink-400">{tx("No messages yet. Keep all order communication here so support can help if needed.", "এখনো বার্তা নেই। প্রয়োজনে সাপোর্ট সাহায্য করতে পারে, তাই সব যোগাযোগ এখানে রাখুন।")}</p>}
           <AnimatePresence initial={false}>

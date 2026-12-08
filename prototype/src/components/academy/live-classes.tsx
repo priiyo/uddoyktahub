@@ -93,7 +93,7 @@ export function LiveClassesPanel({ trainerId }: { trainerId: string }) {
       <Dialog open={open} onOpenChange={setOpen} title={tx("Schedule a live class", "লাইভ ক্লাস নির্ধারণ")} description={tx("It is added to the course as a live lesson and enrolled learners are notified.", "এটি কোর্সে লাইভ পাঠ হিসেবে যোগ হবে এবং ভর্তি শিক্ষার্থীরা নোটিফিকেশন পাবেন।")}
         footer={<Button disabled={!fc || form.title.trim().length < 4 || !live?.link} onClick={() => { scheduleLive(form.courseId, form.module, form.title.trim(), live!); setOpen(false); setForm({ ...form, title: "" }); setLive(undefined); toast.success(tx("Live class scheduled", "লাইভ ক্লাস নির্ধারিত"), tx("Learners were notified (DEMO).", "শিক্ষার্থীদের জানানো হয়েছে (ডেমো)।")); }}><CalendarPlus className="h-4 w-4" />{tx("Schedule", "নির্ধারণ")}</Button>}>
         <div className="space-y-3">
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Field label={tx("Course", "কোর্স")}><Select value={form.courseId} onChange={(e) => setForm({ ...form, courseId: e.target.value, module: 0 })}>{courses.map((c) => <option key={c.id} value={c.id}>{L(c.title)}</option>)}</Select></Field>
             <Field label={tx("Module", "মডিউল")}><Select value={form.module} onChange={(e) => setForm({ ...form, module: Number(e.target.value) })}>{fc?.modules.map((m, i) => <option key={m.id} value={i}>{L(m.title)}</option>)}</Select></Field>
           </div>

@@ -30,7 +30,7 @@ export default function MarketingDashboard() {
         <StatCard label={tx("Messages delivered (outbox)", "পৌঁছানো বার্তা (আউটবক্স)")} value={delivered} format={num} icon={<Send />} tone="#2563a8" />
         <StatCard label={tx("Learner → earner rate", "শিক্ষার্থী → আয়কারী হার")} value={learners ? (earners / learners) * 100 : 0} format={(n) => pct(n, 0)} icon={<MousePointerClick />} tone="#1d7a65" />
       </Stagger>
-      <div className="mt-5 grid gap-5 lg:grid-cols-2">
+      <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2">
         <Card className="p-5">
           <div className="flex items-center gap-2"><p className="font-semibold text-ink-900">{tx("Conversion funnel", "রূপান্তর ফানেল")}</p><StatusTag status="A" refs="FR-ANL-002" /></div>
           <p className="text-[12px] text-ink-500">{tx("Counted live from the demo data: people, not events.", "ডেমো ডেটা থেকে সরাসরি গণনা: ব্যক্তি, ইভেন্ট নয়।")}</p>
@@ -42,7 +42,7 @@ export default function MarketingDashboard() {
           <div className="mt-4"><HBars items={st.campaigns.map((c) => ({ label: c.name, value: c.converted, hint: `${num(c.sent)} ${tx("sent", "পাঠানো")}` }))} format={num} color="#9a5b00" /></div>
         </Card>
       </div>
-      <div className="mt-5 grid gap-3 md:grid-cols-3">
+      <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-3">
         <PlaceholderPanel status="C" title={tx("Campaigns", "ক্যাম্পেইন")} note={tx("No SRS basis beyond Appendix F. Proposal only; nothing is sent.", "পরিশিষ্ট F ছাড়া SRS-এ ভিত্তি নেই। শুধু প্রস্তাব; কিছুই পাঠানো হয় না।")} />
         <PlaceholderPanel status="C" title={tx("Leads", "লিড")} note={tx("Based only on the Visitor 'enquiry' in SRS §2.3. Contact form enquiries are stored in this browser.", "শুধু SRS §২.৩-এর ভিজিটর 'জিজ্ঞাসা'-র ওপর ভিত্তি করে। যোগাযোগ ফর্মের জিজ্ঞাসা এই ব্রাউজারে রাখা হয়।")} />
         <PlaceholderPanel status="C" title={tx("Events", "ইভেন্ট")} note={tx("No SRS basis beyond Appendix F. Sample events only.", "পরিশিষ্ট F ছাড়া SRS-এ ভিত্তি নেই। শুধু নমুনা ইভেন্ট।")} />

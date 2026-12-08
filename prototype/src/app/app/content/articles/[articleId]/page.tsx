@@ -63,7 +63,7 @@ export default function ArticleEditor() {
       <Dialog open={ask} onOpenChange={setAsk} title={tx("Request changes", "পরিবর্তন চান")} footer={<Button disabled={note.trim().length < 5} onClick={() => { setStatus("changes", { reviewNote: note.trim() }); if (d.submittedBy) notify(d.submittedBy, { en: "Changes requested on your article", bn: "আপনার নিবন্ধে পরিবর্তন চাওয়া হয়েছে" }, d.title, "system", `/app/content/articles/${a.id}`); setAsk(false); setNote(""); toast.success(tx("Sent back to the writer", "লেখকের কাছে ফেরত পাঠানো হয়েছে")); }}><Send className="h-4 w-4" />{tx("Send back", "ফেরত পাঠান")}</Button>}>
         <Field label={tx("What should be fixed?", "কী ঠিক করতে হবে?")} htmlFor="an"><Textarea id="an" rows={4} value={note} onChange={(e) => setNote(e.target.value)} /></Field>
       </Dialog>
-      <Card className="grid gap-4 p-5 sm:grid-cols-2">
+      <Card className="grid grid-cols-1 gap-4 p-5 sm:grid-cols-2">
         <Field label={tx("Title (English)", "শিরোনাম (ইংরেজি)")} required><Input disabled={ro} value={d.title.en} onChange={(e) => setD({ ...d, title: { ...d.title, en: e.target.value } })} /></Field>
         <Field label={tx("Title (Bangla)", "শিরোনাম (বাংলা)")} required><Input lang="bn" disabled={ro} value={d.title.bn} onChange={(e) => setD({ ...d, title: { ...d.title, bn: e.target.value } })} /></Field>
         <Field label={tx("Body (English)", "মূল লেখা (ইংরেজি)")}><Textarea rows={8} disabled={ro} value={d.body.en} onChange={(e) => setD({ ...d, body: { ...d.body, en: e.target.value } })} /></Field>

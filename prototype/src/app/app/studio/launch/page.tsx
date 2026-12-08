@@ -22,7 +22,7 @@ export default function LaunchChecklist() {
         const ready = done === list.length;
         const frac = done / list.length;
         return (
-          <div className="grid gap-5 lg:grid-cols-[320px_1fr]">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-[320px_1fr]">
             <div className="relative overflow-hidden rounded-[24px] bg-night-900 p-6 text-white">
               <div className="spot-dots pointer-events-none absolute inset-0 opacity-50" aria-hidden />
               <div className="relative flex h-full min-h-[300px] gap-5">
@@ -44,7 +44,7 @@ export default function LaunchChecklist() {
                 </div>
               </div>
             </div>
-            <ol className="grid gap-3 sm:grid-cols-2">
+            <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {list.map((x, i) => {
                 const I = STEP_ICON[x.k] ?? Check;
                 const next = !x.done && list.findIndex((y) => !y.done) === i;

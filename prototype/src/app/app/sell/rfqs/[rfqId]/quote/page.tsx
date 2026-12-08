@@ -48,10 +48,10 @@ export default function QuoteForm() {
   return (
     <div className="mx-auto max-w-3xl">
       <PageHeader crumbs={[{ label: tx("RFQ inbox", "আরএফকিউ ইনবক্স"), href: "/app/sell/rfqs" }, { label: r.code }]} title={r.title} meta={<StatusBadge status={r.status} />} />
-      <div className="grid gap-5 md:grid-cols-[1fr_280px]">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-[1fr_280px]">
         <Card className="space-y-4 p-5">
           {mine && <div className="flex items-center justify-between rounded-md bg-ink-50 px-3 py-2 text-[13px]"><span>{tx("Your current quote", "আপনার বর্তমান কোটেশন")}: <b>{bdt(mine.amount)}</b></span><StatusBadge status={mine.status} /></div>}
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field label={tx("Your price (BDT)", "আপনার দাম (টাকা)")} required error={err.amount} hint={Number(amount) ? tx(`You'd receive ${bdt(Number(amount) - fee)} after the ${st.config.commissionPct}% fee (record only)`, `${num(st.config.commissionPct)}% ফি বাদে ${bdt(Number(amount) - fee)} পাবেন (শুধু রেকর্ড)`) : undefined}><Input disabled={!open} inputMode="numeric" value={amount} onChange={(e) => setAmount(e.target.value)} /></Field>
             <Field label={tx("Delivery (days)", "ডেলিভারি (দিন)")} required error={err.days}><Input disabled={!open} inputMode="numeric" value={days} onChange={(e) => setDays(e.target.value)} /></Field>
           </div>

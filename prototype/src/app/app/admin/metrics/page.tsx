@@ -28,7 +28,7 @@ export default function PlatformMetrics() {
     <div>
       <PageHeader title={tx("Platform metrics", "প্ল্যাটফর্ম মেট্রিক্স")} subtitle={tx("Demo actuals against the Feasibility Study's Year-1 targets.", "ফিজিবিলিটি স্টাডির প্রথম বছরের লক্ষ্যের বিপরীতে ডেমো প্রকৃত মান।")} />
       <SimNotice className="mb-4">{tx("Targets are FS projections, not results, and the FS figures are not yet adopted (AP-01). GMV is the value of paid orders and is never counted as revenue; revenue is commission plus paid subscriptions and fees.", "লক্ষ্যগুলো FS-এর প্রক্ষেপণ, ফলাফল নয়; FS-এর সংখ্যা এখনো গৃহীত হয়নি (AP-01)। GMV হলো পরিশোধিত অর্ডারের মূল্য, কখনো আয় হিসেবে গণনা হয় না; আয় = কমিশন + পরিশোধিত সাবস্ক্রিপশন ও ফি।")}</SimNotice>
-      <div className="grid gap-5 lg:grid-cols-[1.2fr_1fr]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.2fr_1fr]">
         <Card className="p-5">
           <p className="font-semibold text-ink-900">{tx("Against Year-1 targets (FS, projection)", "প্রথম বছরের লক্ষ্যের বিপরীতে (FS, প্রক্ষেপণ)")}</p>
           <ul className="mt-4 space-y-4">{rows.map((r) => (

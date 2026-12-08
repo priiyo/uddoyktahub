@@ -25,7 +25,7 @@ export default function Configuration() {
     <div className="mx-auto max-w-3xl">
       <PageHeader title={tx("Configuration", "কনফিগারেশন")} subtitle={tx("Platform-wide settings. Every change is audited with before and after values.", "প্ল্যাটফর্মজুড়ে সেটিং। প্রতিটি পরিবর্তন আগের ও পরের মানসহ অডিট হয়।")} actions={<Button disabled={!changed.length || Object.values(errs).some(Boolean)} onClick={() => { updateConfig(c); toast.success(tx(`${changed.length} settings saved`, `${num(changed.length)}টি সেটিং সংরক্ষিত`)); }}><Save className="h-4 w-4" />{tx("Save changes", "পরিবর্তন সংরক্ষণ")}</Button>} />
       <SimNotice className="mb-4">{tx("Default values are blueprint working assumptions (NFR targets are TBD in the SRS).", "ডিফল্ট মানগুলো ব্লুপ্রিন্টের কার্যকর অনুমান (SRS-এ NFR লক্ষ্য TBD)।")}</SimNotice>
-      <Card className="grid gap-4 p-5 sm:grid-cols-2">
+      <Card className="grid grid-cols-1 gap-4 p-5 sm:grid-cols-2">
         <Field label={tx("OTP validity (seconds)", "ওটিপির মেয়াদ (সেকেন্ড)")} error={errs.otp && tx("60–900", "৬০–৯০০")} hint={tx("FR-IAM-002", "FR-IAM-002")}><Input type="number" value={c.otpTtlSec} onChange={num_("otpTtlSec")} /></Field>
         <Field label={tx("Session timeout (minutes)", "সেশন টাইমআউট (মিনিট)")} error={errs.ses && tx("5–240", "৫–২৪০")}><Input type="number" value={c.sessionMinutes} onChange={num_("sessionMinutes")} /></Field>
         <Field label={tx("Max upload size (MB)", "সর্বোচ্চ আপলোড (এমবি)")} error={errs.up && tx("1–50", "১–৫০")}><Input type="number" value={c.maxUploadMb} onChange={num_("maxUploadMb")} /></Field>
@@ -36,7 +36,7 @@ export default function Configuration() {
       <Card className="mt-4 p-5">
         <p className="font-semibold text-ink-900">{tx("Order and dispute time limits", "অর্ডার ও বিরোধের সময়সীমা")}</p>
         <p className="mt-0.5 mb-4 text-[12.5px] text-ink-500">{tx("Values decided by the project owner on 08 Dec 2026: 48 hours, 7 days, 3 days.", "প্রকল্প মালিকের সিদ্ধান্ত (০৮ ডিসেম্বর ২০২৬): ৪৮ ঘণ্টা, ৭ দিন, ৩ দিন।")}</p>
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <Field label={tx("Seller response window (hours)", "বিক্রেতার সাড়ার সময় (ঘণ্টা)")} error={errs.srh && tx("1–240", "১–২৪০")} hint="FR-ORD-007"><Input id="cfg-srh" type="number" value={c.sellerResponseHours} onChange={num_("sellerResponseHours")} /></Field>
           <Field label={tx("Dispute window after delivery (days)", "ডেলিভারির পর বিরোধের সময় (দিন)")} error={errs.dwd && tx("1–90", "১–৯০")} hint="FR-ORD-012"><Input id="cfg-dwd" type="number" value={c.disputeWindowDays} onChange={num_("disputeWindowDays")} /></Field>
           <Field label={tx("Seller reply to a dispute (days)", "বিরোধে বিক্রেতার উত্তর (দিন)")} error={errs.drd && tx("1–30", "১–৩০")} hint="UC-10"><Input id="cfg-drd" type="number" value={c.disputeReplyDays} onChange={num_("disputeReplyDays")} /></Field>

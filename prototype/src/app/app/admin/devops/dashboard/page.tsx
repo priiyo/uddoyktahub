@@ -31,7 +31,7 @@ export default function DevopsDashboard() {
         <p className="text-[12px] text-ink-500">{tx("The spike is the v0.9.3 checkout regression that was rolled back.", "উঁচু অংশটি v0.9.3 চেকআউট সমস্যা, যা রোলব্যাক করা হয়েছে।")}</p>
         <div className="mt-3"><AreaChart labels={labels} series={[{ name: "p95", values: latencySeries, color: "#2563a8" }]} format={num} /></div>
       </Card>
-      <div className="mt-5 grid gap-3 md:grid-cols-2">
+      <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2">
         <PlaceholderPanel status="C" title={tx("Infrastructure", "অবকাঠামো")} note={tx("Environments and hosting follow §9.3/§9.4. App D's Kubernetes diagram conflicts with the SRS body (CF, AP-21) and is not shown as a decision.", "পরিবেশ ও হোস্টিং §৯.৩/§৯.৪ অনুযায়ী। পরিশিষ্ট D-র Kubernetes চিত্র SRS মূল অংশের সাথে সাংঘর্ষিক (CF, AP-21), তাই সিদ্ধান্ত হিসেবে দেখানো হয়নি।")} />
         <PlaceholderPanel status="C" title={tx("Deployment", "ডিপ্লয়মেন্ট")} note={tx("Release history is sample data. A real pipeline needs the production stack decision.", "রিলিজ ইতিহাস নমুনা ডেটা। আসল পাইপলাইনের জন্য প্রোডাকশন স্ট্যাকের সিদ্ধান্ত দরকার।")} />
         <PlaceholderPanel status="C" title={tx("Monitoring", "পর্যবেক্ষণ")} note={tx("Uptime and latency are generated values. Real probes and alerts need a backend.", "আপটাইম ও লেটেন্সি তৈরি করা মান। আসল প্রোব ও সতর্কতার জন্য ব্যাকএন্ড দরকার।")} />

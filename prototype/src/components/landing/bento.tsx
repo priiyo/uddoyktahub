@@ -45,7 +45,7 @@ export function LandingBento() {
           {tx("Everything a new business needs,", "নতুন ব্যবসার যা যা লাগে,")} <span className="font-display font-normal text-brand-600 italic">{tx("in one place.", "এক জায়গায়।")}</span>
         </h2>
 
-        <div className="mt-10 grid gap-4 md:grid-cols-12">
+        <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-12">
           <Tile i={0} href="/programmes" label={tx("Academy", "একাডেমি")} accent="#3c4aa8" className="md:col-span-6 md:row-span-2">
             <p className="text-[22px] font-semibold tracking-tight">{tx("Learn in a cohort, in Bangla.", "ব্যাচে শিখুন, বাংলায়।")}</p>
             <Cover hue={230} photo={PHOTOS.studentsLaptop} width={720} className="mt-5 min-h-[220px] flex-1 rounded-xl" />

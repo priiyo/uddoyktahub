@@ -33,7 +33,7 @@ export default function Checkout() {
     <div className="mx-auto max-w-4xl">
       <Celebrate show={party} label={tx("Payment confirmed ✓", "পেমেন্ট নিশ্চিত ✓")} />
       <PageHeader crumbs={[{ label: tx("Orders", "অর্ডার"), href: "/app/orders" }, { label: o.code, href: `/app/orders/${o.id}` }, { label: tx("Checkout", "চেকআউট") }]} title={tx("Checkout", "চেকআউট")} />
-      <div className="grid gap-5 md:grid-cols-[1fr_320px]">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-[1fr_320px]">
         <Card className="p-5 sm:p-6">
           {paid ? (
             <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="py-8 text-center">

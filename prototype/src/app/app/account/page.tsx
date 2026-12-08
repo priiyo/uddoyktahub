@@ -87,7 +87,7 @@ export default function Account() {
         {tab === "profile" && (
           <Card className="p-5">
             <div className="mb-5"><p className="text-[16px] font-semibold text-ink-900">{L({ en: user.name, bn: user.nameBn })}</p><p className="text-[13px] text-ink-500">{user.email} · {tx("roles:", "ভূমিকা:")} {Array.from(new Set(memberships.flatMap((m) => m.roles))).map((r) => L(ROLES[r].short)).join(", ")}</p><div className="mt-4"><PhotoPicker user={user} /></div></div>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field label={tx("Name (English)", "নাম (ইংরেজি)")} required><Input value={p.name} onChange={(e) => setP({ ...p, name: e.target.value })} /></Field>
               <Field label={tx("Name (Bangla)", "নাম (বাংলা)")}><Input value={p.nameBn} onChange={(e) => setP({ ...p, nameBn: e.target.value })} /></Field>
               <Field label={tx("Mobile", "মোবাইল")} hint={tx("Sample number only. A new number is verified with a code.", "শুধু নমুনা নম্বর। নতুন নম্বর কোড দিয়ে যাচাই হয়।")} error={phoneErr}><Input value={p.phone} inputMode="tel" aria-invalid={!!phoneErr} onChange={(e) => { setP({ ...p, phone: e.target.value }); setPhoneErr(""); }} /></Field>
@@ -105,7 +105,7 @@ export default function Account() {
           </Card>
           <Card className="space-y-3 p-5">
             <p className="flex items-center gap-2 font-semibold text-ink-900"><KeyRound className="h-4 w-4" />{tx("Change password", "পাসওয়ার্ড পরিবর্তন")}</p>
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <Field label={tx("Current", "বর্তমান")}><PasswordInput autoComplete="current-password" value={pw.cur} onChange={(e) => setPw({ ...pw, cur: e.target.value })} /></Field>
               <Field label={tx("New", "নতুন")} error={pw.next && !strong ? tx("Use 8+ characters with upper and lower case and a number", "বড় ও ছোট হাতের অক্ষর এবং সংখ্যাসহ ৮+ অক্ষর ব্যবহার করুন") : undefined}><PasswordInput autoComplete="new-password" value={pw.next} onChange={(e) => setPw({ ...pw, next: e.target.value })} /></Field>
               <Field label={tx("Repeat new", "আবার নতুন")} error={pw.again && pw.again !== pw.next ? tx("Does not match", "মেলেনি") : undefined}><PasswordInput autoComplete="new-password" value={pw.again} onChange={(e) => setPw({ ...pw, again: e.target.value })} /></Field>

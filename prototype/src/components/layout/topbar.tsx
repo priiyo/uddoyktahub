@@ -34,7 +34,7 @@ export function LangToggle({ className }: { className?: string }) {
       className={cn("relative inline-flex h-8 items-center gap-0.5 rounded-md border border-line bg-surface p-0.5 text-[12px] font-semibold shadow-xs", className)}
       aria-label={lang === "en" ? "বাংলায় দেখুন" : "Switch to English"}
     >
-      <Languages className="mx-1 h-3.5 w-3.5 text-ink-400" aria-hidden />
+      <Languages className="mx-1 hidden h-3.5 w-3.5 text-ink-400 min-[360px]:block" aria-hidden />
       {(["en", "bn"] as const).map((l) => (
         <span key={l} className={cn("relative flex h-6.5 items-center rounded-[5px] px-2 transition-colors", lang === l ? "text-white" : "text-ink-500")}>
           {lang === l && <motion.span layoutId="lang-pill" className="absolute inset-0 rounded-[5px] bg-brand-600" transition={{ type: "spring", stiffness: 500, damping: 36 }} />}

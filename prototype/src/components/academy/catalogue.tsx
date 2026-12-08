@@ -70,7 +70,7 @@ export function Catalogue() {
             <h2 className="text-[22px] font-semibold tracking-[-0.02em] text-ink-900 sm:text-[26px]">{tx("Continue learning", "শেখা চালিয়ে যান")}</h2>
             <Link href="/app/learn" className="shrink-0 text-[13px] font-semibold text-academy-600 hover:underline">{tx("My courses", "আমার কোর্স")}</Link>
           </div>
-          <div className="mt-5 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
             {mine.map((e, i) => {
               const c = st.courses.find((x) => x.id === e.courseId)!;
               const next = resumeLesson(c, e.completedLessons);
@@ -86,7 +86,7 @@ export function Catalogue() {
             <h2 className="text-[26px] font-semibold tracking-[-0.02em] text-ink-900 sm:text-[34px]">{tx("Cohorts in session", "চলমান ব্যাচ")}</h2>
             <p className="mt-2 text-[14.5px] text-ink-600">{tx("Learning with a group keeps people going. These are running now, funded by sponsors.", "দলের সাথে শিখলে মানুষ থেমে যায় না। এগুলো এখন চলছে, স্পনসরের অর্থায়নে।")}</p>
           </div>
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
             {running.map((h, i) => {
               const joined = st.enrollments.filter((e) => e.cohortId === h.id && e.status === "active").map((e) => userById(e.userId)).filter(Boolean) as User[];
               return <RunningCohortCard key={h.id} h={h} c={st.courses.find((c) => c.id === h.courseId)!} joined={joined} i={i} />;
@@ -98,7 +98,7 @@ export function Catalogue() {
       {top.length === 2 && (
         <section className="mx-auto mt-16 max-w-[1240px] px-4 sm:px-6">
           <h2 className="text-[26px] font-semibold tracking-[-0.02em] text-ink-900 sm:text-[34px]">{tx("Where most people", "বেশিরভাগ মানুষ")} <span className="font-display font-normal text-academy-600 italic">{tx("start.", "এখান থেকে শুরু করেন।")}</span></h2>
-          <div className="mt-6 grid gap-4 lg:grid-cols-[1.45fr_1fr]">
+          <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-[1.45fr_1fr]">
             <SpotlightCard c={top[0]} rank={0} big />
             <SpotlightCard c={top[1]} rank={1} />
           </div>
@@ -110,7 +110,7 @@ export function Catalogue() {
           <h2 className="text-[26px] font-semibold tracking-[-0.02em] text-ink-900 sm:text-[34px]">{tx("All courses", "সব কোর্স")}</h2>
           <span className="flex items-center gap-1.5 text-[13px] text-ink-500"><SlidersHorizontal className="h-3.5 w-3.5" />{tx(`${list.length} of ${courses.length} courses`, `${num(courses.length)}টির মধ্যে ${num(list.length)}টি কোর্স`)}</span>
         </div>
-        <div className="mt-5 grid gap-2 rounded-2xl border border-black/[0.06] bg-surface p-2.5 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
+        <div className="mt-5 grid grid-cols-1 gap-2 rounded-2xl border border-black/[0.06] bg-surface p-2.5 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
           <label className="flex h-10 min-w-0 items-center gap-2 rounded-lg border border-line bg-surface px-3 focus-within:border-academy-600">
             <Search className="h-4 w-4 shrink-0 text-ink-400" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={tx("Search courses", "কোর্স খুঁজুন")} aria-label={tx("Search courses", "কোর্স খুঁজুন")} className="min-w-0 flex-1 bg-transparent text-[14px] outline-none" />
@@ -127,7 +127,7 @@ export function Catalogue() {
             <Button size="xs" variant="ghost" onClick={() => { setQ(""); setCat(""); setLevel(""); setLang(""); setPrice(""); }}>{tx("Clear filters", "ফিল্টার মুছুন")}</Button>
           </div>
         )}
-        <motion.div layout className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <motion.div layout className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {list.map((c) => (
               <motion.div key={c.id} layout initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.25 }} className="min-w-0">
@@ -173,7 +173,7 @@ function LearningPath({ courses }: { courses: Course[] }) {
           <div className="absolute top-2 bottom-2 left-[17px] w-[2px] bg-academy-600/15 md:hidden" aria-hidden>
             <motion.div className="w-full origin-top bg-academy-600" style={{ height: "100%" }} initial={{ scaleY: reduce ? 1 : 0 }} whileInView={{ scaleY: 1 }} viewport={{ once: true }} transition={{ duration: 1.6, ease: EASE }} />
           </div>
-          <div className="grid gap-8 md:grid-cols-3 md:gap-6">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-6">
             {stages.map((s, i) => (
               <motion.div key={s.key} initial={reduce ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ delay: 0.2 + i * 0.35, duration: 0.6, ease: EASE }} className="relative min-w-0 pl-12 md:pl-0 md:text-center">
                 <span className={cn("absolute top-0 left-0 z-10 flex h-9 w-9 items-center justify-center rounded-full text-[14px] font-semibold md:relative md:mx-auto", i === 2 ? "bg-lime-300 text-night-900" : "bg-academy-600 text-white")}>{num(i + 1)}</span>
@@ -215,7 +215,7 @@ function Trainers({ courses, users, cohortsLed }: { courses: Course[]; users: Us
   return (
     <section className="mx-auto mt-16 max-w-[1240px] px-4 sm:px-6">
       <h2 className="text-[26px] font-semibold tracking-[-0.02em] text-ink-900 sm:text-[34px]">{tx("Your trainers", "আপনার প্রশিক্ষক")}</h2>
-      <div className="mt-6 grid gap-4 md:grid-cols-[1fr_1fr_0.8fr]">
+      <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-[1fr_1fr_0.8fr]">
         {trainers.map((u, i) => {
           const theirs = courses.filter((c) => c.trainerId === u.id);
           const rated = theirs.filter((c) => c.rating > 0);

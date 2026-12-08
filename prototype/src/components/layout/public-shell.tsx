@@ -31,7 +31,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col">
       <header className={cn("sticky top-0 z-30 border-b backdrop-blur-md", dark ? "border-white/10 bg-night-900/95 text-white shadow-[0_1px_0_rgba(16,48,42,0.08),0_6px_16px_-10px_rgba(16,48,42,0.35)]" : "border-line/70 bg-canvas/85")}>
-        <div className="mx-auto flex h-16 max-w-[1240px] items-center gap-6 px-4 sm:px-6">
+        <div className="mx-auto flex h-16 max-w-[1240px] items-center gap-3 px-3 min-[360px]:px-4 sm:gap-6 sm:px-6">
           <Link href="/" aria-label="UddoyktaHub home">
             <Logo light={dark} sub={tx("Bangladesh", "বাংলাদেশ")} />
           </Link>
@@ -51,7 +51,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
             {signedIn ? (
               <Link href={role ? ROLES[role].home : "/app"}>
                 <Button size="sm" aria-label={tx("Open workspace", "ওয়ার্কস্পেস খুলুন")}>
-                  <span className="hidden min-[400px]:inline">{tx("Open workspace", "ওয়ার্কস্পেস খুলুন")}</span>
+                  <span className="hidden sm:inline">{tx("Open workspace", "ওয়ার্কস্পেস খুলুন")}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Button>
               </Link>
@@ -116,7 +116,7 @@ function Footer() {
   ];
   return (
     <footer className={cn("border-t border-white/10 bg-night-950 text-white/70", dark ? "mt-0 pt-16" : "mt-20")}>
-      <div className="mx-auto grid max-w-[1240px] gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <div className="mx-auto grid grid-cols-1 max-w-[1240px] gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Logo light sub={tx("Bangladesh · DEMO", "বাংলাদেশ · ডেমো")} />
           <p className="mt-4 max-w-xs text-[13.5px] leading-relaxed">

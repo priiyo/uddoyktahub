@@ -26,7 +26,7 @@ export default function IntegrationsDashboard() {
         <StatCard label={tx("Duplicates ignored", "উপেক্ষিত ডুপ্লিকেট")} value={dup} format={num} icon={<Copy />} tone="#9a5b00" />
         <StatCard label={tx("Failures (payments + messages)", "ব্যর্থতা (পেমেন্ট + বার্তা)")} value={failed} format={num} icon={<AlertOctagon />} tone="#b42318" />
       </Stagger>
-      <div className="mt-5 grid gap-5 lg:grid-cols-2">
+      <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2">
         <Card className="p-5"><p className="font-semibold text-ink-900">{tx("Error rate by provider (%)", "প্রোভাইডার অনুযায়ী ত্রুটির হার (%)")}</p><div className="mt-3"><HBars items={st.apiServices.map((s) => ({ label: s.name.replace(/ \(.*\)/, ""), value: s.errorRate }))} format={(n) => `${dec(n, 1)}%`} color="#b42318" /></div></Card>
         <Card className="p-5"><p className="font-semibold text-ink-900">{tx("Latency by provider (ms)", "প্রোভাইডার অনুযায়ী লেটেন্সি (মি.সে)")}</p><div className="mt-3"><HBars items={st.apiServices.map((s) => ({ label: s.name.replace(/ \(.*\)/, ""), value: s.latencyMs }))} format={num} color="#2563a8" /></div></Card>
       </div>

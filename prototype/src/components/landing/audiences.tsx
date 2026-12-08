@@ -177,7 +177,7 @@ export function LandingAudiences() {
           </div>
         </div>
 
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
           <Card i={0} href="/programmes" title={tx("For learners", "শিক্ষার্থীদের জন্য")} body={tx("Lessons, attendance and your capstone in one place, in Bangla or English.", "পাঠ, উপস্থিতি ও ক্যাপস্টোন এক জায়গায়, বাংলা বা ইংরেজিতে।")}>
             <Bars
               title={tx("This week's learning", "এই সপ্তাহের শেখা")}
@@ -214,7 +214,7 @@ export function LandingAudiences() {
             whileHover={reduce ? undefined : { y: -4 }}
             className="group min-w-0 md:col-span-2"
           >
-            <Link href="/institutions" className="grid h-full gap-6 overflow-hidden rounded-[20px] border border-black/[0.06] bg-white p-5 transition-shadow duration-300 group-hover:shadow-[0_24px_48px_-24px_rgba(16,24,40,0.25)] sm:p-6 lg:grid-cols-[0.9fr_1.4fr]">
+            <Link href="/institutions" className="grid grid-cols-1 h-full gap-6 overflow-hidden rounded-[20px] border border-black/[0.06] bg-white p-5 transition-shadow duration-300 group-hover:shadow-[0_24px_48px_-24px_rgba(16,24,40,0.25)] sm:p-6 lg:grid-cols-[0.9fr_1.4fr]">
               <div className="flex flex-col">
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl text-white shadow-[0_10px_24px_-10px_rgba(255,106,61,0.8)]" style={{ background: CORAL }}>
                   <BadgeCheck className="h-5 w-5" />
@@ -222,7 +222,7 @@ export function LandingAudiences() {
                 <h3 className="mt-auto pt-10 text-[21px] font-semibold tracking-[-0.01em] text-ink-900">{tx("For institutions & sponsors", "প্রতিষ্ঠান ও স্পনসরদের জন্য")}</h3>
                 <p className="mt-1.5 text-[14px] leading-relaxed text-ink-600">{tx("Every learner you fund, their offer, and whether they got a first paid order. Ready to export for your board.", "আপনার অর্থায়িত প্রতিজন শিক্ষার্থী, তাঁর অফার, আর প্রথম পরিশোধিত অর্ডার পেলেন কি না। বোর্ডের জন্য এক্সপোর্ট-প্রস্তুত।")}</p>
               </div>
-              <div ref={instRef} className="grid gap-3 sm:grid-cols-2">
+              <div ref={instRef} className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="rounded-2xl border border-black/[0.06] p-3.5">
                   <p className="text-[12px] font-semibold text-ink-800">{tx("Your learners", "আপনার শিক্ষার্থী")}</p>
                   <ul className="mt-2.5 divide-y divide-black/[0.05]">

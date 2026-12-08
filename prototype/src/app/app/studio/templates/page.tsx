@@ -34,7 +34,7 @@ export default function PlanBuilder() {
         const setBody = (body: string) => saveStudio(w.id, (x) => ({ plan: x.plan.map((p) => (p.id === sec.id ? { ...p, body, done: body.trim().length > 20 } : p)) }));
         if (!sec) return null;
         return (
-          <div className="grid gap-5 lg:grid-cols-[240px_1fr]">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-[240px_1fr]">
             <aside className="lg:sticky lg:top-20 lg:h-fit">
               <div className="relative overflow-hidden rounded-[22px] bg-night-900 p-4 text-white">
                 <div className="spot-dots pointer-events-none absolute inset-0 opacity-40" aria-hidden />

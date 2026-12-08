@@ -95,7 +95,7 @@ export function MyCourses() {
           );
         })}
       </div>
-      <motion.div layout className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+      <motion.div layout className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {view.map((e, i) => <CourseTile key={e.id} e={e} i={i} />)}
         </AnimatePresence>

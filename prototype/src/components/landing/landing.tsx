@@ -47,7 +47,7 @@ export function Landing() {
             </div>
             <Link href="/programmes" className={PILL}>{tx("All courses", "সব কোর্স")}</Link>
           </div>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {topCourses.map((c, i) => <Reveal key={c.id} delay={i * 0.06} className="h-full"><CourseCard c={c} /></Reveal>)}
           </div>
         </div>
@@ -72,7 +72,7 @@ export function Landing() {
             </div>
             <Link href="/marketplace" className={PILL}>{tx("Browse the marketplace", "মার্কেটপ্লেস দেখুন")}</Link>
           </div>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {featured.map((l, i) => <Reveal key={l.id} delay={i * 0.06} className="h-full"><ListingCard l={l} /></Reveal>)}
           </div>
         </div>

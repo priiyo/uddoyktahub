@@ -56,7 +56,7 @@ export function AdminHome() {
         }
       />
 
-      <div className="grid items-start gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-2">
         <Panel icon="users" tone="#7a3670" title={tx("People by role", "ভূমিকা অনুযায়ী মানুষ")} action={<Link href="/app/admin/roles" className={`inline-flex items-center gap-1 ${linkCls}`}><KeyRound className="h-3.5 w-3.5" />{tx("Matrix", "ম্যাট্রিক্স")}</Link>} sub={tx("Permission matrix is proposed (AP-08)", "অনুমতি ম্যাট্রিক্স প্রস্তাবিত (AP-08)")} delay={0.05}>
           <Bars items={roleCounts} color="#7a3670" format={num} />
         </Panel>

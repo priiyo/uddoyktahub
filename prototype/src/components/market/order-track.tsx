@@ -107,7 +107,7 @@ export function OrderNow({ o, viewer, sellerName }: { o: Order; viewer: "buyer" 
   const R = 22, C = 2 * Math.PI * R;
   const showClock = ["paid", "in_progress", "revision"].includes(o.status);
   return (
-    <div className="mt-6 grid gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4 sm:grid-cols-[1fr_1fr_auto] sm:items-center">
+    <div className="mt-6 grid grid-cols-1 gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4 sm:grid-cols-[1fr_1fr_auto] sm:items-center">
       <div className="min-w-0">
         <p className="text-[11px] font-semibold tracking-wide text-lime-300 uppercase">{tx("Now", "এখন")}</p>
         <p className="mt-0.5 text-[14px] font-semibold text-white">{m.now}</p>

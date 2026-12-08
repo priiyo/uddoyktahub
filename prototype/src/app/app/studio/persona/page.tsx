@@ -23,7 +23,7 @@ export default function PersonaPage() {
   return (
     <StudioShell>
       {({ w }) => (
-        <div className="grid gap-5 lg:grid-cols-[400px_1fr]">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[400px_1fr]">
           <motion.div layout className="relative h-fit overflow-hidden rounded-[24px] bg-night-900 p-6 text-white lg:sticky lg:top-20">
             <div className="spot-dots pointer-events-none absolute inset-0 opacity-50" aria-hidden />
             <div className="relative">
@@ -41,7 +41,7 @@ export default function PersonaPage() {
               </div>
             </div>
           </motion.div>
-          <Card className="grid h-fit gap-4 rounded-[22px] p-5 sm:grid-cols-2">
+          <Card className="grid grid-cols-1 h-fit gap-4 rounded-[22px] p-5 sm:grid-cols-2">
             <p className="text-[13px] font-semibold text-ink-900 sm:col-span-2">{tx("Edit persona", "পারসোনা সম্পাদনা")}</p>
             {FIELDS.map((f) => (
               <Field key={f.k} label={L(f)} htmlFor={`p-${f.k}`} className={f.k === "pain" || f.k === "goal" ? "sm:col-span-2" : ""}>

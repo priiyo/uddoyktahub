@@ -62,7 +62,7 @@ function Marking() {
         {open && (
           <div className="space-y-4">
             <div className="rounded-md bg-ink-50 p-4 text-[13.5px] leading-relaxed text-ink-800">{open.text ?? tx("(no text)", "(লেখা নেই)")}{open.fileName && <p className="mt-2 text-[12.5px] text-brand-700">📎 {open.fileName} <span className="text-ink-400">(DEMO file)</span></p>}</div>
-            <div className="grid gap-4 sm:grid-cols-[140px_1fr]">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-[140px_1fr]">
               <Field label={tx("Score /100", "স্কোর /১০০")} htmlFor="sc"><Input id="sc" inputMode="numeric" value={score} onChange={(e) => setScore(e.target.value)} /></Field>
               <Field label={tx("Feedback to learner", "শিক্ষার্থীর জন্য মতামত")} error={err} htmlFor="fbk"><Textarea id="fbk" rows={3} value={fb} onChange={(e) => setFb(e.target.value)} /></Field>
             </div>

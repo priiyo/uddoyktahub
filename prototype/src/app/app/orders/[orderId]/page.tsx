@@ -86,7 +86,7 @@ function Detail() {
         </div>
       </section>
       {["cancelled", "disputed", "refunded"].includes(o.status) && <div className={cn("mb-5 flex items-center gap-3 rounded-lg px-4 py-3 text-[13.5px]", o.status === "disputed" ? "bg-warning-50 text-warning-700" : "bg-ink-100 text-ink-700")}><AlertTriangle className="h-4 w-4" />{o.status === "disputed" ? tx("This order is in dispute. Marketplace operations will contact both sides.", "এই অর্ডার বিরোধে আছে। মার্কেটপ্লেস অপারেশনস উভয় পক্ষের সঙ্গে যোগাযোগ করবে।") : o.status === "refunded" ? tx("This order was refunded.", "এই অর্ডারের রিফান্ড হয়েছে।") : tx("This order was cancelled.", "এই অর্ডার বাতিল হয়েছে।")}{dispute && <span className="ml-auto font-mono text-[12px]">{dispute.code} · <StatusBadge status={dispute.status} /></span>}</div>}
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="space-y-5">
           {/* Action panel */}
           {party_ok && (

@@ -44,7 +44,7 @@ export function PaymentSimulator({ amount, onResult, onCancel }: { amount: numbe
         {phase === "choose" && (
           <motion.div key="c" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}>
             <p className="mb-2 text-[13px] font-medium text-ink-700">{tx("Payment method", "পেমেন্ট পদ্ধতি")}</p>
-            <div role="radiogroup" className="grid gap-2 sm:grid-cols-2">
+            <div role="radiogroup" className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {METHODS.map((x) => (
                 <button key={x.id} role="radio" aria-checked={method === x.id} onClick={() => setMethod(x.id)} className={cn("flex items-center gap-3 rounded-lg border p-3 text-left transition-all", method === x.id ? "border-brand-500 bg-brand-50/50 shadow-[0_0_0_3px_rgba(29,122,101,0.12)]" : "border-line hover:border-line-strong")}>
                   <span className="flex h-8 w-8 items-center justify-center rounded-md text-white" style={{ background: x.color }}>
@@ -76,7 +76,7 @@ export function PaymentSimulator({ amount, onResult, onCancel }: { amount: numbe
               </div>
               <div className="space-y-3 p-4">
                 <p className="text-[13px] text-ink-700">{tx("In production you would complete payment on the provider's own page. Here, choose what the provider reports back:", "প্রোডাকশনে প্রোভাইডারের নিজস্ব পাতায় পেমেন্ট সম্পন্ন হবে। এখানে প্রোভাইডার কী জানাবে তা বাছুন:")}</p>
-                <div className="grid gap-2 sm:grid-cols-3">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                   <Button variant="primary" onClick={() => finish("succeeded")}>{tx("Approve payment", "পেমেন্ট অনুমোদন")}</Button>
                   <Button variant="secondary" onClick={() => finish("failed")}>{tx("Simulate failure", "ব্যর্থতা অনুকরণ")}</Button>
                   <Button variant="ghost" onClick={() => finish("cancelled")}>{tx("Cancel at provider", "প্রোভাইডারে বাতিল")}</Button>

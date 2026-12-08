@@ -57,10 +57,10 @@ export default function PricingPage() {
         const total = parts.reduce((a, x) => a + x.v, 0) || 1;
         const set = (k: keyof typeof p, v: number) => saveStudio(w.id, (x) => ({ pricing: { ...x.pricing, [k]: v } }));
         return (
-          <div className="grid gap-5 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
             <Card className="space-y-5 p-5">
               <h1 className="text-[18px] font-semibold text-ink-900">{tx("Pricing calculator", "দাম নির্ধারণ ক্যালকুলেটর")}</h1>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Field label={tx("Direct cost per unit (BDT)", "প্রতি ইউনিটে সরাসরি খরচ (টাকা)")}><NumInput value={p.cost} onValue={(v) => set("cost", v)} /></Field>
                 <Field label={tx("Your hours per unit", "প্রতি ইউনিটে আপনার ঘণ্টা")} hint={tx(`valued at ৳${HOURLY}/hour (assumption)`, `৳${num(HOURLY)}/ঘণ্টা ধরে (অনুমান)`)}><NumInput decimal value={p.hours} onValue={(v) => set("hours", v)} /></Field>
                 <Field label={tx("Competitor price (BDT)", "প্রতিযোগীর দাম (টাকা)")}><NumInput value={p.competitor} onValue={(v) => set("competitor", v)} /></Field>
@@ -71,7 +71,7 @@ export default function PricingPage() {
             </Card>
             <div className="relative overflow-hidden rounded-[22px] bg-night-900 p-6 text-white">
               <div className="spot-dots pointer-events-none absolute inset-0 opacity-50" aria-hidden />
-              <div className="relative grid gap-6 sm:grid-cols-[180px_1fr] sm:items-center">
+              <div className="relative grid grid-cols-1 gap-6 sm:grid-cols-[180px_1fr] sm:items-center">
                 <Donut parts={parts} total={total}>
                   <p className="text-[11px] text-white/50">{tx("Price", "দাম")}</p>
                   <motion.p key={price} initial={{ y: 6, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="text-[24px] leading-none font-semibold text-lime-300 tabular">{bdt(price)}</motion.p>

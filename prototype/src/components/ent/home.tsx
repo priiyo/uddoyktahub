@@ -78,7 +78,7 @@ function GettingStarted({ hasProfile, hasCourse, hasStudio }: { hasProfile: bool
   ];
   const done = steps.filter((s) => s.ok).length;
   return (
-    <div className="mb-6 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
+    <div className="mb-6 grid grid-cols-1 gap-5 lg:grid-cols-[1.4fr_1fr]">
       <Panel icon="flag" tone="#0f5c4d" title={tx("Get started in three steps", "তিন ধাপে শুরু করুন")} sub={tx(`${done} of 3 done`, `৩টির মধ্যে ${done}টি সম্পন্ন`)}>
         <ol className="space-y-2.5">
           {steps.map((s, i) => (
@@ -187,7 +187,7 @@ export function EntHome() {
       {firstRun && <GettingStarted hasProfile={!!prof?.completed} hasCourse={active.length > 0} hasStudio={!!ws} />}
 
       {!firstRun && (
-        <div className="mb-5 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mb-5 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
           {/* Up next */}
           {cc && nextLesson && current ? (
             <Panel icon="play" tone="#3c4aa8" title={tx("Pick up where you left off", "যেখানে থেমেছিলেন")} className="overflow-hidden">
@@ -243,7 +243,7 @@ export function EntHome() {
         </div>
       )}
 
-      <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.6fr_1fr]">
         {/* Tasks */}
         <Panel icon="check" tone="#0f5c4d" title={tx("This week's tasks", "এই সপ্তাহের কাজ")} sub={tx(`${openTasks} open`, `${num(openTasks)}টি বাকি`)}>
           <ul className="divide-y divide-line">

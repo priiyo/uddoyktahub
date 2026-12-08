@@ -61,9 +61,9 @@ export function FinanceHome() {
         }
       />
 
-      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         <Panel icon="alert" tone="#c27a12" title={tx("Needs attention", "মনোযোগ প্রয়োজন")}>
-          <ul className="grid gap-3 sm:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {tasks.map((t) => (
               <li key={t.href}><Link href={t.href} className="group flex items-center gap-3 rounded-2xl border border-black/[0.06] p-3.5 hover:border-black/15">
                 <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${t.tone}`}><t.icon className="h-[18px] w-[18px]" /></span>
@@ -79,7 +79,7 @@ export function FinanceHome() {
         </Panel>
       </div>
 
-      <div className="mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="mt-5 grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         <Panel icon="card" tone="#0f5c4d" title={tx("Latest payments", "সাম্প্রতিক পেমেন্ট")} action={<Link href="/app/finance/transactions" className={linkCls}>{tx("All transactions", "সব লেনদেন")}</Link>}>
           <ul className="-mx-2 space-y-1">{[...st.payments].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 6).map((p) => (
             <li key={p.id}><Link href={`/app/payments/${p.id}`} className="flex items-center gap-3 rounded-xl px-2 py-2.5 text-[13px] hover:bg-ink-50">
@@ -103,7 +103,7 @@ export function FinanceHome() {
         </section>
       </div>
 
-      <div className="mt-5 grid gap-5 md:grid-cols-2">
+      <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
         <PlaceholderPanel status="E" title={tx("Payouts", "পেআউট")} note={tx("Seller payouts conflict with BR-012/C-02 (no money movement in the MVP) and wait for decision AP-02. Only settlement statements are kept.", "বিক্রেতা পেআউট BR-012/C-02 (এমভিপিতে অর্থ স্থানান্তর নেই)-এর সাথে সাংঘর্ষিক এবং AP-02 সিদ্ধান্তের অপেক্ষায়। শুধু সেটেলমেন্ট বিবরণী রাখা হয়।")} />
         <SimNotice>{tx("Payments, callbacks and refunds are simulated. Commission rate is a sample (10%, pending TBD-06 / AP-11).", "পেমেন্ট, কলব্যাক ও রিফান্ড অনুকরণ। কমিশন হার নমুনা (১০%, TBD-06 / AP-11-এর অপেক্ষায়)।")}</SimNotice>
       </div>

@@ -137,7 +137,7 @@ export function LandingHero() {
       <div className="glow-pulse pointer-events-none absolute top-[-18%] left-1/2 h-[620px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(63,209,161,0.28),rgba(63,209,161,0.06)_60%,transparent)]" aria-hidden />
       <div className="pointer-events-none absolute right-[-10%] bottom-[-30%] h-[420px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(200,241,105,0.14),transparent)]" aria-hidden />
 
-      <div className="relative mx-auto grid max-w-[1240px] gap-12 px-4 pt-14 pb-20 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:pt-24 lg:pb-28">
+      <div className="relative mx-auto grid grid-cols-1 max-w-[1240px] gap-12 px-4 pt-14 pb-20 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:pt-24 lg:pb-28">
         <div>
           <motion.div initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE }} className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] py-1 pr-3 pl-1 text-[12.5px] text-white/75">
             <span className="rounded-full bg-lime-300 px-2 py-0.5 text-[11px] font-semibold text-night-900">DEMO</span>

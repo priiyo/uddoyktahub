@@ -42,7 +42,7 @@ export function SmeHome() {
       />
       {sub?.status === "past_due" && <Link href="/app/billing/subscription" className="mb-5 flex items-center gap-3 rounded-2xl border border-warning-600/30 bg-warning-50 px-4 py-3 text-[13px] text-warning-700"><Wallet className="h-4 w-4" />{tx("Your Growth plan payment is overdue. Update payment to keep premium tools.", "গ্রোথ প্ল্যানের পেমেন্ট বকেয়া। প্রিমিয়াম টুল রাখতে পেমেন্ট হালনাগাদ করুন।")}<ArrowRight className="ml-auto h-4 w-4" /></Link>}
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_330px]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_330px]">
         <Panel icon="box" tone="#1d7340" title={tx("Orders", "অর্ডার")} action={<Link href="/app/orders" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("All orders", "সব অর্ডার")}</Link>}>
           <ul className="space-y-2.5">
             {orders.slice(0, 5).map((o) => { const s = st.users.find((u) => u.id === o.sellerId); return (
@@ -72,9 +72,9 @@ export function SmeHome() {
       </div>
 
       <Panel className="mt-5" icon="store" tone="#1d7340" title={tx("Recommended for your business", "আপনার ব্যবসার জন্য প্রস্তাবিত")} delay={0.05}>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{recs.map((l) => <ListingCard key={l.id} l={l} />)}</div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{recs.map((l) => <ListingCard key={l.id} l={l} />)}</div>
       </Panel>
-      <div className="mt-5 grid gap-5 md:grid-cols-2">
+      <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
         <PlaceholderPanel status="C" title={tx("Business operations", "ব্যবসা পরিচালনা")} note={tx("Inventory, staff and day-to-day operations tools are not in the SRS (App F only). UI placeholder.", "মজুদ, কর্মী ও দৈনন্দিন পরিচালনা টুল SRS-এ নেই (শুধু App F)। UI প্লেসহোল্ডার।")} />
         <PlaceholderPanel status="D" title={tx("Products", "পণ্য")} note={tx("Physical product listings are gated to a later release (assumption A-04). Service listings work today.", "ভৌত পণ্যের লিস্টিং পরবর্তী রিলিজে (অনুমান A-04)। সেবা লিস্টিং এখন কাজ করে।")} />
       </div>

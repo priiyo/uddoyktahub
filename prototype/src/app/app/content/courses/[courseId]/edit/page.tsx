@@ -99,11 +99,11 @@ export default function CourseEditor() {
       <Dialog open={askChanges} onOpenChange={setAskChanges} title={tx("Request changes", "পরিবর্তন চান")} footer={<Button disabled={note.trim().length < 5} onClick={requestChanges}><Send className="h-4 w-4" />{tx("Send to trainer", "প্রশিক্ষককে পাঠান")}</Button>}>
         <Field label={tx("What should the trainer fix?", "প্রশিক্ষক কী ঠিক করবেন?")} htmlFor="rn"><Textarea id="rn" rows={4} value={note} onChange={(e) => setNote(e.target.value)} /></Field>
       </Dialog>
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="space-y-5">
           <Card>
             <CardHeader title={tx("Course details", "কোর্সের বিবরণ")} />
-            <div className="grid gap-4 px-5 pb-5 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 px-5 pb-5 sm:grid-cols-2">
               <Field label={tx("Title (English)", "শিরোনাম (ইংরেজি)")} required htmlFor="te"><Input id="te" disabled={ro} value={d.title.en} onChange={(e) => up({ title: { ...d.title, en: e.target.value } })} /></Field>
               <Field label={tx("Title (Bangla)", "শিরোনাম (বাংলা)")} required htmlFor="tb"><Input id="tb" lang="bn" disabled={ro} value={d.title.bn} onChange={(e) => up({ title: { ...d.title, bn: e.target.value } })} /></Field>
               <Field label={tx("Summary (English)", "সারসংক্ষেপ (ইংরেজি)")} htmlFor="se"><Textarea id="se" rows={3} disabled={ro} value={d.summary.en} onChange={(e) => up({ summary: { ...d.summary, en: e.target.value } })} /></Field>

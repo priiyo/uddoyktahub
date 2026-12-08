@@ -91,7 +91,7 @@ export function Certificates() {
       />
 
       {(mine.length > 0 || onTheWay.length > 0) && (
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {mine.map((c, i) => (
             <motion.div key={c.id} initial={reduce ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1, duration: 0.6, ease: EASE }} className="min-w-0 rounded-[20px] border border-black/[0.06] bg-surface p-4">
               <Tilt onClick={() => setView(c)} label={tx("Open certificate", "সনদ খুলুন")}><CertificateArt c={c} /></Tilt>
@@ -126,7 +126,7 @@ export function Certificates() {
         </div>
       )}
 
-      <div className="mt-6 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
+      <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-[1.4fr_1fr]">
         <Panel icon="truck" tone="#1d7340" title={tx("On the way", "পথে আছে")} sub={tx("Finish every lesson to unlock the certificate.", "সব পাঠ শেষ করলে সনদ খুলবে।")}>
           <ul className="space-y-3">
             {onTheWay.map(({ e, c }, i) => {

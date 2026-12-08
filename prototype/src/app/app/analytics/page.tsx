@@ -41,11 +41,11 @@ export default function AnalyticsExplorer() {
   return (
     <div>
       <PageHeader title={tx("Analytics explorer", "বিশ্লেষণ এক্সপ্লোরার")} subtitle={tx("Slice prototype data by any breakdown and export it.", "প্রোটোটাইপ ডেটা যেকোনো ভাগে দেখুন ও এক্সপোর্ট করুন।")} actions={<Button variant="secondary" onClick={() => { downloadText(`analytics-${metric}-by-${dim}.csv`, toCsv([[dLabels[dim], mLabels[metric]], ...data])); audit("analytics.export", "report", `${metric}/${dim}`); }}><Download className="h-4 w-4" />CSV</Button>} />
-      <Card className="mb-5 grid gap-4 p-4 sm:grid-cols-2">
+      <Card className="mb-5 grid grid-cols-1 gap-4 p-4 sm:grid-cols-2">
         <Field label={tx("Metric", "মেট্রিক")}><Select value={metric} onChange={(e) => setMetric(e.target.value as Metric)}>{(Object.keys(mLabels) as Metric[]).map((m) => <option key={m} value={m}>{mLabels[m]}</option>)}</Select></Field>
         <Field label={tx("Break down by", "ভাগ করুন")}><Select value={dim} onChange={(e) => setDim(e.target.value as Dim)}>{(Object.keys(dLabels) as Dim[]).map((d) => <option key={d} value={d}>{dLabels[d]}</option>)}</Select></Field>
       </Card>
-      <motion.div key={metric + dim} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="grid gap-5 lg:grid-cols-2">
+      <motion.div key={metric + dim} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <Card className="p-5"><p className="mb-4 text-[14px] font-semibold">{mLabels[metric]} · {dLabels[dim]}</p>{data.length ? <HBars items={data.slice(0, 12).map(([k, v]) => ({ label: k, value: v }))} format={fmt} /> : <EmptyState compact title={tx("No data", "ডেটা নেই")} />}</Card>
         <Card className="overflow-hidden"><table className="w-full text-[13px]"><thead className="bg-ink-50 text-left text-ink-500"><tr><th className="px-4 py-2 font-medium">{dLabels[dim]}</th><th className="px-4 py-2 text-right font-medium">{mLabels[metric]}</th></tr></thead><tbody className="divide-y divide-line">{data.map(([k, v]) => <tr key={k}><td className="px-4 py-2">{k}</td><td className="px-4 py-2 text-right tabular">{fmt(v)}</td></tr>)}</tbody></table></Card>
       </motion.div>

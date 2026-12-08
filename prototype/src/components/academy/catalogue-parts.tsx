@@ -55,7 +55,7 @@ export function AcademyHero({ q, setQ, cat, setCat, counts, total, next, nextCou
   return (
     <section className="relative overflow-hidden rounded-b-[28px] bg-night-900 text-white sm:rounded-b-[48px]">
       <div className="spot-dots pointer-events-none absolute inset-0 opacity-70" aria-hidden />
-      <div className="relative mx-auto grid max-w-[1240px] items-center gap-10 px-4 pt-12 pb-14 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:pt-16 lg:pb-20">
+      <div className="relative mx-auto grid grid-cols-1 max-w-[1240px] items-center gap-10 px-4 pt-12 pb-14 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:pt-16 lg:pb-20">
         <div className="min-w-0">
           <p className="text-[13px] font-medium text-white/60">{tx("Academy", "একাডেমি")} <span className="mx-1.5 text-white/25">/</span> {tx(`${total} courses, taught in Bangla first`, `${total}টি কোর্স, বাংলা আগে`)}</p>
           <motion.h1 initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: EASE }} className="mt-4 max-w-[620px] text-[34px] leading-[1.06] font-semibold tracking-[-0.035em] sm:text-[52px]">

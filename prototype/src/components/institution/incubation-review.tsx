@@ -59,7 +59,7 @@ export function IncubationReview() {
         ))}
       </div>
 
-      <div className="grid gap-3 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         {list.map((a, i) => {
           const u = st.users.find((x) => x.id === a.userId);
           const t = incTotal(a.scores);
@@ -84,7 +84,7 @@ export function IncubationReview() {
       </div>
 
       <Panel icon="list" tone="#7a3670" title={tx("Scoring criteria (sample)", "স্কোরিং মানদণ্ড (নমুনা)")} className="mt-5">
-        <div className="grid gap-2 sm:grid-cols-5">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-5">
           {INC_CRITERIA.map((c) => (
             <div key={c.id} className="rounded-xl bg-[#eaf2ee]/70 p-3">
               <p className="text-[22px] font-semibold text-ink-900 tabular">{num(c.weight)}%</p>

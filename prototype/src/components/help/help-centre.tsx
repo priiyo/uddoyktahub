@@ -132,7 +132,7 @@ export function HelpCentre() {
       </div>
 
       {/* Two-column: sidebar + accordion */}
-      <div className="mx-auto mt-10 grid max-w-[1180px] gap-8 px-4 sm:px-6 lg:grid-cols-[260px_1fr]">
+      <div className="mx-auto mt-10 grid grid-cols-1 max-w-[1180px] gap-8 px-4 sm:px-6 lg:grid-cols-[260px_1fr]">
         <aside className="hidden lg:block">
           <div className="sticky top-24 rounded-2xl border border-black/[0.06] bg-white p-3">
             <p className="px-2 pt-1 pb-2 text-[12px] font-semibold tracking-wide text-ink-400 uppercase">{tx("Topics", "বিষয়")}</p>
@@ -217,7 +217,7 @@ export function HelpCentre() {
           {!q && cat === "all" && popular.length > 0 && (
             <div className="mt-12">
               <h3 className="text-[18px] font-semibold text-ink-900">{tx("Most read", "সবচেয়ে বেশি পড়া")}</h3>
-              <div className="mt-4 grid gap-3 sm:grid-cols-3">
+              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
                 {popular.map((a, i) => {
                   const c = catOf(a.category);
                   return (

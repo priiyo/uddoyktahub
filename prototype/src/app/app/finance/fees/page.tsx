@@ -29,7 +29,7 @@ export default function Fees() {
     <div className="mx-auto max-w-3xl">
       <PageHeader title={tx("Fee schedule", "ফি তালিকা")} subtitle={tx("Platform commission on paid orders and tax settings.", "পরিশোধিত অর্ডারে প্ল্যাটফর্ম কমিশন ও কর সেটিং।")} />
       <SimNotice className="mb-4">{tx("10% is a sample within the Feasibility Study range (8–12%). The real rate is pending TBD-06 / AP-11. New rates apply to new orders only.", "১০% সম্ভাব্যতা সমীক্ষার সীমার (৮–১২%) নমুনা। আসল হার TBD-06 / AP-11-এর অপেক্ষায়। নতুন হার শুধু নতুন অর্ডারে প্রযোজ্য।")}</SimNotice>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Card className="p-5"><p className="text-[12.5px] text-ink-500">{tx("Commission (all categories)", "কমিশন (সব ক্যাটাগরি)")}</p><p className="mt-1 text-[30px] font-semibold">{num(c.commissionPct)}%</p></Card>
         <Card className="p-5"><p className="text-[12.5px] text-ink-500">{tx("VAT on subscriptions and programmes", "সাবস্ক্রিপশন ও কর্মসূচিতে ভ্যাট")}</p><p className="mt-1 text-[30px] font-semibold">{num(c.vatPct)}%</p><p className="text-[12px] text-ink-500">{tx("Sample; tax treatment needs advice", "নমুনা; কর বিষয়ে পরামর্শ দরকার")}</p></Card>
       </div>

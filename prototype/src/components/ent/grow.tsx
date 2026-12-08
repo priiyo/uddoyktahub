@@ -109,7 +109,7 @@ export function MentorsPage() {
       <SimNotice tone="info" className="mb-5">{tx("Mentorship appears only in the SRS appendix (no functional requirement). Shown as a working assumption pending AP-05. Sessions are free in the DEMO.", "মেন্টরশিপ শুধু SRS পরিশিষ্টে আছে (কোনো কার্যকরী চাহিদা নেই)। AP-05 পর্যন্ত কার্যকর অনুমান হিসেবে দেখানো। ডেমোতে সেশন ফ্রি।")}</SimNotice>
       <h2 className="mb-3 text-[17px] font-semibold text-ink-900">{tx("Find a mentor", "মেন্টর খুঁজুন")}</h2>
       <div>
-        <div className="grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((m, i) => { const u = st.users.find((x) => x.id === m.userId)!; const hue = HUES[i % HUES.length]; return (
             <motion.div key={m.id} initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.07, duration: 0.5, ease: EASE }} className="group flex min-w-0 flex-col overflow-hidden rounded-[20px] border border-black/[0.06] bg-white transition hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-24px_rgba(16,48,42,0.5)]">
               <div className="relative h-16" style={{ background: `linear-gradient(120deg, ${hue}, ${hue}cc)` }}>
@@ -169,7 +169,7 @@ function ApplicantIncubation() {
           </div>
         )}
       />
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_1fr]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_1fr]">
         {my && (
           <Panel icon="flag" tone="#7a3670" title={tx("My programme milestones", "আমার কর্মসূচির মাইলফলক")}>
             <ul className="space-y-2.5">

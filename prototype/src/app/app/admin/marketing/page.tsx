@@ -57,7 +57,7 @@ export default function MarketingConsole() {
             { key: "d", header: tx("Received", "প্রাপ্ত"), cell: (l) => rel(l.createdAt), sort: (l) => l.createdAt, hideOnMobile: true },
             { key: "s", header: tx("Status", "অবস্থা"), cell: (l) => <select aria-label={tx(`Status of ${l.code}`, `${l.code}-এর অবস্থা`)} className="h-8 rounded-md border border-line bg-surface px-2 text-[12.5px]" value={l.status} onChange={(e) => setLeadStatus(l.id, e.target.value as Lead["status"])}>{["new", "contacted", "qualified", "closed"].map((v) => <option key={v} value={v}>{v}</option>)}</select> },
           ]} />}
-        {tab === "events" && <div className="grid gap-3 md:grid-cols-3">{EVENTS.map((e) => (
+        {tab === "events" && <div className="grid grid-cols-1 gap-3 md:grid-cols-3">{EVENTS.map((e) => (
           <div key={e.id} className="rounded-lg border border-line bg-surface p-4 shadow-card">
             <p className="text-[12px] font-medium text-brand-700">{date(new Date(Date.now() + e.days * 864e5).toISOString(), "long")}</p>
             <p className="mt-1 font-semibold text-ink-900">{L({ en: e.en, bn: e.bn })}</p>
