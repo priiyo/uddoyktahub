@@ -3,7 +3,7 @@ import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowLeft, Eye, EyeOff, KeyRound, Smartphone } from "lucide-react";
+import { ArrowLeft, ChevronDown, Eye, EyeOff, KeyRound, Smartphone } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { Button } from "@/components/ui/button";
@@ -27,6 +27,7 @@ function LoginInner() {
   const users = useApp((s) => s.users);
   const memberships = useApp((s) => s.memberships);
   const [mode, setMode] = useState<"password" | "phone">("password");
+  const [showPersonas, setShowPersonas] = useState(false);
   const [step, setStep] = useState<"form" | "otp" | "mfa">("form");
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
@@ -113,8 +114,6 @@ function LoginInner() {
                 {tx("Create an account", "অ্যাকাউন্ট খুলুন")}
               </Link>
             </p>
-
-            <button type="button" onClick={() => document.getElementById("personas")?.scrollIntoView({ behavior: "smooth", block: "start" })} className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#eaf2ee] px-3 py-1.5 text-[12.5px] font-medium text-brand-800 hover:bg-[#dfece5]">{tx("Demo: sign in as any of 11 personas", "ডেমো: ১১টি পারসোনার যেকোনোটি হিসেবে ঢুকুন")} ↓</button>
             <div className="mt-6" />
             <Segmented
               id="login-mode"
@@ -187,13 +186,12 @@ function LoginInner() {
               <b className="tabular">{DEMO_OTP}</b>
               {tx(". Five wrong passwords lock the account for 5 minutes.", "। পাঁচবার ভুল পাসওয়ার্ডে অ্যাকাউন্ট ৫ মিনিট লক হয়।")}
             </SimNotice>
-            <div id="personas" className="my-6 flex scroll-mt-6 items-center gap-3 text-[12px] text-ink-400">
-              <span className="h-px flex-1 bg-line" />
-              {tx("or try the demo as anyone", "অথবা যেকোনো ভূমিকায় ডেমো দেখুন")}
-              <span className="h-px flex-1 bg-line" />
-            </div>
-            <div>
-              <p className="mb-2.5 text-[12.5px] font-medium text-ink-500">{tx("Quick start: pick a demo persona (one per SRS user class)", "দ্রুত শুরু: একটি ডেমো পারসোনা বাছুন (প্রতিটি SRS ব্যবহারকারী শ্রেণির জন্য একটি)")}</p>
+            <button type="button" id="personas" onClick={() => setShowPersonas(!showPersonas)} aria-expanded={showPersonas} className="mt-6 flex w-full items-center justify-between rounded-xl border border-line bg-surface px-3.5 py-2.5 text-[13.5px] font-medium text-ink-800 hover:border-line-strong">
+              {tx("Try the demo as a persona", "ডেমো পারসোনা হিসেবে দেখুন")}
+              <ChevronDown className={cn("h-4 w-4 text-ink-400 transition-transform", showPersonas && "rotate-180")} />
+            </button>
+            {showPersonas && (
+            <div className="mt-2.5">
               <div className="grid grid-cols-2 gap-1.5">
                 {PERSONAS.map((id) => {
                   const u = users.find((x) => x.id === id);
@@ -231,6 +229,7 @@ function LoginInner() {
                 {tx("or continue as a Visitor (no sign-in) →", "অথবা দর্শনার্থী হিসেবে চালিয়ে যান (সাইন ইন ছাড়া) →")}
               </Link>
             </div>
+            )}
 
           </motion.div>
         ) : (
