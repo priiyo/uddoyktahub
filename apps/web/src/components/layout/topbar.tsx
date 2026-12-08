@@ -1,4 +1,5 @@
 "use client";
+import { useServerNotifications } from "@/hooks/use-server-notifications";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -56,7 +57,8 @@ function NotificationsBell() {
   const setDb = useApp((s) => s.setDb);
   const router = useRouter();
   const mine = all.filter((n) => n.userId === userId);
-  const unread = mine.filter((n) => !n.read).length;
+  const server = useServerNotifications();
+  const unread = mine.filter((n) => !n.read).length + server.unread;
   const [open, setOpen] = useState(false);
   return (
     <Pop.Root open={open} onOpenChange={setOpen}>
@@ -82,14 +84,35 @@ function NotificationsBell() {
               <button
                 className="inline-flex items-center gap-1 text-[12px] font-medium text-brand-600 hover:text-brand-700 disabled:opacity-40"
                 disabled={!unread}
-                onClick={() => setDb({ notifications: all.map((n) => (n.userId === userId ? { ...n, read: true } : n)) })}
+                onClick={() => {
+                  setDb({ notifications: all.map((n) => (n.userId === userId ? { ...n, read: true } : n)) });
+                  server.markRead();
+                }}
               >
                 <CheckCheck className="h-3.5 w-3.5" />
                 {tx("Mark all read", "সব পঠিত")}
               </button>
             </div>
             <ul className="scrollbar-thin max-h-[380px] overflow-y-auto">
-              {mine.length === 0 && <li className="px-4 py-10 text-center text-[13px] text-ink-500">{tx("You're all caught up.", "সব দেখা হয়ে গেছে।")}</li>}
+              {server.items.length > 0 && (
+                <li className="border-b border-line bg-brand-50/40" data-testid="server-notifications">
+                  <p className="px-4 pt-2.5 text-[11px] font-semibold tracking-[0.04em] text-brand-700 uppercase">{tx("From the server (DEMO)", "সার্ভার থেকে (ডেমো)")}</p>
+                  <ul>
+                    {server.items.slice(0, 5).map((n) => (
+                      <li key={n.id}>
+                        <button className="flex w-full gap-3 px-4 py-2.5 text-left transition-colors hover:bg-ink-50" onClick={() => server.markRead([n.id])}>
+                          <span className={cn("mt-1.5 h-2 w-2 shrink-0 rounded-full", n.readAt ? "bg-transparent" : "bg-brand-500")} />
+                          <span className="min-w-0">
+                            <span className="block text-[13px] font-medium text-ink-900">{n.title}</span>
+                            <span className="mt-0.5 block text-[11px] text-ink-400">{rel(n.at)}</span>
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              )}
+              {mine.length === 0 && server.items.length === 0 && <li className="px-4 py-10 text-center text-[13px] text-ink-500">{tx("You're all caught up.", "সব দেখা হয়ে গেছে।")}</li>}
               {mine.slice(0, 12).map((n) => (
                 <li key={n.id}>
                   <button
