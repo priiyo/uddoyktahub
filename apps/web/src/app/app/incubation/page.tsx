@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Rocket } from "lucide-react";
 import { useApp } from "@/store";
@@ -16,6 +16,8 @@ import { SimNotice } from "@/components/ui/demo";
 import { toast } from "@/components/ui/toast";
 import { audit } from "@/services/core";
 import { daysFromNow, uid } from "@/lib/utils";
+import { apiActive } from "@/services/api";
+import { isServerId, serverApplyIncubation, serverError, serverProgrammes, syncIncubation, useServerSync, type ServerProgramme } from "@/services/server-sync";
 
 const PROGRAMMES = [
   { en: "North Bengal Craft Accelerator (DEMO, appendix feature)", bn: "উত্তরবঙ্গ হস্তশিল্প অ্যাক্সেলারেটর (ডেমো, পরিশিষ্ট ফিচার)" },
@@ -29,8 +31,14 @@ export default function Incubation() {
   const st = useApp();
   const [prog, setProg] = useState(0);
   const [pitch, setPitch] = useState("");
+  // Server sign-in: programmes and applications come from the server (still an appendix-only feature, AP-05).
+  const [server] = useState(apiActive);
+  const [progs, setProgs] = useState<ServerProgramme[]>([]);
+  const [busy, setBusy] = useState(false);
+  useServerSync(syncIncubation, []);
+  useEffect(() => { if (server) void serverProgrammes().then(setProgs).catch(() => undefined); }, [server]);
   if (!user) return null;
-  const app = st.incubation.find((a) => a.userId === user.id);
+  const app = st.incubation.find((a) => a.userId === user.id && (!server || isServerId(a.id)));
   const w = st.studios.find((s) => s.ownerId === user.id);
   const readiness = w ? Math.round((Object.values(w.readiness).filter(Boolean).length / Math.max(1, Object.keys(w.readiness).length)) * 100) : 20;
   return (
@@ -50,9 +58,9 @@ export default function Incubation() {
         <Card className="space-y-4 p-5">
           <p className="flex items-center gap-2 font-semibold text-ink-900"><Rocket className="h-4 w-4 text-brand-600" />{tx("Apply to a programme", "কর্মসূচিতে আবেদন")}</p>
           <p className="text-[13px] text-ink-600">{tx(`Your readiness from Business Studio: ${readiness}%.`, `বিজনেস স্টুডিও থেকে আপনার প্রস্তুতি: ${num(readiness)}%।`)}</p>
-          <Field label={tx("Programme", "কর্মসূচি")}><Select value={prog} onChange={(e) => setProg(Number(e.target.value))}>{PROGRAMMES.map((p, i) => <option key={i} value={i}>{L(p)}</option>)}</Select></Field>
+          <Field label={tx("Programme", "কর্মসূচি")}><Select value={prog} onChange={(e) => setProg(Number(e.target.value))}>{server ? progs.map((p, i) => <option key={p.id} value={i}>{p.name}</option>) : PROGRAMMES.map((p, i) => <option key={i} value={i}>{L(p)}</option>)}</Select></Field>
           <Field label={tx("Why now? (short pitch)", "কেন এখন? (সংক্ষিপ্ত পিচ)")} required><Textarea rows={4} value={pitch} onChange={(e) => setPitch(e.target.value)} /></Field>
-          <div className="flex justify-end"><Button disabled={pitch.trim().length < 20} onClick={() => { st.add("incubation", { id: uid("inc"), userId: user.id, programme: PROGRAMMES[prog], status: "submitted", readinessScore: readiness, submittedAt: new Date().toISOString(), pitch: pitch.trim(), milestones: [{ id: uid("ms"), title: { en: "Complete business plan", bn: "ব্যবসায়িক পরিকল্পনা সম্পন্ন" }, due: daysFromNow(14), done: false }, { id: uid("ms"), title: { en: "First verified sale", bn: "প্রথম যাচাইকৃত বিক্রি" }, due: daysFromNow(30), done: false }] }); audit("incubation.apply", "incubation", user.id); toast.success(tx("Application saved (DEMO)", "আবেদন সংরক্ষিত (ডেমো)")); }}>{tx("Submit application", "আবেদন জমা দিন")}</Button></div>
+          <div className="flex justify-end"><Button loading={busy} disabled={pitch.trim().length < 20 || (server && !progs[prog])} onClick={async () => { if (server) { setBusy(true); try { await serverApplyIncubation(progs[prog].id, pitch.trim()); toast.success(tx("Application sent to the programme team", "আবেদন কর্মসূচি টিমে পাঠানো হয়েছে")); } catch (e) { toast.error(serverError(e) ?? tx("Couldn't send the application", "আবেদন পাঠানো যায়নি")); } setBusy(false); return; } st.add("incubation", { id: uid("inc"), userId: user.id, programme: PROGRAMMES[prog], status: "submitted", readinessScore: readiness, submittedAt: new Date().toISOString(), pitch: pitch.trim(), milestones: [{ id: uid("ms"), title: { en: "Complete business plan", bn: "ব্যবসায়িক পরিকল্পনা সম্পন্ন" }, due: daysFromNow(14), done: false }, { id: uid("ms"), title: { en: "First verified sale", bn: "প্রথম যাচাইকৃত বিক্রি" }, due: daysFromNow(30), done: false }] }); audit("incubation.apply", "incubation", user.id); toast.success(tx("Application saved (DEMO)", "আবেদন সংরক্ষিত (ডেমো)")); }}>{tx("Submit application", "আবেদন জমা দিন")}</Button></div>
         </Card>
       )}
     </div>

@@ -16,6 +16,8 @@ import { toast } from "@/components/ui/toast";
 import { PaymentSimulator } from "@/components/shared/payment-simulator";
 import { PLANS, planPrice } from "@/data/plans";
 import { cancelSubscription, changePlan, payInvoice } from "@/services/billing";
+import { apiActive } from "@/services/api";
+import { isServerId, serverError, syncSubscription, useServerSync } from "@/services/server-sync";
 import { cn } from "@/lib/utils";
 import type { Invoice, Subscription } from "@/data/types";
 
@@ -28,13 +30,16 @@ export default function SubscriptionPage() {
   const [pay, setPay] = useState<Invoice | null>(null);
   const [cancel, setCancel] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
+  const [server] = useState(apiActive);
+  useServerSync(syncSubscription, []);
   if (!user) return null;
-  const sub = st.subscriptions.find((s) => s.userId === user.id);
+  const sub = st.subscriptions.find((s) => s.userId === user.id && (!server || isServerId(s.id)));
   const current = sub && sub.status !== "cancelled" ? sub.plan : "free";
   const overdue = st.invoices.find((i) => i.userId === user.id && i.kind === "subscription" && i.status === "overdue");
   const choose = async (plan: Subscription["plan"]) => {
     setBusy(plan);
-    const inv = await changePlan(user.id, org?.id ?? user.id, plan, cycle);
+    let inv;
+    try { inv = await changePlan(user.id, org?.id ?? user.id, plan, cycle); } catch (e) { setBusy(null); return toast.error(serverError(e) ?? tx("Couldn't change the plan", "প্ল্যান বদলানো যায়নি")); }
     setBusy(null);
     if (inv) setPay(inv); else toast.success(tx("You will move to Free at the end of this period.", "এই মেয়াদ শেষে আপনি ফ্রি-তে যাবেন।"));
   };
@@ -52,7 +57,7 @@ export default function SubscriptionPage() {
       />
       <SimNotice className="mb-4">{tx("Plan prices are samples within the Feasibility Study range (৳499–1,999/month) and pending pricing approval (TBD-06). Payments are simulated.", "প্ল্যানের দাম সম্ভাব্যতা সমীক্ষার সীমার (মাসে ৳৪৯৯–১,৯৯৯) নমুনা এবং মূল্য অনুমোদনের অপেক্ষায় (TBD-06)। পেমেন্ট অনুকরণ।")}</SimNotice>
       {overdue && <div className="mb-4 flex flex-wrap items-center gap-3 rounded-lg border border-warning-600/30 bg-warning-50 px-4 py-3 text-[13px] text-warning-700"><span className="flex-1">{tx(`Invoice ${overdue.code} is overdue. Premium tools may pause after the grace period (working assumption: 7 days).`, `ইনভয়েস ${overdue.code} বকেয়া। গ্রেস পিরিয়ডের পর প্রিমিয়াম টুল বন্ধ হতে পারে (কার্যকর অনুমান: ৭ দিন)।`)}</span><Button size="sm" onClick={() => setPay(overdue)}><CreditCard className="h-4 w-4" />{tx("Pay now", "এখনই পরিশোধ")}</Button></div>}
-      <div className="mb-4 flex justify-center"><Segmented id="cyc" value={cycle} onChange={setCycle} options={[{ value: "monthly", label: tx("Monthly", "মাসিক") }, { value: "yearly", label: tx("Yearly · 2 months free", "বার্ষিক · ২ মাস ফ্রি") }]} /></div>
+      {server ? <p className="mb-4 text-center text-[12.5px] text-ink-500">{tx("Server plans are monthly only (DEMO server).", "সার্ভারের প্ল্যান শুধু মাসিক (ডেমো সার্ভার)।")}</p> : <div className="mb-4 flex justify-center"><Segmented id="cyc" value={cycle} onChange={setCycle} options={[{ value: "monthly", label: tx("Monthly", "মাসিক") }, { value: "yearly", label: tx("Yearly · 2 months free", "বার্ষিক · ২ মাস ফ্রি") }]} /></div>}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
         {PLANS.map((p) => {
           const isCur = p.id === current && (p.id === "free" || sub?.cycle === cycle);

@@ -2,6 +2,10 @@ import { useApp } from "@/store";
 import type { IncubationApp } from "@/data/types";
 import { INC_SAMPLE, incTotal } from "@/data/incubation";
 import { actor, audit, notify, guard } from "@/services/core";
+import { toast } from "@/components/ui/toast";
+import { isServerId, serverDecideApplication, serverError, serverScoreApplication } from "./server-sync";
+
+const fail = (e: unknown) => { toast.error(serverError(e) ?? "The server refused this change"); };
 
 /** Adds the sample applicants once for saved demos created before they existed. */
 export function ensureIncubationSeed() {
@@ -12,6 +16,7 @@ export function ensureIncubationSeed() {
 
 export function scoreApplication(id: string, scores: Record<string, number>) {
   guard("incubation.score", { roles: ["INS", "ADM"], entityId: id });
+  if (isServerId(id)) return void serverScoreApplication(id, scores).catch(fail);
   const st = useApp.getState();
   const a = st.incubation.find((x) => x.id === id);
   if (!a) return;
@@ -26,8 +31,9 @@ const MSG: Record<"shortlisted" | "accepted" | "rejected", { en: string; bn: str
   rejected: { en: "Not selected this round", bn: "এই দফায় নির্বাচিত হননি" },
 };
 
-export function decideApplication(id: string, status: "shortlisted" | "accepted" | "rejected", note: string) {
+export function decideApplication(id: string, status: "shortlisted" | "accepted" | "rejected", note: string, scores: Record<string, number> = {}) {
   guard("incubation.decide", { roles: ["INS", "ADM"], entityId: id });
+  if (isServerId(id)) return void serverDecideApplication(id, scores, status, note).catch(fail);
   const st = useApp.getState();
   const a = st.incubation.find((x) => x.id === id) as IncubationApp | undefined;
   if (!a) return;
