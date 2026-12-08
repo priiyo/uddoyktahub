@@ -520,5 +520,41 @@
   "fix": "Duplicate and too-short names refused with a message; field restored",
   "status": "FIXED",
   "retest": "PASS: ADM-TAX-01"
+ },
+ {
+  "id": "BUG-030",
+  "sev": "MEDIUM",
+  "role": "INS",
+  "dash": "D03",
+  "module": "Institution",
+  "sub": "Programme and cohort setup",
+  "fn": "Create programme / add cohort",
+  "route": "/app/institution/programmes",
+  "steps": "New programme with budget -50000; add cohort with capacity -5",
+  "expected": "Validation errors",
+  "actual": "Programme with negative budget and cohort with capacity -5 saved",
+  "cause": "Checks only tested Number(x) truthiness",
+  "files": "src/app/app/institution/programmes/page.tsx",
+  "fix": "Budget > 0, target positive whole number, capacity 1..1000, start 0..365 days, with field errors",
+  "status": "FIXED",
+  "retest": "PASS: J5"
+ },
+ {
+  "id": "BUG-031",
+  "sev": "HIGH",
+  "role": "SEL, ENT, OPS",
+  "dash": "D05, D10",
+  "module": "Marketplace",
+  "sub": "Listing publication (BR-003, UC-05, FR-MKT-002)",
+  "fn": "Seller verification before publishing",
+  "route": "/app/ops/moderation, /app/sell/listings/[id]/edit",
+  "steps": "Register a new seller, submit verification (pending), create listing, ops approves listing",
+  "expected": "Listing cannot go public until the seller's verification is approved",
+  "actual": "Listing went public with verification still pending; 9 seed sellers had live listings with no verification record",
+  "cause": "Moderation approval never checked seller verification; seed lacked verification records",
+  "files": "src/services/ops.ts, src/components/ops/moderation-queue.tsx, src/app/app/sell/listings/[listingId]/edit/page.tsx, src/data/seed/platform.ts, e2e/platform.spec.ts, e2e/commerce.spec.ts",
+  "fix": "decideModeration refuses approval (audited, error shown) while the owner is unverified; queue shows a BR-003 warning with a link to verifications; editor tells unverified sellers; seed now has approved verifications for sellers with live listings and a pending one for Mitu (her offer is in the queue). Existing tests updated to verify Babul first",
+  "status": "FIXED",
+  "retest": "PASS: platform Moderation, commerce Seller onboarding, J3"
  }
 ]

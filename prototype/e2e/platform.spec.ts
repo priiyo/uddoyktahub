@@ -45,6 +45,19 @@ test("Moderation: ops approves a pending listing and it goes public; decision is
   await as(page, "u_arif", "OPS");
   await page.goto("/app/ops/moderation");
   await page.getByText("Cane & bamboo furniture for cafés").first().click();
+  // BR-003: the seller (Babul) is not verified yet, so approval is refused until ops verifies him.
+  await expect(page.getByText("Seller verification is not complete.")).toBeVisible();
+  await page.getByRole("button", { name: "Approve", exact: true }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Confirm" }).click();
+  await expect(page.getByText("Seller is not verified yet")).toBeVisible();
+  expect(await db(page, `(s) => s.listings.find((l) => l.id === "l_cane").status`)).toBe("pending");
+  await page.goto("/app/ops/verifications");
+  await page.locator("main ul button").filter({ hasText: "Babul" }).first().click();
+  await page.getByRole("button", { name: "Approve", exact: true }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Approve" }).click();
+  await expect.poll(() => db(page, `(s) => s.verifications.find((v) => v.id === "v3").status`)).toBe("approved");
+  await page.goto("/app/ops/moderation");
+  await page.getByText("Cane & bamboo furniture for cafés").first().click();
   await page.getByRole("button", { name: "Approve", exact: true }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Confirm" }).click();
   await expect.poll(() => db(page, `(s) => s.moderation.find((m) => m.id === "mod1").status`)).toBe("approved");

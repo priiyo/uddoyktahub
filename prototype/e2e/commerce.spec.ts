@@ -68,7 +68,7 @@ test("Seller verification: off-platform contact is blocked in listing copy", asy
 });
 
 test("Seller onboarding submits a verification to the ops queue", async ({ page }) => {
-  await as(page, "u_rahima", "SEL");
+  await as(page, "u_babul", "SEL"); // Babul's earlier verification needs more information (seed v3)
   await page.goto("/app/sell/onboarding");
   await page.getByRole("button", { name: "Continue" }).click();
   await page.locator('input[type="file"]').setInputFiles({ name: "nid-demo.pdf", mimeType: "application/pdf", buffer: Buffer.from("demo") });
@@ -77,5 +77,5 @@ test("Seller onboarding submits a verification to the ops queue", async ({ page 
   await page.getByText(/I agree to the seller terms/).click();
   await page.getByRole("button", { name: "Submit for verification" }).click();
   await expect(page.getByText("Verification submitted")).toBeVisible();
-  expect(await db(page, `(s) => s.verifications.some((v) => v.subjectType === "seller" && v.subjectId === "u_rahima" && v.status === "pending")`)).toBe(true);
+  expect(await db(page, `(s) => s.verifications.some((v) => v.subjectType === "seller" && v.subjectId === "u_babul" && v.status === "pending")`)).toBe(true);
 });

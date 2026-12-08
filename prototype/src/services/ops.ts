@@ -33,9 +33,22 @@ export function decideVerification(id: string, decision: Verification["status"],
 }
 
 /** X-02: moderation decision per item kind (FR-MKT-003/005, FR-BIZ-008, FR-GOV-003). */
+/** BR-003: the owner of a transactional listing or offer must be a verified seller before it can go public. */
+export function moderationOwnerUnverified(m: ModerationItem) {
+  const s = st();
+  const owner = m.kind === "listing" ? s.listings.find((x) => x.id === m.refId)?.sellerId : m.kind === "offer" ? s.offers.find((x) => x.id === m.refId)?.ownerId : undefined;
+  if (!owner) return null;
+  const v = s.verifications.filter((x) => x.subjectType === "seller" && x.subjectId === owner).sort((a, b) => b.submittedAt.localeCompare(a.submittedAt))[0];
+  return v?.status === "approved" ? null : { owner, status: v?.status ?? "none" };
+}
+
 export function decideModeration(id: string, decision: ModerationItem["status"], note: string) {
   const s = st();
   const m = s.moderation.find((x) => x.id === id)!;
+  if (decision === "approved" && moderationOwnerUnverified(m)) {
+    audit("moderation.blocked_unverified_seller", "moderation", id, { severity: "notice", detail: "BR-003" });
+    throw new Error("SELLER_UNVERIFIED");
+  }
   s.patch("moderation", id, { status: decision, note: note || undefined, decidedAt: now(), decidedBy: actor().id });
   if (m.kind === "offer") {
     const o = s.offers.find((x) => x.id === m.refId);

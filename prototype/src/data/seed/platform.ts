@@ -155,6 +155,17 @@ export const verifications: Verification[] = [
   { id: "v3", subjectType: "seller", subjectId: "u_babul", docs: ["nid-front.jpg"], status: "info_requested", submittedAt: daysFromNow(-6), reviewer: "u_arif", note: "Trade licence missing" },
   { id: "v4", subjectType: "seller", subjectId: "u_priya", docs: ["nid.pdf", "portfolio.pdf"], status: "approved", submittedAt: daysFromNow(-40), reviewer: "u_arif" },
   { id: "v5", subjectType: "seller", subjectId: "u_farhan", docs: ["nid.pdf", "trade-licence.pdf", "portfolio.pdf"], status: "approved", submittedAt: daysFromNow(-60), reviewer: "u_arif" },
+  // BR-003: every seller with a live listing has an approved seller verification (seed consistency, audit BUG-031).
+  { id: "v6", subjectType: "seller", subjectId: "u_rahima", docs: ["nid.pdf"], status: "approved", submittedAt: daysFromNow(-50), reviewer: "u_arif" },
+  { id: "v7", subjectType: "seller", subjectId: "u_ruma", docs: ["nid.pdf"], status: "approved", submittedAt: daysFromNow(-54), reviewer: "u_arif" },
+  { id: "v8", subjectType: "seller", subjectId: "u_rakib", docs: ["nid.pdf"], status: "approved", submittedAt: daysFromNow(-58), reviewer: "u_arif" },
+  { id: "v9", subjectType: "seller", subjectId: "u_shapla", docs: ["nid.pdf"], status: "approved", submittedAt: daysFromNow(-62), reviewer: "u_arif" },
+  { id: "v10", subjectType: "seller", subjectId: "u_hasan", docs: ["nid.pdf"], status: "approved", submittedAt: daysFromNow(-66), reviewer: "u_arif" },
+  { id: "v11", subjectType: "seller", subjectId: "u_tania", docs: ["nid.pdf"], status: "approved", submittedAt: daysFromNow(-70), reviewer: "u_arif" },
+  { id: "v12", subjectType: "seller", subjectId: "u_tanvir", docs: ["nid.pdf"], status: "approved", submittedAt: daysFromNow(-74), reviewer: "u_arif" },
+  { id: "v13", subjectType: "seller", subjectId: "u_lima", docs: ["nid.pdf"], status: "approved", submittedAt: daysFromNow(-78), reviewer: "u_arif" },
+  { id: "v14", subjectType: "seller", subjectId: "u_sohel", docs: ["nid.pdf"], status: "approved", submittedAt: daysFromNow(-82), reviewer: "u_arif" },
+  { id: "v15", subjectType: "seller", subjectId: "u_mitu", docs: ["nid-front.jpg", "nid-back.jpg"], status: "pending", submittedAt: daysFromNow(0, 7) },
 ];
 
 export const moderation: ModerationItem[] = [

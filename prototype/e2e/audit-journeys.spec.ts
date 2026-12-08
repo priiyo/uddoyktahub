@@ -1,0 +1,296 @@
+/* Functional audit, phase 6: end-to-end journeys 1 to 8 (as listed in the audit brief). Each journey runs in one browser session across pages and personas. */
+import { expect, test, type Page } from "@playwright/test";
+import { as, collectErrors, db, simulatePay, switchTo } from "./helpers";
+
+test.describe.configure({ timeout: 180_000 });
+
+async function signedOut(page: Page) {
+  await page.goto("/");
+  await page.waitForFunction(() => !!(window as unknown as { __demo?: unknown }).__demo);
+  await page.evaluate(() => { const s = (window as any).__demo; s.getState().resetDemo(); s.setState({ session: { userId: null, role: null, orgId: null, mfaVerified: false } }); }); // eslint-disable-line @typescript-eslint/no-explicit-any
+}
+async function register(page: Page, intent: RegExp, email: string, extra: () => Promise<void>) {
+  await page.goto("/register");
+  await page.getByText(intent).first().click();
+  await page.getByRole("button", { name: "Continue" }).click();
+  await extra();
+  await page.getByRole("button", { name: "Continue" }).click();
+  await page.locator("#name").fill("Journey Tester");
+  await page.locator("#ident").fill(email);
+  await page.locator("#pw").fill("Journey@2026");
+  await page.getByRole("checkbox", { name: /Terms of Use/ }).check({ force: true });
+  await page.getByRole("checkbox", { name: /Privacy Notice/ }).check({ force: true });
+  const seller = page.getByRole("checkbox", { name: /Seller Terms/ });
+  if (await seller.count()) await seller.check({ force: true });
+  await page.getByRole("button", { name: "Send verification code" }).click();
+  await page.getByLabel("Verification code").fill("246810");
+  await page.getByRole("button", { name: /Verify & create account/ }).click();
+}
+async function signOutViaMenu(page: Page) {
+  await page.getByRole("button", { name: /account menu|Account|Open user menu/i }).last().click();
+  await page.getByRole("menuitem", { name: "Sign out" }).click();
+  await page.waitForURL((u) => !u.pathname.startsWith("/app"));
+}
+
+test("J1 new entrepreneur: register, verify, onboarding, sign out, sign in, enrol, learn, progress on dashboard", async ({ page }) => {
+  const e = collectErrors(page);
+  await signedOut(page);
+  await register(page, /Learn & start/, "journey1@example.com", async () => { await page.getByRole("button", { name: /Service business/ }).click(); });
+  await page.waitForURL(/\/app\/start\/onboarding/);
+  await page.locator("#skill").fill("Cooking");
+  await page.getByRole("button", { name: "Next" }).click();
+  await page.locator("#exp").fill("Three years selling home-made pickles at fairs.");
+  await page.getByRole("button", { name: "Next" }).click();
+  await page.getByRole("button", { name: "Next" }).click();
+  await page.getByRole("button", { name: "Finish" }).click();
+  await page.waitForURL(/\/app\/start\/pathways/);
+  const uid = await db<string>(page, `(s) => s.users.find((u) => u.email === "journey1@example.com").id`);
+  expect(await db(page, `(s) => s.entProfiles.find((p) => p.id === "${uid}").completed`)).toBe(true);
+  await signOutViaMenu(page);
+  expect(await db(page, `(s) => s.session.userId`)).toBe(null);
+  await page.goto("/login");
+  await page.locator("#id").fill("journey1@example.com");
+  await page.locator("#pw").fill("Journey@2026");
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await page.waitForURL(/\/app/);
+  expect(await db(page, `(s) => s.session.userId`)).toBe(uid);
+  await page.goto("/programmes/freelancing-service-business");
+  await page.getByRole("button", { name: "Enrol now" }).click();
+  await page.getByRole("button", { name: "Confirm enrolment" }).click();
+  await page.waitForURL(/\/app\/learn\//);
+  await page.getByRole("button", { name: /Mark complete/ }).click();
+  await expect.poll(() => db<number>(page, `(s) => s.enrollments.find((x) => x.userId === "${uid}" && x.courseId === "c_freelance").completedLessons.length`)).toBe(1);
+  await page.goto("/app/learn");
+  await expect(page.locator("main")).toContainText(/Freelanc/);
+  await expect(page.locator("main")).toContainText(/\d+%/);
+  e.assertNone();
+});
+
+test("J2 trainer: dashboard, course management, cohort, learner progress, marking", async ({ page }) => {
+  const e = collectErrors(page);
+  await as(page, "u_tanvir", "TRN");
+  await page.goto("/app/train");
+  await expect(page.locator("main")).toContainText(/Tanvir|cohort|Cohort/);
+  await page.goto("/app/content");
+  const course = await db<{ id: string; title: string }>(page, `(s) => { const c = s.courses.find((c) => c.trainerId === "u_tanvir"); return { id: c.id, title: c.title.en }; }`);
+  await expect(page.locator("main")).toContainText(course.title);
+  await page.goto(`/app/content/courses/${course.id}/edit`);
+  await expect(page.locator("main")).toContainText(/Module|Lesson/);
+  await page.goto("/app/train/cohorts");
+  const ch = await db<string>(page, `(s) => s.cohorts.find((c) => c.trainerId === "u_tanvir" && s.enrollments.some((e) => e.cohortId === c.id)).id`);
+  await page.goto(`/app/institution/cohorts/${ch}`).catch(() => {});
+  await page.goto(`/app/train/cohorts/${ch}/attendance`);
+  await page.getByRole("radio", { name: "Late" }).first().click();
+  await page.goto("/app/train/marking");
+  await expect(page.getByRole("tab", { name: /To mark/ })).toBeVisible();
+  e.assertNone();
+});
+
+test("J3 seller: register as seller, verification, listing with packages, moderation approval, public search, order arrives", async ({ page }) => {
+  const e = collectErrors(page);
+  await signedOut(page);
+  await register(page, /Sell services/, "journey3@example.com", async () => { await page.getByLabel("Shop name").fill("Journey Prints"); });
+  await page.waitForURL(/\/app\/sell\/onboarding/);
+  const uid = await db<string>(page, `(s) => s.users.find((u) => u.email === "journey3@example.com").id`);
+  await page.getByRole("button", { name: "Continue" }).click();
+  await page.locator('input[type="file"]').setInputFiles({ name: "nid-journey.pdf", mimeType: "application/pdf", buffer: Buffer.from("demo") });
+  await expect(page.getByText("nid-journey.pdf")).toBeVisible({ timeout: 10_000 });
+  await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByText(/I agree to the seller terms/).click();
+  await page.getByRole("button", { name: "Submit for verification" }).click();
+  await expect(page.getByText("Verification submitted")).toBeVisible();
+  await page.goto("/app/sell/listings");
+  await page.getByRole("button", { name: "New listing" }).click();
+  await page.waitForURL(/\/edit$/);
+  const lid = page.url().split("/").slice(-2)[0];
+  await page.getByLabel("Title (English)").fill("Journey wedding card printing");
+  await page.getByLabel("Summary (English)").fill("Custom printed wedding cards with envelope, delivered in Dhaka.");
+  const prices = page.getByLabel("Price (৳)");
+  expect(await prices.count()).toBeGreaterThan(0);
+  await prices.first().fill("2500");
+  await page.getByRole("button", { name: "Submit for review" }).click();
+  await page.waitForURL(/\/app\/sell\/listings$/);
+  const mod = await db<string>(page, `(s) => s.moderation.find((m) => m.kind === "listing" && m.title === "Journey wedding card printing").id`);
+  await switchTo(page, "u_arif", "OPS");
+  await page.goto("/app/ops/verifications");
+  await page.locator("main ul button").filter({ hasText: "Journey Tester" }).first().click();
+  await page.getByRole("button", { name: "Approve", exact: true }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Approve" }).click();
+  await expect.poll(() => db(page, `(s) => s.verifications.find((v) => v.subjectId === "${uid}").status`)).toBe("approved");
+  await page.goto("/app/ops/moderation");
+  await page.getByText("Journey wedding card printing").first().click();
+  await page.getByRole("button", { name: "Approve", exact: true }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Confirm" }).click();
+  await expect.poll(() => db(page, `(s) => s.moderation.find((m) => m.id === "${mod}").status`)).toBe("approved");
+  expect(await db(page, `(s) => s.listings.find((l) => l.id === "${lid}").status`)).toBe("published");
+  await switchTo(page, "u_sadia", "BUY");
+  await page.goto("/marketplace");
+  await page.waitForLoadState("networkidle");
+  await page.getByLabel("Search marketplace").fill("wedding card");
+  await expect(page.locator("div.grid.gap-4 a[href^='/marketplace/']").first()).toContainText("Journey wedding card printing");
+  const slug = await db<string>(page, `(s) => s.listings.find((l) => l.id === "${lid}").slug`);
+  await page.goto(`/marketplace/${slug}`);
+  await page.getByRole("button", { name: /^Continue \(/ }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Continue to payment" }).click();
+  await page.waitForURL(/\/app\/checkout\//);
+  const oid = page.url().split("/").pop()!;
+  await simulatePay(page);
+  await page.waitForURL(new RegExp(`/app/orders/${oid}`), { timeout: 15_000 });
+  await switchTo(page, uid, "SEL");
+  await page.goto("/app/orders");
+  await expect(page.locator("main")).toContainText("Journey wedding card printing");
+  expect(await db<number>(page, `(s) => s.notifications.filter((n) => n.userId === "${uid}").length`)).toBeGreaterThan(0);
+  e.assertNone();
+});
+
+test("J4 buyer: search, listing details, RFQ, seller quote, accept quotation, pay, order in progress", async ({ page }) => {
+  const e = collectErrors(page);
+  await as(page, "u_sadia", "BUY");
+  await page.goto("/marketplace");
+  await page.waitForLoadState("networkidle");
+  await page.getByLabel("Search marketplace").fill("logo");
+  await page.locator("div.grid.gap-4 a[href^='/marketplace/']").first().click();
+  await page.waitForURL(/\/marketplace\/.+/);
+  await expect(page.locator("main")).toContainText(/Package|package|Basic|Standard/);
+  await page.goto("/app/buy/rfqs/new");
+  await page.getByLabel("Title").fill("Journey: logo for a tea brand");
+  await page.getByLabel("Category").selectOption("design");
+  await page.getByLabel("Description").fill("Logo and two label designs for a tea brand from Sylhet.");
+  await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByPlaceholder("Min").fill("3000"); await page.getByPlaceholder("Max").fill("6000");
+  await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByRole("button", { name: "Publish" }).click();
+  await page.waitForURL(/\/app\/buy\/rfqs\/rfq_/);
+  const rfq = page.url().split("/").pop()!;
+  await switchTo(page, "u_farhan", "SEL");
+  await page.goto(`/app/sell/rfqs/${rfq}/quote`);
+  await page.getByLabel("Your price (BDT)").fill("5000");
+  await page.getByLabel("Delivery (days)").fill("6");
+  await page.getByLabel("What's included").fill("Logo in three concepts and two label designs.");
+  await page.getByRole("button", { name: "Send quote" }).click();
+  await page.waitForURL(/\/app\/sell\/rfqs$/);
+  await switchTo(page, "u_sadia", "BUY");
+  await page.goto(`/app/buy/rfqs/${rfq}`);
+  await page.getByRole("button", { name: /^Accept/ }).first().click();
+  await page.getByRole("dialog").getByRole("button", { name: /Accept/ }).click();
+  await page.waitForURL(/\/app\/checkout\//);
+  const oid = page.url().split("/").pop()!;
+  expect(await db(page, `(s) => s.orders.find((o) => o.id === "${oid}").amount`)).toBe(5000);
+  await simulatePay(page);
+  await page.waitForURL(new RegExp(`/app/orders/${oid}`), { timeout: 15_000 });
+  await switchTo(page, "u_farhan", "SEL");
+  await page.goto(`/app/orders/${oid}`);
+  await page.getByRole("button", { name: "Start work" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Start", exact: true }).click();
+  await expect.poll(() => db(page, `(s) => s.orders.find((o) => o.id === "${oid}").status`)).toBe("in_progress");
+  await switchTo(page, "u_sadia", "BUY");
+  await page.goto("/app/orders");
+  await expect(page.locator("main")).toContainText("Journey: logo for a tea brand");
+  e.assertNone();
+});
+
+test("J5 institution: create programme, activate, add cohort, invite participant, monitor cohort, report", async ({ page }) => {
+  const e = collectErrors(page);
+  await as(page, "u_nusrat", "INS");
+  await page.goto("/app/institution/programmes");
+  await page.getByRole("button", { name: "New programme" }).click();
+  const dlg = page.getByRole("dialog");
+  await dlg.getByLabel("Name (English)").fill("Journey Women in Food 2027");
+  await dlg.getByLabel("Budget (BDT)").fill("-50000");
+  await dlg.getByLabel("Beneficiary target").fill("40");
+  await dlg.getByRole("button", { name: "Create draft" }).click();
+  await expect(dlg).toContainText("Enter a budget in BDT");
+  await dlg.getByLabel("Budget (BDT)").fill("500000");
+  await dlg.getByRole("button", { name: "Create draft" }).click();
+  const pid = await db<string>(page, `(s) => s.programmes.find((p) => p.name.en === "Journey Women in Food 2027").id`);
+  await page.getByRole("button", { name: "Activate programme" }).click();
+  await expect.poll(() => db(page, `(s) => s.programmes.find((p) => p.id === "${pid}").status`)).toBe("active");
+  await page.getByRole("button", { name: "Add cohort" }).first().click();
+  const cd = page.getByRole("dialog");
+  await cd.getByLabel("Cohort name").fill("Journey Cohort A");
+  await cd.getByLabel("Capacity").fill("-5");
+  await cd.getByRole("button", { name: "Add cohort" }).click();
+  await expect(cd).toContainText("Capacity must be a whole number from 1 to 1000");
+  await cd.getByLabel("Capacity").fill("25");
+  await cd.getByRole("button", { name: "Add cohort" }).click();
+  const ch = await db<string>(page, `(s) => s.cohorts.find((c) => c.programmeId === "${pid}").id`);
+  expect(await db(page, `(s) => s.cohorts.find((c) => c.id === "${ch}").capacity`)).toBe(25);
+  await page.goto(`/app/institution/cohorts/${ch}/learners`);
+  await page.getByRole("button", { name: /Invite/ }).first().click();
+  await page.getByRole("dialog").getByLabel("Mobile number").fill("01712345688");
+  await page.getByRole("dialog").getByRole("button", { name: "Send invitations" }).click();
+  await expect(page.locator("main")).toContainText("Invited");
+  await page.goto(`/app/institution/cohorts/${ch}`);
+  await expect(page.locator("main")).toContainText("Journey Cohort A");
+  await page.goto("/app/institution/reports");
+  await page.getByLabel("Programme").selectOption(pid);
+  await expect(page.locator("main")).toContainText("Journey Women in Food 2027");
+  e.assertNone();
+});
+
+test("J6 business studio: setup wizard, plan builder save, edit, reload persistence, progress tracking", async ({ page }) => {
+  const e = collectErrors(page);
+  await as(page, "u_shapla", "ENT");
+  const has = await db<boolean>(page, `(s) => s.studios.some((w) => w.ownerId === "u_shapla")`);
+  await page.goto("/app/studio");
+  if (!has) {
+    await page.getByRole("button", { name: "Continue" }).click();
+    await expect(page.getByText("Give your business a name")).toBeVisible();
+    await page.getByLabel("Business name").fill("Shapla Pickles");
+    await page.getByRole("button", { name: "Continue" }).click();
+    await page.getByRole("button", { name: "Continue" }).click();
+    await page.getByRole("button", { name: "Create studio" }).click();
+    await expect.poll(() => db<boolean>(page, `(s) => s.studios.some((w) => w.ownerId === "u_shapla")`)).toBe(true);
+  }
+  await page.goto("/app/studio/templates");
+  const first = await db<string>(page, `(s) => s.studios.find((w) => w.ownerId === "u_shapla").plan[0].title.en`);
+  const area = page.getByRole("textbox", { name: first });
+  await area.fill("We sell home-made mango pickle to office workers in Rajshahi.");
+  await area.fill("We sell home-made mango and olive pickle to office workers in Rajshahi.");
+  await page.reload();
+  await expect(page.getByRole("textbox", { name: first })).toHaveValue("We sell home-made mango and olive pickle to office workers in Rajshahi.");
+  const done = await db<number>(page, `(s) => s.studios.find((w) => w.ownerId === "u_shapla").plan.filter((p) => p.body.trim()).length`);
+  await expect(page.locator("main")).toContainText(`${done}/`);
+  await page.goto("/app/studio/dashboard");
+  await expect(page.locator("main")).toContainText(/Business plan/);
+  e.assertNone();
+});
+
+test("J7 administrator: dashboard, users, roles, organization, moderation, reports, audit log", async ({ page }) => {
+  const e = collectErrors(page);
+  await as(page, "u_ayesha", "ADM");
+  await page.goto("/app/admin");
+  await expect(page.locator("main h1, main h2").first()).toBeVisible();
+  await page.goto("/app/admin/users");
+  await expect(page.locator("main")).toContainText("Rahima");
+  await page.goto("/app/admin/roles");
+  await expect(page.locator("main")).toContainText(/Auditor|AUD/);
+  await page.goto("/app/ops/moderation");
+  await expect(page.locator("main")).toContainText(/Pending|pending|Approve/);
+  await page.goto("/app/analytics");
+  await expect(page.locator("main")).not.toContainText("Something went wrong");
+  await page.goto("/app/audit/log").catch(() => {});
+  const url = page.url();
+  if (/\/app\/audit\/log/.test(url)) await expect(page.locator("main")).toContainText(/audit|Audit/);
+  e.assertNone();
+});
+
+test("J8 finance operator: workspace, payment records, transaction status, settlements, reports", async ({ page }) => {
+  const e = collectErrors(page);
+  await as(page, "u_shirin", "FIN");
+  await page.goto("/app/finance");
+  await expect(page.locator("main h1, main h2").first()).toBeVisible();
+  await page.goto("/app/finance/transactions");
+  const pay = await db<{ id: string; code: string; status: string }>(page, `(s) => { const p = s.payments.find((p) => p.status === "succeeded"); return { id: p.id, code: p.code || p.id, status: p.status }; }`);
+  await expect(page.locator("main")).toContainText(/Succeeded|succeeded/);
+  await page.getByLabel(/Status/).first().selectOption("failed").catch(() => {});
+  await page.goto(`/app/payments/${pay.id}`);
+  await expect(page.locator("main")).toContainText(/Succeeded|Paid|succeeded/);
+  await page.goto("/app/finance/adjustments");
+  await expect(page.locator("main")).toContainText(/Settle|settle|STL|Scheduled/);
+  await page.goto("/app/finance/reconciliation");
+  await expect(page.locator("main")).not.toContainText("Something went wrong");
+  await page.goto("/app/finance/reports");
+  await expect(page.locator("main")).not.toContainText("Something went wrong");
+  e.assertNone();
+});

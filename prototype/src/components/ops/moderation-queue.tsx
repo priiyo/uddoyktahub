@@ -12,7 +12,7 @@ import { StatusBadge } from "@/components/shared/status";
 import { EmptyState } from "@/components/ui/empty";
 import { DecisionDialog } from "@/components/shared/decision-dialog";
 import { toast } from "@/components/ui/toast";
-import { decideModeration } from "@/services/ops";
+import { decideModeration, moderationOwnerUnverified } from "@/services/ops";
 import { isReadOnly } from "@/lib/rbac";
 import { cn } from "@/lib/utils";
 import type { ModerationItem } from "@/data/types";
@@ -33,6 +33,7 @@ export function ModerationQueue({ kinds }: { kinds: ModerationItem["kind"][] }) 
   const rows = all.filter((m) => (tab === "pending" ? m.status === "pending" : m.status !== "pending")).sort((a, b) => a.createdAt.localeCompare(b.createdAt));
   const m = rows.find((x) => x.id === sel) ?? rows[0];
   const listing = m && (m.kind === "listing" || m.kind === "report") ? st.listings.find((l) => l.id === m.refId) : undefined;
+  const unverified = m ? moderationOwnerUnverified(m) : null;
   const offer = m?.kind === "offer" ? st.offers.find((o) => o.id === m.refId) : undefined;
   const review = m?.kind === "review" ? st.reviews.find((r) => r.id === m.refId) : undefined;
   const kindLabel = (k: ModerationItem["kind"]) => ({ listing: tx("Listing", "লিস্টিং"), offer: tx("Studio offer", "স্টুডিও অফার"), review: tx("Review", "রিভিউ"), report: tx("Report", "রিপোর্ট") })[k];
@@ -55,6 +56,7 @@ export function ModerationQueue({ kinds }: { kinds: ModerationItem["kind"][] }) 
                 {review && <><p className="text-[13px] text-ink-500">{tx(`${review.rating}★ by`, `${num(review.rating)}★ লিখেছেন`)} {st.users.find((u) => u.id === review.authorId)?.name}</p><p className="mt-1 text-[14px] text-ink-900">“{review.text}”</p></>}
                 {!listing && !offer && !review && <p className="text-[13px] text-ink-500">{tx("Referenced item no longer exists.", "সংশ্লিষ্ট আইটেম আর নেই।")}</p>}
               </div>
+              {m.status === "pending" && unverified && <p className="mt-4 rounded-lg bg-warning-50 px-3 py-2 text-[12.5px] text-warning-700" role="status">{tx("Seller verification is not complete. It must be approved before this can go public (BR-003).", "বিক্রেতার যাচাই সম্পন্ন হয়নি। প্রকাশের আগে তা অনুমোদন করতে হবে (BR-003)।")} <a className="font-medium underline" href="/app/ops/verifications">{tx("Open verifications", "যাচাই দেখুন")}</a></p>}
               {!ro && m.status === "pending" && (
                 <div className="mt-5 flex flex-wrap justify-end gap-2">
                   <Button variant="ghost" className="text-danger-600" onClick={() => setAct(m.kind === "report" || m.kind === "review" ? "removed" : "rejected")}><Trash2 className="h-4 w-4" />{m.kind === "report" || m.kind === "review" ? tx("Remove content", "কনটেন্ট সরান") : tx("Reject", "নাকচ")}</Button>
@@ -70,7 +72,7 @@ export function ModerationQueue({ kinds }: { kinds: ModerationItem["kind"][] }) 
         title={act === "approved" ? tx("Approve?", "অনুমোদন?") : act === "changes" ? tx("Request changes", "পরিবর্তন চান") : tx("Remove or reject?", "সরাবেন বা নাকচ করবেন?")}
         description={tx("The owner is notified. Decisions can be appealed through support (working assumption).", "মালিককে জানানো হবে। সাপোর্টের মাধ্যমে আপিল করা যায় (কার্যকর অনুমান)।")}
         confirm={tx("Confirm", "নিশ্চিত")}
-        onConfirm={(n) => { if (m && act) { decideModeration(m.id, act, n); toast.success(tx("Decision saved", "সিদ্ধান্ত সংরক্ষিত")); } setAct(null); setSel(null); }} />
+        onConfirm={(n) => { if (m && act) { try { decideModeration(m.id, act, n); toast.success(tx("Decision saved", "সিদ্ধান্ত সংরক্ষিত")); } catch { toast.error(tx("Seller is not verified yet", "বিক্রেতা এখনো যাচাইকৃত নন"), tx("Approve the seller's verification first (BR-003). You can still request changes.", "আগে বিক্রেতার যাচাই অনুমোদন করুন (BR-003)। পরিবর্তনও চাইতে পারেন।")); setAct(null); return; } } setAct(null); setSel(null); }} />
     </>
   );
 }

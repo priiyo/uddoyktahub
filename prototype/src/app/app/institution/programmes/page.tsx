@@ -41,8 +41,8 @@ function Programmes() {
   function create() {
     const e: Record<string, string> = {};
     if (f.name.trim().length < 3) e.name = tx("Enter a programme name", "কর্মসূচির নাম লিখুন");
-    if (!Number(f.budget)) e.budget = tx("Enter a budget in BDT", "টাকায় বাজেট লিখুন");
-    if (!Number(f.target)) e.target = tx("Enter a beneficiary target", "উপকারভোগীর লক্ষ্য লিখুন");
+    if (!(Number(f.budget) > 0)) e.budget = tx("Enter a budget in BDT", "টাকায় বাজেট লিখুন");
+    if (!(Number.isInteger(Number(f.target)) && Number(f.target) > 0)) e.target = tx("Enter a beneficiary target", "উপকারভোগীর লক্ষ্য লিখুন");
     setErr(e);
     if (Object.keys(e).length) return;
     const p: Programme = { id: uid("p"), orgId: org!.id, name: { en: f.name.trim(), bn: f.nameBn.trim() || f.name.trim() }, sponsor: { en: f.sponsor || L(org!.name), bn: f.sponsor || L(org!.name) }, budget: Number(f.budget), spent: 0, target: Number(f.target), startDate: daysFromNow(14), endDate: daysFromNow(180), status: "draft", districts: [f.district], cover: f.cover };
@@ -53,9 +53,12 @@ function Programmes() {
   }
   function addCohort() {
     if (cf.name.trim().length < 3) return setErr({ cname: tx("Enter a cohort name", "ব্যাচের নাম লিখুন") });
+    const cap = Number(cf.capacity), start = Number(cf.start);
+    if (!Number.isInteger(cap) || cap < 1 || cap > 1000) return setErr({ cap: tx("Capacity must be a whole number from 1 to 1000", "আসন ১ থেকে ১০০০-এর মধ্যে পূর্ণসংখ্যা হতে হবে") });
+    if (!Number.isInteger(start) || start < 0 || start > 365) return setErr({ start: tx("Start must be 0 to 365 days from today", "শুরু আজ থেকে ০ থেকে ৩৬৫ দিনের মধ্যে হতে হবে") });
     const p = progs.find((x) => x.id === cohortFor)!;
     const id = uid("ch");
-    st.add("cohorts", { id, programmeId: p.id, orgId: p.orgId, courseId: cf.courseId, name: { en: cf.name, bn: cf.name }, trainerId: cf.trainerId, startDate: daysFromNow(Number(cf.start)), endDate: daysFromNow(Number(cf.start) + 60), capacity: Number(cf.capacity) || 40, status: "planned", schedule: { en: "To be scheduled", bn: "সময়সূচি নির্ধারিত হবে" }, venue: { en: "To be confirmed", bn: "নিশ্চিত করা হবে" } });
+    st.add("cohorts", { id, programmeId: p.id, orgId: p.orgId, courseId: cf.courseId, name: { en: cf.name.trim(), bn: cf.name.trim() }, trainerId: cf.trainerId, startDate: daysFromNow(Number(cf.start)), endDate: daysFromNow(Number(cf.start) + 60), capacity: cap, status: "planned", schedule: { en: "To be scheduled", bn: "সময়সূচি নির্ধারিত হবে" }, venue: { en: "To be confirmed", bn: "নিশ্চিত করা হবে" } });
     audit("cohort.create", "cohort", id);
     toast.success(tx("Cohort added", "ব্যাচ যোগ হয়েছে"));
     setCohortFor(null); setErr({});
@@ -130,8 +133,8 @@ function Programmes() {
           <Field label={tx("Cohort name", "ব্যাচের নাম")} required error={err.cname} className="sm:col-span-2"><Input value={cf.name} onChange={(e) => setCf({ ...cf, name: e.target.value })} /></Field>
           <Field label={tx("Course", "কোর্স")}><Select value={cf.courseId} onChange={(e) => setCf({ ...cf, courseId: e.target.value })}>{st.courses.filter((c) => c.status === "published").map((c) => <option key={c.id} value={c.id}>{L(c.title)}</option>)}</Select></Field>
           <Field label={tx("Trainer", "প্রশিক্ষক")}><Select value={cf.trainerId} onChange={(e) => setCf({ ...cf, trainerId: e.target.value })}>{trainers.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}</Select></Field>
-          <Field label={tx("Capacity", "আসন")}><Input inputMode="numeric" value={cf.capacity} onChange={(e) => setCf({ ...cf, capacity: e.target.value })} /></Field>
-          <Field label={tx("Starts in (days)", "শুরু (দিন পর)")}><Input inputMode="numeric" value={cf.start} onChange={(e) => setCf({ ...cf, start: e.target.value })} /></Field>
+          <Field label={tx("Capacity", "আসন")} error={err.cap}><Input inputMode="numeric" value={cf.capacity} onChange={(e) => setCf({ ...cf, capacity: e.target.value })} /></Field>
+          <Field label={tx("Starts in (days)", "শুরু (দিন পর)")} error={err.start}><Input inputMode="numeric" value={cf.start} onChange={(e) => setCf({ ...cf, start: e.target.value })} /></Field>
         </div>
       </Dialog>
     </div>

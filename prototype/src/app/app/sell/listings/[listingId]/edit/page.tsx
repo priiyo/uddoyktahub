@@ -18,7 +18,7 @@ import { CoverPicker } from "@/components/academy/lesson-media";
 import { Dialog } from "@/components/ui/dialog";
 import { toast } from "@/components/ui/toast";
 import { DISTRICTS, DISTRICTS_BN } from "@/data/seed/people";
-import { saveListing, submitListing } from "@/services/seller";
+import { saveListing, sellerVerification, submitListing } from "@/services/seller";
 import { latestReview, withdrawReview } from "@/services/ops";
 import { ApprovalTracker } from "@/components/shared/approval-tracker";
 import { ArrowUpRight, PencilLine, Undo2 } from "lucide-react";
@@ -69,6 +69,7 @@ export default function ListingEditor() {
       {orig.status === "changes" && <ApprovalTracker className="mb-5" state="changes" reviewer={reviewer} submittedAt={rv?.createdAt} decidedAt={rv?.decidedAt} decidedBy={rv?.decidedBy} note={rv?.note} title={tx("Ops asked for changes", "অপস পরিবর্তন চেয়েছে")} body={tx("Update the listing, then submit again.", "লিস্টিং হালনাগাদ করে আবার জমা দিন।")} />}
       {orig.status === "suspended" && <ApprovalTracker className="mb-5" state="rejected" reviewer={reviewer} submittedAt={rv?.createdAt} decidedAt={rv?.decidedAt} decidedBy={rv?.decidedBy} note={rv?.note} title={tx("Listing is not live", "লিস্টিং চালু নেই")} body={tx("It was paused or removed. Resume it from your listings, or contact support.", "এটি থামানো বা সরানো হয়েছে। লিস্টিং পেজ থেকে আবার চালু করুন বা সাপোর্টে যোগাযোগ করুন।")} />}
       <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
+        {user && sellerVerification(d.sellerId)?.status !== "approved" && <SimNotice tone="info" className="mb-4">{tx("Your seller verification is not approved yet. You can submit this listing for review, but it goes public only after verification (BR-003).", "আপনার বিক্রেতা যাচাই এখনো অনুমোদিত হয়নি। লিস্টিং পর্যালোচনায় পাঠাতে পারবেন, তবে যাচাইয়ের পরেই প্রকাশ হবে (BR-003)।")} <a className="font-medium underline" href="/app/sell/onboarding">{tx("Get verified", "যাচাই করুন")}</a></SimNotice>}
         <fieldset disabled={locked} className={`min-w-0 space-y-5 ${locked ? "opacity-80" : ""}`}>
           <Card className="p-5">
             <p className="mb-3 font-semibold text-ink-900">{tx("Thumbnail", "থাম্বনেইল")}</p>
