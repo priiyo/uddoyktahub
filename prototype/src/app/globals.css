@@ -7,6 +7,14 @@
 @import "@fontsource/hind-siliguri/600.css";
 @import "@fontsource/hind-siliguri/700.css";
 
+/* Logo wordmark only: Outfit Bold (SIL OFL, public/fonts/OFL-Outfit.txt), latin subset. */
+@font-face {
+  font-family: "Outfit Logo";
+  src: url("/fonts/outfit-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
 /*
  * UddoyktaHub design tokens – "Grounded growth" (see docs/blueprint/11-ui-design-system.md)
  * Brand: deep teal-green (growth, trust) + turmeric gold (warmth, Bangladesh) on warm off-white.
@@ -14,6 +22,7 @@
 @theme {
   --font-sans: "Inter Variable", "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Fraunces Variable", "Hind Siliguri", Georgia, serif;
+  --font-logo: "Outfit Logo", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-bangla: "Hind Siliguri", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 
   --color-brand-50: #eef7f4;
