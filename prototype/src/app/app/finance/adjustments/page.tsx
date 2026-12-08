@@ -15,7 +15,6 @@ import { SimNotice } from "@/components/ui/demo";
 import { toast } from "@/components/ui/toast";
 import { addAdjustment, setSettlementStatus } from "@/services/billing";
 import { downloadText, toCsv } from "@/lib/download";
-import { isReadOnly } from "@/lib/rbac";
 import type { Settlement } from "@/data/types";
 
 /** F-14 Settlement statements and adjustments (FR-PAY-007). Statements are records; no payout is executed here (BR-012, AP-02). */
@@ -23,7 +22,8 @@ export default function Adjustments() {
   const { tx, bdt, date, num } = useI18n();
   const { role } = useSession();
   const st = useApp();
-  const ro = isReadOnly(role);
+  // Settlement holds, statements and adjustments are Finance actions (services/billing guard); Admin and Auditor view only.
+  const canAct = role === "FIN";
   const [adj, setAdj] = useState<Settlement | null>(null);
   const [amount, setAmount] = useState(0);
   const [note, setNote] = useState("");
@@ -44,7 +44,7 @@ export default function Adjustments() {
           { key: "a", header: "", cell: (s) => (
             <span className="flex justify-end gap-1">
               <Button size="sm" variant="ghost" aria-label={tx("Download statement", "বিবরণী ডাউনলোড")} onClick={() => statement(s)}><FileDown className="h-4 w-4" /></Button>
-              {!ro && s.status !== "settled" && <>
+              {canAct && s.status !== "settled" && <>
                 <Button size="sm" variant="ghost" aria-label={tx("Adjust", "সমন্বয়")} onClick={() => { setAdj(s); setAmount(0); setNote(""); }}><PlusCircle className="h-4 w-4" /></Button>
                 {s.status === "on_hold" ? <Button size="sm" variant="ghost" onClick={() => { setSettlementStatus(s.id, "scheduled", "Hold released"); toast.success(tx("Hold released", "হোল্ড তোলা হয়েছে")); }}><PlayCircle className="h-4 w-4" />{tx("Release", "ছাড়ুন")}</Button>
                   : <Button size="sm" variant="ghost" onClick={() => { setSettlementStatus(s.id, "on_hold", "Placed on hold by finance"); toast.info(tx("Placed on hold", "হোল্ডে রাখা হয়েছে")); }}><PauseCircle className="h-4 w-4" />{tx("Hold", "হোল্ড")}</Button>}

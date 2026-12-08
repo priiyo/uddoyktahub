@@ -154,7 +154,7 @@ export const useApp = create<AppState>()(
         ),
       remove: (key, id) => set((s) => ({ [key]: (s[key] as { id: string }[]).filter((x) => x.id !== id) }) as Partial<AppState>),
       setDb: (p) => set(p),
-      resetDemo: () => set((s) => ({ ...seedDb(), seededAt: new Date().toISOString(), session: s.session })),
+      resetDemo: () => { set((s) => ({ ...seedDb(), seededAt: new Date().toISOString(), session: s.session })); resetHooks.forEach((f) => f()); },
     }),
     {
       name: "uddoyktahub-demo-v1",
@@ -169,6 +169,10 @@ export const useApp = create<AppState>()(
     },
   ),
 );
+
+/** Other device-kept stores (e.g. AI chats) register here so "Reset demo" clears them too. */
+const resetHooks: (() => void)[] = [];
+export function onDemoReset(f: () => void) { resetHooks.push(f); }
 
 /** True once the persisted store has been rehydrated on the client. */
 export function useHydrated() {

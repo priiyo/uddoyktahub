@@ -1,0 +1,4 @@
+iPad (gen 7) chromium en: 136 pages, viewport 810x1080
+Dynamic routes not reached: /app/content/articles/[articleId], /app/orders/[orderId]/cancel, /app/sell/rfqs/[rfqId]/quote
+no layout/console issues
+Pages with form fields under 16px (iOS focus zoom): 0

@@ -1,8 +1,8 @@
 # Function test results
 
-Generated 08 Dec 2026 05:45 UTC. Source: final run of the whole Playwright suite on the production build (`full4.json`). Each row is one test case; most check several sub-functions (validation, state change, feedback, persistence).
+Generated 08 Dec 2026 15:01 UTC. Source: final run of the whole Playwright suite on the production build (`e2e-merged.json`). Each row is one test case; most check several sub-functions (validation, state change, feedback, persistence).
 
-Totals: 172 test cases. PASS 172, FAIL 0, NOT TESTED 0.
+Totals: 219 test cases. PASS 219, FAIL 0, NOT TESTED 0.
 
 
 ## Academy
@@ -257,6 +257,46 @@ Totals: 172 test cases. PASS 172, FAIL 0, NOT TESTED 0.
 | PASS | PSP simulator (blueprint addition) moves a pending order payment to paid | finance.spec.ts |  |
 | PASS | Auditor sees finance read-only | finance.spec.ts |  |
 
+## mobile-touch.spec.ts
+
+| Status | Test case | Spec | Note |
+|---|---|---|---|
+| PASS | public menu, language switch and sign-in by tapping | mobile-touch.spec.ts |  |
+| PASS | workspace drawer navigation by tapping | mobile-touch.spec.ts |  |
+| PASS | bottom dialog fits the screen, fields are 16px, close works | mobile-touch.spec.ts |  |
+| PASS | portfolio delete button is visible without hover | mobile-touch.spec.ts |  |
+| PASS | marketplace filters sheet and sort on a phone | mobile-touch.spec.ts |  |
+| PASS | order chat input stays on screen | mobile-touch.spec.ts |  |
+| PASS | Bangla pages keep to the screen width | mobile-touch.spec.ts |  |
+| PASS | public menu, language switch and sign-in by tapping | mobile-touch.spec.ts |  |
+| PASS | workspace drawer navigation by tapping | mobile-touch.spec.ts |  |
+| PASS | bottom dialog fits the screen, fields are 16px, close works | mobile-touch.spec.ts |  |
+| PASS | portfolio delete button is visible without hover | mobile-touch.spec.ts |  |
+| PASS | marketplace filters sheet and sort on a phone | mobile-touch.spec.ts |  |
+| PASS | order chat input stays on screen | mobile-touch.spec.ts |  |
+| PASS | Bangla pages keep to the screen width | mobile-touch.spec.ts |  |
+| PASS | public menu, language switch and sign-in by tapping | mobile-touch.spec.ts |  |
+| PASS | workspace drawer navigation by tapping | mobile-touch.spec.ts |  |
+| PASS | bottom dialog fits the screen, fields are 16px, close works | mobile-touch.spec.ts |  |
+| PASS | portfolio delete button is visible without hover | mobile-touch.spec.ts |  |
+| PASS | marketplace filters sheet and sort on a phone | mobile-touch.spec.ts |  |
+| PASS | order chat input stays on screen | mobile-touch.spec.ts |  |
+| PASS | Bangla pages keep to the screen width | mobile-touch.spec.ts |  |
+| PASS | public menu, language switch and sign-in by tapping | mobile-touch.spec.ts |  |
+| PASS | workspace drawer navigation by tapping | mobile-touch.spec.ts |  |
+| PASS | bottom dialog fits the screen, fields are 16px, close works | mobile-touch.spec.ts |  |
+| PASS | portfolio delete button is visible without hover | mobile-touch.spec.ts |  |
+| PASS | marketplace filters sheet and sort on a phone | mobile-touch.spec.ts |  |
+| PASS | order chat input stays on screen | mobile-touch.spec.ts |  |
+| PASS | Bangla pages keep to the screen width | mobile-touch.spec.ts |  |
+| PASS | public menu, language switch and sign-in by tapping | mobile-touch.spec.ts |  |
+| PASS | workspace drawer navigation by tapping | mobile-touch.spec.ts |  |
+| PASS | bottom dialog fits the screen, fields are 16px, close works | mobile-touch.spec.ts |  |
+| PASS | portfolio delete button is visible without hover | mobile-touch.spec.ts |  |
+| PASS | marketplace filters sheet and sort on a phone | mobile-touch.spec.ts |  |
+| PASS | order chat input stays on screen | mobile-touch.spec.ts |  |
+| PASS | Bangla pages keep to the screen width | mobile-touch.spec.ts |  |
+
 ## Original suite: platform
 
 | Status | Test case | Spec | Note |
@@ -272,24 +312,41 @@ Totals: 172 test cases. PASS 172, FAIL 0, NOT TESTED 0.
 | PASS | Public contact form creates an enquiry that marketing can see | platform.spec.ts |  |
 | PASS | Bangla: language toggle switches the interface and numerals | platform.spec.ts |  |
 
+## audit-redesign.spec.ts
+
+| Status | Test case | Spec | Note |
+|---|---|---|---|
+| PASS | RD-AI-01 home card: chip asks, answer shows with AI label, log written, full chat continues the same conversation | audit-redesign.spec.ts |  |
+| PASS | RD-AI-02 typed question with a phone number is redacted before logging; report goes to AI review | audit-redesign.spec.ts |  |
+| PASS | RD-AI-03 lesson page: 'Ask about this lesson' opens the side sheet and answers | audit-redesign.spec.ts |  |
+| PASS | RD-AI-04 flag off hides the card and blocks /app/assistant; other roles never see the card | audit-redesign.spec.ts |  |
+| PASS | RD-AI-06 Reset demo also clears the device's chat history (no chats pointing at wiped AI logs) | audit-redesign.spec.ts |  |
+| PASS | RD-AI-05 Bangla: card and full chat render in Bangla and answer in Bangla | audit-redesign.spec.ts |  |
+| PASS | RD-CRT-01 open certificate, download PNG (file + audit), PDF button works | audit-redesign.spec.ts |  |
+| PASS | RD-CRT-02 public verify page accepts the code | audit-redesign.spec.ts |  |
+| PASS | RD-NAV-01 sign-in page tabs reach sign-up role cards and password reset | audit-redesign.spec.ts |  |
+| PASS | RD-NAV-02 phone: public dock and workspace dock menu open and navigate | audit-redesign.spec.ts |  |
+| PASS | RD-NAV-03 plans page: monthly/yearly toggle changes prices; Growth is marked most popular and sample | audit-redesign.spec.ts |  |
+| PASS | RD-FIN-01 Admin sees settlements, reconciliation and refunds read-only (no crash); Finance keeps the actions | audit-redesign.spec.ts |  |
+
 ## Interaction crawler (every control on every page, per role)
 
 Outcome meanings: RESPONDED = state or UI changed; NAVIGATED = went to a valid page; LINK = link target checked; NO-RESPONSE = nothing changed (triaged: pre-selected rows/tabs, active filters, scroll-only links, locked published forms, wallet flag locked by design (BR-012)); CLICK-FAILED = control not clickable (triaged: locked published forms, continuously animated cards).
 
 | Role | Run | Pages open | Controls | RESPONDED | NAVIGATED | LINK | NO-RESPONSE | CLICK-FAILED | Page errors |
 |---|---|---|---|---|---|---|---|---|---|
-| VIS | crawl-run2 | 16 | 291 | 136 | 14 | 125 | 2 | 0 | 0 |
-| ENT | crawl-run2 | 54 | 736 | 291 | 40 | 306 | 2 | 0 | 0 |
-| TRN | crawl-run2 | 16 | 250 | 109 | 17 | 59 | 4 | 0 | 0 |
-| INS | crawl-run1 | 31 | 270 | 154 | 13 | 65 | 2 | 0 | 2 |
-| SME | crawl-run2 | 41 | 511 | 227 | 26 | 209 | 2 | 1 | 0 |
-| SEL | crawl-run2 | 26 | 311 | 133 | 17 | 84 | 0 | 46 | 0 |
-| BUY | crawl-run2 | 26 | 264 | 137 | 11 | 79 | 0 | 1 | 0 |
-| OPS | crawl-run1 | 16 | 158 | 75 | 4 | 56 | 5 | 0 | 1 |
-| FIN | crawl-run1 | 19 | 184 | 94 | 6 | 61 | 1 | 0 | 1 |
-| SUP | crawl-run2 | 13 | 134 | 65 | 4 | 43 | 3 | 0 | 0 |
-| ADM | crawl-run2 | 57 | 563 | 340 | 23 | 128 | 6 | 12 | 0 |
-| AUD | crawl-run2 | 22 | 166 | 92 | 6 | 47 | 0 | 0 | 0 |
+| VIS | crawl-run3 | 16 | 291 | 136 | 14 | 125 | 2 | 0 | 0 |
+| ENT | crawl-run3 | 55 | 765 | 310 | 40 | 311 | 1 | 0 | 0 |
+| TRN | crawl-run3 | 16 | 250 | 109 | 17 | 59 | 4 | 0 | 0 |
+| INS | crawl-run3 | 31 | 270 | 154 | 13 | 65 | 0 | 0 | 0 |
+| SME | crawl-run3 | 41 | 511 | 228 | 26 | 209 | 0 | 1 | 0 |
+| SEL | crawl-run3 | 26 | 313 | 133 | 17 | 86 | 0 | 46 | 0 |
+| BUY | crawl-run3 | 26 | 264 | 137 | 11 | 79 | 0 | 1 | 0 |
+| OPS | crawl-run3 | 16 | 161 | 76 | 4 | 58 | 4 | 0 | 0 |
+| FIN | crawl-run3 | 19 | 187 | 95 | 6 | 61 | 0 | 0 | 0 |
+| SUP | crawl-run3 | 13 | 134 | 65 | 4 | 43 | 3 | 0 | 0 |
+| ADM | crawl-run3 | 57 | 572 | 349 | 23 | 129 | 6 | 12 | 0 |
+| AUD | crawl-run3 | 22 | 168 | 93 | 6 | 47 | 0 | 0 | 0 |
 
 ## Direct-URL access probe (scripts/audit/idor.mjs)
 
@@ -314,9 +371,15 @@ BLOCKED u_karim/SME | another buyer's checkout | /app/checkout/ord2 | Order not 
 
 | Width | Language | Pages | Overflow | Console errors |
 |---|---|---|---|---|
-| 360 | en | 135 | 0 | 0 |
-| 390 | en | 135 | 0 | 0 |
-| 768 | en | 135 | 0 | 0 |
-| 1024 | en | 135 | 0 | 0 |
-| 1440 | en | 135 | 0 | 0 |
-| 360 | bn | 135 | 0 | 0 |
+| 320 | en | 136 | 0 | 0 |
+| 360 | en | 136 | 0 | 0 |
+| 390 | en | 136 | 0 | 0 |
+| 768 | en | 136 | 0 | 0 |
+| 1024 | en | 136 | 0 | 0 |
+| 1440 | en | 136 | 0 | 0 |
+| 320 | bn | 136 | 0 | 0 |
+| 360 | bn | 136 | 0 | 0 |
+| 390 | bn | 136 | 0 | 0 |
+| 768 | bn | 136 | 0 | 0 |
+| 1024 | bn | 136 | 0 | 0 |
+| 1440 | bn | 136 | 0 | 0 |

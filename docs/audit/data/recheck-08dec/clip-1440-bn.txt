@@ -1,0 +1,338 @@
+111 pages, 1440px bn
+/
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/account
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/admin
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/admin/ai
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/admin/approvals
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/admin/configuration
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/admin/content
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/admin/data
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/admin/devops
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/admin/devops/dashboard
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/admin/flags
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/admin/integrations
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/admin/integrations/dashboard
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/admin/marketing
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/admin/marketing/dashboard
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/admin/metrics
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/admin/retention
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/admin/roles
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/admin/taxonomy
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/admin/templates
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/admin/users
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/analytics
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/analytics/impact
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/assistant
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/audit
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/audit/log
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/audit/security
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/billing
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/billing/invoices
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/billing/subscription
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/buy
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/buy/rfqs
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/buy/rfqs/new
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/buy/saved
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/checkout
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/content
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/coverage
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/finance
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/finance/adjustments
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/finance/fees
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/finance/reconciliation
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/finance/refunds
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/finance/reports
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/finance/transactions
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/incubation
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/incubation/dashboard
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/incubation/progress
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/institution
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/institution/programmes
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/institution/reports
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/learn
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/learn/certificates
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/learn/dashboard
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/mentoring
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/mentoring/sessions
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/mentors
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/milestones
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/notifications
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/ops
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/ops/disputes
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/ops/moderation
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/ops/reports
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/ops/verifications
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/orders
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/org
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/org/contracts
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/org/members
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/org/profile
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/org/units
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/payments
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/portfolio
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/sell
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/sell/earnings
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/sell/freelancer
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/sell/listings
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/sell/onboarding
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/sell/rfqs
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/sme
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/start
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/start/onboarding
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/start/pathways
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/start/readiness
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/studio
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/studio/canvas
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/studio/dashboard
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/studio/documents
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/studio/feedback
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/studio/launch
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/studio/persona
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/studio/pricing
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/studio/publish
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/studio/sme-readiness
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/studio/templates
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/support
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/support/console
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/support/dashboard
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/train
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/train/cohorts
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/app/train/marking
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/contact
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/help
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/institutions
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/login
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/marketplace
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/plans
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+   SPAN cut-by-parent -6/0 "৳০"
+   SPAN cut-by-parent -6/0 "৳৪৯৯"
+   SPAN cut-by-parent -7/0 "৳৯৯৯"
+   SPAN cut-by-parent -6/0 "৳১,৯৯৯"
+/programmes
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/register
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/register/verify
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/reset-password
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"
+/verify-certificate
+   A own-y 26>1 "Skip to content"
+   A own-x "Skip to content"

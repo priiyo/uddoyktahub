@@ -13,14 +13,14 @@ import { StatusBadge } from "@/components/shared/status";
 import { toast } from "@/components/ui/toast";
 import { METHOD_LABEL } from "@/components/shared/payment-bits";
 import { reconcile } from "@/services/billing";
-import { isReadOnly } from "@/lib/rbac";
 
 /** F-11 Reconciliation: match verified payments to the provider settlement file (SIM). Mismatches are flagged, not auto-fixed. */
 export default function Reconciliation() {
   const { tx, L, bdt, date, num } = useI18n();
   const { role } = useSession();
   const st = useApp();
-  const ro = isReadOnly(role);
+  // Reconcile and refund decisions are Finance-only (guarded in services/billing); Admin and Auditor view only.
+  const ro = role !== "FIN";
   const [sel, setSel] = useState<string[]>([]);
   const [loaded, setLoaded] = useState(false);
   const open = st.payments.filter((p) => p.status === "succeeded" && !p.reconciled);

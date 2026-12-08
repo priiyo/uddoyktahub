@@ -26,3 +26,8 @@ Boss asked for the live prototype to be checked on real phones and Safari.
 - **No physical phone and no real iOS Safari.** The cloud cannot reach real devices, and Apple's Safari only runs on Apple hardware. WebKitGTK shares Safari's engine (layout, CSS, JS) but not iOS-only behaviour: the collapsing address bar, the notch/home-bar safe areas, the on-screen keyboard pushing content, iOS date/select pickers, momentum scroll, and Apple font hinting.
 - For real-device proof: open https://uddoyktahub.vercel.app on an iPhone (Safari) and an Android phone (Chrome), or use a real-device cloud such as BrowserStack/LambdaTest (paid). Suggested 10-minute hand check: sign in, open the menu, switch to Bangla, open a dialog, type in a form field (page must not zoom), send an order message with the keyboard open, add the site to Home Screen.
 - Old iPhones: the styles (Tailwind 4) need Safari 16.4+ (iOS 16.4, March 2023). Older iPhones will show broken styling.
+
+
+## Recheck 08 Dec 2026 (after the redesigns)
+
+Re-ran on the production build after today's UI changes: device profiles iPhone SE 320 BN, iPhone 13 390 EN, Pixel 7 412 BN, Galaxy S9+ 320 EN, iPad 810 EN (136 pages each) and WebKitGTK at 390 BN and 1280 EN (136 pages each). All clean: no side-scroll, no console errors, no field under 16 px. Touch tests 35/35 pass. The new AI card, assistant page, sign-in/sign-up pages and dock were included. Real-phone hand check is still pending.

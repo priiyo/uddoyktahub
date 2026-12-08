@@ -1,6 +1,7 @@
 "use client";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { onDemoReset } from "@/store";
 
 export type ChatMsg = { id: string; who: "me" | "ai"; text: string; logId?: string; rated?: "up" | "down"; reported?: boolean; hid?: boolean };
 export type Chat = { id: string; userId: string; title: string; at: string; msgs: ChatMsg[] };
@@ -29,3 +30,6 @@ export const useAiChats = create<S>()(
     { name: "uddoyktahub-ai-chats" },
   ),
 );
+
+// "Reset demo" reseeds the data (and the AI logs these chats point to), so the device's chat history is cleared with it.
+onDemoReset(() => useAiChats.setState({ chats: [], current: null }));

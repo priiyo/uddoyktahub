@@ -1,0 +1,3 @@
+Dynamic routes not reached by crawling: /app/content/articles/[articleId], /app/orders/[orderId]/cancel, /app/sell/rfqs/[rfqId]/quote
+136 pages checked at 360px (bn)
+no issues

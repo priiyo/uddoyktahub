@@ -1,0 +1,2 @@
+WebKitGTK 1280x800 en: 136 pages; dynamic not reached: ['/app/content/articles/[articleId]', '/app/orders/[orderId]/cancel', '/app/sell/rfqs/[rfqId]/quote']
+no issues

@@ -15,7 +15,7 @@ import { OrderTrackMini } from "@/components/market/order-track";
 
 /** D08 SME / Business Owner: business operations (C), products (D), sales (A), orders (A), growth (A). */
 export function SmeHome() {
-  const { tx, L, num, bdt, date } = useI18n();
+  const { tx, L, num, bdt, date, lang } = useI18n();
   const { user, memberships } = useSession();
   const st = useApp();
   const reduce = useReducedMotion();
@@ -30,7 +30,7 @@ export function SmeHome() {
   const w = st.studios.find((x) => x.ownerId === user.id);
   const readiness = w ? Object.keys(w.readiness).filter((k) => k.startsWith("sme_") && w.readiness[k]).length : 0;
   const recs = st.listings.filter((l) => l.status === "published" && ["design", "finance", "digital", "marketing"].includes(l.category)).slice(0, 3);
-  const first = user.name.split(" ")[0];
+  const first = ((lang === "bn" ? user.nameBn : user.name) || user.name).split(" ")[0];
   return (
     <div className="mx-auto max-w-[1180px]">
       <EntHero

@@ -1,6 +1,6 @@
 # Bug fix log
 
-Generated 08 Dec 2026 05:45 UTC. Commits are on branch `claude/project-thread-5w8n0m` (see `git log`).
+Generated 08 Dec 2026 15:01 UTC. Commits are on branch `claude/project-thread-5w8n0m` (see `git log`).
 
 | ID | Severity | Fix | Files | Retest |
 |---|---|---|---|---|
@@ -42,3 +42,6 @@ Generated 08 Dec 2026 05:45 UTC. Commits are on branch `claude/project-thread-5w
 | BUG-036 | HIGH | Record rules: RFQ = buyer/buyer org/staff; course = its trainer/ADM/AUD; cohort = INS of the cohort's org, its trainer, ADM/AUD; capstone = course trainer; offer = owner/OPS/ADM/AUD | src/lib/access.ts + the 8 pages | PASS: idor.mjs 14/14 blocked, SEC-08 |
 | BUG-037 | LOW | Compact search icon until lg, full search box from lg | src/components/layout/topbar.tsx | PASS: sweep 768 en, 135 pages, no issues |
 | BUG-038 | LOW | Use minmax(0,1fr) for the main column | 22 files using lg:grid-cols-[1fr_Npx] | PASS: sweep 1024 en, 135 pages, no issues |
+| BUG-039 | LOW | Use nameBn when language is Bangla | components/academy/ai-entry.tsx, assistant-page.tsx, market/sme-home.tsx, support/support-centre.tsx | PASS: e2e RD-AI-05 |
+| BUG-040 | MEDIUM | resetDemo runs registered reset hooks; AI chat store clears itself | store/index.ts (onDemoReset), hooks/use-ai-chats.ts | PASS: e2e RD-AI-06 |
+| BUG-041 | HIGH | Actions shown only to FIN; Admin and Auditor read-only | app/app/finance/adjustments/reconciliation/refunds/page.tsx | PASS: e2e RD-FIN-01 (Admin read-only, no page errors; Finance actions still work) |

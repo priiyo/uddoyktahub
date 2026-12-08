@@ -193,7 +193,7 @@ export const CARDS = [
 
 /** Learning assistant page (/app/assistant), FR-AI-001..008, SIM-14. Clean chat layout: history on the left, one input in the middle. */
 export function AssistantPage() {
-  const { tx, L } = useI18n();
+  const { tx, L, lang } = useI18n();
   const { user } = useSession();
   const reduce = useReducedMotion();
   const { chat, busy, send: ask, setActive } = useAiChat("assistant-page");
@@ -201,7 +201,7 @@ export function AssistantPage() {
   const [q, setQ] = useState("");
   const [drawer, setDrawer] = useState(false);
   const end = useRef<HTMLDivElement>(null);
-  const first = (user?.name ?? "").split(" ")[0];
+  const first = ((lang === "bn" ? user?.nameBn : user?.name) || user?.name || "").split(" ")[0];
   useEffect(() => { end.current?.scrollIntoView({ block: "end", behavior: "smooth" }); }, [chat?.msgs.length, busy]);
   const send = (t: string) => { setQ(""); return ask(t); };
   const newChat = () => { setActive(null); setQ(""); setDrawer(false); };

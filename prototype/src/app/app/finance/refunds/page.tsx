@@ -16,7 +16,6 @@ import { EmptyState } from "@/components/ui/empty";
 import { SimNotice } from "@/components/ui/demo";
 import { toast } from "@/components/ui/toast";
 import { decideRefund, processRefund } from "@/services/billing";
-import { isReadOnly } from "@/lib/rbac";
 import type { Refund } from "@/data/types";
 
 /** F-12 Refunds with maker-checker: requester cannot approve their own refund; approved refunds run through the simulated PSP (FR-PAY-008). */
@@ -24,7 +23,8 @@ export default function Refunds() {
   const { tx, bdt, rel } = useI18n();
   const { user, role } = useSession();
   const st = useApp();
-  const ro = isReadOnly(role);
+  // Reconcile and refund decisions are Finance-only (guarded in services/billing); Admin and Auditor view only.
+  const ro = role !== "FIN";
   const [tab, setTab] = useState<"requested" | "approved" | "done">("requested");
   const [act, setAct] = useState<{ r: Refund; approve: boolean } | null>(null);
   const [note, setNote] = useState("");

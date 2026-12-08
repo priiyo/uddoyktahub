@@ -1,0 +1,3125 @@
+{
+ "role": "BUY",
+ "pages": [
+  {
+   "role": "BUY",
+   "path": "/app",
+   "pattern": "/app",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/buy",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/account",
+   "pattern": "/app/account",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/account",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/admin",
+   "pattern": "/app/admin",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/admin/ai",
+   "pattern": "/app/admin/ai",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/ai",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/admin/approvals",
+   "pattern": "/app/admin/approvals",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/approvals",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/admin/configuration",
+   "pattern": "/app/admin/configuration",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/configuration",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/admin/content",
+   "pattern": "/app/admin/content",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/content",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/admin/data",
+   "pattern": "/app/admin/data",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/data",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/admin/devops",
+   "pattern": "/app/admin/devops",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/devops",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/admin/devops/dashboard",
+   "pattern": "/app/admin/devops/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/devops/dashboard",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/admin/flags",
+   "pattern": "/app/admin/flags",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/flags",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/admin/integrations",
+   "pattern": "/app/admin/integrations",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/integrations",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/admin/integrations/dashboard",
+   "pattern": "/app/admin/integrations/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/integrations/dashboard",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/admin/marketing",
+   "pattern": "/app/admin/marketing",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/marketing",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/admin/marketing/dashboard",
+   "pattern": "/app/admin/marketing/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/marketing/dashboard",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/admin/metrics",
+   "pattern": "/app/admin/metrics",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/metrics",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/admin/retention",
+   "pattern": "/app/admin/retention",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/retention",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/admin/roles",
+   "pattern": "/app/admin/roles",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/roles",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/admin/taxonomy",
+   "pattern": "/app/admin/taxonomy",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/taxonomy",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/admin/templates",
+   "pattern": "/app/admin/templates",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/templates",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/admin/users",
+   "pattern": "/app/admin/users",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/users",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/analytics",
+   "pattern": "/app/analytics",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/analytics",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/analytics/impact",
+   "pattern": "/app/analytics/impact",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/analytics/impact",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/assistant",
+   "pattern": "/app/assistant",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/assistant",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/audit",
+   "pattern": "/app/audit",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/audit",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/audit/log",
+   "pattern": "/app/audit/log",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/audit/log",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/audit/security",
+   "pattern": "/app/audit/security",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/audit/security",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/billing",
+   "pattern": "/app/billing",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/billing/invoices",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/billing/invoices",
+   "pattern": "/app/billing/invoices",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/billing/invoices",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/billing/subscription",
+   "pattern": "/app/billing/subscription",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/billing/subscription",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy",
+   "pattern": "/app/buy",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/buy",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/rfqs",
+   "pattern": "/app/buy/rfqs",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/buy/rfqs",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/rfqs/new",
+   "pattern": "/app/buy/rfqs/[rfqId]",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/buy/rfqs/new",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/saved",
+   "pattern": "/app/buy/saved",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/buy/saved",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/checkout",
+   "pattern": "/app/checkout",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/orders",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/content",
+   "pattern": "/app/content",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/content",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/finance",
+   "pattern": "/app/finance",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/finance/adjustments",
+   "pattern": "/app/finance/adjustments",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance/adjustments",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/finance/fees",
+   "pattern": "/app/finance/fees",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance/fees",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/finance/reconciliation",
+   "pattern": "/app/finance/reconciliation",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance/reconciliation",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/finance/refunds",
+   "pattern": "/app/finance/refunds",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance/refunds",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/finance/reports",
+   "pattern": "/app/finance/reports",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance/reports",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/finance/transactions",
+   "pattern": "/app/finance/transactions",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance/transactions",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/incubation",
+   "pattern": "/app/incubation",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/incubation",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/incubation/dashboard",
+   "pattern": "/app/incubation/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/incubation/dashboard",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/incubation/progress",
+   "pattern": "/app/incubation/progress",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/incubation/progress",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/institution",
+   "pattern": "/app/institution",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/institution",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/institution/programmes",
+   "pattern": "/app/institution/programmes",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/institution/programmes",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/institution/reports",
+   "pattern": "/app/institution/reports",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/institution/reports",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/learn",
+   "pattern": "/app/learn",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/learn",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/learn/certificates",
+   "pattern": "/app/learn/certificates",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/learn/certificates",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/learn/dashboard",
+   "pattern": "/app/learn/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/learn/dashboard",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/mentoring",
+   "pattern": "/app/mentoring",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/mentoring",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/mentoring/sessions",
+   "pattern": "/app/mentoring/sessions",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/mentoring/sessions",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/mentors",
+   "pattern": "/app/mentors",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/mentors",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/milestones",
+   "pattern": "/app/milestones",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/milestones",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/notifications",
+   "pattern": "/app/notifications",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/notifications",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/ops",
+   "pattern": "/app/ops",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/ops",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/ops/disputes",
+   "pattern": "/app/ops/disputes",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/ops/disputes",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/ops/moderation",
+   "pattern": "/app/ops/moderation",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/ops/moderation",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/ops/reports",
+   "pattern": "/app/ops/reports",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/ops/reports",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/ops/verifications",
+   "pattern": "/app/ops/verifications",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/ops/verifications",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders",
+   "pattern": "/app/orders",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/orders",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/org",
+   "pattern": "/app/org",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/org/profile",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/org/contracts",
+   "pattern": "/app/org/contracts",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/org/contracts",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/org/members",
+   "pattern": "/app/org/members",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/org/members",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/org/profile",
+   "pattern": "/app/org/profile",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/org/profile",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/org/units",
+   "pattern": "/app/org/units",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/org/units",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/payments",
+   "pattern": "/app/payments",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/payments",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/portfolio",
+   "pattern": "/app/portfolio",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/portfolio",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/sell",
+   "pattern": "/app/sell",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/sell/earnings",
+   "pattern": "/app/sell/earnings",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell/earnings",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/sell/freelancer",
+   "pattern": "/app/sell/freelancer",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell/freelancer",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/sell/listings",
+   "pattern": "/app/sell/listings",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell/listings",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/sell/onboarding",
+   "pattern": "/app/sell/onboarding",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell/onboarding",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/sell/rfqs",
+   "pattern": "/app/sell/rfqs",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell/rfqs",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/sme",
+   "pattern": "/app/sme",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sme",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/start",
+   "pattern": "/app/start",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/start",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/start/onboarding",
+   "pattern": "/app/start/onboarding",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/start/onboarding",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/start/pathways",
+   "pattern": "/app/start/pathways",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/start/pathways",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/start/readiness",
+   "pattern": "/app/start/readiness",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/start/readiness",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/studio",
+   "pattern": "/app/studio",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/studio/canvas",
+   "pattern": "/app/studio/canvas",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/canvas",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/studio/dashboard",
+   "pattern": "/app/studio/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/dashboard",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/studio/documents",
+   "pattern": "/app/studio/documents",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/documents",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/studio/feedback",
+   "pattern": "/app/studio/feedback",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/feedback",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/studio/launch",
+   "pattern": "/app/studio/launch",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/launch",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/studio/persona",
+   "pattern": "/app/studio/persona",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/persona",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/studio/pricing",
+   "pattern": "/app/studio/pricing",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/pricing",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/studio/publish",
+   "pattern": "/app/studio/publish",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/publish",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/studio/sme-readiness",
+   "pattern": "/app/studio/sme-readiness",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/sme-readiness",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/studio/templates",
+   "pattern": "/app/studio/templates",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/templates",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/support",
+   "pattern": "/app/support",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/support",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/support/console",
+   "pattern": "/app/support/console",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/support/console",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/support/dashboard",
+   "pattern": "/app/support/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/support/dashboard",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/train",
+   "pattern": "/app/train",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/train",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/train/cohorts",
+   "pattern": "/app/train/cohorts",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/train/cohorts",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/train/marking",
+   "pattern": "/app/train/marking",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/train/marking",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/rfqs/new",
+   "pattern": "/app/buy/rfqs/[rfqId]",
+   "from": "/app",
+   "status": "OPEN",
+   "finalUrl": "/app/buy/rfqs/new",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders/ord2",
+   "pattern": "/app/orders/[orderId]",
+   "from": "/app",
+   "status": "OPEN",
+   "finalUrl": "/app/orders/ord2",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/marketplace/pack-farhan",
+   "pattern": "/marketplace/[listingSlug]",
+   "from": "/app",
+   "status": "OPEN",
+   "finalUrl": "/marketplace/pack-farhan",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders/ord2/messages",
+   "pattern": "/app/orders/[orderId]/messages",
+   "from": "/app/orders/ord2",
+   "status": "OPEN",
+   "finalUrl": "/app/orders/ord2/messages",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/payments/pay_ord2",
+   "pattern": "/app/payments/[intentId]",
+   "from": "/app/orders/ord2",
+   "status": "OPEN",
+   "finalUrl": "/app/payments/pay_ord2",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders/ord2/dispute",
+   "pattern": "/app/orders/[orderId]/dispute",
+   "from": "/app/orders/ord2",
+   "status": "OPEN",
+   "finalUrl": "/app/orders/ord2/dispute",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/sellers/farhan",
+   "pattern": "/sellers/[slug]",
+   "from": "/marketplace/pack-farhan",
+   "status": "OPEN",
+   "finalUrl": "/sellers/farhan",
+   "errors": []
+  },
+  {
+   "role": "BUY",
+   "path": "/legal/terms",
+   "pattern": "/legal/[doc]",
+   "from": "/marketplace/pack-farhan",
+   "status": "OPEN",
+   "finalUrl": "/legal/terms",
+   "errors": []
+  }
+ ],
+ "results": [
+  {
+   "role": "BUY",
+   "path": "/app",
+   "kind": "link",
+   "label": "Discover suppliers",
+   "href": "/marketplace",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app",
+   "kind": "link",
+   "label": "New RFQ",
+   "href": "/app/buy/rfqs/new",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app",
+   "kind": "link",
+   "label": "All orders",
+   "href": "/app/orders",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app",
+   "kind": "link",
+   "label": "Nakshi kantha cushion covers (set of 4) ORD-2026-1175 · Rahima Akter ·",
+   "href": "/app/orders/ord2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app",
+   "kind": "link",
+   "label": "Bookkeeping support for CSR micro-grants ৳72,000 ORD-2026-1101 · Shapl",
+   "href": "/app/orders/ord4",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app",
+   "kind": "link",
+   "label": "Open",
+   "href": "/app/buy/rfqs",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app",
+   "kind": "link",
+   "label": "Eid gift hampers for 120 staff RFQ-2026-0141 RA LK 2 quotes Quotes rec",
+   "href": "/app/buy/rfqs/rfq1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app",
+   "kind": "link",
+   "label": "Bookkeeping support for CSR micro-grants RFQ-2026-0120 SD HM 2 quotes ",
+   "href": "/app/buy/rfqs/rfq3",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app",
+   "kind": "link",
+   "label": "Quotes to review 1",
+   "href": "/app/buy/rfqs",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app",
+   "kind": "link",
+   "label": "Invoices to pay 0",
+   "href": "/app/billing/invoices",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app",
+   "kind": "link",
+   "label": "Saved suppliers 2",
+   "href": "/app/buy/saved",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app",
+   "kind": "link",
+   "label": "Top-rated suppliers",
+   "href": "/marketplace?sort=rating",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app",
+   "kind": "link",
+   "label": "Service Farhan Ahmed Product packaging & label design 4.8 (41) Chattog",
+   "href": "/marketplace/pack-farhan",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app",
+   "kind": "link",
+   "label": "Product Rahima Akter Corporate gift hampers with nakshi kantha 4.8 (12",
+   "href": "/marketplace/kantha_corp-rahima",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app",
+   "kind": "link",
+   "label": "Product Lima Khatun Tangail & Jamdani handloom sarees (retail/bulk) 4.",
+   "href": "/marketplace/saree-lima",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy",
+   "kind": "button:button",
+   "label": "Discover suppliers",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /marketplace"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy",
+   "kind": "button:button",
+   "label": "New RFQ",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/buy/rfqs/new"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy",
+   "kind": "button",
+   "label": "Save",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy",
+   "kind": "button",
+   "label": "Remove from saved",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy",
+   "kind": "button",
+   "label": "Remove from saved",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy",
+   "kind": "button",
+   "label": "SRS Appendix F functions on this dashboard A×2 E×2",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "UddoyktaHub home",
+   "href": "/",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Buyer dashboard D11",
+   "href": "/app/buy",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Discover suppliers",
+   "href": "/marketplace",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "RFQs & quotations",
+   "href": "/app/buy/rfqs",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Saved",
+   "href": "/app/buy/saved",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Order tracking",
+   "href": "/app/orders",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Invoices & receipts",
+   "href": "/app/billing/invoices",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Company profile",
+   "href": "/app/org/profile",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Team",
+   "href": "/app/org/members",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Notifications 1",
+   "href": "/app/notifications",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Help & support",
+   "href": "/app/support",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Prototype coverage",
+   "href": "/app/coverage",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/account",
+   "kind": "button",
+   "label": "Collapse sidebar",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Switch organization or role",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/account",
+   "kind": "button",
+   "label": "Search or jump to… Ctrl K",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/account",
+   "kind": "button",
+   "label": "বাংলায় দেখুন",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Notifications, 1 unread",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Account menu",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/account",
+   "kind": "button",
+   "label": "Dismiss announcement",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/account",
+   "kind": "tab",
+   "label": "Profile",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/account",
+   "kind": "tab",
+   "label": "Security",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/account",
+   "kind": "tab",
+   "label": "Privacy and data",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Change profile photo",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Add a photo",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/account",
+   "kind": "input",
+   "label": "Sadia Islam",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/account",
+   "kind": "input",
+   "label": "সাদিয়া ইসলাম",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/account",
+   "kind": "input",
+   "label": "01310000606",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/account",
+   "kind": "select",
+   "label": "Dhaka Chattogram Rajshahi Khulna Sylhet Barishal Rangpur Mymensingh Ga",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/account",
+   "kind": "select",
+   "label": "English বাংলা",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select en->bn"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Save profile",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/billing/invoices",
+   "kind": "button:button",
+   "label": "To pay ৳0 0 invoices",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/billing/invoices",
+   "kind": "button:button",
+   "label": "Paid so far ৳81,250 3 invoices",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/billing/invoices",
+   "kind": "tab",
+   "label": "To pay 0",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/billing/invoices",
+   "kind": "tab",
+   "label": "Paid 3",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/billing/invoices",
+   "kind": "tab",
+   "label": "All 3",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/billing/invoices",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/billing/invoices",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:invoices-DEMO.csv"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/billing/invoices",
+   "kind": "button",
+   "label": "Total",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/billing/invoices",
+   "kind": "button",
+   "label": "Due",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/billing/invoices",
+   "kind": "button:button",
+   "label": "To pay ৳0 0 invoices",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/billing/invoices",
+   "kind": "button:button",
+   "label": "Paid so far ৳81,250 3 invoices",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/billing/invoices",
+   "kind": "tab",
+   "label": "To pay 0",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/billing/invoices",
+   "kind": "tab",
+   "label": "Paid 3",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/billing/invoices",
+   "kind": "tab",
+   "label": "All 3",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/billing/invoices",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/billing/invoices",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:invoices-DEMO.csv"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/billing/invoices",
+   "kind": "button",
+   "label": "Total",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/billing/invoices",
+   "kind": "button",
+   "label": "Due",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/billing/subscription",
+   "kind": "link",
+   "label": "Invoices",
+   "href": "/app/billing/invoices",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/billing/subscription",
+   "kind": "button:button",
+   "label": "Invoices",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/billing/invoices"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/billing/subscription",
+   "kind": "tab",
+   "label": "Monthly",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/billing/subscription",
+   "kind": "tab",
+   "label": "Yearly · 2 months free",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/billing/subscription",
+   "kind": "button:button",
+   "label": "Current plan",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/billing/subscription",
+   "kind": "button:button",
+   "label": "Choose Starter",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/billing/subscription",
+   "kind": "button:button",
+   "label": "Choose Growth",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/billing/subscription",
+   "kind": "button:button",
+   "label": "Choose Pro",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy",
+   "kind": "link",
+   "label": "Discover suppliers",
+   "href": "/marketplace",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy",
+   "kind": "link",
+   "label": "New RFQ",
+   "href": "/app/buy/rfqs/new",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy",
+   "kind": "link",
+   "label": "All orders",
+   "href": "/app/orders",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy",
+   "kind": "link",
+   "label": "Nakshi kantha cushion covers (set of 4) ORD-2026-1175 · Rahima Akter ·",
+   "href": "/app/orders/ord2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy",
+   "kind": "link",
+   "label": "Bookkeeping support for CSR micro-grants ৳72,000 ORD-2026-1101 · Shapl",
+   "href": "/app/orders/ord4",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy",
+   "kind": "link",
+   "label": "Open",
+   "href": "/app/buy/rfqs",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy",
+   "kind": "link",
+   "label": "Eid gift hampers for 120 staff RFQ-2026-0141 RA LK 2 quotes Quotes rec",
+   "href": "/app/buy/rfqs/rfq1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy",
+   "kind": "link",
+   "label": "Bookkeeping support for CSR micro-grants RFQ-2026-0120 SD HM 2 quotes ",
+   "href": "/app/buy/rfqs/rfq3",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy",
+   "kind": "link",
+   "label": "Quotes to review 1",
+   "href": "/app/buy/rfqs",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy",
+   "kind": "link",
+   "label": "Invoices to pay 0",
+   "href": "/app/billing/invoices",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy",
+   "kind": "link",
+   "label": "Saved suppliers 2",
+   "href": "/app/buy/saved",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy",
+   "kind": "link",
+   "label": "Top-rated suppliers",
+   "href": "/marketplace?sort=rating",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy",
+   "kind": "link",
+   "label": "Service Farhan Ahmed Product packaging & label design 4.8 (41) Chattog",
+   "href": "/marketplace/pack-farhan",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy",
+   "kind": "link",
+   "label": "Product Rahima Akter Corporate gift hampers with nakshi kantha 4.8 (12",
+   "href": "/marketplace/kantha_corp-rahima",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy",
+   "kind": "link",
+   "label": "Product Lima Khatun Tangail & Jamdani handloom sarees (retail/bulk) 4.",
+   "href": "/marketplace/saree-lima",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy",
+   "kind": "button:button",
+   "label": "Discover suppliers",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /marketplace"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy",
+   "kind": "button:button",
+   "label": "New RFQ",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/buy/rfqs/new"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy",
+   "kind": "button",
+   "label": "Save",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy",
+   "kind": "button",
+   "label": "Remove from saved",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy",
+   "kind": "button",
+   "label": "Remove from saved",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy",
+   "kind": "button",
+   "label": "SRS Appendix F functions on this dashboard A×2 E×2",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/rfqs",
+   "kind": "link",
+   "label": "New RFQ",
+   "href": "/app/buy/rfqs/new",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/rfqs",
+   "kind": "button:button",
+   "label": "New RFQ",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/buy/rfqs/new"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/rfqs",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/rfqs",
+   "kind": "button",
+   "label": "Deadline",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/rfqs/new",
+   "kind": "link",
+   "label": "RFQs",
+   "href": "/app/buy/rfqs",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "1 What you need",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "2 Budget & timing",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "3 Who can quote",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/rfqs/new",
+   "kind": "input",
+   "label": "e.g. Eid gift hampers for 120 staff",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/rfqs/new",
+   "kind": "select",
+   "label": "Design & Branding Digital Marketing Web & Tech Accounts & Compliance W",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select design->marketing"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/rfqs/new",
+   "kind": "textarea",
+   "label": "",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button",
+   "label": "Drop a file or click to upload .pdf .jpg .jpeg .png .docx .xlsx · max ",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "filechooser"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "Back",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "Save draft",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/buy/rfqs/rfq_gyvogfv3t"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "Continue",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/saved",
+   "kind": "link",
+   "label": "Browse marketplace",
+   "href": "/marketplace",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/saved",
+   "kind": "link",
+   "label": "Product Rahima Akter Corporate gift hampers with nakshi kantha 4.8 (12",
+   "href": "/marketplace/kantha_corp-rahima",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/saved",
+   "kind": "link",
+   "label": "Product Lima Khatun Tangail & Jamdani handloom sarees (retail/bulk) 4.",
+   "href": "/marketplace/saree-lima",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/saved",
+   "kind": "link",
+   "label": "See all",
+   "href": "/marketplace",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/saved",
+   "kind": "link",
+   "label": "Service Farhan Ahmed Logo & brand identity for small businesses 4.9 (8",
+   "href": "/marketplace/logo-farhan",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/saved",
+   "kind": "link",
+   "label": "Product Rahima Akter Hand-stitched nakshi kantha cushion covers (set o",
+   "href": "/marketplace/kantha-rahima",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/saved",
+   "kind": "link",
+   "label": "Service Priya Saha Product photography for e-commerce 4.9 (52) Dhaka F",
+   "href": "/marketplace/photo-priya",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/saved",
+   "kind": "link",
+   "label": "Service Tanvir Hasan In-house digital marketing workshop for SMEs 4.9 ",
+   "href": "/marketplace/mkt_train-tanvir",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/saved",
+   "kind": "button:button",
+   "label": "Browse marketplace",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /marketplace"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/saved",
+   "kind": "button:button",
+   "label": "Clear all",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/saved",
+   "kind": "button",
+   "label": "Remove from saved",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/saved",
+   "kind": "button",
+   "label": "Remove from saved",
+   "nth": 1,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/saved",
+   "kind": "button",
+   "label": "Save",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/saved",
+   "kind": "button",
+   "label": "Save",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/saved",
+   "kind": "button",
+   "label": "Save",
+   "nth": 2,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/saved",
+   "kind": "button",
+   "label": "Save",
+   "nth": 3,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "2 In progress",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "1 Completed",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "1 Cancelled / disputes",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "Active 2",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "Completed 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "Cancelled & disputes 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "All 4",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:orders-DEMO.csv"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders",
+   "kind": "button",
+   "label": "Amount",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders",
+   "kind": "button",
+   "label": "Created",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/notifications",
+   "kind": "link",
+   "label": "Order delivered ORD-2026-1175 was marked delivered. Please confirm or ",
+   "href": "/app/orders/ord2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/notifications",
+   "kind": "button:button",
+   "label": "Mark all read",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/notifications",
+   "kind": "tab",
+   "label": "All 1",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/notifications",
+   "kind": "tab",
+   "label": "Unread 1",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/notifications",
+   "kind": "tab",
+   "label": "Preferences",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "2 In progress",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "1 Completed",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "1 Cancelled / disputes",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "Active 2",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "Completed 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "Cancelled & disputes 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "All 4",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:orders-DEMO.csv"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders",
+   "kind": "button",
+   "label": "Amount",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders",
+   "kind": "button",
+   "label": "Created",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/org",
+   "kind": "link",
+   "label": "Team",
+   "href": "/app/org/members",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/org/profile",
+   "kind": "button:button",
+   "label": "Save changes",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "Meghna Textiles Ltd.",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "মেঘনা টেক্সটাইলস লিমিটেড",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "corporate",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/org/profile",
+   "kind": "select",
+   "label": "Dhaka Chattogram Rajshahi Khulna Sylhet Barishal Rangpur Mymensingh Ga",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select Gazipur->Dhaka"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "TRAD/DNCC/012345/2026",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "123456789012",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/org/members",
+   "kind": "button:button",
+   "label": "Invite member",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/org/members",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/org/members",
+   "kind": "select",
+   "label": "Role",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->INS"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/org/profile",
+   "kind": "link",
+   "label": "Team",
+   "href": "/app/org/members",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/org/profile",
+   "kind": "button:button",
+   "label": "Save changes",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "Meghna Textiles Ltd.",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "মেঘনা টেক্সটাইলস লিমিটেড",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "corporate",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/org/profile",
+   "kind": "select",
+   "label": "Dhaka Chattogram Rajshahi Khulna Sylhet Barishal Rangpur Mymensingh Ga",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select Gazipur->Dhaka"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "TRAD/DNCC/012345/2026",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "123456789012",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/org/units",
+   "kind": "input",
+   "label": "New unit name",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/org/units",
+   "kind": "button:submit",
+   "label": "Add",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/org/units",
+   "kind": "button:button",
+   "label": "Delete Procurement",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/org/units",
+   "kind": "button:button",
+   "label": "Delete CSR",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/payments",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/payments",
+   "kind": "select",
+   "label": "Status",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->succeeded"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/payments",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:my-payments-DEMO.csv"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/payments",
+   "kind": "button",
+   "label": "Amount",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/payments",
+   "kind": "button",
+   "label": "When",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/support",
+   "kind": "input",
+   "label": "Search help",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "refund",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "certificate",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "bKash",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "quote",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Your latest ticket · TCK-2026-0281 6 days ago Need VAT invoice for ord",
+   "nth": 0,
+   "outcome": "CLICK-FAILED",
+   "note": "TimeoutError: locator.click: Timeout 3000ms exceeded."
+  },
+  {
+   "role": "BUY",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Getting started",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Learning",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Selling",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Buying",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Payments",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Account",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Resources",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Create your account and verify your phone Getting started",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "One account, several roles Getting started",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "How certificates are issued and checked Learning",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "From Business Studio offer to marketplace listing Selling",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "When is an order counted as paid? Payments",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Cancellations and refunds Payments",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Requesting quotations (RFQ) Buying",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Your data and privacy choices Account",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "New ticket",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/support",
+   "kind": "button",
+   "label": "Need VAT invoice for order Resolved TCK-2026-0281 · 6 days ago",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Open a ticket",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/rfqs/new",
+   "kind": "link",
+   "label": "RFQs",
+   "href": "/app/buy/rfqs",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "1 What you need",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "2 Budget & timing",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "3 Who can quote",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/rfqs/new",
+   "kind": "input",
+   "label": "e.g. Eid gift hampers for 120 staff",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/rfqs/new",
+   "kind": "select",
+   "label": "Design & Branding Digital Marketing Web & Tech Accounts & Compliance W",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select design->marketing"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/rfqs/new",
+   "kind": "textarea",
+   "label": "",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button",
+   "label": "Drop a file or click to upload .pdf .jpg .jpeg .png .docx .xlsx · max ",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "filechooser"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "Back",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "Save draft",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/buy/rfqs/rfq_zaus72ccn"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "Continue",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders/ord2",
+   "kind": "link",
+   "label": "Orders",
+   "href": "/app/orders",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders/ord2",
+   "kind": "link",
+   "label": "Messages",
+   "href": "/app/orders/ord2/messages",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders/ord2",
+   "kind": "link",
+   "label": "View",
+   "href": "/marketplace/kantha-rahima",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders/ord2",
+   "kind": "link",
+   "label": "PAY-2026-5001 nagad · 26 Nov, 16:00 Succeeded",
+   "href": "/app/payments/pay_ord2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders/ord2",
+   "kind": "link",
+   "label": "Problem with this order? Open a dispute Possible until 13 Dec, 16:00",
+   "href": "/app/orders/ord2/dispute",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders/ord2",
+   "kind": "button:button",
+   "label": "Messages",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/orders/ord2/messages"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders/ord2",
+   "kind": "button:button",
+   "label": "Request revision",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders/ord2",
+   "kind": "button:button",
+   "label": "Accept & complete",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders/ord2",
+   "kind": "input",
+   "label": "Note",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders/ord2",
+   "kind": "button:submit",
+   "label": "Add note",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders/ord2",
+   "kind": "button:button",
+   "label": "View receipt RCT-2026-1175",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/marketplace/pack-farhan",
+   "kind": "link",
+   "label": "Marketplace",
+   "href": "/marketplace",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/marketplace/pack-farhan",
+   "kind": "link",
+   "label": "Design & Branding",
+   "href": "/marketplace?cat=design",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/marketplace/pack-farhan",
+   "kind": "link",
+   "label": "FA Farhan Ahmed",
+   "href": "/sellers/farhan",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/marketplace/pack-farhan",
+   "kind": "link",
+   "label": "Service Farhan Ahmed Logo & brand identity for small businesses 4.9 (8",
+   "href": "/marketplace/logo-farhan",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/marketplace/pack-farhan",
+   "kind": "button",
+   "label": "Save",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/marketplace/pack-farhan",
+   "kind": "button",
+   "label": "Save",
+   "nth": 1,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "BUY",
+   "path": "/marketplace/pack-farhan",
+   "kind": "tab",
+   "label": "Basic",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/marketplace/pack-farhan",
+   "kind": "tab",
+   "label": "Standard",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/marketplace/pack-farhan",
+   "kind": "tab",
+   "label": "Premium",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/marketplace/pack-farhan",
+   "kind": "button:button",
+   "label": "Continue (৳9,500)",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/marketplace/pack-farhan",
+   "kind": "button:button",
+   "label": "Ask the seller",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/marketplace/pack-farhan",
+   "kind": "button",
+   "label": "Report this listing",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders/ord2/messages",
+   "kind": "link",
+   "label": "Orders",
+   "href": "/app/orders",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders/ord2/messages",
+   "kind": "link",
+   "label": "ORD-2026-1175",
+   "href": "/app/orders/ord2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders/ord2/messages",
+   "kind": "button:button",
+   "label": "Attach file (DEMO)",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders/ord2/messages",
+   "kind": "input",
+   "label": "Message",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders/ord2/messages",
+   "kind": "button:submit",
+   "label": "Send",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/payments/pay_ord2",
+   "kind": "link",
+   "label": "Payments",
+   "href": "/app/payments",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/payments/pay_ord2",
+   "kind": "link",
+   "label": "ORD-2026-1175",
+   "href": "/app/orders/ord2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders/ord2/dispute",
+   "kind": "link",
+   "label": "Orders",
+   "href": "/app/orders",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders/ord2/dispute",
+   "kind": "link",
+   "label": "ORD-2026-1175",
+   "href": "/app/orders/ord2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders/ord2/dispute",
+   "kind": "link",
+   "label": "Back",
+   "href": "/app/orders/ord2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders/ord2/dispute",
+   "kind": "textarea",
+   "label": "",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders/ord2/dispute",
+   "kind": "button",
+   "label": "Drop a file or click to upload .pdf .jpg .jpeg .png .docx .xlsx · max ",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "filechooser"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders/ord2/dispute",
+   "kind": "button:button",
+   "label": "Back",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/orders/ord2"
+  },
+  {
+   "role": "BUY",
+   "path": "/app/orders/ord2/dispute",
+   "kind": "button:button",
+   "label": "Open dispute",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/sellers/farhan",
+   "kind": "link",
+   "label": "Service Farhan Ahmed Logo & brand identity for small businesses 4.9 (8",
+   "href": "/marketplace/logo-farhan",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/sellers/farhan",
+   "kind": "link",
+   "label": "Service Farhan Ahmed Product packaging & label design 4.8 (41) Chattog",
+   "href": "/marketplace/pack-farhan",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/sellers/farhan",
+   "kind": "button",
+   "label": "Save",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "BUY",
+   "path": "/sellers/farhan",
+   "kind": "button",
+   "label": "Save",
+   "nth": 1,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "BUY",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Terms of Use",
+   "href": "/legal/terms",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Privacy Notice",
+   "href": "/legal/privacy",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Cancellation & Refund Policy",
+   "href": "/legal/refunds",
+   "outcome": "LINK"
+  },
+  {
+   "role": "BUY",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Seller Terms",
+   "href": "/legal/seller-terms",
+   "outcome": "LINK"
+  }
+ ]
+}

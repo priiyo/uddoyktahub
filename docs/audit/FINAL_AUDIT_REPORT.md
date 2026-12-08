@@ -6,6 +6,24 @@ Run: 07 Dec 2026 23:33 UTC to 08 Dec 2026 ~02:40 UTC (overnight, autonomous). Br
 
 This is a frontend-only prototype. Everything below was tested in the browser against the simulated data layer. It says nothing about production-grade security: a real backend must repeat every access check.
 
+## Recheck after the 08 Dec redesigns (08 Dec 2026, 12:56 to ~15:10 UTC)
+
+Asked by you after today's UI changes (glass navbar + mobile dock, new sign-in/sign-up pages with 3D role cards, pricing Growth card, F1 logo, hero phone speed, Hind Siliguri Bangla font + heading clipping fix, learner AI assistant (Home card, /app/assistant, lesson sheet), premium certificate PNG/PDF, dialog animation, phone/Safari fixes). Same tooling as the overnight audit, on the production build of main at `ea874fd` plus the fixes below.
+
+| Check | Result |
+|---|---|
+| Full e2e suite (old 207 + 12 new tests in `e2e/audit-redesign.spec.ts` for the AI assistant, certificate, auth pages, dock, pricing, finance roles) | 219/219 pass |
+| Layout sweep, 136 pages, 320/360/390/768/1024/1440 px, English and Bangla (12 runs) | 0 side-scroll, 0 console errors |
+| Bangla text-clipping scan (new `scripts/audit/clip.mjs`), 360 + 1440 BN, 360 EN | 0 real clipping (2 hits checked by screenshot: the countdown digit roll and pricing figure, both intended) |
+| Link sweep: every sidebar link + first row + every in-page link, 13 personas | 0 dead links, 0 "no access", 0 not found |
+| Click crawl: every button/tab/link per page, 12 roles, 3,886 controls | 1 real bug (BUG-041); everything else matches the overnight triage list (pre-selected tabs, disabled until filled, controls that only exist once, e.g. AI suggestion chips that disappear after the first question) |
+| Phone/tablet profiles: iPhone SE 320 BN, iPhone 13 390 EN, Pixel 7 412 BN, Galaxy S9+ 320 EN, iPad 810 EN | 0 issues, 0 fields under 16 px |
+| Safari engine (WebKitGTK): 136 pages at 390 BN and 1280 EN | 0 issues |
+
+Bugs found and fixed in this recheck: BUG-039 (Bangla greeting showed the English first name in the AI card, assistant page, SME home and support), BUG-040 ("Reset demo" left old AI chats pointing at deleted AI log records), BUG-041 (Admin saw Finance-only settlement/reconcile/refund buttons that threw an uncaught "Not allowed" error on click; now Finance-only, Admin and Auditor read-only). Details in `BUG_REGISTER.md`; raw outputs in `data/recheck-08dec/` and `data/crawl-run3/`.
+
+Still not done: a hand check on a real iPhone (Safari) and a real Android phone. The cloud cannot reach physical devices (see `DEVICE_SAFARI_TEST.md`).
+
 ## 1. Coverage
 
 | Area | Identified | Exercised | Notes |

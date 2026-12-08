@@ -1,0 +1,3162 @@
+{
+ "role": "INS",
+ "pages": [
+  {
+   "role": "INS",
+   "path": "/app",
+   "pattern": "/app",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/institution",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/account",
+   "pattern": "/app/account",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/account",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/admin",
+   "pattern": "/app/admin",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/admin/ai",
+   "pattern": "/app/admin/ai",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/ai",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/admin/approvals",
+   "pattern": "/app/admin/approvals",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/approvals",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/admin/configuration",
+   "pattern": "/app/admin/configuration",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/configuration",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/admin/content",
+   "pattern": "/app/admin/content",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/content",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/admin/data",
+   "pattern": "/app/admin/data",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/data",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/admin/devops",
+   "pattern": "/app/admin/devops",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/devops",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/admin/devops/dashboard",
+   "pattern": "/app/admin/devops/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/devops/dashboard",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/admin/flags",
+   "pattern": "/app/admin/flags",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/flags",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/admin/integrations",
+   "pattern": "/app/admin/integrations",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/integrations",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/admin/integrations/dashboard",
+   "pattern": "/app/admin/integrations/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/integrations/dashboard",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/admin/marketing",
+   "pattern": "/app/admin/marketing",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/marketing",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/admin/marketing/dashboard",
+   "pattern": "/app/admin/marketing/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/marketing/dashboard",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/admin/metrics",
+   "pattern": "/app/admin/metrics",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/metrics",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/admin/retention",
+   "pattern": "/app/admin/retention",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/retention",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/admin/roles",
+   "pattern": "/app/admin/roles",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/roles",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/admin/taxonomy",
+   "pattern": "/app/admin/taxonomy",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/taxonomy",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/admin/templates",
+   "pattern": "/app/admin/templates",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/templates",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/admin/users",
+   "pattern": "/app/admin/users",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/users",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/analytics",
+   "pattern": "/app/analytics",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/analytics",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/analytics/impact",
+   "pattern": "/app/analytics/impact",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/analytics/impact",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/assistant",
+   "pattern": "/app/assistant",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/assistant",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/audit",
+   "pattern": "/app/audit",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/audit",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/audit/log",
+   "pattern": "/app/audit/log",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/audit/log",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/audit/security",
+   "pattern": "/app/audit/security",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/audit/security",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/billing",
+   "pattern": "/app/billing",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/billing/invoices",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/billing/invoices",
+   "pattern": "/app/billing/invoices",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/billing/invoices",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/billing/subscription",
+   "pattern": "/app/billing/subscription",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/billing/subscription",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy",
+   "pattern": "/app/buy",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/buy",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/rfqs",
+   "pattern": "/app/buy/rfqs",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/buy/rfqs",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/rfqs/new",
+   "pattern": "/app/buy/rfqs/[rfqId]",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/buy/rfqs/new",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/saved",
+   "pattern": "/app/buy/saved",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/buy/saved",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/checkout",
+   "pattern": "/app/checkout",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/orders",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/content",
+   "pattern": "/app/content",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/content",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/finance",
+   "pattern": "/app/finance",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/finance/adjustments",
+   "pattern": "/app/finance/adjustments",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance/adjustments",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/finance/fees",
+   "pattern": "/app/finance/fees",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance/fees",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/finance/reconciliation",
+   "pattern": "/app/finance/reconciliation",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance/reconciliation",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/finance/refunds",
+   "pattern": "/app/finance/refunds",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance/refunds",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/finance/reports",
+   "pattern": "/app/finance/reports",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance/reports",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/finance/transactions",
+   "pattern": "/app/finance/transactions",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance/transactions",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/incubation",
+   "pattern": "/app/incubation",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/incubation",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/incubation/dashboard",
+   "pattern": "/app/incubation/dashboard",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/incubation/dashboard",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/incubation/progress",
+   "pattern": "/app/incubation/progress",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/incubation/progress",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution",
+   "pattern": "/app/institution",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/institution",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution/programmes",
+   "pattern": "/app/institution/programmes",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/institution/programmes",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution/reports",
+   "pattern": "/app/institution/reports",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/institution/reports",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/learn",
+   "pattern": "/app/learn",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/learn",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/learn/certificates",
+   "pattern": "/app/learn/certificates",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/learn/certificates",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/learn/dashboard",
+   "pattern": "/app/learn/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/learn/dashboard",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/mentoring",
+   "pattern": "/app/mentoring",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/mentoring",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/mentoring/sessions",
+   "pattern": "/app/mentoring/sessions",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/mentoring/sessions",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/mentors",
+   "pattern": "/app/mentors",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/mentors",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/milestones",
+   "pattern": "/app/milestones",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/milestones",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/notifications",
+   "pattern": "/app/notifications",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/notifications",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/ops",
+   "pattern": "/app/ops",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/ops",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/ops/disputes",
+   "pattern": "/app/ops/disputes",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/ops/disputes",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/ops/moderation",
+   "pattern": "/app/ops/moderation",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/ops/moderation",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/ops/reports",
+   "pattern": "/app/ops/reports",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/ops/reports",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/ops/verifications",
+   "pattern": "/app/ops/verifications",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/ops/verifications",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/orders",
+   "pattern": "/app/orders",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/orders",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/org",
+   "pattern": "/app/org",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/org/profile",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/org/contracts",
+   "pattern": "/app/org/contracts",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/org/contracts",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/org/members",
+   "pattern": "/app/org/members",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/org/members",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/org/profile",
+   "pattern": "/app/org/profile",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/org/profile",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/org/units",
+   "pattern": "/app/org/units",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/org/units",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/payments",
+   "pattern": "/app/payments",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/payments",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/portfolio",
+   "pattern": "/app/portfolio",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/portfolio",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/sell",
+   "pattern": "/app/sell",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/sell/earnings",
+   "pattern": "/app/sell/earnings",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell/earnings",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/sell/freelancer",
+   "pattern": "/app/sell/freelancer",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell/freelancer",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/sell/listings",
+   "pattern": "/app/sell/listings",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell/listings",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/sell/onboarding",
+   "pattern": "/app/sell/onboarding",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell/onboarding",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/sell/rfqs",
+   "pattern": "/app/sell/rfqs",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell/rfqs",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/sme",
+   "pattern": "/app/sme",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sme",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/start",
+   "pattern": "/app/start",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/start",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/start/onboarding",
+   "pattern": "/app/start/onboarding",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/start/onboarding",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/start/pathways",
+   "pattern": "/app/start/pathways",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/start/pathways",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/start/readiness",
+   "pattern": "/app/start/readiness",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/start/readiness",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/studio",
+   "pattern": "/app/studio",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/studio/canvas",
+   "pattern": "/app/studio/canvas",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/canvas",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/studio/dashboard",
+   "pattern": "/app/studio/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/dashboard",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/studio/documents",
+   "pattern": "/app/studio/documents",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/documents",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/studio/feedback",
+   "pattern": "/app/studio/feedback",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/feedback",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/studio/launch",
+   "pattern": "/app/studio/launch",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/launch",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/studio/persona",
+   "pattern": "/app/studio/persona",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/persona",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/studio/pricing",
+   "pattern": "/app/studio/pricing",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/pricing",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/studio/publish",
+   "pattern": "/app/studio/publish",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/publish",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/studio/sme-readiness",
+   "pattern": "/app/studio/sme-readiness",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/sme-readiness",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/studio/templates",
+   "pattern": "/app/studio/templates",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/templates",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/support",
+   "pattern": "/app/support",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/support",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/support/console",
+   "pattern": "/app/support/console",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/support/console",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/support/dashboard",
+   "pattern": "/app/support/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/support/dashboard",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/train",
+   "pattern": "/app/train",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/train",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/train/cohorts",
+   "pattern": "/app/train/cohorts",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/train/cohorts",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/train/marking",
+   "pattern": "/app/train/marking",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/train/marking",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution/cohorts/ch_raj1/learners",
+   "pattern": "/app/institution/cohorts/[cohortId]/learners",
+   "from": "/app",
+   "status": "OPEN",
+   "finalUrl": "/app/institution/cohorts/ch_raj1/learners",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/rfqs/new",
+   "pattern": "/app/buy/rfqs/[rfqId]",
+   "from": "/app/buy",
+   "status": "OPEN",
+   "finalUrl": "/app/buy/rfqs/new",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/marketplace/logo-farhan",
+   "pattern": "/marketplace/[listingSlug]",
+   "from": "/app/buy/saved",
+   "status": "OPEN",
+   "finalUrl": "/marketplace/logo-farhan",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution/cohorts/ch_raj1",
+   "pattern": "/app/institution/cohorts/[cohortId]",
+   "from": "/app/institution/cohorts/ch_raj1/learners",
+   "status": "OPEN",
+   "finalUrl": "/app/institution/cohorts/ch_raj1",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/sellers/farhan",
+   "pattern": "/sellers/[slug]",
+   "from": "/marketplace/logo-farhan",
+   "status": "OPEN",
+   "finalUrl": "/sellers/farhan",
+   "errors": []
+  },
+  {
+   "role": "INS",
+   "path": "/legal/terms",
+   "pattern": "/legal/[doc]",
+   "from": "/marketplace/logo-farhan",
+   "status": "OPEN",
+   "finalUrl": "/legal/terms",
+   "errors": []
+  }
+ ],
+ "results": [
+  {
+   "role": "INS",
+   "path": "/app",
+   "kind": "link",
+   "label": "Sponsor report",
+   "href": "/app/institution/reports",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app",
+   "kind": "link",
+   "label": "New programme",
+   "href": "/app/institution/programmes?new=1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app",
+   "kind": "link",
+   "label": "Manage",
+   "href": "/app/institution/programmes",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app",
+   "kind": "link",
+   "label": "Youth Enterprise Programme 2026 24 Sept – 23 Mar · Rajshahi, Rangpur, ",
+   "href": "/app/institution/programmes?open=p_youth26",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app",
+   "kind": "link",
+   "label": "Women in Craft Enterprise 22 Dec – 7 May · Rajshahi, Jashore Draft Ben",
+   "href": "/app/institution/programmes?open=p_women",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app",
+   "kind": "link",
+   "label": "Invite beneficiaries in bulk Upload a CSV or add learners to a cohort.",
+   "href": "/app/institution/cohorts/ch_raj1/learners",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution",
+   "kind": "button:button",
+   "label": "Sponsor report",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/institution/reports"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution",
+   "kind": "button:button",
+   "label": "New programme",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/institution/programmes?new=1"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution",
+   "kind": "button",
+   "label": "SRS Appendix F functions on this dashboard A×4 C×1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "UddoyktaHub home",
+   "href": "/",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Institution dashboard D03",
+   "href": "/app/institution",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Programmes & cohorts",
+   "href": "/app/institution/programmes",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Sponsor reports",
+   "href": "/app/institution/reports",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Impact analytics D15",
+   "href": "/app/analytics/impact",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Incubation D12",
+   "href": "/app/incubation/dashboard",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Profile & verification",
+   "href": "/app/org/profile",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Members & roles",
+   "href": "/app/org/members",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Units",
+   "href": "/app/org/units",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Contracts",
+   "href": "/app/org/contracts",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "RFQs",
+   "href": "/app/buy/rfqs",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Orders",
+   "href": "/app/orders",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Invoices",
+   "href": "/app/billing/invoices",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Notifications 1",
+   "href": "/app/notifications",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Help & support",
+   "href": "/app/support",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Prototype coverage",
+   "href": "/app/coverage",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/account",
+   "kind": "button",
+   "label": "Collapse sidebar",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Switch organization or role",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/account",
+   "kind": "button",
+   "label": "Search or jump to… Ctrl K",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/account",
+   "kind": "button",
+   "label": "বাংলায় দেখুন",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Notifications, 1 unread",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "INS",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Account menu",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "INS",
+   "path": "/app/account",
+   "kind": "button",
+   "label": "Dismiss announcement",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "INS",
+   "path": "/app/account",
+   "kind": "tab",
+   "label": "Profile",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "INS",
+   "path": "/app/account",
+   "kind": "tab",
+   "label": "Security",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "INS",
+   "path": "/app/account",
+   "kind": "tab",
+   "label": "Privacy and data",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "INS",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Change profile photo",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "INS",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Add a photo",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "INS",
+   "path": "/app/account",
+   "kind": "input",
+   "label": "Dr. Nusrat Jahan",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "INS",
+   "path": "/app/account",
+   "kind": "input",
+   "label": "ড. নুসরাত জাহান",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "INS",
+   "path": "/app/account",
+   "kind": "input",
+   "label": "01910000303",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "INS",
+   "path": "/app/account",
+   "kind": "select",
+   "label": "Dhaka Chattogram Rajshahi Khulna Sylhet Barishal Rangpur Mymensingh Ga",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "INS",
+   "path": "/app/account",
+   "kind": "select",
+   "label": "English বাংলা",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select en->bn"
+  },
+  {
+   "role": "INS",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Save profile",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "INS",
+   "path": "/app/analytics",
+   "kind": "button:button",
+   "label": "CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:analytics-gmv-by-district.csv"
+  },
+  {
+   "role": "INS",
+   "path": "/app/analytics",
+   "kind": "select",
+   "label": "Orders (count) GMV, paid orders (BDT) Enrolments Certificates Support ",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select gmv->orders"
+  },
+  {
+   "role": "INS",
+   "path": "/app/analytics",
+   "kind": "select",
+   "label": "District Category Status Month",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select district->category"
+  },
+  {
+   "role": "INS",
+   "path": "/app/analytics/impact",
+   "kind": "button",
+   "label": "SRS Appendix F functions on this dashboard A×4 C×1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/billing/invoices",
+   "kind": "button:button",
+   "label": "To pay ৳2,87,500 1 invoice",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "INS",
+   "path": "/app/billing/invoices",
+   "kind": "button:button",
+   "label": "Paid so far ৳7,12,800 2 invoices",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/billing/invoices",
+   "kind": "tab",
+   "label": "To pay 1",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "INS",
+   "path": "/app/billing/invoices",
+   "kind": "tab",
+   "label": "Paid 2",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/billing/invoices",
+   "kind": "tab",
+   "label": "All 3",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/billing/invoices",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "INS",
+   "path": "/app/billing/invoices",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:invoices-DEMO.csv"
+  },
+  {
+   "role": "INS",
+   "path": "/app/billing/invoices",
+   "kind": "button",
+   "label": "Total",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/billing/invoices",
+   "kind": "button",
+   "label": "Due",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/billing/invoices",
+   "kind": "button:button",
+   "label": "To pay ৳2,87,500 1 invoice",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "INS",
+   "path": "/app/billing/invoices",
+   "kind": "button:button",
+   "label": "Paid so far ৳7,12,800 2 invoices",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/billing/invoices",
+   "kind": "tab",
+   "label": "To pay 1",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "INS",
+   "path": "/app/billing/invoices",
+   "kind": "tab",
+   "label": "Paid 2",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/billing/invoices",
+   "kind": "tab",
+   "label": "All 3",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/billing/invoices",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "INS",
+   "path": "/app/billing/invoices",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:invoices-DEMO.csv"
+  },
+  {
+   "role": "INS",
+   "path": "/app/billing/invoices",
+   "kind": "button",
+   "label": "Total",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/billing/invoices",
+   "kind": "button",
+   "label": "Due",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/billing/subscription",
+   "kind": "link",
+   "label": "Invoices",
+   "href": "/app/billing/invoices",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/billing/subscription",
+   "kind": "button:button",
+   "label": "Invoices",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/billing/invoices"
+  },
+  {
+   "role": "INS",
+   "path": "/app/billing/subscription",
+   "kind": "tab",
+   "label": "Monthly",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "INS",
+   "path": "/app/billing/subscription",
+   "kind": "tab",
+   "label": "Yearly · 2 months free",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/billing/subscription",
+   "kind": "button:button",
+   "label": "Current plan",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/billing/subscription",
+   "kind": "button:button",
+   "label": "Choose Starter",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/billing/subscription",
+   "kind": "button:button",
+   "label": "Choose Growth",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/billing/subscription",
+   "kind": "button:button",
+   "label": "Choose Pro",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy",
+   "kind": "link",
+   "label": "Discover suppliers",
+   "href": "/marketplace",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy",
+   "kind": "link",
+   "label": "New RFQ",
+   "href": "/app/buy/rfqs/new",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy",
+   "kind": "link",
+   "label": "All orders",
+   "href": "/app/orders",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy",
+   "kind": "link",
+   "label": "Open",
+   "href": "/app/buy/rfqs",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy",
+   "kind": "link",
+   "label": "Product photos for 40 student startups RFQ-2026-0144 0 quotes Open",
+   "href": "/app/buy/rfqs/rfq4",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy",
+   "kind": "link",
+   "label": "Quotes to review 0",
+   "href": "/app/buy/rfqs",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy",
+   "kind": "link",
+   "label": "Invoices to pay 1",
+   "href": "/app/billing/invoices",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy",
+   "kind": "link",
+   "label": "Saved suppliers 0",
+   "href": "/app/buy/saved",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy",
+   "kind": "link",
+   "label": "Top-rated suppliers",
+   "href": "/marketplace?sort=rating",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy",
+   "kind": "button:button",
+   "label": "Discover suppliers",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /marketplace"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy",
+   "kind": "button:button",
+   "label": "New RFQ",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/buy/rfqs/new"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy",
+   "kind": "button",
+   "label": "SRS Appendix F functions on this dashboard A×2 E×2",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/rfqs",
+   "kind": "link",
+   "label": "New RFQ",
+   "href": "/app/buy/rfqs/new",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/rfqs",
+   "kind": "button:button",
+   "label": "New RFQ",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/buy/rfqs/new"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/rfqs",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/rfqs",
+   "kind": "button",
+   "label": "Deadline",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/rfqs/new",
+   "kind": "link",
+   "label": "RFQs",
+   "href": "/app/buy/rfqs",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "1 What you need",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "2 Budget & timing",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "3 Who can quote",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/rfqs/new",
+   "kind": "input",
+   "label": "e.g. Eid gift hampers for 120 staff",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/rfqs/new",
+   "kind": "select",
+   "label": "Design & Branding Digital Marketing Web & Tech Accounts & Compliance W",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select design->marketing"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/rfqs/new",
+   "kind": "textarea",
+   "label": "",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button",
+   "label": "Drop a file or click to upload .pdf .jpg .jpeg .png .docx .xlsx · max ",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "filechooser"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "Back",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "Save draft",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/buy/rfqs/rfq_lmgj94ezk"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "Continue",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/saved",
+   "kind": "link",
+   "label": "Browse marketplace",
+   "href": "/marketplace",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/saved",
+   "kind": "link",
+   "label": "Browse marketplace",
+   "href": "/marketplace",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/saved",
+   "kind": "link",
+   "label": "See all",
+   "href": "/marketplace",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/saved",
+   "kind": "link",
+   "label": "Service Farhan Ahmed Logo & brand identity for small businesses 4.9 (8",
+   "href": "/marketplace/logo-farhan",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/saved",
+   "kind": "link",
+   "label": "Product Rahima Akter Hand-stitched nakshi kantha cushion covers (set o",
+   "href": "/marketplace/kantha-rahima",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/saved",
+   "kind": "link",
+   "label": "Service Priya Saha Product photography for e-commerce 4.9 (52) Dhaka F",
+   "href": "/marketplace/photo-priya",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/saved",
+   "kind": "link",
+   "label": "Service Tanvir Hasan In-house digital marketing workshop for SMEs 4.9 ",
+   "href": "/marketplace/mkt_train-tanvir",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/saved",
+   "kind": "button:button",
+   "label": "Browse marketplace",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /marketplace"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/saved",
+   "kind": "button:button",
+   "label": "Browse marketplace",
+   "nth": 1,
+   "outcome": "NAVIGATED",
+   "note": "-> /marketplace"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/saved",
+   "kind": "button",
+   "label": "Save",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/saved",
+   "kind": "button",
+   "label": "Save",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/saved",
+   "kind": "button",
+   "label": "Save",
+   "nth": 2,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/saved",
+   "kind": "button",
+   "label": "Save",
+   "nth": 3,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "0 In progress",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "1 Completed",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "0 Cancelled / disputes",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "Active 0",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "Completed 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "Cancelled & disputes 0",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "All 1",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "INS",
+   "path": "/app/orders",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "INS",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:orders-DEMO.csv"
+  },
+  {
+   "role": "INS",
+   "path": "/app/orders",
+   "kind": "button",
+   "label": "Amount",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/orders",
+   "kind": "button",
+   "label": "Created",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/incubation/dashboard",
+   "kind": "tab",
+   "label": "New 4",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "INS",
+   "path": "/app/incubation/dashboard",
+   "kind": "tab",
+   "label": "Shortlisted 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/incubation/dashboard",
+   "kind": "tab",
+   "label": "Accepted 0",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/incubation/dashboard",
+   "kind": "tab",
+   "label": "Not selected 0",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/incubation/dashboard",
+   "kind": "button",
+   "label": "MB Mitu Begum Submitted Women-led Food Business Incubator (DEMO) · Syl",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/incubation/dashboard",
+   "kind": "button",
+   "label": "LK Lima Khatun Submitted North Bengal Craft Accelerator (DEMO, appendi",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/incubation/dashboard",
+   "kind": "button",
+   "label": "BM Babul Mia Submitted North Bengal Craft Accelerator (DEMO, appendix ",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/incubation/dashboard",
+   "kind": "button",
+   "label": "TA Tania Akter Submitted Women-led Food Business Incubator (DEMO) · Ra",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/incubation/dashboard",
+   "kind": "button",
+   "label": "SRS Appendix F functions on this dashboard C×4",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution",
+   "kind": "link",
+   "label": "Sponsor report",
+   "href": "/app/institution/reports",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution",
+   "kind": "link",
+   "label": "New programme",
+   "href": "/app/institution/programmes?new=1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution",
+   "kind": "link",
+   "label": "Manage",
+   "href": "/app/institution/programmes",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution",
+   "kind": "link",
+   "label": "Youth Enterprise Programme 2026 24 Sept – 23 Mar · Rajshahi, Rangpur, ",
+   "href": "/app/institution/programmes?open=p_youth26",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution",
+   "kind": "link",
+   "label": "Women in Craft Enterprise 22 Dec – 7 May · Rajshahi, Jashore Draft Ben",
+   "href": "/app/institution/programmes?open=p_women",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution",
+   "kind": "link",
+   "label": "Invite beneficiaries in bulk Upload a CSV or add learners to a cohort.",
+   "href": "/app/institution/cohorts/ch_raj1/learners",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution",
+   "kind": "button:button",
+   "label": "Sponsor report",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/institution/reports"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution",
+   "kind": "button:button",
+   "label": "New programme",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/institution/programmes?new=1"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution",
+   "kind": "button",
+   "label": "SRS Appendix F functions on this dashboard A×4 C×1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution/programmes",
+   "kind": "button:button",
+   "label": "New programme",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution/programmes",
+   "kind": "button",
+   "label": "Youth Enterprise Programme 2026 Active Sonar Bangla Youth Foundation (",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution/programmes",
+   "kind": "button",
+   "label": "Women in Craft Enterprise Draft Sample CSR partner Cohorts / learners ",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution/reports",
+   "kind": "select",
+   "label": "Programme",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select all->p_youth26"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution/reports",
+   "kind": "button:button",
+   "label": "Schedule",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution/reports",
+   "kind": "button:button",
+   "label": "CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:sponsor-report-2026-12-08.csv"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution/reports",
+   "kind": "button:button",
+   "label": "Print / PDF",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/notifications",
+   "kind": "link",
+   "label": "Cohort report ready Rajshahi Cohort 1 weekly progress report is ready.",
+   "href": "/app/institution/reports",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/notifications",
+   "kind": "button:button",
+   "label": "Mark all read",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/notifications",
+   "kind": "tab",
+   "label": "All 1",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "INS",
+   "path": "/app/notifications",
+   "kind": "tab",
+   "label": "Unread 1",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "INS",
+   "path": "/app/notifications",
+   "kind": "tab",
+   "label": "Preferences",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "0 In progress",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "1 Completed",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "0 Cancelled / disputes",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "Active 0",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "Completed 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "Cancelled & disputes 0",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "All 1",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "INS",
+   "path": "/app/orders",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "INS",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:orders-DEMO.csv"
+  },
+  {
+   "role": "INS",
+   "path": "/app/orders",
+   "kind": "button",
+   "label": "Amount",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/orders",
+   "kind": "button",
+   "label": "Created",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/org",
+   "kind": "link",
+   "label": "Team",
+   "href": "/app/org/members",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/org/profile",
+   "kind": "button:button",
+   "label": "Save changes",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "Sonar Bangla Youth Foundation",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "INS",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "সোনার বাংলা যুব ফাউন্ডেশন",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "INS",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "institution",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/org/profile",
+   "kind": "select",
+   "label": "Dhaka Chattogram Rajshahi Khulna Sylhet Barishal Rangpur Mymensingh Ga",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select Rajshahi->Dhaka"
+  },
+  {
+   "role": "INS",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "TRAD/DNCC/012345/2026",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "123456789012",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "INS",
+   "path": "/app/org/contracts",
+   "kind": "button:button",
+   "label": "Add contract",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/org/contracts",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "INS",
+   "path": "/app/org/contracts",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:contracts-DEMO.csv"
+  },
+  {
+   "role": "INS",
+   "path": "/app/org/contracts",
+   "kind": "button",
+   "label": "Value (sample)",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/org/members",
+   "kind": "button:button",
+   "label": "Invite member",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/org/members",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "INS",
+   "path": "/app/org/members",
+   "kind": "select",
+   "label": "Role",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->INS"
+  },
+  {
+   "role": "INS",
+   "path": "/app/org/profile",
+   "kind": "link",
+   "label": "Team",
+   "href": "/app/org/members",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/org/profile",
+   "kind": "button:button",
+   "label": "Save changes",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "Sonar Bangla Youth Foundation",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "INS",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "সোনার বাংলা যুব ফাউন্ডেশন",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "INS",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "institution",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/org/profile",
+   "kind": "select",
+   "label": "Dhaka Chattogram Rajshahi Khulna Sylhet Barishal Rangpur Mymensingh Ga",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select Rajshahi->Dhaka"
+  },
+  {
+   "role": "INS",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "TRAD/DNCC/012345/2026",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "123456789012",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "INS",
+   "path": "/app/org/units",
+   "kind": "input",
+   "label": "New unit name",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "INS",
+   "path": "/app/org/units",
+   "kind": "button:submit",
+   "label": "Add",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/org/units",
+   "kind": "button:button",
+   "label": "Delete Rajshahi Division",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/org/units",
+   "kind": "button:button",
+   "label": "Delete Rangpur Division",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/payments",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "INS",
+   "path": "/app/payments",
+   "kind": "select",
+   "label": "Status",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->succeeded"
+  },
+  {
+   "role": "INS",
+   "path": "/app/payments",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:my-payments-DEMO.csv"
+  },
+  {
+   "role": "INS",
+   "path": "/app/payments",
+   "kind": "button",
+   "label": "Amount",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/payments",
+   "kind": "button",
+   "label": "When",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/support",
+   "kind": "input",
+   "label": "Search help",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "INS",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "refund",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "certificate",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "bKash",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "quote",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Getting started",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Learning",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Selling",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Buying",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Payments",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Account",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Resources",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Create your account and verify your phone Getting started",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "One account, several roles Getting started",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "How certificates are issued and checked Learning",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "From Business Studio offer to marketplace listing Selling",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "When is an order counted as paid? Payments",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Cancellations and refunds Payments",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Requesting quotations (RFQ) Buying",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Your data and privacy choices Account",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "New ticket",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Open a ticket",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution/cohorts/ch_raj1/learners",
+   "kind": "link",
+   "label": "Programmes",
+   "href": "/app/institution/programmes",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution/cohorts/ch_raj1/learners",
+   "kind": "link",
+   "label": "Rajshahi Cohort 1",
+   "href": "/app/institution/cohorts/ch_raj1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution/cohorts/ch_raj1/learners",
+   "kind": "button:button",
+   "label": "Invite learners",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution/cohorts/ch_raj1/learners",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution/cohorts/ch_raj1/learners",
+   "kind": "select",
+   "label": "Status",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->invited"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution/cohorts/ch_raj1/learners",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:cohort-ch_raj1-learners-DEMO.csv"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution/cohorts/ch_raj1/learners",
+   "kind": "button",
+   "label": "Learner",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution/cohorts/ch_raj1/learners",
+   "kind": "button",
+   "label": "Progress",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution/cohorts/ch_raj1/learners",
+   "kind": "button",
+   "label": "Attendance",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution/cohorts/ch_raj1/learners",
+   "kind": "button:button",
+   "label": "Withdraw",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution/cohorts/ch_raj1/learners",
+   "kind": "button:button",
+   "label": "Withdraw",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution/cohorts/ch_raj1/learners",
+   "kind": "button:button",
+   "label": "Withdraw",
+   "nth": 2,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution/cohorts/ch_raj1/learners",
+   "kind": "button:button",
+   "label": "Withdraw",
+   "nth": 3,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution/cohorts/ch_raj1/learners",
+   "kind": "button:button",
+   "label": "Withdraw",
+   "nth": 4,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution/cohorts/ch_raj1/learners",
+   "kind": "button:button",
+   "label": "Withdraw",
+   "nth": 5,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/rfqs/new",
+   "kind": "link",
+   "label": "RFQs",
+   "href": "/app/buy/rfqs",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "1 What you need",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "2 Budget & timing",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "3 Who can quote",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/rfqs/new",
+   "kind": "input",
+   "label": "e.g. Eid gift hampers for 120 staff",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/rfqs/new",
+   "kind": "select",
+   "label": "Design & Branding Digital Marketing Web & Tech Accounts & Compliance W",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select design->marketing"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/rfqs/new",
+   "kind": "textarea",
+   "label": "",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button",
+   "label": "Drop a file or click to upload .pdf .jpg .jpeg .png .docx .xlsx · max ",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "filechooser"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "Back",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "Save draft",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/buy/rfqs/rfq_69wxeawri"
+  },
+  {
+   "role": "INS",
+   "path": "/app/buy/rfqs/new",
+   "kind": "button:button",
+   "label": "Continue",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/marketplace/logo-farhan",
+   "kind": "link",
+   "label": "Marketplace",
+   "href": "/marketplace",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/marketplace/logo-farhan",
+   "kind": "link",
+   "label": "Design & Branding",
+   "href": "/marketplace?cat=design",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/marketplace/logo-farhan",
+   "kind": "link",
+   "label": "FA Farhan Ahmed",
+   "href": "/sellers/farhan",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/marketplace/logo-farhan",
+   "kind": "link",
+   "label": "Service Farhan Ahmed Product packaging & label design 4.8 (41) Chattog",
+   "href": "/marketplace/pack-farhan",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/marketplace/logo-farhan",
+   "kind": "button",
+   "label": "Save",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/marketplace/logo-farhan",
+   "kind": "button",
+   "label": "Report",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/marketplace/logo-farhan",
+   "kind": "button",
+   "label": "Report",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/marketplace/logo-farhan",
+   "kind": "button",
+   "label": "Save",
+   "nth": 1,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "INS",
+   "path": "/marketplace/logo-farhan",
+   "kind": "tab",
+   "label": "Basic",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/marketplace/logo-farhan",
+   "kind": "tab",
+   "label": "Standard",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/marketplace/logo-farhan",
+   "kind": "tab",
+   "label": "Premium",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/marketplace/logo-farhan",
+   "kind": "button:button",
+   "label": "Continue (৳6,650)",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/marketplace/logo-farhan",
+   "kind": "button:button",
+   "label": "Ask the seller",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/marketplace/logo-farhan",
+   "kind": "button",
+   "label": "Report this listing",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution/cohorts/ch_raj1",
+   "kind": "link",
+   "label": "Programmes",
+   "href": "/app/institution/programmes",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution/cohorts/ch_raj1",
+   "kind": "link",
+   "label": "Learners",
+   "href": "/app/institution/cohorts/ch_raj1/learners",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/app/institution/cohorts/ch_raj1",
+   "kind": "button:button",
+   "label": "Learners",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/institution/cohorts/ch_raj1/learners"
+  },
+  {
+   "role": "INS",
+   "path": "/sellers/farhan",
+   "kind": "link",
+   "label": "Service Farhan Ahmed Logo & brand identity for small businesses 4.9 (8",
+   "href": "/marketplace/logo-farhan",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/sellers/farhan",
+   "kind": "link",
+   "label": "Service Farhan Ahmed Product packaging & label design 4.8 (41) Chattog",
+   "href": "/marketplace/pack-farhan",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/sellers/farhan",
+   "kind": "button",
+   "label": "Save",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "INS",
+   "path": "/sellers/farhan",
+   "kind": "button",
+   "label": "Save",
+   "nth": 1,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "INS",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Terms of Use",
+   "href": "/legal/terms",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Privacy Notice",
+   "href": "/legal/privacy",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Cancellation & Refund Policy",
+   "href": "/legal/refunds",
+   "outcome": "LINK"
+  },
+  {
+   "role": "INS",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Seller Terms",
+   "href": "/legal/seller-terms",
+   "outcome": "LINK"
+  }
+ ]
+}

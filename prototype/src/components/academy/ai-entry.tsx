@@ -27,7 +27,7 @@ export function useLearnerAi() {
 /** Learner home and learning dashboard: the assistant chat sits INSIDE this card (Boss, 08 Dec).
  *  Shows the last two exchanges; "Open full chat" continues the same conversation on /app/assistant. */
 export function AiEntryCard({ className, context = "home" }: { className?: string; context?: string }) {
-  const { tx, L } = useI18n();
+  const { tx, L, lang } = useI18n();
   const { user } = useSession();
   const reduce = useReducedMotion();
   const { chat, busy, send } = useAiChat(context);
@@ -40,7 +40,7 @@ export function AiEntryCard({ className, context = "home" }: { className?: strin
   useEffect(() => { box.current?.scrollTo({ top: box.current.scrollHeight, behavior: "smooth" }); }, [chat?.msgs.length, busy]);
   if (!on) return null;
   const go = (t: string) => { setQ(""); send(t); };
-  const first = (user?.name ?? "").split(" ")[0];
+  const first = ((lang === "bn" ? user?.nameBn : user?.name) || user?.name || "").split(" ")[0];
   return (
     <motion.section initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: EASE }} aria-label={tx("Learning assistant", "শেখার সহকারী")}
       className={cn("relative mb-5 overflow-hidden rounded-[24px] border border-brand-200 px-4 pt-4 pb-5 shadow-[0_12px_28px_-18px_rgba(16,48,42,0.25)] sm:px-6 sm:pt-5 sm:pb-6", className)}

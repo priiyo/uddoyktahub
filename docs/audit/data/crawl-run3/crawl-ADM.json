@@ -1,0 +1,5699 @@
+{
+ "role": "ADM",
+ "pages": [
+  {
+   "role": "ADM",
+   "path": "/app",
+   "pattern": "/app",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/admin",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "pattern": "/app/account",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/account",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin",
+   "pattern": "/app/admin",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/admin",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/ai",
+   "pattern": "/app/admin/ai",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/admin/ai",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/approvals",
+   "pattern": "/app/admin/approvals",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/admin/approvals",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/configuration",
+   "pattern": "/app/admin/configuration",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/admin/configuration",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/content",
+   "pattern": "/app/admin/content",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/admin/content",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/data",
+   "pattern": "/app/admin/data",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/admin/data",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/devops",
+   "pattern": "/app/admin/devops",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/admin/devops",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/devops/dashboard",
+   "pattern": "/app/admin/devops/dashboard",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/admin/devops/dashboard",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/flags",
+   "pattern": "/app/admin/flags",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/admin/flags",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/integrations",
+   "pattern": "/app/admin/integrations",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/admin/integrations",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/integrations/dashboard",
+   "pattern": "/app/admin/integrations/dashboard",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/admin/integrations/dashboard",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/marketing",
+   "pattern": "/app/admin/marketing",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/admin/marketing",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/marketing/dashboard",
+   "pattern": "/app/admin/marketing/dashboard",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/admin/marketing/dashboard",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/metrics",
+   "pattern": "/app/admin/metrics",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/admin/metrics",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/retention",
+   "pattern": "/app/admin/retention",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/admin/retention",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/roles",
+   "pattern": "/app/admin/roles",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/admin/roles",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/taxonomy",
+   "pattern": "/app/admin/taxonomy",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/admin/taxonomy",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/templates",
+   "pattern": "/app/admin/templates",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/admin/templates",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "pattern": "/app/admin/users",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/admin/users",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/analytics",
+   "pattern": "/app/analytics",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/analytics",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/analytics/impact",
+   "pattern": "/app/analytics/impact",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/analytics/impact",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/assistant",
+   "pattern": "/app/assistant",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/assistant",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/audit",
+   "pattern": "/app/audit",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/audit",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/audit/log",
+   "pattern": "/app/audit/log",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/audit/log",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/audit/security",
+   "pattern": "/app/audit/security",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/audit/security",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/billing",
+   "pattern": "/app/billing",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/billing",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/billing/invoices",
+   "pattern": "/app/billing/invoices",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/billing/invoices",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/billing/subscription",
+   "pattern": "/app/billing/subscription",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/billing/subscription",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/buy",
+   "pattern": "/app/buy",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/buy",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/buy/rfqs",
+   "pattern": "/app/buy/rfqs",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/buy/rfqs",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/buy/rfqs/new",
+   "pattern": "/app/buy/rfqs/[rfqId]",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/buy/rfqs/new",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/buy/saved",
+   "pattern": "/app/buy/saved",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/buy/saved",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/checkout",
+   "pattern": "/app/checkout",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/checkout",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content",
+   "pattern": "/app/content",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/content",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance",
+   "pattern": "/app/finance",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/finance",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/adjustments",
+   "pattern": "/app/finance/adjustments",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/finance/adjustments",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/fees",
+   "pattern": "/app/finance/fees",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/finance/fees",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/reconciliation",
+   "pattern": "/app/finance/reconciliation",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/finance/reconciliation",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/refunds",
+   "pattern": "/app/finance/refunds",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/finance/refunds",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/reports",
+   "pattern": "/app/finance/reports",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/finance/reports",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/transactions",
+   "pattern": "/app/finance/transactions",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/finance/transactions",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/incubation",
+   "pattern": "/app/incubation",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/incubation",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/incubation/dashboard",
+   "pattern": "/app/incubation/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/incubation/dashboard",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/incubation/progress",
+   "pattern": "/app/incubation/progress",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/incubation/progress",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/institution",
+   "pattern": "/app/institution",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/institution",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/institution/programmes",
+   "pattern": "/app/institution/programmes",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/institution/programmes",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/institution/reports",
+   "pattern": "/app/institution/reports",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/institution/reports",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/learn",
+   "pattern": "/app/learn",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/learn",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/learn/certificates",
+   "pattern": "/app/learn/certificates",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/learn/certificates",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/learn/dashboard",
+   "pattern": "/app/learn/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/learn/dashboard",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/mentoring",
+   "pattern": "/app/mentoring",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/mentoring",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/mentoring/sessions",
+   "pattern": "/app/mentoring/sessions",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/mentoring/sessions",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/mentors",
+   "pattern": "/app/mentors",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/mentors",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/milestones",
+   "pattern": "/app/milestones",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/milestones",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/notifications",
+   "pattern": "/app/notifications",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/notifications",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops",
+   "pattern": "/app/ops",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/ops",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops/disputes",
+   "pattern": "/app/ops/disputes",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/ops/disputes",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops/moderation",
+   "pattern": "/app/ops/moderation",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/ops/moderation",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops/reports",
+   "pattern": "/app/ops/reports",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/ops/reports",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops/verifications",
+   "pattern": "/app/ops/verifications",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/ops/verifications",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/orders",
+   "pattern": "/app/orders",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/orders",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/org",
+   "pattern": "/app/org",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/org/profile",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/org/contracts",
+   "pattern": "/app/org/contracts",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/org/contracts",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/org/members",
+   "pattern": "/app/org/members",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/org/members",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/org/profile",
+   "pattern": "/app/org/profile",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/org/profile",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/org/units",
+   "pattern": "/app/org/units",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/org/units",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/payments",
+   "pattern": "/app/payments",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/payments",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/portfolio",
+   "pattern": "/app/portfolio",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/portfolio",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/sell",
+   "pattern": "/app/sell",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/sell/earnings",
+   "pattern": "/app/sell/earnings",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell/earnings",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/sell/freelancer",
+   "pattern": "/app/sell/freelancer",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell/freelancer",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/sell/listings",
+   "pattern": "/app/sell/listings",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell/listings",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/sell/onboarding",
+   "pattern": "/app/sell/onboarding",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell/onboarding",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/sell/rfqs",
+   "pattern": "/app/sell/rfqs",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell/rfqs",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/sme",
+   "pattern": "/app/sme",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sme",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/start",
+   "pattern": "/app/start",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/start",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/start/onboarding",
+   "pattern": "/app/start/onboarding",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/start/onboarding",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/start/pathways",
+   "pattern": "/app/start/pathways",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/start/pathways",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/start/readiness",
+   "pattern": "/app/start/readiness",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/start/readiness",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/studio",
+   "pattern": "/app/studio",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/studio/canvas",
+   "pattern": "/app/studio/canvas",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/canvas",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/studio/dashboard",
+   "pattern": "/app/studio/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/dashboard",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/studio/documents",
+   "pattern": "/app/studio/documents",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/documents",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/studio/feedback",
+   "pattern": "/app/studio/feedback",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/feedback",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/studio/launch",
+   "pattern": "/app/studio/launch",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/launch",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/studio/persona",
+   "pattern": "/app/studio/persona",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/persona",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/studio/pricing",
+   "pattern": "/app/studio/pricing",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/pricing",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/studio/publish",
+   "pattern": "/app/studio/publish",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/publish",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/studio/sme-readiness",
+   "pattern": "/app/studio/sme-readiness",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/sme-readiness",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/studio/templates",
+   "pattern": "/app/studio/templates",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/templates",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support",
+   "pattern": "/app/support",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/support",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support/console",
+   "pattern": "/app/support/console",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/support/console",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support/dashboard",
+   "pattern": "/app/support/dashboard",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/support/dashboard",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/train",
+   "pattern": "/app/train",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/train",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/train/cohorts",
+   "pattern": "/app/train/cohorts",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/train/cohorts",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/train/marking",
+   "pattern": "/app/train/marking",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/train/marking",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content/courses/c_export/edit",
+   "pattern": "/app/content/courses/[courseId]/edit",
+   "from": "/app/admin/approvals",
+   "status": "OPEN",
+   "finalUrl": "/app/content/courses/c_export/edit",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content/courses/c_found/versions",
+   "pattern": "/app/content/courses/[courseId]/versions",
+   "from": "/app/content",
+   "status": "OPEN",
+   "finalUrl": "/app/content/courses/c_found/versions",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/payments/pay_pend1",
+   "pattern": "/app/payments/[intentId]",
+   "from": "/app/finance",
+   "status": "OPEN",
+   "finalUrl": "/app/payments/pay_pend1",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/app/orders/ord7",
+   "pattern": "/app/orders/[orderId]",
+   "from": "/app/ops/disputes",
+   "status": "OPEN",
+   "finalUrl": "/app/orders/ord7",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/marketplace/repair-sohel",
+   "pattern": "/marketplace/[listingSlug]",
+   "from": "/app/ops/reports",
+   "status": "OPEN",
+   "finalUrl": "/marketplace/repair-sohel",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/sellers/sohel",
+   "pattern": "/sellers/[slug]",
+   "from": "/marketplace/repair-sohel",
+   "status": "OPEN",
+   "finalUrl": "/sellers/sohel",
+   "errors": []
+  },
+  {
+   "role": "ADM",
+   "path": "/legal/terms",
+   "pattern": "/legal/[doc]",
+   "from": "/marketplace/repair-sohel",
+   "status": "OPEN",
+   "finalUrl": "/legal/terms",
+   "errors": []
+  }
+ ],
+ "results": [
+  {
+   "role": "ADM",
+   "path": "/app",
+   "kind": "link",
+   "label": "Approvals",
+   "href": "/app/admin/approvals",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app",
+   "kind": "link",
+   "label": "Settings",
+   "href": "/app/admin/configuration",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app",
+   "kind": "link",
+   "label": "23 people · 0 suspended",
+   "href": "/app/admin/users",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app",
+   "kind": "link",
+   "label": "7/10 organisations verified",
+   "href": "/app/ops/verifications",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app",
+   "kind": "link",
+   "label": "2 approvals waiting",
+   "href": "/app/admin/approvals",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app",
+   "kind": "link",
+   "label": "5/6 feature flags on",
+   "href": "/app/admin/flags",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app",
+   "kind": "link",
+   "label": "Matrix",
+   "href": "/app/admin/roles",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app",
+   "kind": "link",
+   "label": "Edit settings",
+   "href": "/app/admin/configuration",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app",
+   "kind": "link",
+   "label": "Categories",
+   "href": "/app/admin/taxonomy",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app",
+   "kind": "link",
+   "label": "Audit log",
+   "href": "/app/audit/log",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin",
+   "kind": "button:button",
+   "label": "Approvals",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/admin/approvals"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin",
+   "kind": "button:button",
+   "label": "Settings",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/admin/configuration"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin",
+   "kind": "button",
+   "label": "SRS Appendix F functions on this dashboard A×5",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "UddoyktaHub home",
+   "href": "/",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Super admin D01",
+   "href": "/app/admin",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Users & organizations",
+   "href": "/app/admin/users",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Roles & permissions",
+   "href": "/app/admin/roles",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Approvals",
+   "href": "/app/admin/approvals",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Security & audit D19",
+   "href": "/app/audit",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Operations D02",
+   "href": "/app/ops",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Payments & finance D13",
+   "href": "/app/finance",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Analytics & impact D15",
+   "href": "/app/analytics/impact",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Content & knowledge D16",
+   "href": "/app/content",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Marketing & engagement D17",
+   "href": "/app/admin/marketing/dashboard",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Message templates",
+   "href": "/app/admin/templates",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Configuration",
+   "href": "/app/admin/configuration",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Categories",
+   "href": "/app/admin/taxonomy",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Feature flags",
+   "href": "/app/admin/flags",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "AI governance",
+   "href": "/app/admin/ai",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "API & integrations D18",
+   "href": "/app/admin/integrations/dashboard",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "System & DevOps D20",
+   "href": "/app/admin/devops/dashboard",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Data & privacy",
+   "href": "/app/admin/data",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Retention",
+   "href": "/app/admin/retention",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Notifications 1",
+   "href": "/app/notifications",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Help & support",
+   "href": "/app/support",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Prototype coverage",
+   "href": "/app/coverage",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "button",
+   "label": "Collapse sidebar",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Switch organization or role",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "button",
+   "label": "Search or jump to… Ctrl K",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "button",
+   "label": "বাংলায় দেখুন",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Notifications, 1 unread",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Account menu",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "button",
+   "label": "Dismiss announcement",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "tab",
+   "label": "Profile",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "tab",
+   "label": "Security",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "tab",
+   "label": "Privacy and data",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Change profile photo",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Add a photo",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "input",
+   "label": "Ayesha Rahman",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "input",
+   "label": "আয়েশা রহমান",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "input",
+   "label": "01710001010",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "select",
+   "label": "Dhaka Chattogram Rajshahi Khulna Sylhet Barishal Rangpur Mymensingh Ga",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "select",
+   "label": "English বাংলা",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select en->bn"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Save profile",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin",
+   "kind": "link",
+   "label": "Approvals",
+   "href": "/app/admin/approvals",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin",
+   "kind": "link",
+   "label": "Settings",
+   "href": "/app/admin/configuration",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin",
+   "kind": "link",
+   "label": "23 people · 0 suspended",
+   "href": "/app/admin/users",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin",
+   "kind": "link",
+   "label": "7/10 organisations verified",
+   "href": "/app/ops/verifications",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin",
+   "kind": "link",
+   "label": "2 approvals waiting",
+   "href": "/app/admin/approvals",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin",
+   "kind": "link",
+   "label": "5/6 feature flags on",
+   "href": "/app/admin/flags",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin",
+   "kind": "link",
+   "label": "Matrix",
+   "href": "/app/admin/roles",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin",
+   "kind": "link",
+   "label": "Edit settings",
+   "href": "/app/admin/configuration",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin",
+   "kind": "link",
+   "label": "Categories",
+   "href": "/app/admin/taxonomy",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin",
+   "kind": "link",
+   "label": "Audit log",
+   "href": "/app/audit/log",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin",
+   "kind": "button:button",
+   "label": "Approvals",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/admin/approvals"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin",
+   "kind": "button:button",
+   "label": "Settings",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/admin/configuration"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin",
+   "kind": "button",
+   "label": "SRS Appendix F functions on this dashboard A×5",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/ai",
+   "kind": "switch",
+   "label": "AI assistant",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/ai",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/ai",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:ai-log-DEMO.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/ai",
+   "kind": "button",
+   "label": "Report",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/ai",
+   "kind": "button",
+   "label": "When",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/approvals",
+   "kind": "link",
+   "label": "Review",
+   "href": "/app/content/courses/c_export/edit",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/approvals",
+   "kind": "link",
+   "label": "Review",
+   "href": "/app/finance/refunds",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/approvals",
+   "kind": "button:button",
+   "label": "Reject",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/approvals",
+   "kind": "button:button",
+   "label": "Approve",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/approvals",
+   "kind": "button:button",
+   "label": "Review",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/content/courses/c_export/edit"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/approvals",
+   "kind": "button:button",
+   "label": "Review",
+   "nth": 1,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/finance/refunds"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/configuration",
+   "kind": "link",
+   "label": "Fee schedule",
+   "href": "/app/finance/fees",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/configuration",
+   "kind": "button:button",
+   "label": "Save changes",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/configuration",
+   "kind": "input:number",
+   "label": "300",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/configuration",
+   "kind": "input:number",
+   "label": "30",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/configuration",
+   "kind": "input:number",
+   "label": "10",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/configuration",
+   "kind": "input:number",
+   "label": "20",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/configuration",
+   "kind": "input:number",
+   "label": "15",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/configuration",
+   "kind": "input:number",
+   "label": "48",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/configuration",
+   "kind": "input:number",
+   "label": "7",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/configuration",
+   "kind": "input:number",
+   "label": "3",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/content",
+   "kind": "link",
+   "label": "Content & knowledge",
+   "href": "/app/content",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/content",
+   "kind": "button:button",
+   "label": "Content & knowledge",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/content"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/content",
+   "kind": "input",
+   "label": "",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/content",
+   "kind": "input",
+   "label": "",
+   "nth": 1,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/content",
+   "kind": "textarea",
+   "label": "",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/content",
+   "kind": "textarea",
+   "label": "",
+   "nth": 1,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/content",
+   "kind": "select",
+   "label": "Everyone Entrepreneur / learner Trainer / mentor Institution admin SME",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select all->ENT"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/content",
+   "kind": "button:button",
+   "label": "Publish",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/content",
+   "kind": "switch",
+   "label": "This is a DEMO prototype",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/content",
+   "kind": "switch",
+   "label": "Eid gifting season: RFQs are open",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/data",
+   "kind": "button:button",
+   "label": "Export users",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:users.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/data",
+   "kind": "button:button",
+   "label": "Export orgs",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:orgs.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/data",
+   "kind": "button:button",
+   "label": "Export memberships",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:memberships.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/data",
+   "kind": "button:button",
+   "label": "Export courses",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:courses.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/data",
+   "kind": "button:button",
+   "label": "Export programmes",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:programmes.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/data",
+   "kind": "button:button",
+   "label": "Export cohorts",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:cohorts.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/data",
+   "kind": "button:button",
+   "label": "Export enrollments",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:enrollments.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/data",
+   "kind": "button:button",
+   "label": "Export certificates",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:certificates.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/data",
+   "kind": "button:button",
+   "label": "Export studios",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:studios.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/data",
+   "kind": "button:button",
+   "label": "Export offers",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:offers.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/data",
+   "kind": "button:button",
+   "label": "Export listings",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:listings.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/data",
+   "kind": "button:button",
+   "label": "Export rfqs",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:rfqs.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/data",
+   "kind": "button:button",
+   "label": "Export quotes",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:quotes.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/data",
+   "kind": "button:button",
+   "label": "Export orders",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:orders.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/data",
+   "kind": "button:button",
+   "label": "Export payments",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:payments.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/data",
+   "kind": "button:button",
+   "label": "Export invoices",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:invoices.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/data",
+   "kind": "button:button",
+   "label": "Export refunds",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:refunds.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/data",
+   "kind": "button:button",
+   "label": "Export settlements",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:settlements.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/data",
+   "kind": "button:button",
+   "label": "Export subscriptions",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:subscriptions.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/data",
+   "kind": "button:button",
+   "label": "Export reviews",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:reviews.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/data",
+   "kind": "button:button",
+   "label": "Export disputes",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:disputes.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/data",
+   "kind": "button:button",
+   "label": "Export tickets",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:tickets.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/data",
+   "kind": "button:button",
+   "label": "Export audit",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:audit.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/devops",
+   "kind": "button:button",
+   "label": "Open incident",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/devops",
+   "kind": "tab",
+   "label": "Deployments 5",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/devops",
+   "kind": "tab",
+   "label": "Backups 4",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/devops",
+   "kind": "tab",
+   "label": "Incidents 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/devops",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:deployments-DEMO.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/devops",
+   "kind": "button",
+   "label": "When",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/devops/dashboard",
+   "kind": "link",
+   "label": "DevOps console",
+   "href": "/app/admin/devops",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/devops/dashboard",
+   "kind": "button:button",
+   "label": "DevOps console",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/admin/devops"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/devops/dashboard",
+   "kind": "button",
+   "label": "SRS Appendix F functions on this dashboard C×5",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/flags",
+   "kind": "button",
+   "label": "AI advisory assistant (labelled, advisory only) ai.assistant On for ev",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/flags",
+   "kind": "button",
+   "label": "Who sees it",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/flags",
+   "kind": "switch",
+   "label": "AI advisory assistant (labelled, advisory only)",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/flags",
+   "kind": "button",
+   "label": "RFQ & quotations rfq On for everyone",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/flags",
+   "kind": "button",
+   "label": "Who sees it",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/flags",
+   "kind": "switch",
+   "label": "RFQ & quotations",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/flags",
+   "kind": "button",
+   "label": "Mentorship (appendix feature) mentorship On for everyone",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/flags",
+   "kind": "button",
+   "label": "Who sees it",
+   "nth": 2,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/flags",
+   "kind": "switch",
+   "label": "Mentorship (appendix feature)",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/flags",
+   "kind": "button",
+   "label": "Incubation (appendix feature) incubation On for everyone",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/flags",
+   "kind": "button",
+   "label": "Who sees it",
+   "nth": 3,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/flags",
+   "kind": "switch",
+   "label": "Incubation (appendix feature)",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/flags",
+   "kind": "button",
+   "label": "Digital goods listings digital.goods On for everyone",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/flags",
+   "kind": "button",
+   "label": "Who sees it",
+   "nth": 4,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/flags",
+   "kind": "switch",
+   "label": "Digital goods listings",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/flags",
+   "kind": "button",
+   "label": "Wallet / escrow / payouts wallet Off for everyone",
+   "nth": 0,
+   "outcome": "NO-RESPONSE"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/flags",
+   "kind": "switch",
+   "label": "Wallet / escrow / payouts",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/integrations",
+   "kind": "link",
+   "label": "Monitoring dashboard",
+   "href": "/app/admin/integrations/dashboard",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/integrations",
+   "kind": "button:button",
+   "label": "Monitoring dashboard",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/admin/integrations/dashboard"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/integrations",
+   "kind": "button:button",
+   "label": "operational",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/integrations",
+   "kind": "button:button",
+   "label": "degraded",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/integrations",
+   "kind": "button:button",
+   "label": "down",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/integrations",
+   "kind": "button:button",
+   "label": "operational",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/integrations",
+   "kind": "button:button",
+   "label": "degraded",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/integrations",
+   "kind": "button:button",
+   "label": "down",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/integrations",
+   "kind": "button:button",
+   "label": "operational",
+   "nth": 2,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/integrations",
+   "kind": "button:button",
+   "label": "degraded",
+   "nth": 2,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/integrations",
+   "kind": "button:button",
+   "label": "down",
+   "nth": 2,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/integrations",
+   "kind": "button:button",
+   "label": "operational",
+   "nth": 3,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/integrations",
+   "kind": "button:button",
+   "label": "degraded",
+   "nth": 3,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/integrations",
+   "kind": "button:button",
+   "label": "down",
+   "nth": 3,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/integrations",
+   "kind": "button:button",
+   "label": "operational",
+   "nth": 4,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/integrations",
+   "kind": "button:button",
+   "label": "degraded",
+   "nth": 4,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/integrations",
+   "kind": "button:button",
+   "label": "down",
+   "nth": 4,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/integrations",
+   "kind": "button:button",
+   "label": "Replay duplicate",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/integrations",
+   "kind": "button:button",
+   "label": "Replay duplicate",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/integrations",
+   "kind": "button:button",
+   "label": "Replay duplicate",
+   "nth": 2,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/integrations",
+   "kind": "button:button",
+   "label": "Replay duplicate",
+   "nth": 3,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/integrations",
+   "kind": "button:button",
+   "label": "Replay duplicate",
+   "nth": 4,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/integrations",
+   "kind": "button:button",
+   "label": "Replay duplicate",
+   "nth": 5,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/integrations",
+   "kind": "button:button",
+   "label": "Show more",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/integrations/dashboard",
+   "kind": "link",
+   "label": "Integrations console",
+   "href": "/app/admin/integrations",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/integrations/dashboard",
+   "kind": "button:button",
+   "label": "Integrations console",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/admin/integrations"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/integrations/dashboard",
+   "kind": "button",
+   "label": "SRS Appendix F functions on this dashboard C×1 B×3",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/marketing",
+   "kind": "button:button",
+   "label": "New campaign",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/marketing",
+   "kind": "tab",
+   "label": "Campaigns 4",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/marketing",
+   "kind": "tab",
+   "label": "Enquiries 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/marketing",
+   "kind": "tab",
+   "label": "Events 3",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/marketing",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/marketing",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:campaigns-DEMO.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/marketing",
+   "kind": "button",
+   "label": "Campaign",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/marketing",
+   "kind": "button",
+   "label": "Start",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/marketing",
+   "kind": "button:button",
+   "label": "Finish",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/marketing",
+   "kind": "button:button",
+   "label": "Start now",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/marketing",
+   "kind": "button:button",
+   "label": "Schedule",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/marketing/dashboard",
+   "kind": "link",
+   "label": "Marketing console",
+   "href": "/app/admin/marketing",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/marketing/dashboard",
+   "kind": "button:button",
+   "label": "Marketing console",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/admin/marketing"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/marketing/dashboard",
+   "kind": "button",
+   "label": "SRS Appendix F functions on this dashboard C×3 A×2",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/taxonomy",
+   "kind": "input",
+   "label": "Name in English",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/taxonomy",
+   "kind": "input",
+   "label": "Name in Bangla",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/taxonomy",
+   "kind": "switch",
+   "label": "Design & Branding visible",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/taxonomy",
+   "kind": "input",
+   "label": "Name in English",
+   "nth": 1,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/taxonomy",
+   "kind": "input",
+   "label": "Name in Bangla",
+   "nth": 1,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/taxonomy",
+   "kind": "switch",
+   "label": "Digital Marketing visible",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/taxonomy",
+   "kind": "input",
+   "label": "Name in English",
+   "nth": 2,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/taxonomy",
+   "kind": "input",
+   "label": "Name in Bangla",
+   "nth": 2,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/taxonomy",
+   "kind": "switch",
+   "label": "Web & Tech visible",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/taxonomy",
+   "kind": "input",
+   "label": "Name in English",
+   "nth": 3,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/taxonomy",
+   "kind": "input",
+   "label": "Name in Bangla",
+   "nth": 3,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/taxonomy",
+   "kind": "switch",
+   "label": "Accounts & Compliance visible",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/taxonomy",
+   "kind": "input",
+   "label": "Name in English",
+   "nth": 4,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/taxonomy",
+   "kind": "input",
+   "label": "Name in Bangla",
+   "nth": 4,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/taxonomy",
+   "kind": "switch",
+   "label": "Writing & Translation visible",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/taxonomy",
+   "kind": "input",
+   "label": "Name in English",
+   "nth": 5,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/taxonomy",
+   "kind": "input",
+   "label": "Name in Bangla",
+   "nth": 5,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/taxonomy",
+   "kind": "switch",
+   "label": "Photo & Video visible",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/taxonomy",
+   "kind": "input",
+   "label": "Name in English",
+   "nth": 6,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/taxonomy",
+   "kind": "input",
+   "label": "Name in Bangla",
+   "nth": 6,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/taxonomy",
+   "kind": "switch",
+   "label": "Handicrafts & Textiles visible",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/taxonomy",
+   "kind": "input",
+   "label": "Name in English",
+   "nth": 7,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/taxonomy",
+   "kind": "input",
+   "label": "Name in Bangla",
+   "nth": 7,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/taxonomy",
+   "kind": "switch",
+   "label": "Food & Agro visible",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/taxonomy",
+   "kind": "input",
+   "label": "Name in English",
+   "nth": 8,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/taxonomy",
+   "kind": "input",
+   "label": "Name in Bangla",
+   "nth": 8,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/taxonomy",
+   "kind": "switch",
+   "label": "Training & Coaching visible",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/taxonomy",
+   "kind": "input",
+   "label": "Name in English",
+   "nth": 9,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/taxonomy",
+   "kind": "input",
+   "label": "Name in Bangla",
+   "nth": 9,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/taxonomy",
+   "kind": "switch",
+   "label": "Events & Catering visible",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/taxonomy",
+   "kind": "input",
+   "label": "",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/taxonomy",
+   "kind": "input",
+   "label": "",
+   "nth": 1,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/taxonomy",
+   "kind": "button:button",
+   "label": "Add",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/templates",
+   "kind": "tab",
+   "label": "Outbox 4",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/templates",
+   "kind": "tab",
+   "label": "Templates 8",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/templates",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/templates",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:outbox-DEMO.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "tab",
+   "label": "Users 23",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "tab",
+   "label": "Organisations 10",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "select",
+   "label": "Role",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->ENT"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "select",
+   "label": "Status",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->active"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:users-DEMO.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button",
+   "label": "Person",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button",
+   "label": "Last active",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button",
+   "label": "Entrepreneur Seller Buyer",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button:button",
+   "label": "Edit roles",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button:button",
+   "label": "Suspend",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button",
+   "label": "Trainer",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button:button",
+   "label": "Edit roles",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button:button",
+   "label": "Suspend",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button",
+   "label": "Institution Buyer",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button:button",
+   "label": "Edit roles",
+   "nth": 2,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button:button",
+   "label": "Suspend",
+   "nth": 2,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button",
+   "label": "SME Buyer",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button:button",
+   "label": "Edit roles",
+   "nth": 3,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button:button",
+   "label": "Suspend",
+   "nth": 3,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button",
+   "label": "Seller",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button:button",
+   "label": "Edit roles",
+   "nth": 4,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button:button",
+   "label": "Suspend",
+   "nth": 4,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button",
+   "label": "Buyer",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button:button",
+   "label": "Edit roles",
+   "nth": 5,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button:button",
+   "label": "Suspend",
+   "nth": 5,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button",
+   "label": "Operations",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button:button",
+   "label": "Edit roles",
+   "nth": 6,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button:button",
+   "label": "Suspend",
+   "nth": 6,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button",
+   "label": "Finance",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button:button",
+   "label": "Edit roles",
+   "nth": 7,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button:button",
+   "label": "Suspend",
+   "nth": 7,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button",
+   "label": "Support",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button:button",
+   "label": "Edit roles",
+   "nth": 8,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button:button",
+   "label": "Suspend",
+   "nth": 8,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button",
+   "label": "Auditor",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button:button",
+   "label": "Edit roles",
+   "nth": 9,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button:button",
+   "label": "Suspend",
+   "nth": 9,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button",
+   "label": "Entrepreneur",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button:button",
+   "label": "Edit roles",
+   "nth": 10,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button:button",
+   "label": "Suspend",
+   "nth": 10,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button:button",
+   "label": "Previous page",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/admin/users",
+   "kind": "button:button",
+   "label": "Next page",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/analytics",
+   "kind": "button:button",
+   "label": "CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:analytics-gmv-by-district.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/analytics",
+   "kind": "select",
+   "label": "Orders (count) GMV, paid orders (BDT) Enrolments Certificates Support ",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select gmv->orders"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/analytics",
+   "kind": "select",
+   "label": "District Category Status Month",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select district->category"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/analytics/impact",
+   "kind": "button",
+   "label": "SRS Appendix F functions on this dashboard A×4 C×1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/audit",
+   "kind": "link",
+   "label": "Open audit log",
+   "href": "/app/audit/log",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/audit",
+   "kind": "link",
+   "label": "Security events",
+   "href": "/app/audit/security",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/audit",
+   "kind": "link",
+   "label": "All",
+   "href": "/app/audit/security",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/audit",
+   "kind": "button:button",
+   "label": "Open audit log",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/audit/log"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/audit",
+   "kind": "button:button",
+   "label": "Security events",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/audit/security"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/audit",
+   "kind": "button",
+   "label": "SRS Appendix F functions on this dashboard A×2 B×1 C×1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/audit/log",
+   "kind": "button:button",
+   "label": "Export with reason",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/audit/log",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/audit/log",
+   "kind": "select",
+   "label": "Severity",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->info"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/audit/log",
+   "kind": "select",
+   "label": "Role",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->VIS"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/audit/log",
+   "kind": "button",
+   "label": "When",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/audit/log",
+   "kind": "button:button",
+   "label": "Previous page",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/audit/log",
+   "kind": "button:button",
+   "label": "Next page",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/audit/security",
+   "kind": "tab",
+   "label": "Sign-in activity 2",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/audit/security",
+   "kind": "tab",
+   "label": "Alerts 2",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/audit/security",
+   "kind": "tab",
+   "label": "MFA coverage",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/audit/security",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/audit/security",
+   "kind": "button",
+   "label": "When",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content",
+   "kind": "link",
+   "label": "v3",
+   "href": "/app/content/courses/c_found/versions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content",
+   "kind": "link",
+   "label": "v2",
+   "href": "/app/content/courses/c_digital/versions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content",
+   "kind": "link",
+   "label": "v1",
+   "href": "/app/content/courses/c_finance/versions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content",
+   "kind": "link",
+   "label": "v1",
+   "href": "/app/content/courses/c_brand/versions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content",
+   "kind": "link",
+   "label": "v1",
+   "href": "/app/content/courses/c_agri/versions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content",
+   "kind": "link",
+   "label": "v1",
+   "href": "/app/content/courses/c_freelance/versions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content",
+   "kind": "link",
+   "label": "v1",
+   "href": "/app/content/courses/c_export/versions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content",
+   "kind": "button:button",
+   "label": "New article",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/content/articles/kb_d0zu4mnmu"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content",
+   "kind": "button:button",
+   "label": "New course",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/content/courses/c_jru494qen/edit"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content",
+   "kind": "button",
+   "label": "SRS Appendix F functions on this dashboard A×4",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content",
+   "kind": "tab",
+   "label": "Courses 7",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content",
+   "kind": "tab",
+   "label": "Knowledge base & resources 10",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content",
+   "kind": "select",
+   "label": "Status",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->published"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:courses-DEMO.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content",
+   "kind": "button",
+   "label": "Course",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content",
+   "kind": "button",
+   "label": "Learners",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content",
+   "kind": "button",
+   "label": "Updated",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "Reconcile",
+   "href": "/app/finance/reconciliation",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "Reports",
+   "href": "/app/finance/reports",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "1 refunds waiting (maker-checker)",
+   "href": "/app/finance/refunds",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "4 payments to reconcile",
+   "href": "/app/finance/reconciliation",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "2 failed (1) or pending (1) payments",
+   "href": "/app/finance/transactions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "3 open settlement statements",
+   "href": "/app/finance/adjustments",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "Fee change to 9% awaiting second approver",
+   "href": "/app/admin/approvals",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "All transactions",
+   "href": "/app/finance/transactions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "BK PAY-2026-5012 bKash · 8 Dec, 15:00 ৳2,500 Pending",
+   "href": "/app/payments/pay_pend1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "NA PAY-2026-5011 Nagad · 8 Dec, 14:00 ৳2,500 Failed",
+   "href": "/app/payments/pay_fail1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "BK PAY-2026-5000 bKash · 2 Dec, 16:00 ৳9,500 Succeeded",
+   "href": "/app/payments/pay_ord1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "NA PAY-2026-5001 Nagad · 26 Nov, 16:00 ৳7,050 Succeeded",
+   "href": "/app/payments/pay_ord2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "RO PAY-2026-5005 Rocket · 23 Nov, 16:00 ৳2,000 Succeeded",
+   "href": "/app/payments/pay_ord7",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "BK PAY-2026-5003 bKash · 20 Nov, 16:00 ৳72,000 Succeeded",
+   "href": "/app/payments/pay_ord4",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance",
+   "kind": "button:button",
+   "label": "Reconcile",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/finance/reconciliation"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance",
+   "kind": "button:button",
+   "label": "Reports",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/finance/reports"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance",
+   "kind": "select",
+   "label": "Pending payment",
+   "nth": 0,
+   "outcome": "SINGLE-OPTION"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance",
+   "kind": "button:button",
+   "label": "Send success",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance",
+   "kind": "button:button",
+   "label": "Send failure",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance",
+   "kind": "button",
+   "label": "SRS Appendix F functions on this dashboard B×2 A×2 E×1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/adjustments",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/adjustments",
+   "kind": "select",
+   "label": "Status",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->scheduled"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/adjustments",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:settlements-DEMO.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/adjustments",
+   "kind": "button",
+   "label": "Net owed",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/adjustments",
+   "kind": "button:button",
+   "label": "Download statement",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:STL-2026-11-A.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/adjustments",
+   "kind": "button:button",
+   "label": "Download statement",
+   "nth": 1,
+   "outcome": "RESPONDED",
+   "note": "download:STL-2026-11-B.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/adjustments",
+   "kind": "button:button",
+   "label": "Download statement",
+   "nth": 2,
+   "outcome": "RESPONDED",
+   "note": "download:STL-2026-12-A.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/adjustments",
+   "kind": "button:button",
+   "label": "Adjust",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/adjustments",
+   "kind": "button:button",
+   "label": "Hold",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "errors": [
+    "pageerror: e: Not allowed: settlement.status"
+   ]
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/adjustments",
+   "kind": "button:button",
+   "label": "Confirm settled",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "errors": [
+    "pageerror: e: Not allowed: settlement.status"
+   ]
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/adjustments",
+   "kind": "button:button",
+   "label": "Download statement",
+   "nth": 3,
+   "outcome": "RESPONDED",
+   "note": "download:STL-2026-12-B.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/adjustments",
+   "kind": "button:button",
+   "label": "Adjust",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/adjustments",
+   "kind": "button:button",
+   "label": "Hold",
+   "nth": 1,
+   "outcome": "RESPONDED",
+   "errors": [
+    "pageerror: e: Not allowed: settlement.status"
+   ]
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/adjustments",
+   "kind": "button:button",
+   "label": "Issue",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "errors": [
+    "pageerror: e: Not allowed: settlement.status"
+   ]
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/adjustments",
+   "kind": "button:button",
+   "label": "Download statement",
+   "nth": 4,
+   "outcome": "RESPONDED",
+   "note": "download:STL-2026-12-C.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/adjustments",
+   "kind": "button:button",
+   "label": "Adjust",
+   "nth": 2,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/adjustments",
+   "kind": "button:button",
+   "label": "Release",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "errors": [
+    "pageerror: e: Not allowed: settlement.status"
+   ]
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/fees",
+   "kind": "link",
+   "label": "Open approvals",
+   "href": "/app/admin/approvals",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/fees",
+   "kind": "button:button",
+   "label": "Open approvals",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/admin/approvals"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/reconciliation",
+   "kind": "button:button",
+   "label": "Load provider file",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/reconciliation",
+   "kind": "button:button",
+   "label": "Mark reconciled (0)",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/refunds",
+   "kind": "link",
+   "label": "PAY-2026-5005",
+   "href": "/app/payments/pay_ord7",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/refunds",
+   "kind": "tab",
+   "label": "To approve 1",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/refunds",
+   "kind": "tab",
+   "label": "To process 0",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/refunds",
+   "kind": "tab",
+   "label": "Closed 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/refunds",
+   "kind": "button:button",
+   "label": "Reject",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/refunds",
+   "kind": "button:button",
+   "label": "Approve",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/reports",
+   "kind": "select",
+   "label": "Period",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select 2026-12->2026-11"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/reports",
+   "kind": "button:button",
+   "label": "Print",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/reports",
+   "kind": "button:button",
+   "label": "CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:finance-2026-12.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/transactions",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/transactions",
+   "kind": "select",
+   "label": "Status",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->succeeded"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/transactions",
+   "kind": "select",
+   "label": "Method",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->bkash"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/transactions",
+   "kind": "select",
+   "label": "Reconciled",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->y"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/transactions",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:transactions-DEMO.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/transactions",
+   "kind": "button",
+   "label": "Amount",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/transactions",
+   "kind": "button",
+   "label": "When",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/transactions",
+   "kind": "button:button",
+   "label": "Refund",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/transactions",
+   "kind": "button:button",
+   "label": "Refund",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/transactions",
+   "kind": "button:button",
+   "label": "Refund",
+   "nth": 2,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/transactions",
+   "kind": "button:button",
+   "label": "Refund",
+   "nth": 3,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/transactions",
+   "kind": "button:button",
+   "label": "Refund",
+   "nth": 4,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/transactions",
+   "kind": "button:button",
+   "label": "Refund",
+   "nth": 5,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/transactions",
+   "kind": "button:button",
+   "label": "Refund",
+   "nth": 6,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/transactions",
+   "kind": "button:button",
+   "label": "Refund",
+   "nth": 7,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/transactions",
+   "kind": "button:button",
+   "label": "Previous page",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/finance/transactions",
+   "kind": "button:button",
+   "label": "Next page",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/notifications",
+   "kind": "link",
+   "label": "Fee change awaiting second approval Commission change proposed by Fina",
+   "href": "/app/admin/approvals",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/notifications",
+   "kind": "button:button",
+   "label": "Mark all read",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/notifications",
+   "kind": "tab",
+   "label": "All 1",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/notifications",
+   "kind": "tab",
+   "label": "Unread 1",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/notifications",
+   "kind": "tab",
+   "label": "Preferences",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops",
+   "kind": "link",
+   "label": "Start with the oldest",
+   "href": "/app/ops/verifications",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops",
+   "kind": "link",
+   "label": "Disputes",
+   "href": "/app/ops/disputes",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops",
+   "kind": "link",
+   "label": "Verifications 4",
+   "href": "/app/ops/verifications",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops",
+   "kind": "link",
+   "label": "Moderation 3",
+   "href": "/app/ops/moderation",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops",
+   "kind": "link",
+   "label": "Reports 1",
+   "href": "/app/ops/reports",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops",
+   "kind": "link",
+   "label": "Disputes 1",
+   "href": "/app/ops/disputes",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops",
+   "kind": "link",
+   "label": "Babul Mia Verification · 6 days ago Info requested",
+   "href": "/app/ops/verifications",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops",
+   "kind": "link",
+   "label": "Review on ‘Office phone & laptop maintenance plan’ Review · 4 days ago",
+   "href": "/app/ops/moderation",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops",
+   "kind": "link",
+   "label": "Rahima's Nakshi Studio Verification · 3 days ago Pending",
+   "href": "/app/ops/verifications",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops",
+   "kind": "link",
+   "label": "DSP-2026-0012 · Service not delivered Dispute · 3 days ago Investigati",
+   "href": "/app/ops/disputes",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops",
+   "kind": "link",
+   "label": "Tania's Mango House Verification · 2 days ago Pending",
+   "href": "/app/ops/verifications",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops",
+   "kind": "link",
+   "label": "Report: ‘Office phone & laptop maintenance plan’ Report · 2 days ago P",
+   "href": "/app/ops/reports",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops",
+   "kind": "link",
+   "label": "Cane & bamboo furniture for cafés Listing · yesterday Pending",
+   "href": "/app/ops/moderation",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops",
+   "kind": "link",
+   "label": "Mitu Begum Verification · 7 hours ago Pending",
+   "href": "/app/ops/verifications",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops",
+   "kind": "link",
+   "label": "Tea-garden snack box (Mitu Begum) Offer · 6 hours ago Pending",
+   "href": "/app/ops/moderation",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops",
+   "kind": "link",
+   "label": "1 listings in review",
+   "href": "/app/ops/moderation",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops",
+   "kind": "button:button",
+   "label": "Start with the oldest",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/ops/verifications"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops",
+   "kind": "button:button",
+   "label": "Disputes",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/ops/disputes"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops",
+   "kind": "button",
+   "label": "SRS Appendix F functions on this dashboard A×3 C×1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops/disputes",
+   "kind": "link",
+   "label": "ORD-2026-1168",
+   "href": "/app/orders/ord7",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops/disputes",
+   "kind": "tab",
+   "label": "Open 1",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops/disputes",
+   "kind": "tab",
+   "label": "Resolved",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops/disputes",
+   "kind": "button",
+   "label": "DSP-2026-0012 Investigating Service not delivered 3 days ago Seller re",
+   "nth": 0,
+   "outcome": "NO-RESPONSE"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops/disputes",
+   "kind": "input",
+   "label": "Case note",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops/disputes",
+   "kind": "button:submit",
+   "label": "Add note",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops/disputes",
+   "kind": "button:button",
+   "label": "Resolve for seller",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops/disputes",
+   "kind": "button:button",
+   "label": "Resolve for buyer (refund)",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops/moderation",
+   "kind": "tab",
+   "label": "Pending 3",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops/moderation",
+   "kind": "tab",
+   "label": "Decided",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops/moderation",
+   "kind": "button",
+   "label": "REVIEW Pending Review on ‘Office phone & laptop maintenance plan’ Cont",
+   "nth": 0,
+   "outcome": "NO-RESPONSE"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops/moderation",
+   "kind": "button",
+   "label": "LISTING Pending Cane & bamboo furniture for cafés New listing · yester",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops/moderation",
+   "kind": "button",
+   "label": "STUDIO OFFER Pending Tea-garden snack box (Mitu Begum) Offer submitted",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops/moderation",
+   "kind": "button:button",
+   "label": "Remove content",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops/moderation",
+   "kind": "button:button",
+   "label": "Approve",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops/reports",
+   "kind": "link",
+   "label": "Open public page",
+   "href": "/marketplace/repair-sohel",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops/reports",
+   "kind": "tab",
+   "label": "Pending 1",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops/reports",
+   "kind": "tab",
+   "label": "Decided",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops/reports",
+   "kind": "button",
+   "label": "REPORT Pending Report: ‘Office phone & laptop maintenance plan’ Report",
+   "nth": 0,
+   "outcome": "NO-RESPONSE"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops/reports",
+   "kind": "button:button",
+   "label": "Remove content",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops/reports",
+   "kind": "button:button",
+   "label": "No violation",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops/verifications",
+   "kind": "tab",
+   "label": "To review 4",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops/verifications",
+   "kind": "tab",
+   "label": "Decided",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops/verifications",
+   "kind": "button",
+   "label": "Babul Mia Seller · 6 days ago Info requested",
+   "nth": 0,
+   "outcome": "NO-RESPONSE"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops/verifications",
+   "kind": "button",
+   "label": "Rahima's Nakshi Studio Organisation · 3 days ago Pending",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops/verifications",
+   "kind": "button",
+   "label": "Tania's Mango House Organisation · 2 days ago Pending",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops/verifications",
+   "kind": "button",
+   "label": "Mitu Begum Seller · 7 hours ago Pending",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops/verifications",
+   "kind": "button:button",
+   "label": "Decline",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops/verifications",
+   "kind": "button:button",
+   "label": "Ask for more",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/ops/verifications",
+   "kind": "button:button",
+   "label": "Approve",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "4 In progress",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "6 Completed",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "3 Cancelled / disputes",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "Active 4",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "Completed 6",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "Cancelled & disputes 3",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "All 13",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/orders",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:orders-DEMO.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/orders",
+   "kind": "button",
+   "label": "Amount",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/orders",
+   "kind": "button",
+   "label": "Created",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/org",
+   "kind": "link",
+   "label": "Team",
+   "href": "/app/org/members",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/org/profile",
+   "kind": "button:button",
+   "label": "Save changes",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "UddoyktaHub Platform",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "উদ্যোক্তাহাব প্ল্যাটফর্ম",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "platform",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/org/profile",
+   "kind": "select",
+   "label": "Dhaka Chattogram Rajshahi Khulna Sylhet Barishal Rangpur Mymensingh Ga",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select Dhaka->Chattogram"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "TRAD/DNCC/012345/2026",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "123456789012",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/org/contracts",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/org/contracts",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:contracts-DEMO.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/org/contracts",
+   "kind": "button",
+   "label": "Value (sample)",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/org/members",
+   "kind": "button:button",
+   "label": "Invite member",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/org/members",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/org/members",
+   "kind": "select",
+   "label": "Role",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->INS"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/org/profile",
+   "kind": "link",
+   "label": "Team",
+   "href": "/app/org/members",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/org/profile",
+   "kind": "button:button",
+   "label": "Save changes",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "UddoyktaHub Platform",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "উদ্যোক্তাহাব প্ল্যাটফর্ম",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "platform",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/org/profile",
+   "kind": "select",
+   "label": "Dhaka Chattogram Rajshahi Khulna Sylhet Barishal Rangpur Mymensingh Ga",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select Dhaka->Chattogram"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "TRAD/DNCC/012345/2026",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/org/profile",
+   "kind": "input",
+   "label": "123456789012",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/org/units",
+   "kind": "input",
+   "label": "New unit name",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/org/units",
+   "kind": "button:submit",
+   "label": "Add",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/payments",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/payments",
+   "kind": "select",
+   "label": "Status",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->succeeded"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/payments",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:my-payments-DEMO.csv"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support",
+   "kind": "input",
+   "label": "Search help",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "refund",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "certificate",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "bKash",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "quote",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Getting started",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Learning",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Selling",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Buying",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Payments",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Account",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Resources",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Create your account and verify your phone Getting started",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "One account, several roles Getting started",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "How certificates are issued and checked Learning",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "From Business Studio offer to marketplace listing Selling",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "When is an order counted as paid? Payments",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Cancellations and refunds Payments",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Requesting quotations (RFQ) Buying",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Your data and privacy choices Account",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "New ticket",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Open a ticket",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support/console",
+   "kind": "link",
+   "label": "ORD-2026-1182 · ৳9,500",
+   "href": "/app/orders/ord1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support/console",
+   "kind": "link",
+   "label": "ORD-2026-1190 · ৳2,500",
+   "href": "/app/orders/ord5",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support/console",
+   "kind": "link",
+   "label": "ORD-2026-1168 · ৳2,000",
+   "href": "/app/orders/ord7",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support/console",
+   "kind": "link",
+   "label": "ORD-2026-1110 · ৳6,650",
+   "href": "/app/orders/ord10",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support/console",
+   "kind": "tab",
+   "label": "Mine 0",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support/console",
+   "kind": "tab",
+   "label": "Open 3",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support/console",
+   "kind": "tab",
+   "label": "Waiting on customer 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support/console",
+   "kind": "tab",
+   "label": "Resolved",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support/console",
+   "kind": "button",
+   "label": "High SLA breached 7 hours ago Payment deducted but order still pending",
+   "nth": 0,
+   "outcome": "NO-RESPONSE"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support/console",
+   "kind": "button",
+   "label": "Normal 2 days ago Verification taking long TCK-2026-0298 · Tania Akter",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support/console",
+   "kind": "button",
+   "label": "Low 5 hours ago How do I add product photos? TCK-2026-0312 · Babul Mia",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support/console",
+   "kind": "textarea",
+   "label": "Message",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support/console",
+   "kind": "switch",
+   "label": "Internal note",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support/console",
+   "kind": "button:submit",
+   "label": "Send",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support/console",
+   "kind": "select",
+   "label": "open pending resolved closed",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select open->pending"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support/console",
+   "kind": "select",
+   "label": "low normal high urgent",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select normal->low"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support/console",
+   "kind": "button:button",
+   "label": "Assign to me",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support/console",
+   "kind": "button:button",
+   "label": "Mark resolved",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support/dashboard",
+   "kind": "link",
+   "label": "Open console",
+   "href": "/app/support/console",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support/dashboard",
+   "kind": "link",
+   "label": "Disputes",
+   "href": "/app/ops/disputes",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support/dashboard",
+   "kind": "link",
+   "label": "Console",
+   "href": "/app/support/console",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support/dashboard",
+   "kind": "link",
+   "label": "High Payment deducted but order still pending 1 hour ago",
+   "href": "/app/support/console?t=tk1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support/dashboard",
+   "kind": "link",
+   "label": "Normal Verification taking long in 4 hours",
+   "href": "/app/support/console?t=tk3",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support/dashboard",
+   "kind": "link",
+   "label": "Normal Cannot open lesson video on my phone in 20 hours",
+   "href": "/app/support/console?t=tk2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support/dashboard",
+   "kind": "link",
+   "label": "Low How do I add product photos? in 2 days",
+   "href": "/app/support/console?t=tk5",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support/dashboard",
+   "kind": "link",
+   "label": "Open",
+   "href": "/app/ops/disputes",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support/dashboard",
+   "kind": "link",
+   "label": "Open",
+   "href": "/app/ops/reports",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support/dashboard",
+   "kind": "button:button",
+   "label": "Open console",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/support/console"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support/dashboard",
+   "kind": "button:button",
+   "label": "Disputes",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/ops/disputes"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/support/dashboard",
+   "kind": "button",
+   "label": "SRS Appendix F functions on this dashboard A×4 C×1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content/courses/c_export/edit",
+   "kind": "link",
+   "label": "Content",
+   "href": "/app/content",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content/courses/c_export/edit",
+   "kind": "link",
+   "label": "Versions",
+   "href": "/app/content/courses/c_export/versions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content/courses/c_export/edit",
+   "kind": "button:button",
+   "label": "Versions",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/content/courses/c_export/versions"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content/courses/c_export/edit",
+   "kind": "button:button",
+   "label": "Request changes",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content/courses/c_export/edit",
+   "kind": "button:button",
+   "label": "Approve & publish",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content/courses/c_export/edit",
+   "kind": "input",
+   "label": "Export Readiness for Craft SMEs",
+   "nth": 0,
+   "outcome": "CLICK-FAILED",
+   "note": "TimeoutError: locator.fill: Timeout 3000ms exceeded."
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content/courses/c_export/edit",
+   "kind": "input",
+   "label": "হস্তশিল্প এসএমই-র রপ্তানি প্রস্তুতি",
+   "nth": 0,
+   "outcome": "CLICK-FAILED",
+   "note": "TimeoutError: locator.fill: Timeout 3000ms exceeded."
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content/courses/c_export/edit",
+   "kind": "textarea",
+   "label": "Draft course under review: documentation, pricing in USD, buyer expect",
+   "nth": 0,
+   "outcome": "CLICK-FAILED",
+   "note": "TimeoutError: locator.fill: Timeout 3000ms exceeded."
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content/courses/c_export/edit",
+   "kind": "textarea",
+   "label": "পর্যালোচনাধীন খসড়া কোর্স: ডকুমেন্টেশন, ডলারে দাম, ক্রেতার প্রত্যাশা।",
+   "nth": 0,
+   "outcome": "CLICK-FAILED",
+   "note": "TimeoutError: locator.fill: Timeout 3000ms exceeded."
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content/courses/c_export/edit",
+   "kind": "button:button",
+   "label": "Module",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content/courses/c_export/edit",
+   "kind": "input",
+   "label": "Module title",
+   "nth": 0,
+   "outcome": "CLICK-FAILED",
+   "note": "TimeoutError: locator.fill: Timeout 3000ms exceeded."
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content/courses/c_export/edit",
+   "kind": "button:button",
+   "label": "Delete module",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content/courses/c_export/edit",
+   "kind": "input",
+   "label": "Lesson title",
+   "nth": 0,
+   "outcome": "CLICK-FAILED",
+   "note": "TimeoutError: locator.fill: Timeout 3000ms exceeded."
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content/courses/c_export/edit",
+   "kind": "select",
+   "label": "Lesson type",
+   "nth": 0,
+   "outcome": "CLICK-FAILED",
+   "note": "TimeoutError: locator.selectOption: Timeout 3000ms exceeded."
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content/courses/c_export/edit",
+   "kind": "input",
+   "label": "Minutes",
+   "nth": 0,
+   "outcome": "CLICK-FAILED",
+   "note": "TimeoutError: locator.fill: Timeout 3000ms exceeded."
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content/courses/c_export/edit",
+   "kind": "button:button",
+   "label": "Add video",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content/courses/c_export/edit",
+   "kind": "button:button",
+   "label": "Move up",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content/courses/c_export/edit",
+   "kind": "button:button",
+   "label": "Move down",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content/courses/c_export/edit",
+   "kind": "button:button",
+   "label": "Delete lesson",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content/courses/c_export/edit",
+   "kind": "button",
+   "label": "Add lesson",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content/courses/c_export/edit",
+   "kind": "button:button",
+   "label": "Upload cover",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content/courses/c_export/edit",
+   "kind": "select",
+   "label": "beginner intermediate advanced",
+   "nth": 0,
+   "outcome": "CLICK-FAILED",
+   "note": "TimeoutError: locator.selectOption: Timeout 3000ms exceeded."
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content/courses/c_export/edit",
+   "kind": "select",
+   "label": "business digital finance marketing craft agri",
+   "nth": 0,
+   "outcome": "CLICK-FAILED",
+   "note": "TimeoutError: locator.selectOption: Timeout 3000ms exceeded."
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content/courses/c_export/edit",
+   "kind": "input",
+   "label": "4500",
+   "nth": 0,
+   "outcome": "CLICK-FAILED",
+   "note": "TimeoutError: locator.fill: Timeout 3000ms exceeded."
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content/courses/c_export/edit",
+   "kind": "select",
+   "label": "Bangla + English Bangla English",
+   "nth": 0,
+   "outcome": "CLICK-FAILED",
+   "note": "TimeoutError: locator.selectOption: Timeout 3000ms exceeded."
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content/courses/c_found/versions",
+   "kind": "link",
+   "label": "Content",
+   "href": "/app/content",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content/courses/c_found/versions",
+   "kind": "link",
+   "label": "Business Foundations for New Entrepreneurs",
+   "href": "/app/content/courses/c_found/edit",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content/courses/c_found/versions",
+   "kind": "button:button",
+   "label": "Restore",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/content/courses/c_found/versions",
+   "kind": "button:button",
+   "label": "Restore",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/payments/pay_pend1",
+   "kind": "link",
+   "label": "Payments",
+   "href": "/app/finance/transactions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/payments/pay_pend1",
+   "kind": "link",
+   "label": "ORD-2026-1190",
+   "href": "/app/orders/ord5",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/orders/ord7",
+   "kind": "link",
+   "label": "Orders",
+   "href": "/app/orders",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/orders/ord7",
+   "kind": "link",
+   "label": "View",
+   "href": "/marketplace/repair-sohel",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/orders/ord7",
+   "kind": "link",
+   "label": "PAY-2026-5005 rocket · 23 Nov, 16:00 Succeeded",
+   "href": "/app/payments/pay_ord7",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/app/orders/ord7",
+   "kind": "button:button",
+   "label": "View receipt RCT-2026-1168",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/marketplace/repair-sohel",
+   "kind": "link",
+   "label": "Marketplace",
+   "href": "/marketplace",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/marketplace/repair-sohel",
+   "kind": "link",
+   "label": "Web & Tech",
+   "href": "/marketplace?cat=tech",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/marketplace/repair-sohel",
+   "kind": "link",
+   "label": "SR Sohel Rana",
+   "href": "/sellers/sohel",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/marketplace/repair-sohel",
+   "kind": "link",
+   "label": "Service Rakibul Islam Online shop website with bKash/Nagad checkout (d",
+   "href": "/marketplace/web-rakib",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/marketplace/repair-sohel",
+   "kind": "button",
+   "label": "Save",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/marketplace/repair-sohel",
+   "kind": "button",
+   "label": "Save",
+   "nth": 1,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "ADM",
+   "path": "/marketplace/repair-sohel",
+   "kind": "tab",
+   "label": "Basic",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/marketplace/repair-sohel",
+   "kind": "tab",
+   "label": "Standard",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/marketplace/repair-sohel",
+   "kind": "tab",
+   "label": "Premium",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/marketplace/repair-sohel",
+   "kind": "button:button",
+   "label": "Continue (৳3,800)",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/marketplace/repair-sohel",
+   "kind": "button:button",
+   "label": "Ask the seller",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/marketplace/repair-sohel",
+   "kind": "button",
+   "label": "Report this listing",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/sellers/sohel",
+   "kind": "link",
+   "label": "Service Sohel Rana Office phone & laptop maintenance plan 4.3 (11) Ran",
+   "href": "/marketplace/repair-sohel",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/sellers/sohel",
+   "kind": "button",
+   "label": "Save",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "ADM",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Terms of Use",
+   "href": "/legal/terms",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Privacy Notice",
+   "href": "/legal/privacy",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Cancellation & Refund Policy",
+   "href": "/legal/refunds",
+   "outcome": "LINK"
+  },
+  {
+   "role": "ADM",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Seller Terms",
+   "href": "/legal/seller-terms",
+   "outcome": "LINK"
+  }
+ ]
+}

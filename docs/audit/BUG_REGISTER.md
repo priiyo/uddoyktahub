@@ -1,6 +1,6 @@
 # Bug register
 
-Generated 08 Dec 2026 05:45 UTC from `docs/audit/data/bugs.json`. 38 bugs: CRITICAL 0, HIGH 8, MEDIUM 16, LOW 14. Fixed 38; open 0.
+Generated 08 Dec 2026 15:01 UTC from `docs/audit/data/bugs.json`. 41 bugs: CRITICAL 0, HIGH 9, MEDIUM 17, LOW 15. Fixed 41; open 0.
 
 | ID | Severity | Status | Module | Function | Route |
 |---|---|---|---|---|---|
@@ -42,6 +42,9 @@ Generated 08 Dec 2026 05:45 UTC from `docs/audit/data/bugs.json`. 38 bugs: CRITI
 | BUG-036 | HIGH | FIXED | Several | Open another user's or organization's record by URL | `/app/buy/rfqs/[id], /app/content/courses/[id]/edit and /versions, /app/institution/cohorts/[id] and /learners, /app/train/capstones/[id], /app/train/cohorts/[id]/attendance, /app/studio/offers/[id]` |
 | BUG-037 | LOW | FIXED | Layout | App header at tablet width | `/app/* (84 pages)` |
 | BUG-038 | LOW | FIXED | Orders | Order detail at 1024 px | `/app/orders/[id] (+21 two-column layouts)` |
+| BUG-039 | LOW | FIXED | AI assistant / Support | Bangla greeting name | `/app/start, /app/learn/dashboard, /app/assistant, /app/sme, /app/support` |
+| BUG-040 | MEDIUM | FIXED | AI assistant | Reset demo | `/app/start, /app/assistant` |
+| BUG-041 | HIGH | FIXED | Finance | Finance-only actions shown to Admin | `/app/finance/adjustments, /app/finance/reconciliation, /app/finance/refunds` |
 
 ## BUG-001 (MEDIUM, FIXED)
 
@@ -612,3 +615,48 @@ Generated 08 Dec 2026 05:45 UTC from `docs/audit/data/bugs.json`. 38 bugs: CRITI
 - Files: 22 files using lg:grid-cols-[1fr_Npx]
 - Fix: Use minmax(0,1fr) for the main column
 - Retest: PASS: sweep 1024 en, 135 pages, no issues
+
+## BUG-039 (LOW, FIXED)
+
+- User class: ENT, SME (any Bangla user)
+- Dashboard: D05/D06/D09
+- Module / submodule: AI assistant / Support / Greeting
+- Function: Bangla greeting name
+- Route: `/app/start, /app/learn/dashboard, /app/assistant, /app/sme, /app/support`
+- Steps: Switch to Bangla as Rahima, open Home
+- Expected: হ্যালো রহিমা (Bangla name, as in the page header)
+- Actual: হ্যালো Rahima (English name inside Bangla text)
+- Root cause: Greeting used user.name instead of nameBn in Bangla
+- Files: components/academy/ai-entry.tsx, assistant-page.tsx, market/sme-home.tsx, support/support-centre.tsx
+- Fix: Use nameBn when language is Bangla
+- Retest: PASS: e2e RD-AI-05
+
+## BUG-040 (MEDIUM, FIXED)
+
+- User class: ENT
+- Dashboard: D05
+- Module / submodule: AI assistant / Chat history
+- Function: Reset demo
+- Route: `/app/start, /app/assistant`
+- Steps: Ask the assistant, then Reset demo
+- Expected: Fresh demo with no old chats
+- Actual: Old chats stayed and pointed at AI log records that the reset deleted (report/rate would hit a missing record)
+- Root cause: Chats live in a separate device store that resetDemo did not clear
+- Files: store/index.ts (onDemoReset), hooks/use-ai-chats.ts
+- Fix: resetDemo runs registered reset hooks; AI chat store clears itself
+- Retest: PASS: e2e RD-AI-06
+
+## BUG-041 (HIGH, FIXED)
+
+- User class: ADM
+- Dashboard: D13
+- Module / submodule: Finance / Settlements, reconciliation, refunds
+- Function: Finance-only actions shown to Admin
+- Route: `/app/finance/adjustments, /app/finance/reconciliation, /app/finance/refunds`
+- Steps: Sign in as Admin, open Settlements, click Hold / Issue / Release / Confirm settled
+- Expected: Admin views only (actions are Finance's job, as the service guard says)
+- Actual: Buttons shown; click threw 'Not allowed: settlement.status' as an uncaught page error, no feedback
+- Root cause: Pages hid actions only for Auditor; service guard allows FIN only
+- Files: app/app/finance/adjustments|reconciliation|refunds/page.tsx
+- Fix: Actions shown only to FIN; Admin and Auditor read-only
+- Retest: PASS: e2e RD-FIN-01 (Admin read-only, no page errors; Finance actions still work)

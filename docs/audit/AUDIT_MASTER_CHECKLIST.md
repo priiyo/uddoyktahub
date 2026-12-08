@@ -1,32 +1,32 @@
 # Audit master checklist
 
-Generated 08 Dec 2026 05:45 UTC from test and crawler evidence in `docs/audit/data/`. Hierarchy: Platform > user class > dashboard > module > function > test case.
+Generated 08 Dec 2026 15:01 UTC from test and crawler evidence in `docs/audit/data/`. Hierarchy: Platform > user class > dashboard > module > function > test case.
 
 ## Coverage summary
 
 - User classes: 12 of 12 identified and exercised (crawler per role + tests)
 - Dashboards: 20 of 20 identified; 20 individually checked by `audit-dashboards.spec.ts`
-- Routes: 138 in the route list (110 static, 28 dynamic)
-- Automated function test cases: 172 (172 PASS, 0 FAIL, 0 NOT TESTED)
-- Interactive elements exercised by the crawler: 3838 across 12 roles (latest run per role)
-- Bugs: 38 found, 38 fixed, 37 retested by an automated test, 0 open
+- Routes: 139 in the route list (111 static, 28 dynamic)
+- Automated function test cases: 219 (219 PASS, 0 FAIL, 0 NOT TESTED)
+- Interactive elements exercised by the crawler: 3886 across 12 roles (latest run per role)
+- Bugs: 41 found, 41 fixed, 40 retested by an automated test, 0 open
 
 ## User classes
 
 | Class | Crawled (run) | Pages opened | Access-denied pages (correct) |
 |---|---|---|---|
-| VIS Visitor | yes (crawl-run2) | 16 | 0 |
-| ENT Entrepreneur / learner | yes (crawl-run2) | 54 | 50 |
-| TRN Trainer / mentor | yes (crawl-run2) | 16 | 87 |
-| INS Institution admin | yes (crawl-run1) | 31 | 72 |
-| SME SME client | yes (crawl-run2) | 41 | 66 |
-| SEL Seller / service provider | yes (crawl-run2) | 26 | 78 |
-| BUY Buyer / corporate buyer | yes (crawl-run2) | 26 | 79 |
-| OPS Marketplace operations | yes (crawl-run1) | 16 | 86 |
-| FIN Finance | yes (crawl-run1) | 19 | 83 |
-| SUP Support | yes (crawl-run2) | 13 | 88 |
-| ADM Platform admin | yes (crawl-run2) | 57 | 47 |
-| AUD Auditor | yes (crawl-run2) | 22 | 80 |
+| VIS Visitor | yes (crawl-run3) | 16 | 0 |
+| ENT Entrepreneur / learner | yes (crawl-run3) | 55 | 50 |
+| TRN Trainer / mentor | yes (crawl-run3) | 16 | 88 |
+| INS Institution admin | yes (crawl-run3) | 31 | 73 |
+| SME SME client | yes (crawl-run3) | 41 | 67 |
+| SEL Seller / service provider | yes (crawl-run3) | 26 | 79 |
+| BUY Buyer / corporate buyer | yes (crawl-run3) | 26 | 80 |
+| OPS Marketplace operations | yes (crawl-run3) | 16 | 86 |
+| FIN Finance | yes (crawl-run3) | 19 | 84 |
+| SUP Support | yes (crawl-run3) | 13 | 89 |
+| ADM Platform admin | yes (crawl-run3) | 57 | 48 |
+| AUD Auditor | yes (crawl-run3) | 22 | 81 |
 
 ## Dashboards (D01-D20)
 
@@ -77,7 +77,9 @@ Each dashboard was opened by its owner role and checked for: load without errors
 | Permissions and security | 9 | 9 | 0 | 0 |
 | Original suite: commerce | 5 | 5 | 0 | 0 |
 | Original suite: finance | 6 | 6 | 0 | 0 |
+| mobile-touch.spec.ts | 35 | 35 | 0 | 0 |
 | Original suite: platform | 10 | 10 | 0 | 0 |
+| audit-redesign.spec.ts | 12 | 12 | 0 | 0 |
 
 ## Phases
 

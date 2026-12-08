@@ -90,7 +90,7 @@ function HeroArt({ t, onOpen }: { t?: Ticket; onOpen: (id: string) => void }) {
 
 /** S-05 Help and support (FR-COM-004, FR-GOV-003): the public help centre's look inside the app, plus tickets. */
 export function SupportCentre() {
-  const { tx, L, rel, num } = useI18n();
+  const { tx, L, rel, num, lang } = useI18n();
   const { user } = useSession();
   const st = useApp();
   const reduce = useReducedMotion();
@@ -106,7 +106,7 @@ export function SupportCentre() {
   if (!user) return null;
   const mine = st.tickets.filter((t) => t.userId === user.id).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   const active = mine.filter((t) => t.status === "open" || t.status === "pending");
-  const first = user.name.split(" ")[0];
+  const first = ((lang === "bn" ? user.nameBn : user.name) || user.name).split(" ")[0];
   const open = mine.find((t) => t.id === mode);
   const go = (m: string) => { setMode(m); if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); };
   const vote = (a: Article) => { st.patch("articles", a.id, { helpful: a.helpful + 1 }); setVoted((v) => [...v, a.id]); toast.success(tx("Thanks for the feedback", "মতামতের জন্য ধন্যবাদ")); };
