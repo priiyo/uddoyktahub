@@ -317,6 +317,9 @@ export const disputes = pgTable(
     reviewerId: uuid('reviewer_id').references((): AnyPgColumn => users.id),
     outcome: text('outcome'),
     legalHold: boolean('legal_hold'),
+    details: text('details'), // not in workbook: see gen-schema.py
+    resolutionNote: text('resolution_note'), // not in workbook: see gen-schema.py
+    resolvedAt: timestamp('resolved_at', { withTimezone: true }), // not in workbook: see gen-schema.py
   },
   (t) => [
     index('disputes_org_id_idx').on(t.orgId),
