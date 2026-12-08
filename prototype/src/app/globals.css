@@ -372,10 +372,19 @@
   .hero-under-nav { padding-top: calc(74px + env(safe-area-inset-top, 0px)); }
 }
 
-/* Pricing: featured plan. Calm white card with a solid brand-green border and raised shadow,
-   so it separates from the dark hero without any bright glow (Boss, 08 Dec: lime glow hurt the eyes). */
+/* Pricing: featured plan. White card with a rich green header band (brighter than the hero's night tone),
+   green border, soft white halo and lift, gold badge. No neon glow (Boss, 08 Dec: lime glow hurt the eyes,
+   plain white was not highlighted enough). */
 .featured-plan {
-  border: 2px solid var(--color-brand-500);
-  background: linear-gradient(180deg, var(--color-brand-50) 0%, #ffffff 38%);
-  box-shadow: 0 28px 56px -28px rgb(8 19 15 / 0.55), 0 8px 18px -10px rgb(15 92 77 / 0.25);
+  border: 2px solid var(--color-brand-400);
+  background: #ffffff;
+  box-shadow:
+    0 0 0 5px rgb(255 255 255 / 0.16),
+    0 32px 60px -26px rgb(8 19 15 / 0.6),
+    0 10px 24px -12px rgb(15 92 77 / 0.35);
+}
+.featured-head {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgb(238 188 99 / 0.22), transparent 55%),
+    linear-gradient(150deg, var(--color-brand-500) 0%, var(--color-brand-600) 100%);
 }
