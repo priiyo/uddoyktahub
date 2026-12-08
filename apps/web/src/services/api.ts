@@ -72,7 +72,7 @@ export function apiSwitchRole(role: RoleCode, orgName?: string) {
 // ---------- Server data for signed-in pages (backend plan step 4) ----------
 
 export const apiGet = <T>(path: string) => call<T>(path);
-export const apiPost = <T>(path: string, body: unknown = {}, headers?: Record<string, string>) => call<T>(path, { body, headers });
+export const apiPost = <T>(path: string, body: unknown = {}, headers?: Record<string, string>, method?: "PUT" | "PATCH") => call<T>(path, { body, headers, method });
 
 /** True when this browser holds a real API session, so pages can show server data next to the DEMO data. */
 export const apiActive = () => API_ENABLED && !!apiSession();

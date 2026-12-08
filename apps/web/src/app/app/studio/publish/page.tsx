@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { AlertTriangle, CheckCircle2, Clock, ExternalLink, FileText, Send, Store } from "lucide-react";
 import { useApp } from "@/store";
+import { serverError } from "@/services/server-sync";
 import { useI18n } from "@/i18n";
 import { StudioShell } from "@/components/studio/shell";
 import { Card } from "@/components/ui/card";
@@ -64,7 +65,7 @@ function Publish() {
                 </ul>
                 {(o.status === "draft" || o.status === "changes") && <div className="mt-4 space-y-3 border-t border-line pt-4">
                   <Checkbox checked={agree} onChange={setAgree} label={tx("I confirm the description is accurate and I can deliver these packages.", "আমি নিশ্চিত করছি বিবরণ সঠিক এবং আমি এই প্যাকেজগুলো দিতে পারব।")} description={tx("Seller terms v1.0 (sample). Marketplace operations review every new offer.", "বিক্রেতার শর্ত v1.0 (নমুনা)। মার্কেটপ্লেস অপারেশনস প্রতিটি নতুন অফার পর্যালোচনা করে।")} />
-                  <Button disabled={!can} loading={busy} onClick={async () => { setBusy(true); await submitOffer(o.id); setBusy(false); setParty(true); setTimeout(() => setParty(false), 1500); toast.success(tx("Submitted for review", "পর্যালোচনায় জমা")); }}><Send className="h-4 w-4" />{tx("Submit for review", "পর্যালোচনায় জমা দিন")}</Button>
+                  <Button disabled={!can} loading={busy} onClick={async () => { setBusy(true); try { await submitOffer(o.id); } catch (e) { setBusy(false); return toast.error(serverError(e) ?? tx("Couldn't submit the offer", "অফার জমা দেওয়া যায়নি")); } setBusy(false); setParty(true); setTimeout(() => setParty(false), 1500); toast.success(tx("Submitted for review", "পর্যালোচনায় জমা")); }}><Send className="h-4 w-4" />{tx("Submit for review", "পর্যালোচনায় জমা দিন")}</Button>
                 </div>}
               </Card>
               <Card className="p-5">

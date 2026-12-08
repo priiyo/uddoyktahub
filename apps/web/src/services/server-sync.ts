@@ -5,7 +5,8 @@
  */
 import { useEffect } from "react";
 import { useApp } from "@/store";
-import type { Certificate, Course, Dispute, Enrollment, Lesson, Listing, Order, OrderStatus, Payment, Pkg, Ticket, User } from "@/data/types";
+import type { Certificate, Course, Dispute, Enrollment, Lesson, Listing, Offer, Order, OrderStatus, Payment, Pkg, StudioWorkspace, Ticket, User } from "@/data/types";
+import { PLAN_SECTIONS } from "@/data/seed/platform";
 import { apiActive, apiEnsureRole, apiGet, apiPost, apiSession } from "@/services/api";
 
 export const isServerId = (id: string) => id.startsWith("srv_");
@@ -335,6 +336,125 @@ export async function serverLessonDone(courseId: string, lessonId: string) {
   if (!id) return;
   await apiPost(`/me/enrolments/${id}/progress`, { lessonId });
   await syncLearning();
+}
+
+// ---------- Business Studio: workspace, canvas, persona, offers (EP-057..062) ----------
+
+type ApiOffer = { id: string; name: string; description: string | null; deliverables: string[]; priceBdt: number | null; leadTimeDays: number | null; aiAssisted: boolean; status: "draft" | "submitted" | "approved" | "returned" | "published" };
+type ApiWorkspace = { id: string; name: string; stage: StudioWorkspace["stage"]; canvas: { fields: Record<string, string> } | null; personas: { id: string; name: string; fields: Record<string, string | undefined> }[]; offers: ApiOffer[] };
+/** Web canvas keys <-> the server's canvas blocks (FR-BIZ-002). */
+const CANVAS: Record<string, string> = { segments: "customerSegments", value: "valuePropositions", channels: "channels", relationships: "customerRelationships", revenue: "revenueStreams", resources: "keyResources", activities: "keyActivities", partners: "keyPartners", costs: "costStructure" };
+/** Web persona fields <-> server persona fields (FR-BIZ-003). */
+const PERSONA: Record<string, string> = { job: "location", goal: "needs", pain: "pains", channel: "buyingHabits" };
+const OFFER_STATUS: Record<ApiOffer["status"], Offer["status"]> = { draft: "draft", submitted: "submitted", approved: "approved", returned: "changes", published: "published" };
+const personaOf = new Map<string, string>();
+
+function toWorkspace(w: ApiWorkspace, ownerId: string, base: StudioWorkspace | undefined): StudioWorkspace {
+  const canvas = Object.fromEntries(Object.entries(CANVAS).map(([web, api]) => [web, w.canvas?.fields[api] ?? ""]));
+  const p = w.personas[0];
+  personaOf.set(w.id, p?.id ?? crypto.randomUUID());
+  const persona = p ? { name: p.name, ...Object.fromEntries(Object.entries(PERSONA).map(([web, api]) => [web, p.fields[api] ?? ""])) } : {};
+  const now = new Date().toISOString();
+  return {
+    plan: PLAN_SECTIONS.map((x) => ({ id: x.id, title: x.title, body: "", done: false })),
+    pricing: { cost: 500, hours: 2, margin: 30, competitor: 1000 },
+    readiness: { profile: true },
+    documents: [],
+    setupData: { name: w.name },
+    sector: "business",
+    district: "Dhaka",
+    ...base,
+    id: `srv_${w.id}`,
+    ownerId,
+    orgId: base?.orgId ?? "o_platform",
+    businessName: w.name,
+    stage: w.stage,
+    setupStep: 4,
+    canvas,
+    persona,
+    savedAt: now,
+  };
+}
+
+function toOffer(o: ApiOffer, wsId: string, ownerId: string): Offer {
+  return {
+    id: `srv_${o.id}`,
+    workspaceId: wsId,
+    ownerId,
+    title: { en: o.name, bn: o.name },
+    summary: { en: o.description ?? "", bn: o.description ?? "" },
+    category: "business",
+    packages: [{ tier: "standard", name: { en: "Standard", bn: "স্ট্যান্ডার্ড" }, price: o.priceBdt ?? 0, days: o.leadTimeDays ?? 0, revisions: 1, features: o.deliverables.map((d) => ({ en: d, bn: d })) }],
+    status: OFFER_STATUS[o.status],
+    aiAssisted: o.aiAssisted,
+    updatedAt: new Date().toISOString(),
+  };
+}
+
+/** The signed-in owner's server workspace, if they have one. Plan, pricing and readiness stay in this browser for now. */
+let pendingBase: StudioWorkspace | undefined;
+export async function syncStudio() {
+  if (!apiActive()) return;
+  const me = useApp.getState().session.userId;
+  if (!me) return;
+  const list = await apiGet<{ items: { id: string }[] }>("/me/workspaces");
+  if (!list.items.length) return;
+  const w = await apiGet<ApiWorkspace>(`/workspaces/${list.items[0].id}`);
+  const st = useApp.getState();
+  const base = st.studios.find((x) => x.id === `srv_${w.id}`) ?? pendingBase ?? st.studios.find((x) => x.ownerId === me);
+  pendingBase = undefined;
+  const ws = toWorkspace(w, me, base);
+  // Local offers not yet sent to the server stay; they are created there when submitted.
+  const localDrafts = st.offers.filter((o) => o.workspaceId === ws.id && !isServerId(o.id));
+  st.setDb({
+    studios: [ws, ...st.studios.filter((x) => !isServerId(x.id))],
+    offers: [...w.offers.map((o) => toOffer(o, ws.id, me)), ...localDrafts, ...st.offers.filter((o) => !isServerId(o.workspaceId))],
+  });
+}
+
+/** EP-058 from the setup wizard; the local workspace is replaced by the server one. */
+export async function serverCreateWorkspace(name: string, stage: string, base: StudioWorkspace) {
+  pendingBase = base;
+  await apiEnsureRole(useApp.getState().session.role);
+  await apiPost("/workspaces", { name, stage: ["idea", "validation", "launch", "growth"].includes(stage) ? stage : "idea" });
+  await syncStudio();
+}
+
+const saveTimers = new Map<string, ReturnType<typeof setTimeout>>();
+/** Autosave of canvas and persona to the server (each canvas save is a new version there), debounced. */
+export function serverSaveStudio(id: string) {
+  clearTimeout(saveTimers.get(id));
+  saveTimers.set(
+    id,
+    setTimeout(() => {
+      const w = useApp.getState().studios.find((x) => x.id === id);
+      if (!w) return;
+      const fields = Object.fromEntries(Object.entries(CANVAS).map(([web, api]) => [api, (w.canvas[web] ?? "").slice(0, 2000)]));
+      const pf = Object.fromEntries(Object.entries(PERSONA).map(([web, api]) => [api, w.persona[web] || undefined]));
+      const calls: Promise<unknown>[] = [apiPost(`/workspaces/${raw(id)}/canvas`, { fields }, undefined, "PUT")];
+      if (w.persona.name?.trim()) calls.push(apiPost(`/workspaces/${raw(id)}/personas/${personaOf.get(raw(id)) ?? crypto.randomUUID()}`, { name: w.persona.name.trim().slice(0, 80), fields: pf }, undefined, "PUT"));
+      void Promise.all(calls).catch(() => undefined);
+    }, 1200),
+  );
+}
+
+/** EP-061/062: the offer is created (or updated) on the server from what was written here, then submitted for mentor review. */
+export async function serverSubmitOffer(offer: Offer) {
+  const p = offer.packages.find((x) => x.tier === "standard") ?? offer.packages[0];
+  const body = {
+    name: offer.title.en.slice(0, 120),
+    description: (offer.summary.en || offer.title.en).slice(0, 3000),
+    deliverables: (p?.features ?? []).map((f) => f.en.slice(0, 200)).slice(0, 20),
+    priceBdt: p?.price ?? 0,
+    leadTimeDays: p?.days ?? 0,
+    aiAssisted: offer.aiAssisted,
+  };
+  let id = raw(offer.id);
+  if (isServerId(offer.id)) await apiPost(`/offers/${id}`, body, undefined, "PUT");
+  else id = (await apiPost<ApiOffer>(`/workspaces/${raw(offer.workspaceId)}/offers`, body)).id;
+  await apiPost(`/offers/${id}/submit`);
+  useApp.getState().setDb({ offers: useApp.getState().offers.filter((o) => o.id !== offer.id) });
+  await syncStudio();
 }
 
 /** Loads a module's server records when a page opens (no-op without a server session). */

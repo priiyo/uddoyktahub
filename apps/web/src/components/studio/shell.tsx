@@ -1,12 +1,14 @@
 "use client";
 import { AiButton } from "@/components/shared/ai-mark";
 import { useFlag } from "@/hooks/use-flag";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, Cloud, Lightbulb } from "lucide-react";
 import { useApp } from "@/store";
+import { apiActive } from "@/services/api";
+import { isServerId, syncStudio } from "@/services/server-sync";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { Sheet } from "@/components/ui/dialog";
@@ -46,9 +48,16 @@ export function StudioShell({ children, hideTabs }: { children: (ctx: { w: Studi
   const studios = useApp((s) => s.studios);
   const allOffers = useApp((s) => s.offers);
   const [ai, setAi] = useState(false);
+  const [studioReady, setStudioReady] = useState(false);
+  useEffect(() => {
+    void syncStudio().catch(() => undefined).finally(() => setStudioReady(true));
+  }, []);
   const aiOn = useFlag("ai.assistant");
   if (!user) return null;
-  const w = studios.find((x) => x.ownerId === user.id);
+  // Server sign-in: only the server workspace counts; until the first load answers, show nothing rather than the wizard.
+  const server = apiActive();
+  if (server && !studioReady) return <div className="py-16 text-center text-[13px] text-ink-500">{tx("Loading your studio from the server...", "সার্ভার থেকে আপনার স্টুডিও আনা হচ্ছে...")}</div>;
+  const w = studios.find((x) => x.ownerId === user.id && (!server || isServerId(x.id)));
   if (!w) return <SetupWizard />;
   const offers = allOffers.filter((o) => o.workspaceId === w.id);
   return (

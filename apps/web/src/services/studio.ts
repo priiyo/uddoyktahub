@@ -3,11 +3,14 @@ import { audit, latency, notify } from "./core";
 import { uid } from "@/lib/utils";
 import type { Offer, Pkg, StudioWorkspace } from "@/data/types";
 import { PLAN_SECTIONS } from "@/data/seed/platform";
+import { apiActive } from "@/services/api";
+import { isServerId, serverCreateWorkspace, serverSaveStudio, serverSubmitOffer } from "./server-sync";
 
 /** Autosave-style partial update (FR-BIZ-002 drafts are saved). */
 export function saveStudio(id: string, p: Partial<StudioWorkspace> | ((w: StudioWorkspace) => Partial<StudioWorkspace>)) {
   const st = useApp.getState();
   st.patch("studios", id, (w) => ({ ...(typeof p === "function" ? p(w) : p), savedAt: new Date().toISOString() }));
+  if (isServerId(id)) serverSaveStudio(id);
 }
 
 export function createWorkspace(ownerId: string, orgId: string, data: Record<string, string>) {
@@ -17,6 +20,11 @@ export function createWorkspace(ownerId: string, orgId: string, data: Record<str
     setupStep: 4, setupData: data, canvas: {}, persona: {}, plan: PLAN_SECTIONS.map((s) => ({ id: s.id, title: s.title, body: "", done: false })),
     pricing: { cost: 500, hours: 2, margin: 30, competitor: 1000 }, readiness: { profile: true }, documents: [], savedAt: new Date().toISOString(),
   };
+  // Server sign-in: the workspace is created on the server (EP-058); this one only gives it its local defaults.
+  if (apiActive()) {
+    void serverCreateWorkspace(data.name, w.stage, w).catch(() => undefined);
+    return w;
+  }
   st.add("studios", w);
   audit("studio.create", "studio", w.id);
   return w;
@@ -40,9 +48,10 @@ export function createOffer(w: StudioWorkspace, title: string): Offer {
 
 /** B-11 publish request: offers go to moderation; nothing becomes public without approval (FR-BIZ-006, FR-MKT-003). */
 export async function submitOffer(offerId: string) {
-  await latency(600);
   const st = useApp.getState();
   const o = st.offers.find((x) => x.id === offerId)!;
+  if (isServerId(o.workspaceId)) return serverSubmitOffer(o);
+  await latency(600);
   st.patch("offers", offerId, { status: "submitted", updatedAt: new Date().toISOString() });
   st.add("moderation", { id: uid("mod"), kind: "offer", refId: offerId, title: o.title.en, reason: "New offer for publication", status: "pending", createdAt: new Date().toISOString(), aiFlag: o.aiAssisted ? "AI-assisted text: check claims" : undefined });
   audit("offer.submit", "offer", offerId);
