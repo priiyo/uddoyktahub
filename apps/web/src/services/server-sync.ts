@@ -5,8 +5,9 @@
  */
 import { useEffect } from "react";
 import { useApp } from "@/store";
-import type { Certificate, Course, Dispute, Enrollment, Lesson, Listing, Offer, Order, OrderStatus, Payment, Pkg, StudioWorkspace, Ticket, User } from "@/data/types";
+import type { Certificate, Course, Dispute, Enrollment, Lesson, Listing, Mentor, MentorRequest, Offer, Order, OrderStatus, Payment, Pkg, StudioWorkspace, Ticket, User } from "@/data/types";
 import { PLAN_SECTIONS } from "@/data/seed/platform";
+import { toast } from "@/components/ui/toast";
 import { apiActive, apiEnsureRole, apiGet, apiPost, apiSession } from "@/services/api";
 
 export const isServerId = (id: string) => id.startsWith("srv_");
@@ -455,6 +456,45 @@ export async function serverSubmitOffer(offer: Offer) {
   await apiPost(`/offers/${id}/submit`);
   useApp.getState().setDb({ offers: useApp.getState().offers.filter((o) => o.id !== offer.id) });
   await syncStudio();
+}
+
+// ---------- Mentorship (appendix-only, working assumption AP-05) ----------
+
+type ApiMentor = { userId: string; name: string | null; expertise: string[]; bio: string | null; isVerified: boolean };
+type ApiSession = { id: string; mentor: { userId: string; name: string | null } | null; mentee: { userId: string; name: string | null }; topic: string; scheduledAt: string; mode: string; status: "requested" | "confirmed" | "declined" | "completed" | "cancelled"; notes: string | null };
+const SESSION_STATUS: Record<ApiSession["status"], MentorRequest["status"]> = { requested: "requested", confirmed: "accepted", declined: "declined", completed: "completed", cancelled: "declined" };
+
+/** Next free-looking slots in Dhaka time (DEMO: the server has no mentor calendar yet). */
+function demoSlots() {
+  const at = (days: number, hour: number) => {
+    const d = new Date(Date.now() + days * 86400000);
+    return new Date(`${d.toISOString().slice(0, 10)}T${String(hour).padStart(2, "0")}:00:00+06:00`).toISOString();
+  };
+  return [at(1, 16), at(2, 11), at(4, 15)];
+}
+
+export async function syncMentoring() {
+  if (!apiActive()) return;
+  const [ms, ss] = await Promise.all([apiGet<{ items: ApiMentor[] }>("/mentors"), apiGet<{ items: ApiSession[] }>("/me/mentorship/sessions")]);
+  const mentors: Mentor[] = ms.items.map((m) => ({ id: `srv_${m.userId}`, userId: localUser(m.userId, m.name), expertise: m.expertise, bio: { en: m.bio ?? "", bn: m.bio ?? "" }, sessions: 0, rating: 0, languages: ["bn", "en"], slots: demoSlots() }));
+  const reqs: MentorRequest[] = ss.items.map((x) => ({ id: `srv_${x.id}`, mentorId: `srv_${x.mentor?.userId ?? ""}`, menteeId: localUser(x.mentee.userId, x.mentee.name), topic: x.topic, message: x.notes ?? "", slot: x.scheduledAt, status: SESSION_STATUS[x.status], createdAt: x.scheduledAt, notes: x.status === "completed" ? (x.notes ?? undefined) : undefined }));
+  const st = useApp.getState();
+  st.setDb({ mentors: [...mentors, ...st.mentors.filter((m) => !isServerId(m.id))], mentorRequests: [...reqs, ...st.mentorRequests.filter((r) => !isServerId(r.id))] });
+}
+
+export async function serverRequestSession(mentorId: string, topic: string, message: string, slot: string) {
+  const s = await apiPost<ApiSession>("/mentorship/sessions", { mentorUserId: raw(mentorId), topic: [topic, message].filter(Boolean).join(": ").slice(0, 200), scheduledAt: new Date(slot).toISOString(), mode: "online" });
+  await syncMentoring();
+  return useApp.getState().mentorRequests.find((r) => r.id === `srv_${s.id}`)!;
+}
+
+/** Mentor confirms, declines or completes; errors are shown as the server's message. */
+export function serverSessionAction(id: string, action: "confirm" | "decline" | "complete", note?: string) {
+  return apiPost(`/mentorship/sessions/${raw(id)}/actions`, { action, note: note || (action === "decline" ? "Not available at this time" : undefined) })
+    .then(() => syncMentoring())
+    .catch((e: unknown) => {
+      toast.error(serverError(e) ?? "Couldn't update the session");
+    });
 }
 
 /** Loads a module's server records when a page opens (no-op without a server session). */

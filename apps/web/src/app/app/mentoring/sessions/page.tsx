@@ -3,6 +3,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { CalendarClock, Check, MessageSquare, NotebookPen, X } from "lucide-react";
 import { useApp } from "@/store";
+import { syncMentoring, useServerSync } from "@/services/server-sync";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { PageHeader } from "@/components/shared/page-header";
@@ -24,6 +25,7 @@ export default function MentorSessions() {
   const { tx, num, dateTime, rel } = useI18n();
   const { user } = useSession();
   const st = useApp();
+  useServerSync(syncMentoring, []);
   const [tab, setTab] = useState<"requested" | "accepted" | "completed">("requested");
   const [noteFor, setNoteFor] = useState<MentorRequest | null>(null);
   const [notes, setNotes] = useState("");
