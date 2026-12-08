@@ -319,3 +319,49 @@
 .ia-float { animation: card-bob 5.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 .ia-float-2 { animation-duration: 7s; animation-delay: -2.5s; }
 @media (prefers-reduced-motion: reduce) { .ia-float { animation: none; } }
+/* ── Glass navigation (G1 floating pill on desktop, G4 bottom dock on mobile) ──
+   Tints are strong enough for WCAG AA text on any backdrop (photo, dark hero, light page).
+   Scrolled state raises opacity; browsers without backdrop-filter, or users who ask for
+   reduced transparency, get a solid surface. */
+.glass-dark {
+  background: rgb(16 48 42 / 0.74);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  box-shadow: 0 12px 32px -14px rgb(8 19 15 / 0.55), 0 2px 6px -2px rgb(8 19 15 / 0.25), inset 0 1px 0 rgb(255 255 255 / 0.08);
+  transition: background-color 220ms ease, box-shadow 220ms ease;
+}
+.glass-dark[data-scrolled="true"] { background: rgb(16 48 42 / 0.88); }
+.glass-light {
+  background: rgb(255 255 255 / 0.74);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid rgb(15 92 77 / 0.12);
+  box-shadow: 0 10px 28px -16px rgb(16 48 42 / 0.35), 0 1px 3px rgb(16 48 42 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.7);
+  transition: background-color 220ms ease, box-shadow 220ms ease;
+}
+.glass-light[data-scrolled="true"] { background: rgb(255 255 255 / 0.9); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-dark, .glass-dark[data-scrolled="true"] { background: #10302a; }
+  .glass-light, .glass-light[data-scrolled="true"] { background: #ffffff; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass-dark, .glass-dark[data-scrolled="true"] { background: #10302a; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .glass-light, .glass-light[data-scrolled="true"] { background: #ffffff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-reduced-motion: reduce) { .glass-dark, .glass-light { transition: none; } }
+
+/* Bottom dock: floats above the iOS home indicator; pages reserve --dock-space so nothing hides behind it. */
+.dock-nav { bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+:root { --dock-space: 0px; }
+@media (max-width: 1023.98px) {
+  :root:has(.dock-nav) { --dock-space: calc(84px + env(safe-area-inset-bottom, 0px)); }
+}
+.dock-spacer { height: var(--dock-space); }
+/* Public pages that open with a dark hero let the glass pill float over it (hero reserves the same height). */
+.pub-shell:has(.hero-under-nav) .pub-header { margin-bottom: calc(-58px - env(safe-area-inset-top, 0px)); }
+.hero-under-nav { padding-top: calc(58px + env(safe-area-inset-top, 0px)); }
+@media (min-width: 1024px) {
+  .pub-shell:has(.hero-under-nav) .pub-header { margin-bottom: calc(-74px - env(safe-area-inset-top, 0px)); }
+  .hero-under-nav { padding-top: calc(74px + env(safe-area-inset-top, 0px)); }
+}

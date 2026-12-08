@@ -3,7 +3,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
-import { ArrowRight, Menu as MenuIcon } from "lucide-react";
+import { ArrowRight, GraduationCap, House, LayoutDashboard, LogIn, Store } from "lucide-react";
+import { useScrolled } from "@/hooks/use-scrolled";
+import { Dock } from "./dock";
 import { Logo } from "@/components/shared/logo";
 import { Button } from "@/components/ui/button";
 import { Sheet } from "@/components/ui/dialog";
@@ -18,6 +20,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const hydrated = useHydrated();
   const { user, role } = useSession();
+  const scrolled = useScrolled();
   const [open, setOpen] = useState(false);
   const links = [
     { href: "/programmes", label: tx("Academy", "একাডেমি") },
@@ -27,63 +30,69 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
     { href: "/help", label: tx("Help", "সহায়তা") },
   ];
   const signedIn = hydrated && user;
-  const dark = true;
+  const isOn = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/"));
   return (
-    <div className="flex min-h-dvh flex-col">
-      <header className={cn("sticky top-0 z-30 border-b backdrop-blur-md", dark ? "border-white/10 bg-night-900/95 text-white shadow-[0_1px_0_rgba(16,48,42,0.08),0_6px_16px_-10px_rgba(16,48,42,0.35)]" : "border-line/70 bg-canvas/85")}>
-        <div className="mx-auto flex h-16 max-w-[1240px] items-center gap-6 px-4 sm:px-6">
-          <Link href="/" aria-label="UddoyktaHub home">
-            <Logo light={dark} sub={tx("Bangladesh", "বাংলাদেশ")} />
+    <div className="pub-shell flex min-h-dvh flex-col bg-canvas">
+      {/* G1: floating glass pill (desktop) / slim glass bar (mobile). On the landing page it floats over the dark hero. */}
+      <header className="pub-header pointer-events-none sticky top-0 z-40 px-3 pt-[calc(10px+env(safe-area-inset-top,0px))] sm:px-4 lg:pt-[calc(14px+env(safe-area-inset-top,0px))]">
+        <div data-scrolled={scrolled} className="glass-dark pointer-events-auto mx-auto flex h-12 max-w-[1180px] items-center gap-3 rounded-2xl pr-2 pl-3 text-white lg:h-[60px] lg:gap-4 lg:rounded-full lg:pr-2.5 lg:pl-5">
+          <Link href="/" aria-label="UddoyktaHub home" className="shrink-0 rounded-md focus-visible:outline-lime-300">
+            <Logo light className="[&_svg]:h-7 [&_svg]:w-7 lg:[&_svg]:h-[30px] lg:[&_svg]:w-[30px]" />
           </Link>
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+          <nav className="mx-auto hidden items-center gap-0.5 lg:flex" aria-label="Main">
             {links.map((l) => {
-              const on = pathname === l.href || pathname.startsWith(l.href + "/");
+              const on = isOn(l.href);
               return (
-                <Link key={l.href} href={l.href} className={cn("relative rounded-md px-3 py-2 text-[14px] font-medium transition-colors", dark ? (on ? "text-white" : "text-white/65 hover:text-white") : on ? "text-ink-900" : "text-ink-600 hover:text-ink-900")}>
-                  {on && <motion.span layoutId="pub-nav" className="absolute inset-x-3 -bottom-[13px] h-0.5 rounded-full bg-brand-600" />}
-                  {l.label}
+                <Link key={l.href} href={l.href} aria-current={on ? "page" : undefined} className={cn("relative rounded-full px-3.5 py-2 text-[14px] font-medium transition-colors focus-visible:outline-lime-300 xl:px-4", on ? "text-white" : "text-white/85 hover:bg-white/10 hover:text-white")}>
+                  {on && <motion.span layoutId="pub-nav" className="absolute inset-0 rounded-full bg-white/[0.16] ring-1 ring-white/20 ring-inset" transition={{ type: "spring", stiffness: 420, damping: 36 }} />}
+                  <span className="relative">{l.label}</span>
                 </Link>
               );
             })}
           </nav>
-          <div className="ml-auto flex items-center gap-1 sm:gap-2">
-            <LangToggle />
+          <div className="ml-auto flex items-center gap-1.5 lg:ml-0 lg:gap-2">
+            <LangToggle tone="dark" />
             {signedIn ? (
-              <Link href={role ? ROLES[role].home : "/app"}>
-                <Button size="sm" aria-label={tx("Open workspace", "ওয়ার্কস্পেস খুলুন")}>
-                  <span className="hidden min-[400px]:inline">{tx("Open workspace", "ওয়ার্কস্পেস খুলুন")}</span>
+              <Link href={role ? ROLES[role].home : "/app"} className="hidden rounded-full lg:block">
+                <Button size="sm" variant="lime" className="h-10 rounded-full px-4" aria-label={tx("Open workspace", "ওয়ার্কস্পেস খুলুন")}>
+                  {tx("Open workspace", "ওয়ার্কস্পেস খুলুন")}
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Button>
               </Link>
             ) : (
               <>
-                <Link href="/login" className="hidden sm:block">
-                  <Button variant="ghost" size="sm" className={dark ? "text-white/80 hover:bg-white/10 hover:text-white" : undefined}>
+                <Link href="/login" className="hidden rounded-full lg:block">
+                  <Button variant="ghost" size="sm" className="h-10 rounded-full px-4 text-white hover:bg-white/10 hover:text-white">
                     {tx("Sign in", "সাইন ইন")}
                   </Button>
                 </Link>
-                <Link href="/register" className="hidden sm:block">
-                  <Button size="sm" variant={dark ? "lime" : "primary"}>{tx("Get started", "শুরু করুন")}</Button>
+                <Link href="/register" className="rounded-full">
+                  <Button size="sm" variant="lime" className="h-8 rounded-full px-2.5 text-[12.5px] min-[400px]:px-3 lg:h-10 lg:px-4 lg:text-[13.5px]">
+                    {tx("Get started", "শুরু করুন")}
+                    <ArrowRight className="hidden h-3.5 w-3.5 lg:block" />
+                  </Button>
                 </Link>
               </>
             )}
-            <button onClick={() => setOpen(true)} className={cn("flex h-9 w-9 items-center justify-center rounded-md lg:hidden", dark ? "text-white/80 hover:bg-white/10" : "text-ink-600 hover:bg-ink-100")} aria-label={tx("Open menu", "মেনু খুলুন")}>
-              <MenuIcon className="h-5 w-5" />
-            </button>
           </div>
         </div>
       </header>
+      <PublicDock onMenu={() => setOpen(true)} isOn={isOn} workspace={signedIn ? (role ? ROLES[role].home : "/app") : null} />
       <Sheet open={open} onOpenChange={setOpen} title="Menu" side="right">
         <div className="p-5">
           <Logo />
           <nav className="mt-6 flex flex-col gap-1">
             {links.map((l) => (
-              <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="rounded-md px-3 py-2.5 text-[15px] font-medium text-ink-800 hover:bg-ink-100">
+              <Link key={l.href} href={l.href} onClick={() => setOpen(false)} aria-current={isOn(l.href) ? "page" : undefined} className={cn("rounded-lg px-3 py-2.5 text-[15px] font-medium hover:bg-ink-100", isOn(l.href) ? "bg-brand-50 text-brand-800" : "text-ink-800")}>
                 {l.label}
               </Link>
             ))}
           </nav>
-          {!signedIn && (
+          {signedIn ? (
+            <Link href={role ? ROLES[role].home : "/app"} onClick={() => setOpen(false)} className="mt-6 block">
+              <Button className="w-full">{tx("Open workspace", "ওয়ার্কস্পেস খুলুন")}</Button>
+            </Link>
+          ) : (
             <div className="mt-6 grid gap-2">
               <Link href="/login" onClick={() => setOpen(false)}>
                 <Button variant="secondary" className="w-full">
@@ -101,8 +110,22 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       <Footer />
+      {/* Reserve room so the footer's last line is never hidden behind the mobile dock. */}
+      <div className="dock-spacer bg-night-950 lg:hidden" aria-hidden />
     </div>
   );
+}
+
+/** G4: glass bottom dock for phones and tablets (below lg). */
+function PublicDock({ onMenu, isOn, workspace }: { onMenu: () => void; isOn: (h: string) => boolean; workspace: string | null }) {
+  const { tx } = useI18n();
+  const items = [
+    { href: "/", label: tx("Home", "হোম"), icon: House },
+    { href: "/programmes", label: tx("Academy", "একাডেমি"), icon: GraduationCap },
+    { href: "/marketplace", label: tx("Market", "মার্কেট"), icon: Store },
+    workspace ? { href: workspace, label: tx("Workspace", "ওয়ার্কস্পেস"), icon: LayoutDashboard } : { href: "/login", label: tx("Sign in", "সাইন ইন"), icon: LogIn },
+  ];
+  return <Dock items={items.map((it) => ({ ...it, on: isOn(it.href) }))} onMenu={onMenu} menuLabel={tx("Menu", "মেনু")} menuAria={tx("Open menu", "মেনু খুলুন")} />;
 }
 
 function Footer() {

@@ -28,7 +28,7 @@ const colors = { success: "text-success-600", error: "text-danger-600", info: "t
 export function Toaster() {
   const { items, dismiss } = useToasts();
   return (
-    <div aria-live="polite" className="pointer-events-none fixed inset-x-3 bottom-3 z-[70] flex flex-col items-center gap-2 sm:inset-x-auto sm:right-5 sm:bottom-5 sm:items-end">
+    <div aria-live="polite" className="pointer-events-none fixed inset-x-3 bottom-[calc(var(--dock-space)+12px)] z-[70] flex flex-col items-center gap-2 sm:inset-x-auto sm:right-5 sm:bottom-[calc(var(--dock-space)+20px)] sm:items-end">
       <AnimatePresence initial={false}>
         {items.map((t) => {
           const I = icons[t.tone];

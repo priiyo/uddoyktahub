@@ -124,7 +124,7 @@ export function InstitutionsPage() {
   return (
     <div className="pb-16">
       {/* HERO */}
-      <section ref={heroRef} className="relative overflow-hidden rounded-b-[28px] bg-night-900 text-white sm:rounded-b-[48px]">
+      <section ref={heroRef} className="hero-under-nav relative overflow-hidden rounded-b-[28px] bg-night-900 text-white sm:rounded-b-[48px]">
         <div className="spot-dots pointer-events-none absolute inset-0" aria-hidden />
         <div className="glow-pulse pointer-events-none absolute top-[-30%] right-[-10%] h-[600px] w-[700px] rounded-full bg-[radial-gradient(closest-side,rgba(208,138,198,0.22),transparent)]" aria-hidden />
         <div className="glow-pulse pointer-events-none absolute bottom-[-30%] left-[-10%] h-[500px] w-[600px] rounded-full bg-[radial-gradient(closest-side,rgba(63,209,161,0.18),transparent)]" aria-hidden />
