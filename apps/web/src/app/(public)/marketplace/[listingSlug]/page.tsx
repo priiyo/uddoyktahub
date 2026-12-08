@@ -19,6 +19,7 @@ import { EmptyState } from "@/components/ui/empty";
 import { SimNotice } from "@/components/ui/demo";
 import { toast } from "@/components/ui/toast";
 import { placeOrder, reportContent } from "@/services/market";
+import { serverError, syncListings, useServerSync } from "@/services/server-sync";
 import { DISTRICTS_BN } from "@/data/seed/people";
 import { cn } from "@/lib/utils";
 import type { Pkg } from "@/data/types";
@@ -39,6 +40,7 @@ function ListingDetailInner() {
   const [busy, setBusy] = useState(false);
   const [report, setReport] = useState(false);
   const [reason, setReason] = useState("misleading");
+  useServerSync(syncListings, []);
   if (!l || (l.status !== "published" && l.sellerId !== user?.id && role !== "OPS" && role !== "ADM")) return <div className="mx-auto max-w-xl px-4 py-24"><EmptyState kind="search" title={tx("This listing isn't available", "এই লিস্টিং পাওয়া যাচ্ছে না")} action={<Link href="/marketplace"><Button size="sm">{tx("Back to marketplace", "মার্কেটপ্লেসে ফিরুন")}</Button></Link>} /></div>;
   const seller = st.users.find((u) => u.id === l.sellerId)!;
   const sellerOrg = st.orgs.find((o) => o.id === l.orgId);
@@ -55,7 +57,8 @@ function ListingDetailInner() {
   }
   async function confirm() {
     setBusy(true);
-    const o = await placeOrder(l!, tier, user!.id, org?.id ?? "o_platform", note.trim());
+    let o;
+    try { o = await placeOrder(l!, tier, user!.id, org?.id ?? "o_platform", note.trim()); } catch (e) { setBusy(false); return toast.error(serverError(e) ?? tx("Couldn't place the order", "অর্ডার করা যায়নি")); }
     setBusy(false);
     router.push(`/app/checkout/${o.id}`);
   }

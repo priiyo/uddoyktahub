@@ -22,6 +22,7 @@ import { EmptyState } from "@/components/ui/empty";
 import { Celebrate } from "@/components/academy/celebrate";
 import { toast } from "@/components/ui/toast";
 import { addOrderNote, canViewOrder, leaveReview, orderAction } from "@/services/market";
+import { isServerId, serverError, syncOrders, useServerSync } from "@/services/server-sync";
 import { cn } from "@/lib/utils";
 import { canOpenDispute, disputeWindowEnd, respondBy, sellerResponseHours } from "@/services/policy";
 
@@ -42,6 +43,7 @@ function Detail() {
   const [party, setParty] = useState(false);
   const [rcpt, setRcpt] = useState(false);
   useEffect(() => { if (sp.get("cancel") === "1") setDlg("cancel"); }, [sp]);
+  useServerSync(syncOrders, [orderId]);
   if (!o) return <EmptyState title={tx("Order not found", "অর্ডার পাওয়া যায়নি")} action={<Link href="/app/orders"><Button size="sm">{tx("All orders", "সব অর্ডার")}</Button></Link>} />;
   if (!canViewOrder(o, user?.id, role, session.orgId)) return <EmptyState kind="lock" title={tx("Order not found", "অর্ডার পাওয়া যায়নি")} body={tx("You can only open orders you are part of.", "শুধু নিজের অর্ডার খুলতে পারবেন।")} action={<Link href="/app/orders"><Button size="sm">{tx("All orders", "সব অর্ডার")}</Button></Link>} />;
   const isBuyer = user?.id === o.buyerId;
@@ -54,11 +56,11 @@ function Detail() {
   const inv = st.invoices.find((i) => pays.some((p) => p.invoiceId === i.id)) ?? rc?.inv;
   const dispute = st.disputes.find((d) => d.orderId === o.id);
   const listing = st.listings.find((l) => l.id === o.listingId);
-  function act(a: string, n?: string, f?: string[]) {
-    try { orderAction(o!.id, a, n, f); } catch (e) { return toast.error(String((e as Error).message) === "ORDER_EXPIRED" ? tx(`This order expired: it was not accepted within ${sellerResponseHours()} hours.`, `এই অর্ডারের মেয়াদ শেষ: ${sellerResponseHours()} ঘণ্টার মধ্যে গ্রহণ করা হয়নি।`) : tx("That action isn't allowed now", "এখন এই কাজ করা যাবে না")); }
+  async function act(a: string, n?: string, f?: string[]) {
+    try { await orderAction(o!.id, a, n, f); } catch (e) { const srv = serverError(e); if (srv) return toast.error(srv); return toast.error(String((e as Error).message) === "ORDER_EXPIRED" ? tx(`This order expired: it was not accepted within ${sellerResponseHours()} hours.`, `এই অর্ডারের মেয়াদ শেষ: ${sellerResponseHours()} ঘণ্টার মধ্যে গ্রহণ করা হয়নি।`) : tx("That action isn't allowed now", "এখন এই কাজ করা যাবে না")); }
     setDlg(null); setText(""); setFiles([]);
     if (a === "accept") { setParty(true); setTimeout(() => { setParty(false); setDlg("review"); }, 1400); }
-    toast.success(statusLabel(st.orders.find((x) => x.id === o!.id)!.status, lang));
+    toast.success(statusLabel(useApp.getState().orders.find((x) => x.id === o!.id)?.status ?? o!.status, lang));
   }
   const fee = Math.round((o.amount * o.feePct) / 100);
   const rb = respondBy(o);
@@ -106,7 +108,7 @@ function Detail() {
             <CardHeader title={tx("Activity", "কার্যকলাপ")} />
             <div className="px-5 pb-5">
               <Timeline items={[...o.timeline].reverse().map((t, i) => ({ title: t.status === "note" ? tx("Note", "নোট") : statusLabel(t.status, lang), meta: `${dateTime(t.at)} · ${t.by === "SYSTEM" ? tx("System", "সিস্টেম") : st.users.find((u) => u.id === t.by)?.name ?? t.by}`, body: t.note, state: i === 0 ? (o.status === "disputed" || o.status === "cancelled" ? "error" : "current") : "done" }))} />
-              {party_ok && <form onSubmit={(e) => { e.preventDefault(); if (!note.trim()) return; addOrderNote(o.id, note.trim()); setNote(""); }} className="mt-4 flex gap-2"><Input value={note} onChange={(e) => setNote(e.target.value)} placeholder={tx("Add a note to the timeline", "টাইমলাইনে নোট যোগ করুন")} aria-label={tx("Note", "নোট")} /><Button type="submit" size="icon" aria-label={tx("Add note", "নোট যোগ")}><Send className="h-4 w-4" /></Button></form>}
+              {party_ok && !isServerId(o.id) && <form onSubmit={(e) => { e.preventDefault(); if (!note.trim()) return; addOrderNote(o.id, note.trim()); setNote(""); }} className="mt-4 flex gap-2"><Input value={note} onChange={(e) => setNote(e.target.value)} placeholder={tx("Add a note to the timeline", "টাইমলাইনে নোট যোগ করুন")} aria-label={tx("Note", "নোট")} /><Button type="submit" size="icon" aria-label={tx("Add note", "নোট যোগ")}><Send className="h-4 w-4" /></Button></form>}
             </div>
           </Card>
         </div>
@@ -149,7 +151,7 @@ function Detail() {
         footer={<><Button variant="ghost" onClick={() => setDlg(null)}>{tx("Keep order", "অর্ডার রাখুন")}</Button><Button variant="danger" disabled={!TRANSITIONS_OK(o.status)} onClick={() => act("cancel", text.trim() || tx("Cancelled by buyer", "ক্রেতা বাতিল করেছেন"))}><XCircle className="h-4 w-4" />{tx("Cancel order", "অর্ডার বাতিল")}</Button></>}>
         {TRANSITIONS_OK(o.status) ? <Field label={tx("Reason", "কারণ")} optional={tx("optional", "ঐচ্ছিক")}><Textarea rows={3} value={text} onChange={(e) => setText(e.target.value)} /></Field> : <p className="text-[13px] text-ink-600">{tx("This order can no longer be cancelled. Open a dispute instead.", "এই অর্ডার আর বাতিল করা যাবে না। বরং বিরোধ খুলুন।")}</p>}
       </Dialog>
-      <Dialog open={dlg === "review"} onOpenChange={(v) => !v && setDlg(null)} title={tx("Rate your experience", "আপনার অভিজ্ঞতা রেট করুন")} footer={<Button disabled={text.trim().length < 5} onClick={() => { leaveReview(o.id, rating, text.trim()); setDlg(null); setText(""); toast.success(tx("Review published", "রিভিউ প্রকাশিত")); }}>{tx("Publish review", "রিভিউ প্রকাশ")}</Button>}>
+      <Dialog open={dlg === "review"} onOpenChange={(v) => !v && setDlg(null)} title={tx("Rate your experience", "আপনার অভিজ্ঞতা রেট করুন")} footer={<Button disabled={text.trim().length < 5} onClick={async () => { try { await leaveReview(o.id, rating, text.trim()); } catch (e) { return toast.error(serverError(e) ?? tx("Couldn't publish the review", "রিভিউ প্রকাশ করা যায়নি")); } setDlg(null); setText(""); toast.success(tx("Review published", "রিভিউ প্রকাশিত")); }}>{tx("Publish review", "রিভিউ প্রকাশ")}</Button>}>
         <div className="space-y-4"><div className="flex gap-1">{[1, 2, 3, 4, 5].map((n) => <motion.button key={n} whileHover={{ scale: 1.15 }} whileTap={{ scale: 0.9 }} aria-label={`${n}`} onClick={() => setRating(n)}><Star className={cn("h-8 w-8", rating >= n ? "fill-gold-400 text-gold-400" : "text-ink-200")} /></motion.button>)}</div><Field label={tx("Your review", "আপনার রিভিউ")}><Textarea rows={4} value={text} onChange={(e) => setText(e.target.value)} /></Field><p className="text-[12px] text-ink-500">{tx("Reviews are public and can be reported for moderation.", "রিভিউ পাবলিক এবং মডারেশনের জন্য রিপোর্ট করা যায়।")}</p></div>
       </Dialog>
     </div>

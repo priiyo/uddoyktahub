@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useApp } from "@/store";
+import { syncOrders, useServerSync } from "@/services/server-sync";
 import { useI18n, Code } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { EntHero } from "@/components/ent/kit";
@@ -26,6 +27,7 @@ export default function OrdersList() {
   const { user, role } = useSession();
   const st = useApp();
   const router = useRouter();
+  useServerSync(syncOrders, []);
   const [pick, setTab] = useState<"active" | "done" | "issues" | "all" | null>(null);
   if (!user) return null;
   const backOffice = ["OPS", "SUP", "ADM", "FIN", "AUD"].includes(role ?? "");

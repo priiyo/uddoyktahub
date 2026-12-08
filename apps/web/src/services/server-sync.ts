@@ -5,7 +5,7 @@
  */
 import { useEffect } from "react";
 import { useApp } from "@/store";
-import type { Ticket, User } from "@/data/types";
+import type { Dispute, Listing, Order, OrderStatus, Payment, Pkg, Ticket, User } from "@/data/types";
 import { apiActive, apiEnsureRole, apiGet, apiPost, apiSession } from "@/services/api";
 
 export const isServerId = (id: string) => id.startsWith("srv_");
@@ -83,9 +83,200 @@ export async function serverTicketAction(id: string, body: { action: string; not
   await syncTickets();
 }
 
+// ---------- Marketplace and orders (EP-072/073, EP-087..097, EP-099/100) ----------
+
+type ApiPkg = { name: string; priceBdt: number; deliveryDays: number; includes: string[] };
+type ApiListing = {
+  id: string;
+  kind: "service" | "product" | "package";
+  priceModel: "fixed" | "quote_required" | "package";
+  categoryId: string;
+  titleEn: string;
+  titleBn: string;
+  description: string;
+  priceBdt: number | null;
+  packages: ApiPkg[];
+  fromPriceBdt: number | null;
+  deliveryTerms: string;
+  coverage: string[];
+  seller: { userId: string; displayName: string | null; orgName: string | null };
+  rating: { average: number | null; count: number };
+};
+type ApiOrderStatus = "draft" | "pending_payment" | "paid_confirmed" | "accepted" | "in_progress" | "delivered" | "completed" | "cancelled" | "disputed" | "refunded";
+type ApiIntent = { id: string; amountBdt: number; status: "pending" | "paid" | "failed" | "cancelled" | "refunded"; pspReference: string | null };
+type ApiOrder = {
+  id: string;
+  status: ApiOrderStatus;
+  as: "buyer" | "seller" | null;
+  title: { en: string; bn: string } | null;
+  amountBdt: number;
+  feeBdt: number | null;
+  listingId: string | null;
+  createdAt: string;
+  buyer: { userId: string; displayName: string | null };
+  seller: { userId: string; displayName: string | null };
+  terms: { deliveryDays?: number | null; fee?: { basis: string; rate: number }; package?: ApiPkg | null; requirements?: string | null };
+  timeline: { from: string | null; to: ApiOrderStatus; by: string | null; at: string }[];
+  payment: ApiIntent | null;
+  dispute: { id: string; status: string; reasonCode: string; details: string } | null;
+  reviews: { authorId: string }[];
+  actions: string[];
+};
+
+const TIERS: Pkg["tier"][] = ["basic", "standard", "premium"];
+/** What the web needs to send back to the server for a listing (package names, price model). */
+const listingMeta = new Map<string, { priceModel: ApiListing["priceModel"]; pkgNames: Partial<Record<Pkg["tier"], string>> }>();
+/** Raw server status of each order, so the web's actions map onto the server's state machine. */
+const orderStatus = new Map<string, ApiOrderStatus>();
+
+function toListing(l: ApiListing, catSlug: string): Listing {
+  const pkgs: ApiPkg[] = l.packages.length ? l.packages : [{ name: "Standard", priceBdt: l.priceBdt ?? l.fromPriceBdt ?? 0, deliveryDays: 0, includes: [] }];
+  const tiers = pkgs.length === 1 ? ["standard" as const] : TIERS;
+  listingMeta.set(l.id, { priceModel: l.priceModel, pkgNames: Object.fromEntries(pkgs.slice(0, 3).map((p, i) => [tiers[i], p.name])) });
+  const online = l.coverage.some((c) => c.toLowerCase() === "online");
+  const place = l.coverage.find((c) => c.toLowerCase() !== "online") ?? "Dhaka";
+  const short = (t: string) => (t.length > 140 ? `${t.slice(0, 137)}...` : t);
+  return {
+    id: `srv_${l.id}`,
+    slug: `srv_${l.id}`,
+    sellerId: localUser(l.seller.userId, l.seller.displayName),
+    orgId: `o_api_${l.seller.userId}`,
+    kind: l.kind === "product" ? "product" : "service",
+    title: { en: l.titleEn, bn: l.titleBn || l.titleEn },
+    summary: { en: short(l.description), bn: short(l.description) },
+    description: { en: `${l.description}\n\n${l.deliveryTerms}`, bn: `${l.description}\n\n${l.deliveryTerms}` },
+    category: catSlug,
+    district: place,
+    packages: pkgs.slice(0, 3).map((p, i) => ({ tier: tiers[i], name: { en: p.name, bn: p.name }, price: p.priceBdt, days: p.deliveryDays, revisions: 0, features: p.includes.map((f) => ({ en: f, bn: f })) })),
+    rating: l.rating.average ?? 0,
+    reviews: l.rating.count,
+    orders: 0,
+    hue: 160,
+    tags: ["server"],
+    status: "published",
+    delivery: online && l.coverage.length > 1 ? "both" : online ? "online" : "onsite",
+    createdAt: new Date().toISOString(),
+    responseHours: 48,
+  };
+}
+
+/** Published listings from the server, with packages and terms (detail call per listing; the DEMO catalogue is small). */
+export async function syncListings() {
+  if (!apiActive()) return;
+  const [cats, r] = await Promise.all([apiGet<{ items: { id: string; slug: string }[] }>("/categories"), apiGet<{ items: { id: string }[] }>("/listings?pageSize=50")]);
+  const slug = new Map(cats.items.map((c) => [c.id, c.slug]));
+  const full = await Promise.all(r.items.map((x) => apiGet<ApiListing>(`/listings/${x.id}`)));
+  const st = useApp.getState();
+  st.setDb({ listings: [...full.map((l) => toListing(l, slug.get(l.categoryId) ?? "design")), ...st.listings.filter((l) => !isServerId(l.id))] });
+}
+
+const WEB_STATUS: Record<ApiOrderStatus, OrderStatus> = { draft: "pending_payment", pending_payment: "pending_payment", paid_confirmed: "paid", accepted: "paid", in_progress: "in_progress", delivered: "delivered", completed: "completed", cancelled: "cancelled", disputed: "disputed", refunded: "refunded" };
+const PAY_STATUS: Record<ApiIntent["status"], Payment["status"]> = { pending: "pending", paid: "succeeded", failed: "failed", cancelled: "cancelled", refunded: "refunded" };
+const code = (prefix: string, id: string) => `${prefix}-${id.slice(0, 8).toUpperCase()}`;
+
+function toOrder(o: ApiOrder): { order: Order; payment: Payment | null; dispute: Dispute | null } {
+  orderStatus.set(o.id, o.status);
+  const buyerId = localUser(o.buyer.userId, o.buyer.displayName);
+  const sellerId = localUser(o.seller.userId, o.seller.displayName);
+  const id = `srv_${o.id}`;
+  const days = o.terms.deliveryDays ?? 7;
+  const feePct = o.terms.fee?.basis === "percent" ? o.terms.fee.rate : o.amountBdt ? Math.round(((o.feeBdt ?? 0) / o.amountBdt) * 1000) / 10 : 0;
+  const myId = apiSession()?.userId;
+  const order: Order = {
+    id,
+    code: code("ORD", o.id),
+    buyerId,
+    buyerOrgId: `o_api_${o.buyer.userId}`,
+    sellerId,
+    listingId: o.listingId ? `srv_${o.listingId}` : undefined,
+    title: o.title ?? { en: "Order", bn: "অর্ডার" },
+    tier: "standard",
+    amount: o.amountBdt,
+    feePct,
+    status: WEB_STATUS[o.status],
+    createdAt: o.createdAt,
+    dueAt: new Date(new Date(o.createdAt).getTime() + days * 86400000).toISOString(),
+    timeline: o.timeline.map((h, i) => ({ at: h.at, status: WEB_STATUS[h.to], by: h.by ? localUser(h.by, null) : "SYSTEM", note: i === 0 ? (o.terms.requirements ?? undefined) : h.to === "accepted" ? "Seller accepted the order" : undefined })),
+    deliveredFiles: [],
+    reviewed: o.reviews.some((r) => r.authorId === myId),
+  };
+  const p = o.payment;
+  const payment: Payment | null = p ? { id: `srv_${p.id}`, code: code("PAY", p.id), orderId: id, payerId: buyerId, amount: p.amountBdt, fee: o.feeBdt ?? 0, method: "bkash", status: PAY_STATUS[p.status], createdAt: o.createdAt, callbacks: p.status === "pending" ? [] : [{ at: o.createdAt, event: `payment.${p.status}`, verified: true }], pspRef: p.pspReference ?? "DEMO gateway", reconciled: false } : null;
+  const d = o.dispute;
+  const dispute: Dispute | null = d ? { id: `srv_${d.id}`, code: code("DSP", d.id), orderId: id, raisedBy: buyerId, reason: d.reasonCode.replace(/_/g, " "), detail: d.details, status: d.status === "resolved" ? "closed" : d.status === "under_review" ? "investigating" : "open", createdAt: o.createdAt, notes: [] } : null;
+  return { order, payment, dispute };
+}
+
+/** My orders on the server (as buyer or seller; staff see all), with payment and dispute. */
+export async function syncOrders() {
+  if (!apiActive()) return;
+  await apiEnsureRole(useApp.getState().session.role);
+  const r = await apiGet<{ items: { id: string }[] }>("/orders");
+  const full = await Promise.all(r.items.slice(0, 40).map((x) => apiGet<ApiOrder>(`/orders/${x.id}`)));
+  const mapped = full.map(toOrder);
+  const st = useApp.getState();
+  st.setDb({
+    orders: [...mapped.map((m) => m.order), ...st.orders.filter((o) => !isServerId(o.id))],
+    payments: [...mapped.flatMap((m) => (m.payment ? [m.payment] : [])), ...st.payments.filter((p) => !isServerId(p.id))],
+    disputes: [...mapped.flatMap((m) => (m.dispute ? [m.dispute] : [])), ...st.disputes.filter((d) => !isServerId(d.id))],
+  });
+}
+
+/** EP-087: the amount and the fee come from the server; the buyer accepts the listing terms and fee notice. */
+export async function serverPlaceOrder(listing: Listing, tier: Pkg["tier"], note: string) {
+  const meta = listingMeta.get(raw(listing.id));
+  await apiEnsureRole(useApp.getState().session.role);
+  const pkg = meta?.priceModel === "package" ? (meta.pkgNames[tier] ?? Object.values(meta.pkgNames)[0]) : undefined;
+  const o = await apiPost<ApiOrder>("/orders", { listingId: raw(listing.id), packageName: pkg, requirements: note || undefined, acceptTerms: true });
+  await syncOrders();
+  return useApp.getState().orders.find((x) => x.id === `srv_${o.id}`)!;
+}
+
+/** EP-099 + DEMO gateway: a new intent, then the simulator sends a signed callback; only that callback marks the order paid. */
+export async function serverPayOrder(orderId: string, outcome: "succeeded" | "failed" | "cancelled") {
+  if (outcome === "cancelled") return;
+  const intent = await apiPost<ApiIntent>("/payments/intents", { orderId: raw(orderId) }, { "Idempotency-Key": `web_${raw(orderId)}_${Date.now()}` });
+  await apiPost(`/payments/intents/${intent.id}/simulate`, { outcome: outcome === "succeeded" ? "paid" : "failed" });
+  await syncOrders();
+}
+
+/** The web's order actions mapped onto the server's state machine (EP-090). "Start" on a paid order accepts it first. */
+export async function serverOrderAction(orderId: string, action: string, note?: string) {
+  await apiEnsureRole(useApp.getState().session.role);
+  const id = raw(orderId);
+  const go = (a: string, n?: string) => apiPost(`/orders/${id}/transition`, { action: a, note: n });
+  const s = orderStatus.get(id);
+  if (action === "start") {
+    if (s === "paid_confirmed") await go("accept");
+    await go("start");
+  } else if (action === "accept") await go("confirm", note);
+  else if (action === "revision") await go("request_revision", note || "Revision requested");
+  else if (action === "decline") await go("decline", note || "Seller declined");
+  else if (action === "cancel") await go("cancel", note || "Buyer cancelled");
+  else await go(action, note);
+  await syncOrders();
+}
+
+const REASON: Record<string, string> = { not_delivered: "not_delivered", quality: "not_as_described", unresponsive: "other", payment: "payment" };
+export async function serverOpenDispute(orderId: string, reasonKey: string, detail: string) {
+  const r = await apiPost<{ id: string }>(`/orders/${raw(orderId)}/disputes`, { reasonCode: REASON[reasonKey] ?? "other", details: detail });
+  await syncOrders();
+  return code("DSP", r.id);
+}
+
+export async function serverReview(orderId: string, rating: number, text: string) {
+  await apiPost(`/orders/${raw(orderId)}/reviews`, { rating, body: text });
+  await syncOrders();
+}
+
 /** Loads a module's server records when a page opens (no-op without a server session). */
 export function useServerSync(sync: () => Promise<void>, deps: unknown[] = []) {
   useEffect(() => {
     void sync().catch(() => undefined);
   }, deps); // eslint-disable-line react-hooks/exhaustive-deps
+}
+
+/** The server's own message for a refused action (problem+json detail), when there is one. */
+export function serverError(e: unknown): string | null {
+  return e && typeof e === "object" && "detail" in e && typeof (e as { detail: unknown }).detail === "string" ? (e as { detail: string }).detail : null;
 }

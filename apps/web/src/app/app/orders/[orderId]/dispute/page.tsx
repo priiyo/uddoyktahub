@@ -16,6 +16,7 @@ import { StatusBadge } from "@/components/shared/status";
 import { Timeline } from "@/components/shared/timeline";
 import { toast } from "@/components/ui/toast";
 import { raiseDispute } from "@/services/market";
+import { isServerId, serverError, serverOpenDispute, syncOrders, useServerSync } from "@/services/server-sync";
 import { canOpenDispute, disputeReplyDays, disputeWindowDays, disputeWindowEnd, respondToDispute, sellerReplyBy } from "@/services/policy";
 
 /** Q-09 Raise or view a dispute (FR-ORD-012). */
@@ -32,6 +33,7 @@ export default function DisputePage() {
   const [err, setErr] = useState<string | false>(false);
   const [reply, setReply] = useState("");
   const [replyErr, setReplyErr] = useState<string | false>(false);
+  useServerSync(syncOrders, [orderId]);
   if (!o) return <EmptyState title={tx("Order not found", "অর্ডার পাওয়া যায়নি")} />;
   const d = st.disputes.find((x) => x.orderId === o.id);
   const party = user?.id === o.buyerId || user?.id === o.sellerId;
@@ -67,12 +69,12 @@ export default function DisputePage() {
   const can = canOpenDispute(o);
   const dwe = disputeWindowEnd(o);
   if (!can.ok) return <EmptyState kind="lock" title={can.reason === "window" ? tx("The dispute window has closed", "বিরোধের সময়সীমা শেষ") : tx("A dispute can't be opened for this order", "এই অর্ডারে বিরোধ খোলা যাবে না")} body={can.reason === "window" && dwe ? tx(`Disputes can be opened until ${disputeWindowDays()} days after delivery. For this order that was ${dateTime(dwe.toISOString())}. You can still contact support.`, `ডেলিভারির ${disputeWindowDays()} দিন পর্যন্ত বিরোধ খোলা যায়। এই অর্ডারে তা ছিল ${dateTime(dwe.toISOString())}। আপনি এখনো সাপোর্টে যোগাযোগ করতে পারেন।`) : undefined} action={<Link href={`/app/orders/${o.id}`}><Button size="sm">{tx("Back to order", "অর্ডারে ফিরুন")}</Button></Link>} />;
-  function submit() {
+  async function submit() {
     if (detail.trim().length < 20) return setErr(tx("Describe what happened in at least 20 characters.", "অন্তত ২০ অক্ষরে কী হয়েছে লিখুন।"));
     const label: Record<string, string> = { not_delivered: "Not delivered on time", quality: "Not as described", unresponsive: "Other side not responding", payment: "Payment problem" };
     let code: string;
-    try { code = raiseDispute(o!.id, label[reason] ?? reason, detail.trim() + (files.length ? `\nEvidence: ${files.join(", ")}` : "")); }
-    catch (e) { return toast.error((e as Error).message === "DISPUTE_WINDOW_CLOSED" ? tx("The dispute window has closed", "বিরোধের সময়সীমা শেষ") : tx("You can't open a dispute on this order", "এই অর্ডারে বিরোধ খুলতে পারবেন না")); }
+    try { code = isServerId(o!.id) ? await serverOpenDispute(o!.id, reason, detail.trim() + (files.length ? `\nEvidence: ${files.join(", ")}` : "")) : raiseDispute(o!.id, label[reason] ?? reason, detail.trim() + (files.length ? `\nEvidence: ${files.join(", ")}` : "")); }
+    catch (e) { const srv = serverError(e); if (srv) return toast.error(srv); return toast.error((e as Error).message === "DISPUTE_WINDOW_CLOSED" ? tx("The dispute window has closed", "বিরোধের সময়সীমা শেষ") : tx("You can't open a dispute on this order", "এই অর্ডারে বিরোধ খুলতে পারবেন না")); }
     toast.success(tx(`Dispute ${code} opened`, `বিরোধ ${code} খোলা হয়েছে`), tx(`The seller must reply within ${disputeReplyDays()} days.`, `বিক্রেতাকে ${disputeReplyDays()} দিনের মধ্যে উত্তর দিতে হবে।`));
     router.push(`/app/orders/${o!.id}`);
   }
