@@ -32,7 +32,7 @@ export default function NewRfq() {
   function validate(s: number) {
     const e: Record<string, string> = {};
     if (s === 0) { if (f.title.trim().length < 6) e.title = tx("Add a clear title (6+ characters)", "স্পষ্ট শিরোনাম দিন (৬+ অক্ষর)"); if (f.description.trim().length < 20) e.description = tx("Describe the work (20+ characters)", "কাজের বিবরণ দিন (২০+ অক্ষর)"); }
-    if (s === 1) { const a = Number(f.budgetMin), b = Number(f.budgetMax); if (!a || !b) e.budget = tx("Enter both amounts", "দুটি পরিমাণই দিন"); else if (a > b) e.budget = tx("Minimum is above maximum", "সর্বনিম্ন সর্বোচ্চের চেয়ে বেশি"); if (!Number(f.days) || Number(f.days) < 2) e.days = tx("At least 2 days", "অন্তত ২ দিন"); }
+    if (s === 1) { const a = Number(f.budgetMin), b = Number(f.budgetMax); if (!a || !b) e.budget = tx("Enter both amounts", "দুটি পরিমাণই দিন"); else if (a < 0 || b < 0) e.budget = tx("Amounts must be positive", "পরিমাণ ধনাত্মক হতে হবে"); else if (a > b) e.budget = tx("Minimum is above maximum", "সর্বনিম্ন সর্বোচ্চের চেয়ে বেশি"); if (!Number(f.days) || Number(f.days) < 2) e.days = tx("At least 2 days", "অন্তত ২ দিন"); }
     if (s === 2 && f.visibility === "invited" && f.invited.length === 0) e.invited = tx("Invite at least one seller", "অন্তত একজন বিক্রেতাকে আমন্ত্রণ দিন");
     setErr(e);
     return Object.keys(e).length === 0;

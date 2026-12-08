@@ -25,6 +25,7 @@ export async function switchTo(page: Page, userId: string, role: string) {
 }
 
 export async function db<T = unknown>(page: Page, fn: string): Promise<T> {
+  await page.waitForFunction(() => !!(window as unknown as { __demo?: unknown }).__demo);
   return page.evaluate((f) => new Function("s", `return (${f})(s)`)((window as any).__demo.getState()), fn) as Promise<T>;
 }
 

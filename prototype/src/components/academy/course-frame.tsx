@@ -111,7 +111,9 @@ export function CourseFrame({ courseId, active, children }: { courseId: string; 
   const st = useApp();
   const c = st.courses.find((x) => x.id === courseId);
   if (!c || !user) return <div className="py-20 text-center text-ink-500">{tx("Course not found.", "কোর্স পাওয়া যায়নি।")} <Link className="text-brand-700 underline" href="/app/learn">{tx("Back to my courses", "আমার কোর্সে ফিরুন")}</Link></div>;
-  const e = st.enrollments.find((x) => x.userId === user.id && x.courseId === c.id && x.status !== "withdrawn");
+  const anyE = st.enrollments.find((x) => x.userId === user.id && x.courseId === c.id && x.status !== "withdrawn");
+  // A waitlisted learner can preview but does not progress until a seat opens.
+  const e = anyE?.status === "waitlist" ? undefined : anyE;
   const pct = coursePct(c, e?.completedLessons ?? []);
   return (
     <div>

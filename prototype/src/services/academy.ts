@@ -51,7 +51,7 @@ export async function enrol(userId: string, courseId: string, cohortId?: string)
 export function completeLesson(userId: string, courseId: string, lessonId: string, minutes = 10) {
   const st = useApp.getState();
   const e = st.enrollments.find((x) => x.userId === userId && x.courseId === courseId && x.status !== "withdrawn");
-  if (!e) return { pct: 0, finished: false };
+  if (!e || e.status === "waitlist") return { pct: 0, finished: false };
   const done = e.completedLessons.includes(lessonId) ? e.completedLessons : [...e.completedLessons, lessonId];
   const c = st.courses.find((x) => x.id === courseId)!;
   const pct = coursePct(c, done);

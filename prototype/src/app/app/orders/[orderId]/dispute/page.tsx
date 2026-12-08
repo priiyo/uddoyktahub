@@ -43,7 +43,8 @@ export default function DisputePage() {
   if (!party) return <EmptyState kind="lock" title={tx("Only the buyer or seller can open a dispute", "শুধু ক্রেতা বা বিক্রেতা বিরোধ খুলতে পারেন")} />;
   function submit() {
     if (detail.trim().length < 20) return setErr(tx("Describe what happened in at least 20 characters.", "অন্তত ২০ অক্ষরে কী হয়েছে লিখুন।"));
-    const code = raiseDispute(o!.id, reason, detail.trim() + (files.length ? `\nEvidence: ${files.join(", ")}` : ""));
+    const label: Record<string, string> = { not_delivered: "Not delivered on time", quality: "Not as described", unresponsive: "Other side not responding", payment: "Payment problem" };
+    const code = raiseDispute(o!.id, label[reason] ?? reason, detail.trim() + (files.length ? `\nEvidence: ${files.join(", ")}` : ""));
     toast.success(tx(`Dispute ${code} opened`, `বিরোধ ${code} খোলা হয়েছে`), tx("We'll reply within the support SLA (placeholder values).", "সাপোর্ট SLA-এর মধ্যে উত্তর দেব (প্লেসহোল্ডার মান)।"));
     router.push(`/app/orders/${o!.id}`);
   }

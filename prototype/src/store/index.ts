@@ -31,6 +31,8 @@ export type Db = {
   categories: T.Category[];
   listings: T.Listing[];
   wishlist: Record<string, string[]>;
+  /** Courses a learner saved from the catalogue (heart button), per user id. */
+  savedCourses: Record<string, string[]>;
   rfqs: T.RFQ[];
   quotes: T.Quote[];
   orders: T.Order[];
@@ -104,7 +106,7 @@ export function seedDb(): Db {
   return JSON.parse(
     JSON.stringify({
       users, orgs, memberships, courses, programmes, cohorts, enrollments, submissions, certificates, studios, offers, categories, listings,
-      wishlist: wishlistSeed, rfqs, quotes, orders, payments, invoices, refunds, settlements, subscriptions, reviews, disputes, tickets,
+      wishlist: wishlistSeed, savedCourses: {}, rfqs, quotes, orders, payments, invoices, refunds, settlements, subscriptions, reviews, disputes, tickets,
       notifications: notificationsSeed, outbox: outboxSeed, threads: threadsSeed, mentors, mentorRequests, incubation, verifications, moderation,
       audit: auditSeed, announcements, flags, config: configSeed, campaigns, leads, apiServices, aiLogs, notificationPrefs: {}, entProfiles, tasks, portfolio, learningLog, courseFeedback: [], courseVersions, articles, contracts, studioFeedback,
     } satisfies Db),

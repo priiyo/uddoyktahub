@@ -1,6 +1,7 @@
 "use client";
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { useHydrated } from "@/hooks/use-session";
 import { AnimatePresence, motion } from "motion/react";
 import { BadgeCheck, Search, ShieldAlert } from "lucide-react";
 import { useApp } from "@/store";
@@ -24,12 +25,14 @@ function Verify() {
     if (!c.trim()) return;
     setBusy(true);
     await latency(600);
-    const cert = st.certificates.find((x) => x.code.toLowerCase() === c.trim().toLowerCase());
+    // Read the live store: on first load the page may still hold the seed snapshot used for hydration.
+    const cert = useApp.getState().certificates.find((x) => x.code.toLowerCase() === c.trim().toLowerCase());
     setFound(cert?.id ?? null);
     setRes(!cert ? "missing" : cert.status === "revoked" ? "revoked" : "ok");
     setBusy(false);
   }
-  useEffect(() => { if (sp.get("code")) check(sp.get("code")!); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const hydrated = useHydrated();
+  useEffect(() => { if (hydrated && sp.get("code")) check(sp.get("code")!); }, [hydrated]); // eslint-disable-line react-hooks/exhaustive-deps
   const cert = st.certificates.find((x) => x.id === found);
   return (
     <div className="mx-auto max-w-2xl px-4 py-14">

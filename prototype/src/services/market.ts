@@ -16,7 +16,7 @@ function pushTimeline(o: Order, status: OrderStatus | "note", note?: string) {
 /** Order lifecycle transitions allowed in the prototype (FR-ORD-005…011). */
 export const TRANSITIONS: Record<OrderStatus, { action: string; to: OrderStatus; by: "buyer" | "seller" | "ops" }[]> = {
   pending_payment: [{ action: "cancel", to: "cancelled", by: "buyer" }],
-  paid: [{ action: "start", to: "in_progress", by: "seller" }, { action: "cancel", to: "cancelled", by: "buyer" }],
+  paid: [{ action: "start", to: "in_progress", by: "seller" }, { action: "decline", to: "cancelled", by: "seller" }, { action: "cancel", to: "cancelled", by: "buyer" }],
   in_progress: [{ action: "deliver", to: "delivered", by: "seller" }],
   delivered: [{ action: "accept", to: "completed", by: "buyer" }, { action: "revision", to: "revision", by: "buyer" }],
   revision: [{ action: "deliver", to: "delivered", by: "seller" }],
@@ -91,14 +91,18 @@ export function orderAction(orderId: string, action: string, note?: string, file
   const o = s.orders.find((x) => x.id === orderId)!;
   const t = TRANSITIONS[o.status].find((x) => x.action === action);
   if (!t) throw new Error("Transition not allowed");
+  // The service enforces who may act, not only the UI (FR-ORD-006 valid transitions; DEMO, front-end only).
+  const me = actor();
+  const party = me.id === o.buyerId ? "buyer" : me.id === o.sellerId ? "seller" : me.role === "OPS" || me.role === "ADM" ? "ops" : null;
+  if (party !== t.by) { audit("order.action_denied", "order", o.code, { severity: "warning", detail: `${action} by ${party ?? me.role}` }); throw new Error("Not allowed for this party"); }
   s.patch("orders", orderId, { status: t.to, timeline: pushTimeline(o, t.to, note), deliveredFiles: files ? [...o.deliveredFiles, ...files] : o.deliveredFiles });
   audit(`order.${action}`, "order", o.code, { detail: note });
   const other = actor().id === o.buyerId ? o.sellerId : o.buyerId;
-  const label: Record<string, { en: string; bn: string }> = { start: { en: "Work started", bn: "কাজ শুরু" }, deliver: { en: "Order delivered", bn: "অর্ডার ডেলিভারি হয়েছে" }, accept: { en: "Order completed", bn: "অর্ডার সম্পন্ন" }, revision: { en: "Revision requested", bn: "সংশোধনের অনুরোধ" }, cancel: { en: "Order cancelled", bn: "অর্ডার বাতিল" } };
+  const label: Record<string, { en: string; bn: string }> = { start: { en: "Work started", bn: "কাজ শুরু" }, deliver: { en: "Order delivered", bn: "অর্ডার ডেলিভারি হয়েছে" }, accept: { en: "Order completed", bn: "অর্ডার সম্পন্ন" }, revision: { en: "Revision requested", bn: "সংশোধনের অনুরোধ" }, cancel: { en: "Order cancelled", bn: "অর্ডার বাতিল" }, decline: { en: "Seller declined the order", bn: "বিক্রেতা অর্ডারটি গ্রহণ করেননি" } };
   notify(other, label[action] ?? { en: action, bn: action }, { en: o.code, bn: o.code }, "order", `/app/orders/${o.id}`);
-  if (action === "cancel" && o.status === "paid") {
+  if ((action === "cancel" || action === "decline") && o.status === "paid") {
     const pay = s.payments.find((p) => p.orderId === o.id && p.status === "succeeded");
-    if (pay) s.add("refunds", { id: uid("rf"), code: nextCode("RF-2026", s.refunds), paymentId: pay.id, orderId: o.id, amount: o.amount, reason: "Buyer cancelled before work started", requestedBy: actor().id, status: "requested", createdAt: now() });
+    if (pay) s.add("refunds", { id: uid("rf"), code: nextCode("RF-2026", s.refunds), paymentId: pay.id, orderId: o.id, amount: o.amount, reason: action === "decline" ? `Seller declined: ${note ?? ""}`.trim() : "Buyer cancelled before work started", requestedBy: actor().id, status: "requested", createdAt: now() });
   }
 }
 

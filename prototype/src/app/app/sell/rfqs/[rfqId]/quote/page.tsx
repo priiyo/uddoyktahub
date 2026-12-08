@@ -34,8 +34,8 @@ export default function QuoteForm() {
   const fee = Math.round(((Number(amount) || 0) * st.config.commissionPct) / 100);
   async function send() {
     const e: Record<string, string> = {};
-    if (!Number(amount)) e.amount = tx("Enter your price", "আপনার দাম দিন");
-    if (!Number(days)) e.days = tx("Enter delivery days", "ডেলিভারির দিন দিন");
+    if (!(Number(amount) > 0)) e.amount = tx("Enter your price (more than 0)", "আপনার দাম দিন (০-এর বেশি)");
+    if (!Number.isInteger(Number(days)) || Number(days) < 1 || Number(days) > 365) e.days = tx("Enter delivery days (1 to 365)", "ডেলিভারির দিন দিন (১ থেকে ৩৬৫)");
     if (note.trim().length < 15) e.note = tx("Explain what's included (15+ characters)", "কী অন্তর্ভুক্ত তা লিখুন (১৫+ অক্ষর)");
     setErr(e);
     if (Object.keys(e).length) return;

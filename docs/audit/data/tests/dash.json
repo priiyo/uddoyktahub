@@ -1,0 +1,2110 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/user/uddoyktahub/prototype/node_modules/@playwright/test/cli.js",
+      "test",
+      "e2e/audit-dashboards.spec.ts",
+      "--reporter=json",
+      "--workers=2"
+    ],
+    "configFile": "/home/user/uddoyktahub/prototype/playwright.config.ts",
+    "rootDir": "/home/user/uddoyktahub/prototype/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/user/uddoyktahub/prototype/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/home/user/uddoyktahub/prototype/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/user/uddoyktahub/prototype/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/home/user/uddoyktahub/prototype/e2e",
+        "snapshotDir": "/home/user/uddoyktahub/prototype/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:3000",
+          "trace": "off",
+          "launchOptions": {
+            "executablePath": "/usr/bin/google-chrome"
+          },
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "audit-dashboards.spec.ts",
+      "file": "audit-dashboards.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "D01 Super Admin",
+          "file": "audit-dashboards.spec.ts",
+          "line": 33,
+          "column": 8,
+          "specs": [
+            {
+              "title": "DASH-D01-ADM loads with title, user, navigation, no errors, no overflow at 360px, Bangla",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4856,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:38:52.281Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-e33ac7338e7f619bd4a6",
+              "file": "audit-dashboards.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "DASH-D01-DENY other roles cannot open it (ENT,SEL,BUY,SME,TRN,INS,OPS,FIN,SUP,AUD)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 16780,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:38:58.435Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-9a4281566b2a7384964a",
+              "file": "audit-dashboards.spec.ts",
+              "line": 71,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "D02 Operations & Governance",
+          "file": "audit-dashboards.spec.ts",
+          "line": 33,
+          "column": 8,
+          "specs": [
+            {
+              "title": "DASH-D02-OPS loads with title, user, navigation, no errors, no overflow at 360px, Bangla",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3465,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:39:15.244Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-c649df4b1cf136f5f545",
+              "file": "audit-dashboards.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "DASH-D02-ADM loads with title, user, navigation, no errors, no overflow at 360px, Bangla",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3009,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:39:18.730Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-7e6e55abfbce1b41222e",
+              "file": "audit-dashboards.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "DASH-D02-DENY other roles cannot open it (ENT,SEL,BUY,SME,TRN,INS,FIN,SUP,AUD)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12898,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:39:21.758Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-ee1f37aaca2a36b86d8d",
+              "file": "audit-dashboards.spec.ts",
+              "line": 71,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "D03 Institution / Programme",
+          "file": "audit-dashboards.spec.ts",
+          "line": 33,
+          "column": 8,
+          "specs": [
+            {
+              "title": "DASH-D03-INS loads with title, user, navigation, no errors, no overflow at 360px, Bangla",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2933,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:39:34.676Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-1aa0c34a75981d7ab646",
+              "file": "audit-dashboards.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "DASH-D03-DENY other roles cannot open it (ENT,SEL,BUY,SME,TRN,OPS,FIN,SUP,ADM,AUD)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 11259,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:39:37.633Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-b6a16360bde066645baf",
+              "file": "audit-dashboards.spec.ts",
+              "line": 71,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "D04 Trainer / Mentor",
+          "file": "audit-dashboards.spec.ts",
+          "line": 33,
+          "column": 8,
+          "specs": [
+            {
+              "title": "DASH-D04-TRN loads with title, user, navigation, no errors, no overflow at 360px, Bangla",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2301,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:39:48.903Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-81594cd0564ee8eabc13",
+              "file": "audit-dashboards.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "DASH-D04-DENY other roles cannot open it (ENT,SEL,BUY,SME,INS,OPS,FIN,SUP,ADM,AUD)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12575,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:39:51.216Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-8b4e6f5bbd2f98ccebe4",
+              "file": "audit-dashboards.spec.ts",
+              "line": 71,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "D05 Learner / Student",
+          "file": "audit-dashboards.spec.ts",
+          "line": 33,
+          "column": 8,
+          "specs": [
+            {
+              "title": "DASH-D05-ENT loads with title, user, navigation, no errors, no overflow at 360px, Bangla",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2468,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:40:03.801Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-b96d4c2194f96d3bcf24",
+              "file": "audit-dashboards.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "DASH-D05-DENY other roles cannot open it (SEL,BUY,SME,TRN,INS,OPS,FIN,SUP,ADM,AUD)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 11974,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:40:06.286Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-d5c825829e30888c7524",
+              "file": "audit-dashboards.spec.ts",
+              "line": 71,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "D06 Entrepreneur",
+          "file": "audit-dashboards.spec.ts",
+          "line": 33,
+          "column": 8,
+          "specs": [
+            {
+              "title": "DASH-D06-ENT loads with title, user, navigation, no errors, no overflow at 360px, Bangla",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3073,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:40:18.282Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-5684301b218ed2022960",
+              "file": "audit-dashboards.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "DASH-D06-DENY other roles cannot open it (SEL,BUY,SME,TRN,INS,OPS,FIN,SUP,ADM,AUD)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 14418,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:40:21.366Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-149bf3bf67feeaa7c98e",
+              "file": "audit-dashboards.spec.ts",
+              "line": 71,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "D07 Freelancer",
+          "file": "audit-dashboards.spec.ts",
+          "line": 33,
+          "column": 8,
+          "specs": [
+            {
+              "title": "DASH-D07-SEL loads with title, user, navigation, no errors, no overflow at 360px, Bangla",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5282,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:40:35.815Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-3b34067fb482fa7f5a4e",
+              "file": "audit-dashboards.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "DASH-D07-DENY other roles cannot open it (ENT,BUY,SME,TRN,INS,OPS,FIN,SUP,ADM,AUD)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 14606,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:40:41.122Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-c0f588af77af010bbb54",
+              "file": "audit-dashboards.spec.ts",
+              "line": 71,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "D08 SME / Business Owner",
+          "file": "audit-dashboards.spec.ts",
+          "line": 33,
+          "column": 8,
+          "specs": [
+            {
+              "title": "DASH-D08-SME loads with title, user, navigation, no errors, no overflow at 360px, Bangla",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2869,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:40:55.780Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-c5254b5a757d13e83aad",
+              "file": "audit-dashboards.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "DASH-D08-DENY other roles cannot open it (ENT,SEL,BUY,TRN,INS,OPS,FIN,SUP,ADM,AUD)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13040,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:40:58.678Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-ee21a65137d1d2710fd4",
+              "file": "audit-dashboards.spec.ts",
+              "line": 71,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "D09 Business Studio",
+          "file": "audit-dashboards.spec.ts",
+          "line": 33,
+          "column": 8,
+          "specs": [
+            {
+              "title": "DASH-D09-ENT loads with title, user, navigation, no errors, no overflow at 360px, Bangla",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1939,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:41:11.730Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-64bc92d00e7fd8a15e81",
+              "file": "audit-dashboards.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "DASH-D09-SME loads with title, user, navigation, no errors, no overflow at 360px, Bangla",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2987,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:41:13.687Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-0d70797e9156d77c9a13",
+              "file": "audit-dashboards.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "DASH-D09-DENY other roles cannot open it (SEL,BUY,TRN,INS,OPS,FIN,SUP,ADM,AUD)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 10595,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:41:16.702Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-ca67c6e9640056caafc5",
+              "file": "audit-dashboards.spec.ts",
+              "line": 71,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "D10 Marketplace / Seller",
+          "file": "audit-dashboards.spec.ts",
+          "line": 33,
+          "column": 8,
+          "specs": [
+            {
+              "title": "DASH-D10-SEL loads with title, user, navigation, no errors, no overflow at 360px, Bangla",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3424,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:41:27.311Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-4fcb1558443070c00ff4",
+              "file": "audit-dashboards.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "DASH-D10-DENY other roles cannot open it (ENT,BUY,SME,TRN,INS,OPS,FIN,SUP,ADM,AUD)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12921,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:41:30.749Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-c8c0d15cb0a2e5c8a0b8",
+              "file": "audit-dashboards.spec.ts",
+              "line": 71,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "D11 Buyer / Corporate",
+          "file": "audit-dashboards.spec.ts",
+          "line": 33,
+          "column": 8,
+          "specs": [
+            {
+              "title": "DASH-D11-BUY loads with title, user, navigation, no errors, no overflow at 360px, Bangla",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2669,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:41:43.692Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-7f78096e18597944cc60",
+              "file": "audit-dashboards.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "DASH-D11-SME loads with title, user, navigation, no errors, no overflow at 360px, Bangla",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3057,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:41:46.382Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-23ec8025786402c4b8b3",
+              "file": "audit-dashboards.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "DASH-D11-INS loads with title, user, navigation, no errors, no overflow at 360px, Bangla",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2837,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:41:49.459Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-de4335b260a7270922ce",
+              "file": "audit-dashboards.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "DASH-D11-ENT loads with title, user, navigation, no errors, no overflow at 360px, Bangla",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2725,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:41:52.319Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-d333e997c175ca992e2e",
+              "file": "audit-dashboards.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "DASH-D11-DENY other roles cannot open it (SEL,TRN,OPS,FIN,SUP,ADM,AUD)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9257,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:41:55.064Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-a678b655eb4f01f64f9a",
+              "file": "audit-dashboards.spec.ts",
+              "line": 71,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "D12 Incubation & Accelerator",
+          "file": "audit-dashboards.spec.ts",
+          "line": 33,
+          "column": 8,
+          "specs": [
+            {
+              "title": "DASH-D12-ENT loads with title, user, navigation, no errors, no overflow at 360px, Bangla",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2685,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:42:04.330Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-e5fd49de1c5fde10112b",
+              "file": "audit-dashboards.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "DASH-D12-INS loads with title, user, navigation, no errors, no overflow at 360px, Bangla",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2227,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:42:07.022Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-adf3275121e1b034610c",
+              "file": "audit-dashboards.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "DASH-D12-DENY other roles cannot open it (SEL,BUY,SME,TRN,OPS,FIN,SUP,ADM,AUD)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 10877,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:42:09.281Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-d36d7c010a8326335a3a",
+              "file": "audit-dashboards.spec.ts",
+              "line": 71,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "D13 Payment & Finance",
+          "file": "audit-dashboards.spec.ts",
+          "line": 33,
+          "column": 8,
+          "specs": [
+            {
+              "title": "DASH-D13-FIN loads with title, user, navigation, no errors, no overflow at 360px, Bangla",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2838,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:42:20.176Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-c615014e91f3fa54bcaa",
+              "file": "audit-dashboards.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "DASH-D13-ADM loads with title, user, navigation, no errors, no overflow at 360px, Bangla",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2629,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:42:23.021Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-9c89d999fffec5628a10",
+              "file": "audit-dashboards.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "DASH-D13-AUD loads with title, user, navigation, no errors, no overflow at 360px, Bangla",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2513,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:42:25.666Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-8f705da1130c8091cfd9",
+              "file": "audit-dashboards.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "DASH-D13-DENY other roles cannot open it (ENT,SEL,BUY,SME,TRN,INS,OPS,SUP)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 10349,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:42:28.189Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-5a1b105966249cd14dc3",
+              "file": "audit-dashboards.spec.ts",
+              "line": 71,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "D14 Customer Support",
+          "file": "audit-dashboards.spec.ts",
+          "line": 33,
+          "column": 8,
+          "specs": [
+            {
+              "title": "DASH-D14-SUP loads with title, user, navigation, no errors, no overflow at 360px, Bangla",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2433,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:42:38.548Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-5d6f59ae3faa63a65f5b",
+              "file": "audit-dashboards.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "DASH-D14-ADM loads with title, user, navigation, no errors, no overflow at 360px, Bangla",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2521,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:42:40.999Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-d6606cce1a736dbabc90",
+              "file": "audit-dashboards.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "DASH-D14-DENY other roles cannot open it (ENT,SEL,BUY,SME,TRN,INS,OPS,FIN,AUD)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 11326,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:42:43.533Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-37e69361de7d2e29a6e9",
+              "file": "audit-dashboards.spec.ts",
+              "line": 71,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "D15 Analytics & Impact",
+          "file": "audit-dashboards.spec.ts",
+          "line": 33,
+          "column": 8,
+          "specs": [
+            {
+              "title": "DASH-D15-ADM loads with title, user, navigation, no errors, no overflow at 360px, Bangla",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2674,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:42:54.887Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-4ca7bbc52d16877d348e",
+              "file": "audit-dashboards.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "DASH-D15-OPS loads with title, user, navigation, no errors, no overflow at 360px, Bangla",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2449,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:42:57.573Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-c53d23b01c0f2abb961e",
+              "file": "audit-dashboards.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "DASH-D15-INS loads with title, user, navigation, no errors, no overflow at 360px, Bangla",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2449,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:43:00.048Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-d04f3b2d0aa94f52bd23",
+              "file": "audit-dashboards.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "DASH-D15-AUD loads with title, user, navigation, no errors, no overflow at 360px, Bangla",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2362,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:43:02.523Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-e26cf13dd55d9c3c5523",
+              "file": "audit-dashboards.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "DASH-D15-DENY other roles cannot open it (ENT,SEL,BUY,SME,TRN,FIN,SUP)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8099,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:43:04.895Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-07d4aaec4c0386176e66",
+              "file": "audit-dashboards.spec.ts",
+              "line": 71,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "D16 Content & Knowledge",
+          "file": "audit-dashboards.spec.ts",
+          "line": 33,
+          "column": 8,
+          "specs": [
+            {
+              "title": "DASH-D16-ADM loads with title, user, navigation, no errors, no overflow at 360px, Bangla",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2259,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:43:13.011Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-71703b5ab07974c04305",
+              "file": "audit-dashboards.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "DASH-D16-TRN loads with title, user, navigation, no errors, no overflow at 360px, Bangla",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2350,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:43:15.293Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-1fa4b2b24a9b8c18b1e6",
+              "file": "audit-dashboards.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "DASH-D16-DENY other roles cannot open it (ENT,SEL,BUY,SME,INS,OPS,FIN,SUP,AUD)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 11438,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:43:17.661Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-a3904781a1165229cc3e",
+              "file": "audit-dashboards.spec.ts",
+              "line": 71,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "D17 Marketing & Engagement",
+          "file": "audit-dashboards.spec.ts",
+          "line": 33,
+          "column": 8,
+          "specs": [
+            {
+              "title": "DASH-D17-ADM loads with title, user, navigation, no errors, no overflow at 360px, Bangla",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2594,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:43:29.133Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-cb397fcd4e733b39df22",
+              "file": "audit-dashboards.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "DASH-D17-DENY other roles cannot open it (ENT,SEL,BUY,SME,TRN,INS,OPS,FIN,SUP,AUD)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12466,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:43:31.742Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-bc07a9610d2a49c0e3da",
+              "file": "audit-dashboards.spec.ts",
+              "line": 71,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "D18 API & Integration Monitoring",
+          "file": "audit-dashboards.spec.ts",
+          "line": 33,
+          "column": 8,
+          "specs": [
+            {
+              "title": "DASH-D18-ADM loads with title, user, navigation, no errors, no overflow at 360px, Bangla",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2505,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:43:44.230Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-8c09ed737d74f8b822f2",
+              "file": "audit-dashboards.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "DASH-D18-DENY other roles cannot open it (ENT,SEL,BUY,SME,TRN,INS,OPS,FIN,SUP,AUD)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 11506,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:43:46.743Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-c00bc8f87ffca7162ed2",
+              "file": "audit-dashboards.spec.ts",
+              "line": 71,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "D19 Security & Audit",
+          "file": "audit-dashboards.spec.ts",
+          "line": 33,
+          "column": 8,
+          "specs": [
+            {
+              "title": "DASH-D19-AUD loads with title, user, navigation, no errors, no overflow at 360px, Bangla",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3156,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:43:58.264Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-b14bf3d4ab33a062dda8",
+              "file": "audit-dashboards.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "DASH-D19-ADM loads with title, user, navigation, no errors, no overflow at 360px, Bangla",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3104,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:44:01.436Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-38d0dab73221531ae89a",
+              "file": "audit-dashboards.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "DASH-D19-DENY other roles cannot open it (ENT,SEL,BUY,SME,TRN,INS,OPS,FIN,SUP)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 11866,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:44:04.561Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-113c3ce29b924b48199d",
+              "file": "audit-dashboards.spec.ts",
+              "line": 71,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "D20 System & DevOps",
+          "file": "audit-dashboards.spec.ts",
+          "line": 33,
+          "column": 8,
+          "specs": [
+            {
+              "title": "DASH-D20-ADM loads with title, user, navigation, no errors, no overflow at 360px, Bangla",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2445,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:44:16.446Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-85104595322702570c82",
+              "file": "audit-dashboards.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "DASH-D20-DENY other roles cannot open it (ENT,SEL,BUY,SME,TRN,INS,OPS,FIN,SUP,AUD)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12388,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T00:44:18.908Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a7422fbbc98e5a5e4d38-0f8dc00dd81b821b4de5",
+              "file": "audit-dashboards.spec.ts",
+              "line": 71,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-08T00:38:50.607Z",
+    "duration": 340825.052,
+    "expected": 54,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useRef, useState } from "react";
+import { toast } from "@/components/ui/toast";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRight, Search, SlidersHorizontal, Star, X } from "lucide-react";
@@ -31,7 +32,13 @@ export function Catalogue() {
   const [price, setPrice] = useState("");
   const [sort, setSort] = useState("popular");
   const catList = useCats();
-  const [saved, setSaved] = useState<string[]>([]);
+  const saved = (hydrated && user ? st.savedCourses?.[user.id] : undefined) ?? [];
+  const toggleSave = (id: string) => {
+    if (!user) { toast.info(tx("Sign in to save courses", "কোর্স সংরক্ষণ করতে সাইন ইন করুন")); return; }
+    const on = !saved.includes(id);
+    st.setDb({ savedCourses: { ...(st.savedCourses ?? {}), [user.id]: on ? [...saved, id] : saved.filter((x) => x !== id) } });
+    toast.success(on ? tx("Course saved", "কোর্স সংরক্ষিত") : tx("Removed from saved", "সংরক্ষিত থেকে সরানো হয়েছে"));
+  };
   const gridRef = useRef<HTMLDivElement>(null);
   const goGrid = () => setTimeout(() => gridRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
 
@@ -124,7 +131,7 @@ export function Catalogue() {
           <AnimatePresence mode="popLayout">
             {list.map((c) => (
               <motion.div key={c.id} layout initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.25 }} className="min-w-0">
-                <CatalogueCard c={c} trainer={userById(c.trainerId)} saved={saved.includes(c.id)} onSave={() => setSaved((s) => (s.includes(c.id) ? s.filter((x) => x !== c.id) : [...s, c.id]))} />
+                <CatalogueCard c={c} trainer={userById(c.trainerId)} saved={saved.includes(c.id)} onSave={() => toggleSave(c.id)} />
               </motion.div>
             ))}
           </AnimatePresence>
