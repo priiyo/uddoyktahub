@@ -9,7 +9,7 @@ import { StatusBadge } from "@/components/shared/status";
 import { PlaceholderPanel } from "@/components/shared/dashboard";
 import { isPaidOrder } from "@/services/metrics";
 import { EntHero, Panel, ghostOnDark, EASE } from "@/components/ent/kit";
-import { Bars, linkCls } from "./bits";
+import { Bars } from "./bits";
 
 const H = 36e5;
 const ageTone = (at: string) => { const h = (Date.now() - new Date(at).getTime()) / H; return h < 24 ? "bg-mint-400" : h < 72 ? "bg-gold-400" : "bg-[#ff8a7a]"; };

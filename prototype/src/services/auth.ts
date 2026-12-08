@@ -65,10 +65,6 @@ export async function checkOtp(code: string, purpose?: OtpPurpose): Promise<"ok"
   return code.trim() === DEMO_OTP ? "ok" : "wrong";
 }
 
-export async function verifyOtp(code: string, purpose?: OtpPurpose) {
-  return (await checkOtp(code, purpose)) === "ok";
-}
-
 /** Bilingual message for a failed code check. */
 export function otpError(r: "wrong" | "expired" | "used" | "missing" | "ok", tx: (en: string, bn: string) => string) {
   return r === "expired" || r === "missing"

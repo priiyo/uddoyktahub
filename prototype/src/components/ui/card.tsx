@@ -21,12 +21,6 @@ export function CardHeader({ title, subtitle, action, className, icon }: { title
     </div>
   );
 }
-export function CardBody({ className, children }: { className?: string; children: React.ReactNode }) {
-  return <div className={cn("px-5 pb-5", className)}>{children}</div>;
-}
-export function Divider({ className }: { className?: string }) {
-  return <div className={cn("h-px bg-line", className)} />;
-}
 
 function CardEl({ as, ...p }: React.HTMLAttributes<HTMLElement> & { as: "div" | "section" | "article" }) {
   if (as === "section") return <section {...p} />;

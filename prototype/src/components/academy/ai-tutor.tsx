@@ -17,7 +17,7 @@ import { cn, uid } from "@/lib/utils";
 const INTRO_KEY = "uh-ai-intro-seen";
 
 /** First-use intro: what the assistant is, in three plain steps. Shown once per device. */
-export function AiIntro({ onDone, compact }: { onDone: () => void; compact?: boolean }) {
+function AiIntro({ onDone, compact }: { onDone: () => void; compact?: boolean }) {
   const { tx } = useI18n();
   const steps = [
     { t: tx("Ask in your own words", "নিজের ভাষায় জিজ্ঞেস করুন"), d: tx("Bangla or English. About a lesson, a word you don't understand, or what to do next.", "বাংলা বা ইংরেজিতে। কোনো পাঠ, না বোঝা কোনো শব্দ, বা এরপর কী করবেন।") },

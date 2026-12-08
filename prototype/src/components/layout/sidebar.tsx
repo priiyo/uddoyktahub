@@ -14,7 +14,7 @@ import { Logo, LogoMark } from "@/components/shared/logo";
 import { Tooltip } from "@/components/ui/tooltip";
 import { WorkspaceSwitcher } from "./workspace-switcher";
 
-export function isActive(pathname: string, item: NavItem) {
+function isActive(pathname: string, item: NavItem) {
   if (item.exact) return pathname === item.href;
   return pathname === item.href || pathname.startsWith(item.href + "/");
 }

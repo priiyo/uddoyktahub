@@ -5,8 +5,7 @@ import { ArrowRight, Calculator, FileText, LayoutGrid, Palette, UserRound } from
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { PlaceholderPanel } from "@/components/shared/dashboard";
-import { EntHero, Ring, ghostOnDark } from "@/components/ent/kit";
-import { DemoBadge } from "@/components/ui/demo";
+import { EntHero, Ring } from "@/components/ent/kit";
 import { StudioShell, SavedPill } from "@/components/studio/shell";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";

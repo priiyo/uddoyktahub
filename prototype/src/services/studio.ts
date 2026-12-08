@@ -4,10 +4,6 @@ import { uid } from "@/lib/utils";
 import type { Offer, Pkg, StudioWorkspace } from "@/data/types";
 import { PLAN_SECTIONS } from "@/data/seed/platform";
 
-export function myStudio(userId?: string | null) {
-  return useApp.getState().studios.find((w) => w.ownerId === userId);
-}
-
 /** Autosave-style partial update (FR-BIZ-002 drafts are saved). */
 export function saveStudio(id: string, p: Partial<StudioWorkspace> | ((w: StudioWorkspace) => Partial<StudioWorkspace>)) {
   const st = useApp.getState();
@@ -26,7 +22,7 @@ export function createWorkspace(ownerId: string, orgId: string, data: Record<str
   return w;
 }
 
-export function defaultPackages(base: number, en: string): Pkg[] {
+function defaultPackages(base: number, en: string): Pkg[] {
   return (["basic", "standard", "premium"] as const).map((tier, i) => ({
     tier, name: { en: ["Basic", "Standard", "Premium"][i], bn: ["বেসিক", "স্ট্যান্ডার্ড", "প্রিমিয়াম"][i] },
     price: Math.round((base * [1, 1.8, 3][i]) / 50) * 50, days: [3, 5, 8][i], revisions: [1, 2, 3][i],

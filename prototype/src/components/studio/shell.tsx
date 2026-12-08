@@ -1,7 +1,6 @@
 "use client";
 import { AiButton } from "@/components/shared/ai-mark";
 import { useFlag } from "@/hooks/use-flag";
-import { AiMark } from "@/components/shared/ai-mark";
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -10,9 +9,7 @@ import { Check, Cloud, Lightbulb } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
-import { Button } from "@/components/ui/button";
 import { Sheet } from "@/components/ui/dialog";
-import { DemoBadge } from "@/components/ui/demo";
 import { SetupWizard } from "./setup-wizard";
 import { AiPanel } from "./ai-panel";
 import { cn } from "@/lib/utils";

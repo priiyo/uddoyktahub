@@ -15,7 +15,7 @@ import { toast } from "@/components/ui/toast";
 import { cn, uid } from "@/lib/utils";
 
 /** Glossy green orb (original art): layered radial gradients, slow drift. */
-export function Orb({ size = 84 }: { size?: number }) {
+function Orb({ size = 84 }: { size?: number }) {
   const reduce = useReducedMotion();
   return (
     <div className="relative" style={{ width: size, height: size }} aria-hidden>
@@ -32,7 +32,7 @@ export function Orb({ size = 84 }: { size?: number }) {
 }
 
 /** Big rounded input with a green gradient border. */
-export function Composer({ value, onChange, onSend, busy, big }: { value: string; onChange: (v: string) => void; onSend: () => void; busy: boolean; big?: boolean }) {
+function Composer({ value, onChange, onSend, busy, big }: { value: string; onChange: (v: string) => void; onSend: () => void; busy: boolean; big?: boolean }) {
   const { tx } = useI18n();
   return (
     <form onSubmit={(e) => { e.preventDefault(); onSend(); }} className="rounded-[24px] p-[2px] shadow-[0_18px_40px_-22px_rgba(15,92,77,0.6)]" style={{ background: "linear-gradient(100deg, #0f5c4d 0%, #3fd1a1 35%, #c8f169 65%, #1d7a65 100%)" }}>
@@ -101,7 +101,7 @@ function ChatList({ active, onPick, onNew }: { active: string | null; onPick: (i
 }
 
 /** One assistant answer: notice next to it (FR-AI-002), rate, report (FR-AI-008). */
-export function Answer({ m, chatId }: { m: ChatMsg; chatId: string }) {
+function Answer({ m, chatId }: { m: ChatMsg; chatId: string }) {
   const { tx } = useI18n();
   const patch = useAiChats((s) => s.patchMsg);
   const [open, setOpen] = useState(false);
@@ -134,7 +134,7 @@ export function Answer({ m, chatId }: { m: ChatMsg; chatId: string }) {
 }
 
 /** Shared chat logic: the home card and /app/assistant continue the same conversation. */
-export function useAiChat(context: string) {
+function useAiChat(context: string) {
   const { lang } = useI18n();
   const { user } = useSession();
   const chats = useAiChats((s) => s.chats);
@@ -164,7 +164,7 @@ export function useAiChat(context: string) {
 }
 
 /** Typing dots while the assistant answers. */
-export function Typing() {
+function Typing() {
   const reduce = useReducedMotion();
   return (
     <div className="flex items-center gap-3">
@@ -175,7 +175,7 @@ export function Typing() {
 }
 
 /** A learner's own question bubble. */
-export function Mine({ m }: { m: ChatMsg }) {
+function Mine({ m }: { m: ChatMsg }) {
   const { tx } = useI18n();
   return (
     <div className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-night-900 px-4 py-2.5 text-[14px] text-white">
@@ -185,7 +185,7 @@ export function Mine({ m }: { m: ChatMsg }) {
   );
 }
 
-export const CARDS = [
+const CARDS = [
   { key: "explain", icon: BookOpenText, t: { en: "Explain a lesson", bn: "পাঠ বুঝিয়ে দিন" }, d: { en: "Simple words, Bangla or English", bn: "সহজ ভাষায়, বাংলা বা ইংরেজিতে" } },
   { key: "price", icon: Calculator, t: { en: "Price my offer", bn: "অফারের দাম ঠিক করুন" }, d: { en: "Cost, time and a fair margin", bn: "খরচ, সময় আর ন্যায্য মুনাফা" } },
   { key: "task", icon: ListChecks, t: { en: "Plan my assignment", bn: "অ্যাসাইনমেন্টের পরিকল্পনা" }, d: { en: "Break the task into small steps", bn: "কাজটা ছোট ধাপে ভাগ করুন" } },

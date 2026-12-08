@@ -15,7 +15,7 @@ function pushTimeline(o: Order, status: OrderStatus | "note", note?: string) {
 }
 
 /** Order lifecycle transitions allowed in the prototype (FR-ORD-005…011). */
-export const TRANSITIONS: Record<OrderStatus, { action: string; to: OrderStatus; by: "buyer" | "seller" | "ops" }[]> = {
+const TRANSITIONS: Record<OrderStatus, { action: string; to: OrderStatus; by: "buyer" | "seller" | "ops" }[]> = {
   pending_payment: [{ action: "cancel", to: "cancelled", by: "buyer" }],
   paid: [{ action: "start", to: "in_progress", by: "seller" }, { action: "decline", to: "cancelled", by: "seller" }, { action: "cancel", to: "cancelled", by: "buyer" }],
   in_progress: [{ action: "deliver", to: "delivered", by: "seller" }],

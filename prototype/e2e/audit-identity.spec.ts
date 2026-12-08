@@ -6,7 +6,6 @@ async function setCb(scope: import("@playwright/test").Locator, name: RegExp, on
   const cb = scope.getByRole("checkbox", { name });
   if ((await cb.isChecked()) !== on) await cb.evaluate((el: HTMLInputElement) => el.click());
 }
-const toast = (page: import("@playwright/test").Page, t: string | RegExp) => page.locator("[role=status], ol li, section").filter({ hasText: t }).first();
 
 test.describe("ID-ACC account", () => {
   test("ID-ACC-01/03 profile name and language preference save and show across the app", async ({ page }) => {

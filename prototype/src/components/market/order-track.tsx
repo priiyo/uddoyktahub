@@ -6,11 +6,11 @@ import { EASE } from "@/components/ent/kit";
 import { cn } from "@/lib/utils";
 import type { Order } from "@/data/types";
 
-export const FLOW = ["pending_payment", "paid", "in_progress", "delivered", "completed"] as const;
+const FLOW = ["pending_payment", "paid", "in_progress", "delivered", "completed"] as const;
 const ICONS = [ShoppingCart, CreditCard, Hammer, PackageCheck, BadgeCheck];
 
 /** Index of the current step on the order flow, or -1 for cancelled/disputed/refunded. */
-export function orderStep(o: Order) {
+function orderStep(o: Order) {
   if (o.status === "revision") return 2;
   return FLOW.indexOf(o.status as (typeof FLOW)[number]);
 }

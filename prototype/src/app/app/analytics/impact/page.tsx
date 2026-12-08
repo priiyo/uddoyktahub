@@ -1,5 +1,5 @@
 "use client";
-import { BadgeCheck, Banknote, GraduationCap, Store, Users } from "lucide-react";
+import { BadgeCheck, Banknote, GraduationCap, Store } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";

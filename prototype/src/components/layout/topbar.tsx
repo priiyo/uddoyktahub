@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import * as Pop from "@radix-ui/react-popover";
 import * as D from "@radix-ui/react-dialog";
 import { AnimatePresence, motion } from "motion/react";
-import { Bell, CheckCheck, Home, CornerDownLeft, Languages, LogOut, Menu as MenuIcon, RotateCcw, Search, Settings, User as UserIcon, UserRoundCog } from "lucide-react";
+import { Bell, CheckCheck, Home, CornerDownLeft, Languages, LogOut, RotateCcw, Search, Settings, User as UserIcon, UserRoundCog } from "lucide-react";
 import { useApp } from "@/store";
 import { useSession } from "@/hooks/use-session";
 import { useI18n } from "@/i18n";

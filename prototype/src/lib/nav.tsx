@@ -1,14 +1,12 @@
 import {
   Award, BadgeCheck, BarChart3, BookOpen, Briefcase, Building2, Calculator, ClipboardCheck, ClipboardList, Compass, CreditCard, FileSearch, FileText,
-  Flag, FolderKanban, Gauge, GraduationCap, Heart, Inbox, KeyRound, LayoutDashboard, LifeBuoy, Lightbulb, ListChecks, Megaphone, MessagesSquare,
-  Network, Package, PieChart, Plug, Receipt, RefreshCcw, Rocket, Scale, ScrollText, Server, Settings2, Shield, ShieldCheck, ShoppingBag, Sparkles,
-  Sprout, Store, Tags, Target, Users, UsersRound, Wallet, Wrench, type LucideIcon, Landmark, CalendarCheck, FileStack, Layers, Bot, Database, Archive,
-} from "lucide-react";
+  Flag, FolderKanban, Gauge, Heart, Inbox, KeyRound, LayoutDashboard, LifeBuoy, Lightbulb, ListChecks, Megaphone, MessagesSquare,
+  Network, Package, PieChart, Plug, Receipt, RefreshCcw, Scale, ScrollText, Server, Settings2, Shield, ShieldCheck, Sprout, Store, Tags, Target, Users, UsersRound, Wallet, type LucideIcon, Landmark, CalendarCheck, FileStack, Layers, Bot, Database, Archive } from "lucide-react";
 import { AiMark } from "@/components/shared/ai-mark";
 import type { RoleCode } from "@/data/types";
 import type { Bi } from "./utils";
 
-export type NavIcon = LucideIcon | React.ComponentType<{ className?: string }>;
+type NavIcon = LucideIcon | React.ComponentType<{ className?: string }>;
 export type NavItem = { href: string; label: Bi; icon: NavIcon; dash?: string; exact?: boolean };
 export type NavSection = { title?: Bi; items: NavItem[] };
 
@@ -85,4 +83,4 @@ export const SHARED_NAV: NavItem[] = [
   i("/app/coverage", "Prototype coverage", "প্রোটোটাইপ কভারেজ", FileStack),
 ];
 
-export { Rocket, Sparkles, Wrench, Package as PackageIcon, GraduationCap };
+;

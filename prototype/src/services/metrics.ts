@@ -1,6 +1,6 @@
 import type { AppState } from "@/store";
 
-export const PAID_ORDER = ["paid", "in_progress", "delivered", "revision", "completed"] as const;
+const PAID_ORDER = ["paid", "in_progress", "delivered", "revision", "completed"] as const;
 export const isPaidOrder = (s: string) => (PAID_ORDER as readonly string[]).includes(s);
 
 /** Month keys (YYYY-MM, Asia/Dhaka) for the last n months, oldest first. */
