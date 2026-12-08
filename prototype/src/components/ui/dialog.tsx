@@ -19,7 +19,7 @@ export function Dialog({
             <D.Content asChild forceMount aria-describedby={description ? undefined : undefined}>
               <motion.div
                 className={cn("fixed inset-x-3 bottom-3 z-50 mx-auto flex max-h-[calc(100dvh-24px)] flex-col overflow-hidden rounded-xl bg-surface shadow-overlay sm:top-1/2 sm:bottom-auto sm:-translate-y-1/2", w)}
-                initial={{ opacity: 0, y: 24, scale: 0.98 }}
+                initial={{ opacity: 0, y: 8, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 12, scale: 0.98 }}
                 transition={{ type: "spring", stiffness: 420, damping: 34 }}
