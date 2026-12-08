@@ -2,7 +2,7 @@
 
 B2B2C entrepreneurship platform: Learn → Build → Launch → Earn → Scale.
 
-> **Status: DEMO prototype + backend foundation.** The web app is a front-end interactive prototype built after the written go-ahead for the prototype build (AP-20, 06 Dec 2026); its data still lives in the browser and everything simulated is marked DEMO. The API (`apps/api`) is being built now: it has all 102 blueprint database tables, phone-OTP sign-in with sessions, the 12 roles with the PROPOSED permission matrix (AP-08), consent records and an audit trail. No SMS gateway is connected yet: sign-in codes are printed in the API log. There is no real payment, message or personal data, and no wallet or escrow. This is not a production system and makes no claim of SRS compliance.
+> **Status: DEMO prototype + backend foundation.** The web app is a front-end interactive prototype built after the written go-ahead for the prototype build (AP-20, 06 Dec 2026); its data still lives in the browser and everything simulated is marked DEMO. The API (`apps/api`) is being built now: it has all 102 blueprint database tables, phone-OTP sign-in with sessions, the Academy APIs (courses, cohorts, enrolment, progress, certificates), the 12 roles with the PROPOSED permission matrix (AP-08), consent records and an audit trail. No SMS gateway is connected yet: sign-in codes are printed in the API log. There is no real payment, message or personal data, and no wallet or escrow. This is not a production system and makes no claim of SRS compliance.
 
 ## What is where (one repository, frontend and backend together)
 
@@ -62,6 +62,10 @@ curl localhost:4000/api/v1/me -b cookies.txt
 ```
 
 New numbers need `"acceptTerms":true,"acceptPrivacy":true` on verify; they start as Entrepreneur (ENT). Endpoints and request/response shapes: http://localhost:4000/api/docs.
+
+### Academy API (SRS §4.4, blueprint EP-037..054)
+
+Courses with versions and review (draft → in review → published → retired; the reviewer is never the submitter), programmes, cohorts with seats/enrolment window/self-enrol policy, staff, nomination/invitation/self-enrolment with institution override, attendance with reasons for changes, lesson progress, auto-scored quizzes, rubric marking, and certificates with a public check at `GET /api/v1/certificates/verify/{code}`. The DEMO seed adds one published course and an open cohort (Jamuna University, trainer Tanvir 01810000202, learner Rahima 01710000101). Rules the SRS leaves open (who approves programmes, eligibility beyond self-enrol, the certificate rule TBD-07) are working assumptions marked in the code. Not built yet: bulk import (EP-047/048), cohort export (EP-055), feedback (EP-056).
 
 ## Run with Docker
 

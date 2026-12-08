@@ -10,3 +10,4 @@ NestJS 12 (ESM only: relative imports end in `.js`, tests run on Vitest). Featur
 - `src/iam/`: Better Auth (phone OTP) on the blueprint tables users/sessions/credentials/otp_challenges; `AuthGuard` + `@RequireRoles(...)` check the ACTIVE role and audit refusals; `AuditService.record()` for every state change.
 - SMS goes through the `SmsSender` adapter (`src/iam/sms.ts`); only `DevSmsSender` exists until the gateway is chosen. Never store OTP codes anywhere else.
 - Seeds: `src/db/seed/` (roles + PROPOSED permission matrix always; DEMO personas only with db:seed:demo / SEED_DEMO=true).
+- `src/lms/`: Academy (EP-037..054). Course versions carry their own status (FR-LMS-016; `course_versions.status/submitted_by` are generator overrides). Learner records point at the version taken; only drafts are editable. Completion/certificate rule is `CERTIFICATE_RULE` in learning.service.ts (working assumption, TBD-07).
