@@ -3,6 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { AlertTriangle, Check, ExternalLink, PencilLine, Trash2 } from "lucide-react";
 import { useApp } from "@/store";
+import { syncOps, useServerSync } from "@/services/server-sync";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { Card } from "@/components/ui/card";
@@ -24,6 +25,7 @@ export function ModerationQueue({ kinds }: { kinds: ModerationItem["kind"][] }) 
   const { tx, L, bdt, rel, num } = useI18n();
   const { role } = useSession();
   const st = useApp();
+  useServerSync(syncOps, []);
   // Support sees disputes/complaints to route escalations (App F D14); decisions stay with Operations (UC-10).
   const ro = isReadOnly(role) || role === "SUP";
   const [tab, setTab] = useState<"pending" | "done">("pending");

@@ -76,9 +76,12 @@ Courses with versions and review (draft → in review → published → retired;
 Everything (web + API + database) with one command:
 
 ```bash
+git pull
 docker compose up --build    # web http://localhost:3000 · API http://localhost:4000/api/docs
-docker compose logs api      # sign-in codes show up here
+docker compose logs api      # sign-in codes also show up here
 ```
+
+The website talks to the local API through its own `/api/v1` proxy, so **Mobile OTP** sign-in works: the DEMO code is shown on the login page (no SMS is sent). Use a DEMO persona's phone, e.g. buyer Sadia `01310000606`, seller Farhan `01510000505`, learner Rahima `01710000101`. Data stays in the `db-data` volume; `docker compose down -v` starts from a fresh DEMO database. Stop with `Ctrl+C` or `docker compose down`.
 
 Ready-made images (published by GitHub Actions on every push to `main`):
 

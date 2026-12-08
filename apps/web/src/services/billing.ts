@@ -6,7 +6,7 @@ import { daysFromNow, uid } from "@/lib/utils";
 import { planPrice, PLANS } from "@/data/plans";
 import type { Invoice, Payment, Subscription } from "@/data/types";
 import { apiActive } from "./api";
-import { isServerId, serverCancelSubscription, serverChangePlan, serverPayInvoice } from "./server-sync";
+import { isServerId, serverCancelSubscription, serverChangePlan, serverDecideRefund, serverPayInvoice } from "./server-sync";
 
 const now = () => new Date().toISOString();
 const st = () => useApp.getState();
@@ -103,6 +103,7 @@ export function requestRefund(paymentId: string, amount: number, reason: string)
 
 /** F-12 checker step: the approver must not be the requester (BR maker-checker). */
 export function decideRefund(refundId: string, approve: boolean, note: string) {
+  if (isServerId(refundId)) return void serverDecideRefund(refundId, approve, note);
   guard("refund.decide", { roles: ["FIN"], entityId: refundId });
   const s = st();
   const r = s.refunds.find((x) => x.id === refundId)!;
