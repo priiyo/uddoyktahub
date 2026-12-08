@@ -219,51 +219,52 @@ export function AssistantPage() {
         </div>
 
         {!chat ? (
-          <div className="scrollbar-thin min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-8 sm:py-6">
-            <div className="flex min-h-full flex-col items-center justify-center">
+          <div className="scrollbar-thin flex min-h-0 flex-1 flex-col items-center justify-center overflow-y-auto px-4 py-4 sm:px-8">
             <motion.div initial={reduce ? false : { opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6 }} className="origin-center scale-[0.78] sm:scale-100"><Orb /></motion.div>
             <p className="mt-4 text-[15px] text-ink-500 sm:mt-5">{tx(`Hey ${first}`, `হ্যালো ${first}`)}</p>
             <h1 className="mt-1 text-center text-[24px] leading-tight font-semibold tracking-[-0.02em] text-ink-900 sm:text-[30px]">{tx("What do you want to learn today?", "আজ কী শিখতে চান?")}</h1>
-            <div className="mt-5 w-full max-w-[620px] sm:mt-7"><Composer big value={q} onChange={setQ} onSend={() => send(q)} busy={busy} /></div>
-            <div className="mt-4 grid w-full max-w-[700px] grid-cols-1 gap-2 sm:mt-5 sm:grid-cols-3 sm:gap-3">
-              {CARDS.map((c, i) => {
-                const I = c.icon;
-                const ex = AI_EXAMPLES.find((x) => x.key === c.key)!;
-                return (
-                  <motion.button key={c.key} type="button" onClick={() => send(L(ex))} initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.07, duration: 0.45 }}
-                    className="flex min-w-0 items-center gap-3 rounded-2xl border border-white bg-white/70 px-4 py-3 text-left sm:block sm:p-4 shadow-[0_8px_24px_-20px_rgba(16,48,42,0.5)] backdrop-blur transition-colors hover:border-brand-200 hover:bg-white">
-                    <I className="h-[18px] w-[18px] shrink-0 text-brand-700" />
-                    <span className="min-w-0">
-                    <span className="block text-[14px] font-semibold text-ink-900 sm:mt-2.5">{L(c.t)}</span>
-                    <span className="mt-0.5 hidden text-[12.5px] text-ink-500 sm:block">{L(c.d)}</span>
-                    </span>
-                  </motion.button>
-                );
-              })}
-            </div>
-            <p className="mt-5 text-center text-[11.5px] text-ink-400">{tx("Advice only. It never submits, publishes or pays for you. Sample replies (DEMO).", "শুধু পরামর্শ। এটি কখনো আপনার হয়ে জমা, প্রকাশ বা পেমেন্ট করে না। নমুনা উত্তর (ডেমো)।")}</p>
-            </div>
           </div>
         ) : (
-          <>
-            <div className="scrollbar-thin min-h-0 flex-1 overflow-y-auto px-4 py-5 sm:px-8" aria-live="polite">
-              <div className="mx-auto max-w-[720px] space-y-5">
-                <AnimatePresence initial={false}>
-                  {chat.msgs.map((m) => (
-                    <motion.div key={m.id} initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
-                      {m.who === "me" ? <Mine m={m} /> : <Answer m={m} chatId={chat.id} />}
-                    </motion.div>
-                  ))}
-                </AnimatePresence>
-                {busy && <Typing />}
-                <div ref={end} />
-              </div>
+          <div className="scrollbar-thin min-h-0 flex-1 overflow-y-auto px-4 py-5 sm:px-8" aria-live="polite">
+            <div className="mx-auto max-w-[720px] space-y-5">
+              <AnimatePresence initial={false}>
+                {chat.msgs.map((m) => (
+                  <motion.div key={m.id} initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
+                    {m.who === "me" ? <Mine m={m} /> : <Answer m={m} chatId={chat.id} />}
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+              {busy && <Typing />}
+              <div ref={end} />
             </div>
-            <div className="px-3 pt-1 pb-3 sm:px-8 sm:pb-5">
-              <div className="mx-auto max-w-[720px]"><Composer value={q} onChange={setQ} onSend={() => send(q)} busy={busy} /></div>
-            </div>
-          </>
+          </div>
         )}
+
+        {/* bottom: suggestion cards (new chat only) sit right above the input */}
+        <div className="px-3 pt-1 pb-3 sm:px-8 sm:pb-5">
+          <div className="mx-auto max-w-[760px]">
+            {!chat && (
+              <div className="mb-3 grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-3">
+                {CARDS.map((c, i) => {
+                  const I = c.icon;
+                  const ex = AI_EXAMPLES.find((x) => x.key === c.key)!;
+                  return (
+                    <motion.button key={c.key} type="button" onClick={() => send(L(ex))} initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.07, duration: 0.45 }}
+                      className="flex min-w-0 items-center gap-3 rounded-2xl border border-white bg-white/70 px-4 py-2.5 text-left shadow-[0_8px_24px_-20px_rgba(16,48,42,0.5)] backdrop-blur transition-colors hover:border-brand-200 hover:bg-white sm:block sm:p-4">
+                      <I className="h-[18px] w-[18px] shrink-0 text-brand-700" />
+                      <span className="min-w-0">
+                        <span className="block text-[14px] font-semibold text-ink-900 sm:mt-2.5">{L(c.t)}</span>
+                        <span className="mt-0.5 hidden text-[12.5px] text-ink-500 sm:block">{L(c.d)}</span>
+                      </span>
+                    </motion.button>
+                  );
+                })}
+              </div>
+            )}
+            <Composer value={q} onChange={setQ} onSend={() => send(q)} busy={busy} />
+            <p className="mt-2 text-center text-[11px] text-ink-400">{tx("Advice only. It never submits, publishes or pays for you. Sample replies (DEMO).", "শুধু পরামর্শ। এটি কখনো আপনার হয়ে জমা, প্রকাশ বা পেমেন্ট করে না। নমুনা উত্তর (ডেমো)।")}</p>
+          </div>
+        </div>
       </section>
 
       <Sheet open={drawer} onOpenChange={setDrawer} title={tx("Chats", "চ্যাট")} widthClass="w-[300px]">

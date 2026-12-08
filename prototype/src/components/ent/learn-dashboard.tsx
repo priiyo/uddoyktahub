@@ -1,5 +1,4 @@
 "use client";
-import { AiEntryCard } from "@/components/academy/ai-entry";
 import { LiveAlert } from "@/components/academy/live-classes";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
@@ -74,8 +73,6 @@ export function LearnDashboard() {
         </>}
         art={<ProgressArt done={lessonsDone} total={totalLessons} courses={enr.length} />}
       />
-
-      <AiEntryCard context="learn-dashboard" />
 
       <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat i={0} icon={GraduationCap} label={tx("Courses in progress", "চলমান কোর্স")} value={active.length} tone="#3c4aa8" />
