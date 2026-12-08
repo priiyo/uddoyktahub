@@ -30,6 +30,14 @@ services:
       PORT: 4000
       DATABASE_URL: postgres://uddoyktahub:uddoyktahub@db:5432/uddoyktahub
       CORS_ORIGINS: http://localhost:3000
+      API_PUBLIC_URL: http://localhost:4000
+      # Local demo only. Use a long random value anywhere real.
+      BETTER_AUTH_SECRET: local-compose-demo-secret-change-me-0123456789
+      # Create tables and load roles on start; SEED_DEMO adds the fictional DEMO personas.
+      RUN_MIGRATIONS: "true"
+      SEED_DEMO: "true"
+      # No SMS gateway yet: sign-in codes appear in `docker compose logs api`.
+      SMS_PROVIDER: dev
     ports:
       - "4000:4000"
     depends_on:
