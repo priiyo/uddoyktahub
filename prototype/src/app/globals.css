@@ -2,10 +2,6 @@
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/fraunces/opsz.css";
 @import "@fontsource-variable/fraunces/opsz-italic.css";
-@import "@fontsource/hind-siliguri/400.css";
-@import "@fontsource/hind-siliguri/500.css";
-@import "@fontsource/hind-siliguri/600.css";
-@import "@fontsource/hind-siliguri/700.css";
 
 /* Logo wordmark only: Outfit Bold (SIL OFL, public/fonts/OFL-Outfit.txt), latin subset. */
 @font-face {
@@ -20,10 +16,10 @@
  * Brand: deep teal-green (growth, trust) + turmeric gold (warmth, Bangladesh) on warm off-white.
  */
 @theme {
-  --font-sans: "Inter Variable", "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Fraunces Variable", "Hind Siliguri", Georgia, serif;
+  --font-sans: "Inter Variable", var(--font-hind), ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces Variable", var(--font-hind), Georgia, serif;
   --font-logo: "Outfit Logo", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-bangla: "Hind Siliguri", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-bangla: var(--font-hind), "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 
   --color-brand-50: #eef7f4;
   --color-brand-100: #d5ebe4;
@@ -124,7 +120,7 @@
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
   }
-  /* Editorial display face for marketing headings. Bangla falls back to Hind Siliguri. */
+  /* Editorial display face for marketing headings. Bangla falls back to Hind Siliguri (next/font, see app/layout.tsx). */
   .font-display { font-family: var(--font-display); font-optical-sizing: auto; letter-spacing: -0.02em; }
   html[lang="bn"] .font-display { font-family: var(--font-bangla); letter-spacing: 0; }
   html[lang="bn"] body {
