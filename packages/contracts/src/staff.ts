@@ -41,3 +41,8 @@ export const TicketActionSchema = z
 export const DataRequestSchema = z.object({ kind: z.enum(['access', 'correction', 'export', 'closure']), details: z.string().trim().max(1000).optional() });
 export const DataRequestCompleteSchema = z.object({ note: text(500) });
 export const LegalHoldRequestSchema = z.object({ subjectType: z.enum(['user', 'organization', 'order']), subjectId: id, reason: text(500) });
+
+// EP-132..137 (FR-ANL-001..006)
+export const DASHBOARD_IDS = ['D01', 'D02', 'D03', 'D04', 'D05', 'D06', 'D07', 'D08', 'D09', 'D10', 'D11', 'D12', 'D13', 'D14', 'D15', 'D16', 'D17', 'D18', 'D19', 'D20'] as const;
+export const REPORTS = ['funnel', 'cohorts', 'marketplace', 'impact'] as const;
+export const ExportRequestSchema = z.object({ report: z.enum(REPORTS), format: z.enum(['csv']).default('csv'), from: iso.optional(), to: iso.optional() });
