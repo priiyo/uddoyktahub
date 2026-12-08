@@ -396,6 +396,17 @@
 
 /* Landing hero entrances (CSS, start at first paint, no JS gating).
    Phones and reduced motion: headline and copy are there at once; only the cards fade in. */
+/* Word mask for the hero reveal. Padding gives tall Bangla marks (ি ু ্র) and italic slant room inside the clip;
+   the matching negative margin keeps the layout unchanged. */
+.hero-clip { padding: 0.06em 0.14em 0.1em; margin: -0.06em -0.14em -0.1em; }
+html[lang="bn"] .hero-clip { padding: 0.22em 0.2em 0.2em; margin: -0.22em -0.2em -0.2em; }
+
+/* Bangla needs taller lines than Latin: vowel signs and conjuncts sit above/below the x-height and get cut
+   by tight leading, overflow-hidden and line-clamp. Raise every tight line-height in BN mode. */
+html[lang="bn"] :is(h1, h2, h3, h4, .font-display) { line-height: 1.32 !important; letter-spacing: 0 !important; }
+html[lang="bn"] :is(.leading-none, .leading-tight, .leading-snug, [class*="leading-[0."], [class*="leading-[1.0"], [class*="leading-[1.1"], [class*="leading-[1.2"]) { line-height: 1.38 !important; }
+html[lang="bn"] :is(.tracking-tight, .tracking-tighter, [class*="tracking-[-"]) { letter-spacing: 0 !important; }
+
 @keyframes hero-word { from { transform: translateY(105%); opacity: 0; filter: blur(8px); } to { transform: none; opacity: 1; filter: none; } }
 @keyframes hero-fade { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes hero-card { from { opacity: 0; transform: translateY(40px) scale(.94) rotate(calc(var(--r, 0deg) * 2)); } to { opacity: 1; transform: rotate(var(--r, 0deg)); } }

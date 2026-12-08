@@ -28,7 +28,7 @@ function SplitHeadline({ parts }: { parts: { text: string; accent?: boolean }[] 
             const i = n++;
             return (
               <Fragment key={wi}>
-                <span className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+                <span className="hero-clip inline-block overflow-hidden align-bottom">
                   <span className="hero-word inline-block" style={{ animationDelay: `${0.08 + i * 0.055}s` }}>
                     {w}
                   </span>
