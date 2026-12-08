@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight, BookOpenText, Lightbulb, ListChecks, MapPin, ShieldCheck, Ban, Lock } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { useFlag } from "@/hooks/use-flag";
@@ -11,7 +11,7 @@ import { AI_EXAMPLES } from "@/services/assistant";
 import { AiButton, AiMark } from "@/components/shared/ai-mark";
 import { AiTutor } from "@/components/academy/ai-tutor";
 import { Sheet } from "@/components/ui/dialog";
-import { EASE, EntHero, Panel } from "@/components/ent/kit";
+import { EASE } from "@/components/ent/kit";
 import { cn } from "@/lib/utils";
 
 /** True when the learner-facing assistant should be shown to this person (ENT role, flag on). */
@@ -88,71 +88,6 @@ export function AiLauncher() {
   return (
     <div className="fixed right-6 bottom-6 z-30 hidden lg:block">
       <AiButton onClick={() => show({ context: pathname })} />
-    </div>
-  );
-}
-
-/** Full assistant page (/app/assistant): plain explanation, limits, and the chat. */
-export function AssistantPage() {
-  const { tx } = useI18n();
-  const can = [
-    { i: BookOpenText, t: tx("Explain a lesson", "পাঠ বুঝিয়ে দেওয়া"), d: tx("Say it again in simpler words, in Bangla or English.", "আরও সহজ ভাষায়, বাংলা বা ইংরেজিতে আবার বলা।") },
-    { i: MapPin, t: tx("Give local examples", "স্থানীয় উদাহরণ"), d: tx("Show how an idea works for a shop or service near you.", "আপনার আশেপাশের দোকান বা সেবায় ধারণাটা কীভাবে খাটে।") },
-    { i: ListChecks, t: tx("Guide your tasks", "কাজের দিকনির্দেশনা"), d: tx("Break an assignment or next step into small steps.", "অ্যাসাইনমেন্ট বা পরের কাজকে ছোট ধাপে ভাগ করা।") },
-    { i: Lightbulb, t: tx("Help with business wording", "ব্যবসার লেখায় সাহায্য"), d: tx("Draft descriptions inside Business Studio and offers. You edit before saving.", "বিজনেস স্টুডিও ও অফারে বর্ণনার খসড়া। সেভের আগে আপনি সম্পাদনা করবেন।") },
-  ];
-  const wont = [
-    { i: Ban, t: tx("Never acts for you", "আপনার হয়ে কিছু করে না"), d: tx("It cannot submit work, publish listings, accept quotes or make payments.", "এটি কাজ জমা, লিস্টিং প্রকাশ, কোটেশন গ্রহণ বা পেমেন্ট করতে পারে না।") },
-    { i: ShieldCheck, t: tx("Can be wrong", "ভুল হতে পারে"), d: tx("Answers are advice. Check with your trainer or mentor when it matters.", "উত্তর শুধু পরামর্শ। জরুরি হলে প্রশিক্ষক বা মেন্টরের সঙ্গে মিলিয়ে নিন।") },
-    { i: Lock, t: tx("Keep private data out", "ব্যক্তিগত তথ্য দেবেন না"), d: tx("Don't type phone, NID or bank numbers. Long numbers are hidden automatically.", "ফোন, এনআইডি বা ব্যাংক নম্বর লিখবেন না। লম্বা নম্বর নিজে থেকেই লুকানো হয়।") },
-  ];
-  return (
-    <div>
-      <EntHero
-        eyebrow={<>{tx("Learning assistant", "শেখার সহকারী")} · <span className="text-lime-300">{tx("advice only", "শুধু পরামর্শ")}</span></>}
-        title={tx("Ask anything about your learning", "আপনার শেখা নিয়ে যেকোনো প্রশ্ন করুন")}
-        sub={tx("A helper that explains lessons in simple words and suggests next steps. Type a question below, or tap an example.", "একজন সাহায্যকারী যে পাঠ সহজ ভাষায় বোঝায় আর পরের ধাপ বলে দেয়। নিচে প্রশ্ন লিখুন, বা একটি উদাহরণে চাপুন।")}
-        art={<HeroChat />}
-      />
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.45fr_1fr]">
-        <section className="min-w-0 overflow-hidden rounded-[20px] border border-black/[0.05] bg-surface shadow-[0_1px_2px_rgba(16,48,42,0.04),0_12px_28px_-16px_rgba(16,48,42,0.14)]">
-          <div className="h-[680px] max-h-[80dvh]"><AiTutor context="assistant-page" tall /></div>
-        </section>
-        <div className="min-w-0 space-y-5">
-          <Panel icon="check" tone="#0f5c4d" title={tx("What it can help with", "যেসব কাজে সাহায্য করে")}>
-            <ul className="space-y-3">{can.map((x) => <Row key={x.t} {...x} tone="text-brand-700 bg-brand-50" />)}</ul>
-          </Panel>
-          <Panel delay={0.06} icon="flag" tone="#b04a1e" title={tx("What it will not do", "যা করবে না")}>
-            <ul className="space-y-3">{wont.map((x) => <Row key={x.t} {...x} tone="text-[#b04a1e] bg-[#b04a1e]/10" />)}</ul>
-          </Panel>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Row({ i: I, t, d, tone }: { i: React.ComponentType<{ className?: string }>; t: string; d: string; tone: string }) {
-  return (
-    <li className="flex gap-3">
-      <span className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-xl", tone)}><I className="h-4 w-4" /></span>
-      <span className="min-w-0"><span className="block text-[13.5px] font-semibold text-ink-900">{t}</span><span className="block text-[12.5px] leading-relaxed text-ink-600">{d}</span></span>
-    </li>
-  );
-}
-
-/** Small sample exchange in the hero so people see what a conversation looks like. */
-function HeroChat() {
-  const { tx } = useI18n();
-  const reduce = useReducedMotion();
-  const a = (d: number) => (reduce ? {} : { initial: { opacity: 0, y: 8 }, animate: { opacity: 1, y: 0 }, transition: { delay: d, duration: 0.5, ease: EASE } });
-  return (
-    <div className="mx-auto hidden max-w-sm space-y-2.5 md:block" aria-hidden>
-      <motion.div {...a(0.2)} className="ml-10 rounded-2xl rounded-br-sm bg-lime-300 px-3.5 py-2.5 text-[13px] font-medium text-night-900">{tx("What does “profit margin” mean?", "“প্রফিট মার্জিন” মানে কী?")}</motion.div>
-      <motion.div {...a(0.7)} className="mr-6 rounded-2xl rounded-bl-sm border border-white/10 bg-white/[0.07] px-3.5 py-2.5 text-[13px] leading-relaxed text-white/85">
-        <span className="mb-1 flex items-center gap-1.5 text-[10px] font-bold tracking-wide text-lime-300"><AiMark dark className="h-3.5 w-3.5" />{tx("AI · ADVICE ONLY", "এআই · শুধু পরামর্শ")}</span>
-        {tx("It's what you keep after costs. Sell a cushion cover for ৳500 that costs ৳350 to make, and your margin is ৳150.", "খরচ বাদে যা থাকে। ৳৩৫০ খরচের একটি কুশন কভার ৳৫০০-এ বিক্রি করলে মার্জিন ৳১৫০।")}
-      </motion.div>
-      <p className="text-center text-[11px] text-white/45">{tx("Sample conversation", "নমুনা কথোপকথন")}</p>
     </div>
   );
 }
