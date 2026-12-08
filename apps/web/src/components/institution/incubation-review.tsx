@@ -15,6 +15,7 @@ import { toast } from "@/components/ui/toast";
 import { EntHero, HeroStats, Panel, EASE } from "@/components/ent/kit";
 import { INC_CRITERIA, incTotal } from "@/data/incubation";
 import { decideApplication, ensureIncubationSeed, scoreApplication } from "@/services/incubation";
+import { isServerId, syncIncubation, useServerSync } from "@/services/server-sync";
 import type { IncubationApp } from "@/data/types";
 import { cn } from "@/lib/utils";
 
@@ -25,6 +26,7 @@ export function IncubationReview() {
   const { tx, num, L, date } = useI18n();
   const { role } = useSession();
   const st = useApp();
+  useServerSync(syncIncubation, []);
   const reduce = useReducedMotion();
   const [tab, setTab] = useState<Tab>("submitted");
   const [open, setOpen] = useState<string | null>(null);
@@ -111,8 +113,8 @@ function ReviewDialog({ a, can, onClose }: { a: IncubationApp; can: boolean; onC
   function decide(s: "shortlisted" | "accepted" | "rejected") {
     if (total === undefined) return setErr(tx("Score all five criteria first.", "আগে পাঁচটি মানদণ্ডেই স্কোর দিন।"));
     if (s === "rejected" && note.trim().length < 10) return setErr(tx("Add a short note (10+ characters) so the applicant knows why.", "আবেদনকারী যাতে কারণ জানেন, ছোট একটি নোট লিখুন (১০+ অক্ষর)।"));
-    scoreApplication(a.id, scores);
-    decideApplication(a.id, s, note.trim());
+    if (isServerId(a.id)) decideApplication(a.id, s, note.trim(), scores);
+    else { scoreApplication(a.id, scores); decideApplication(a.id, s, note.trim()); }
     toast.success(s === "accepted" ? tx("Applicant accepted", "আবেদনকারী গৃহীত") : s === "shortlisted" ? tx("Applicant shortlisted", "আবেদনকারী শর্টলিস্টে") : tx("Applicant declined", "আবেদন বাতিল"), tx("The applicant was notified. Recorded in the audit log.", "আবেদনকারীকে জানানো হয়েছে। অডিট লগে রেকর্ড হয়েছে।"), true);
     onClose();
   }

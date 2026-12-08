@@ -5,7 +5,7 @@
  */
 import { useEffect } from "react";
 import { useApp } from "@/store";
-import type { Certificate, Course, Dispute, Enrollment, Lesson, Listing, Mentor, MentorRequest, Offer, Order, OrderStatus, Payment, Pkg, StudioWorkspace, Ticket, User } from "@/data/types";
+import type { Certificate, Course, Dispute, Enrollment, IncubationApp, Lesson, Listing, Mentor, MentorRequest, Offer, Order, OrderStatus, Payment, Pkg, StudioWorkspace, Ticket, User } from "@/data/types";
 import { PLAN_SECTIONS } from "@/data/seed/platform";
 import { toast } from "@/components/ui/toast";
 import { apiActive, apiEnsureRole, apiGet, apiPost, apiSession } from "@/services/api";
@@ -26,6 +26,13 @@ function localUser(serverId: string | null, name: string | null) {
     st.add("users", stub);
   }
   return id;
+}
+
+/** Makes the server's active role (and organization, by its English name) match the page's workspace. */
+function ensureRole() {
+  const st = useApp.getState();
+  const org = st.orgs.find((o) => o.id === st.session.orgId);
+  return apiEnsureRole(st.session.role, org?.name.en);
 }
 
 // ---------- Support tickets (EP-125..127) ----------
@@ -67,7 +74,7 @@ function toTicket(t: ApiTicket): Ticket {
 
 export async function syncTickets() {
   if (!apiActive()) return;
-  await apiEnsureRole(useApp.getState().session.role);
+  await ensureRole();
   const r = await apiGet<{ items: ApiTicket[] }>("/support/tickets");
   const st = useApp.getState();
   st.setDb({ tickets: [...r.items.map(toTicket), ...st.tickets.filter((t) => !isServerId(t.id))] });
@@ -80,7 +87,7 @@ export async function serverCreateTicket(t: { subject: string; category: Ticket[
 }
 
 export async function serverTicketAction(id: string, body: { action: string; note?: string; internal?: boolean }) {
-  await apiEnsureRole(useApp.getState().session.role);
+  await ensureRole();
   await apiPost(`/support/tickets/${raw(id)}/actions`, body);
   await syncTickets();
 }
@@ -212,7 +219,7 @@ function toOrder(o: ApiOrder): { order: Order; payment: Payment | null; dispute:
 /** My orders on the server (as buyer or seller; staff see all), with payment and dispute. */
 export async function syncOrders() {
   if (!apiActive()) return;
-  await apiEnsureRole(useApp.getState().session.role);
+  await ensureRole();
   const r = await apiGet<{ items: { id: string }[] }>("/orders");
   const full = await Promise.all(r.items.slice(0, 40).map((x) => apiGet<ApiOrder>(`/orders/${x.id}`)));
   const mapped = full.map(toOrder);
@@ -227,7 +234,7 @@ export async function syncOrders() {
 /** EP-087: the amount and the fee come from the server; the buyer accepts the listing terms and fee notice. */
 export async function serverPlaceOrder(listing: Listing, tier: Pkg["tier"], note: string) {
   const meta = listingMeta.get(raw(listing.id));
-  await apiEnsureRole(useApp.getState().session.role);
+  await ensureRole();
   const pkg = meta?.priceModel === "package" ? (meta.pkgNames[tier] ?? Object.values(meta.pkgNames)[0]) : undefined;
   const o = await apiPost<ApiOrder>("/orders", { listingId: raw(listing.id), packageName: pkg, requirements: note || undefined, acceptTerms: true });
   await syncOrders();
@@ -244,7 +251,7 @@ export async function serverPayOrder(orderId: string, outcome: "succeeded" | "fa
 
 /** The web's order actions mapped onto the server's state machine (EP-090). "Start" on a paid order accepts it first. */
 export async function serverOrderAction(orderId: string, action: string, note?: string) {
-  await apiEnsureRole(useApp.getState().session.role);
+  await ensureRole();
   const id = raw(orderId);
   const go = (a: string, n?: string) => apiPost(`/orders/${id}/transition`, { action: a, note: n });
   const s = orderStatus.get(id);
@@ -416,7 +423,7 @@ export async function syncStudio() {
 /** EP-058 from the setup wizard; the local workspace is replaced by the server one. */
 export async function serverCreateWorkspace(name: string, stage: string, base: StudioWorkspace) {
   pendingBase = base;
-  await apiEnsureRole(useApp.getState().session.role);
+  await ensureRole();
   await apiPost("/workspaces", { name, stage: ["idea", "validation", "launch", "growth"].includes(stage) ? stage : "idea" });
   await syncStudio();
 }
@@ -495,6 +502,65 @@ export function serverSessionAction(id: string, action: "confirm" | "decline" | 
     .catch((e: unknown) => {
       toast.error(serverError(e) ?? "Couldn't update the session");
     });
+}
+
+// ---------- Incubation (appendix-only, AP-05; criteria and weights are a working assumption) ----------
+
+type ApiApplication = { id: string; programme: string | null; applicantUserId: string; applicant: string | null; pitch: string; status: IncubationApp["status"]; scores: Record<string, number> | null; decisionNote: string | null; decidedAt: string | null; createdAt: string };
+export type ServerProgramme = { id: string; name: string };
+
+function toApplication(a: ApiApplication): IncubationApp {
+  const due = (days: number) => new Date(new Date(a.createdAt).getTime() + days * 86400000).toISOString();
+  const name = a.programme ?? "Programme";
+  return {
+    id: `srv_${a.id}`,
+    userId: localUser(a.applicantUserId, a.applicant),
+    programme: { en: name, bn: name },
+    status: a.status,
+    milestones: [
+      { id: `srv_ms1_${a.id}`, title: { en: "Complete business plan", bn: "ব্যবসায়িক পরিকল্পনা সম্পন্ন" }, due: due(14), done: false },
+      { id: `srv_ms2_${a.id}`, title: { en: "First verified sale", bn: "প্রথম যাচাইকৃত বিক্রি" }, due: due(30), done: false },
+    ],
+    readinessScore: 0,
+    submittedAt: a.createdAt,
+    pitch: a.pitch,
+    scores: a.scores ?? undefined,
+    reviewNote: a.decisionNote ?? undefined,
+    decidedAt: a.decidedAt ?? undefined,
+  };
+}
+
+/** My applications; an institution admin also gets the review queue of their institution. */
+export async function syncIncubation() {
+  if (!apiActive()) return;
+  const role = useApp.getState().session.role;
+  await ensureRole();
+  const mine = await apiGet<{ items: ApiApplication[] }>("/me/incubation/applications");
+  const queue = role === "INS" ? await apiGet<{ items: ApiApplication[] }>("/incubation/review-queue").catch(() => ({ items: [] as ApiApplication[] })) : { items: [] as ApiApplication[] };
+  const seen = new Set<string>();
+  const apps = [...mine.items, ...queue.items].filter((a) => !seen.has(a.id) && !!seen.add(a.id)).map(toApplication);
+  const st = useApp.getState();
+  st.setDb({ incubation: [...apps, ...st.incubation.filter((a) => !isServerId(a.id))] });
+}
+
+export const serverProgrammes = () => apiGet<{ items: ServerProgramme[] }>("/incubation/programmes").then((r) => r.items);
+
+export async function serverApplyIncubation(programmeId: string, pitch: string) {
+  const ws = useApp.getState().studios.find((w) => isServerId(w.id) && w.ownerId === useApp.getState().session.userId);
+  await apiPost("/incubation/applications", { programmeId, pitch, workspaceId: ws ? raw(ws.id) : undefined });
+  await syncIncubation();
+}
+
+/** Scores (only when all five are set) then the decision, both on the server. */
+export async function serverDecideApplication(id: string, scores: Record<string, number>, decision: "shortlisted" | "accepted" | "rejected", note: string) {
+  if (["plan", "demand", "founder", "impact", "feasible"].every((k) => scores[k])) await apiPost(`/incubation/applications/${raw(id)}/score`, { scores });
+  await apiPost(`/incubation/applications/${raw(id)}/decision`, { decision: { shortlisted: "shortlist", accepted: "accept", rejected: "reject" }[decision], note: note || "Decided by the programme team" });
+  await syncIncubation();
+}
+
+export async function serverScoreApplication(id: string, scores: Record<string, number>) {
+  await apiPost(`/incubation/applications/${raw(id)}/score`, { scores });
+  await syncIncubation();
 }
 
 /** Loads a module's server records when a page opens (no-op without a server session). */
