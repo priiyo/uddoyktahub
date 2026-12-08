@@ -2,6 +2,7 @@ import { and, eq, isNull } from 'drizzle-orm';
 import type { Database } from '../database.module.js';
 import { orgMembers, organizations, permissions, roleAssignments, rolePermissions, roles, userIdentities, users } from '../schema/index.js';
 import { normalizeBdMobile } from '../../iam/phone.js';
+import { seedDemoAcademy } from './demo-academy.js';
 import { DEMO_ORGS, DEMO_PEOPLE, ROLE_DEFS } from './demo-data.js';
 import { PERMISSION_MATRIX } from './permission-matrix.js';
 
@@ -76,5 +77,6 @@ export async function seedDemo(db: Database) {
       if (orgId) await db.insert(orgMembers).values({ orgId, userId: user.id, status: 'active' }).onConflictDoNothing();
     }
   }
+  await seedDemoAcademy(db, orgIds);
   return { orgs: DEMO_ORGS.length, people: DEMO_PEOPLE.length };
 }

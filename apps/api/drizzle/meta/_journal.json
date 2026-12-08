@@ -8,6 +8,13 @@
       "when": 1796760255768,
       "tag": "0000_blueprint_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796761352709,
+      "tag": "0001_academy_version_status",
+      "breakpoints": true
     }
   ]
 }

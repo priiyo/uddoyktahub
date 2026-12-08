@@ -106,12 +106,19 @@ export const courseVersions = pgTable(
     publishedAt: timestamp('published_at', { withTimezone: true }),
     retiredAt: timestamp('retired_at', { withTimezone: true }),
     reviewerId: uuid('reviewer_id').references((): AnyPgColumn => users.id),
+    status: text('status').notNull().default('draft'), // not in workbook: see gen-schema.py
+    submittedBy: uuid('submitted_by').references((): AnyPgColumn => users.id), // not in workbook: see gen-schema.py
   },
   (t) => [
+    check(
+      'course_versions_status_check',
+      sql`${t.status} in ('draft', 'in_review', 'published', 'retired')`,
+    ),
     uniqueIndex('course_versions_course_id_version_uq').on(
       t.courseId,
       t.version,
     ),
+    index('course_versions_status_idx').on(t.status),
   ],
 );
 

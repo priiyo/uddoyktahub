@@ -70,6 +70,16 @@ AUTH_OVERRIDES = {
     },
 }
 
+# Academy: the workbook keeps one status on `courses`, but FR-LMS-016 needs each version reviewed, published and
+# retired on its own (learners stay on the version they took), and EP-040 needs "reviewer != author".
+AUTH_OVERRIDES["course_versions"] = {
+    "add": [
+        ("status", "text", "NOT NULL DEFAULT 'draft' CHECK (draft|in_review|published|retired)"),
+        ("submitted_by", "uuid", "FK users NULL"),
+    ],
+    "indexes": "status",
+}
+
 GENERATED = {("cost_worksheets", "margin"): "coalesce(revenue, 0) - coalesce(direct_cost, 0) - coalesce(overhead, 0)"}
 
 
@@ -94,7 +104,7 @@ def load():
         for c, (typ, notes) in ov.get("replace", {}).items():
             cols[c] = {"type": typ, "notes": notes, "fk": cols[c]["fk"]}
         for c, typ, notes in ov.get("add", []):
-            cols[c] = {"type": typ, "notes": notes, "fk": None, "auth": True}
+            cols[c] = {"type": typ, "notes": notes, "fk": None, "auth": t in ("users", "sessions", "credentials", "otp_challenges")}
         if "user_id" in cols and t == "credentials":
             cols["user_id"]["notes"] = cols["user_id"]["notes"].replace("UNIQUE", "").strip()
         if ov.get("indexes"):
@@ -204,6 +214,8 @@ def gen():
                 comment = ""
                 if col.get("auth"):
                     comment = " // Better Auth field"
+                elif t not in ("users", "sessions", "credentials", "otp_challenges") and name in [a[0] for a in AUTH_OVERRIDES.get(t, {}).get("add", [])]:
+                    comment = " // not in workbook: see gen-schema.py"
                 elif re.fullmatch(r"\(.*\)", col["notes"].strip()):
                     comment = f" // {col['notes'].strip()[1:-1]}"
                 lines.append(f"    {js}: {expr},{comment}")
