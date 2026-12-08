@@ -1,3 +1,9 @@
-prototype/test-results/
-prototype/playwright-report/
-prototype/e2e-results.json
+node_modules/
+.turbo/
+dist/
+*.tsbuildinfo
+.env
+.env.local
+apps/web/test-results/
+apps/web/playwright-report/
+apps/web/e2e-results.json

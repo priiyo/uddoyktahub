@@ -1,5 +1,5 @@
 {
-  "name": "uddoyktahub-prototype",
+  "name": "@uddoyktahub/web",
   "version": "0.1.0",
   "private": true,
   "description": "UddoyktaHub Bangladesh interactive prototype (DEMO, front-end only, mock services)",
@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start -p 3000",
     "lint": "tsc --noEmit",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.1",
