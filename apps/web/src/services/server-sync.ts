@@ -5,7 +5,7 @@
  */
 import { useEffect } from "react";
 import { useApp } from "@/store";
-import type { Certificate, Course, Dispute, Enrollment, IncubationApp, Lesson, Listing, Mentor, MentorRequest, Offer, Order, OrderStatus, Payment, Pkg, StudioWorkspace, Ticket, User } from "@/data/types";
+import type { Certificate, Course, Dispute, Enrollment, IncubationApp, Invoice, Subscription, Lesson, Listing, Mentor, MentorRequest, Offer, Order, OrderStatus, Payment, Pkg, StudioWorkspace, Ticket, User } from "@/data/types";
 import { PLAN_SECTIONS } from "@/data/seed/platform";
 import { toast } from "@/components/ui/toast";
 import { apiActive, apiEnsureRole, apiGet, apiPost, apiSession } from "@/services/api";
@@ -561,6 +561,53 @@ export async function serverDecideApplication(id: string, scores: Record<string,
 export async function serverScoreApplication(id: string, scores: Record<string, number>) {
   await apiPost(`/incubation/applications/${raw(id)}/score`, { scores });
   await syncIncubation();
+}
+
+// ---------- Plans and subscription (EP-112..117; prices and limits are SAMPLE, TBD-06; monthly only on the server) ----------
+
+type ApiSub = { id: string; status: "pending_payment" | "active" | "grace" | "cancelled" | "expired"; plan: { code: Subscription["plan"]; nameEn: string; nameBn: string; priceBdtMonth: number } | null; currentPeriodEnd: string | null; cancelAt: string | null; createdAt: string; payment: ApiIntent | null };
+
+/** My live server subscription (pending ones are only invoices until the gateway confirms them). */
+export async function syncSubscription() {
+  if (!apiActive()) return;
+  const me = useApp.getState().session.userId;
+  if (!me) return;
+  const r = await apiGet<{ items: ApiSub[] }>("/me/subscriptions");
+  const now = Date.now();
+  const live = r.items.find((x) => ["active", "grace"].includes(x.status)) ?? r.items.find((x) => x.status === "cancelled" && x.cancelAt && new Date(x.cancelAt).getTime() > now);
+  const subs: Subscription[] = live?.plan ? [{ id: `srv_${live.id}`, orgId: useApp.getState().session.orgId ?? "o_platform", userId: me, plan: live.plan.code, status: live.status === "grace" ? "past_due" : live.status === "cancelled" ? "cancelled" : "active", renewsAt: live.cancelAt ?? live.currentPeriodEnd ?? new Date(now + 30 * 86400000).toISOString(), cycle: "monthly" }] : [];
+  const st = useApp.getState();
+  st.setDb({ subscriptions: [...subs, ...st.subscriptions.filter((x) => !isServerId(x.id))] });
+}
+
+/** Start or change a plan on the server; a paid plan returns an invoice to pay through the DEMO gateway. */
+export async function serverChangePlan(plan: Subscription["plan"]): Promise<Invoice | null> {
+  await ensureRole();
+  const st = useApp.getState();
+  const cur = st.subscriptions.find((x) => isServerId(x.id) && x.userId === st.session.userId && x.status !== "cancelled");
+  const PRICE: Record<string, number> = { free: 0, starter: 1, growth: 2, pro: 3 };
+  const res = cur
+    ? await apiPost<ApiSub>(`/subscriptions/${raw(cur.id)}/change`, { action: PRICE[plan] > PRICE[cur.plan] ? "upgrade" : "downgrade", planCode: plan })
+    : await apiPost<ApiSub>("/subscriptions", { planCode: plan });
+  await syncSubscription();
+  if (!res.payment || !res.plan) return null;
+  const inv: Invoice = { id: `srv_inv_${res.payment.id}`, code: code("INV", res.payment.id), orgId: st.session.orgId ?? "o_platform", userId: st.session.userId ?? undefined, kind: "subscription", description: { en: `${res.plan.nameEn} plan · monthly (DEMO server)`, bn: `${res.plan.nameBn} প্ল্যান · মাসিক (ডেমো সার্ভার)` }, amount: res.plan.priceBdtMonth, vat: 0, status: "issued", issuedAt: res.createdAt, dueAt: new Date(Date.now() + 7 * 86400000).toISOString(), meta: { plan, cycle: "monthly" } };
+  useApp.getState().add("invoices", inv);
+  return inv;
+}
+
+/** The DEMO gateway pays the subscription intent; only its signed callback activates the plan (FR-SUB-003). */
+export async function serverPayInvoice(invoiceId: string, outcome: "succeeded" | "failed" | "cancelled") {
+  if (outcome === "cancelled") return;
+  const intentId = invoiceId.replace(/^srv_inv_/, "");
+  await apiPost(`/payments/intents/${intentId}/simulate`, { outcome: outcome === "succeeded" ? "paid" : "failed" });
+  if (outcome === "succeeded") useApp.getState().patch("invoices", invoiceId, { status: "paid" });
+  await syncSubscription();
+}
+
+export async function serverCancelSubscription(subId: string) {
+  await apiPost(`/subscriptions/${raw(subId)}/change`, { action: "cancel" });
+  await syncSubscription();
 }
 
 /** Loads a module's server records when a page opens (no-op without a server session). */

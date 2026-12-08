@@ -5,6 +5,8 @@ import { applyOrderPaid } from "./market";
 import { daysFromNow, uid } from "@/lib/utils";
 import { planPrice, PLANS } from "@/data/plans";
 import type { Invoice, Payment, Subscription } from "@/data/types";
+import { apiActive } from "./api";
+import { isServerId, serverCancelSubscription, serverChangePlan, serverPayInvoice } from "./server-sync";
 
 const now = () => new Date().toISOString();
 const st = () => useApp.getState();
@@ -12,6 +14,7 @@ const finUsers = () => { const s = st(); return s.users.filter((u) => s.membersh
 
 /** F-03: pay an issued/overdue invoice through the simulated PSP. Only a verified success marks it paid (FR-PAY-003). */
 export async function payInvoice(invoiceId: string, method: Payment["method"], outcome: "succeeded" | "failed" | "cancelled") {
+  if (isServerId(invoiceId)) return serverPayInvoice(invoiceId, outcome);
   const s = st();
   const inv = s.invoices.find((x) => x.id === invoiceId)!;
   const total = inv.amount + inv.vat;
@@ -45,6 +48,7 @@ function applyInvoicePaid(pay: Payment) {
 
 /** F-04: change plan. Paid plans issue an invoice that applies the plan once paid; Free applies at period end. */
 export async function changePlan(userId: string, orgId: string, plan: Subscription["plan"], cycle: Subscription["cycle"]) {
+  if (apiActive()) return serverChangePlan(plan);
   await latency(400);
   const s = st();
   const sub = s.subscriptions.find((x) => x.userId === userId);
@@ -61,7 +65,8 @@ export async function changePlan(userId: string, orgId: string, plan: Subscripti
   return inv;
 }
 
-export function cancelSubscription(subId: string) {
+export function cancelSubscription(subId: string): Promise<void> | void {
+  if (isServerId(subId)) return serverCancelSubscription(subId).catch(() => undefined);
   st().patch("subscriptions", subId, { status: "cancelled" });
   audit("subscription.cancel", "subscription", subId, { severity: "notice" });
 }
