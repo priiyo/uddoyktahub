@@ -16,7 +16,7 @@ export function actor() {
  * organization (so a tampered session role is refused). Refusals are audited. FRONTEND SIMULATION ONLY: production needs the
  * same checks on the server.
  */
-export class Forbidden extends Error {}
+class Forbidden extends Error {}
 export function guard(action: string, opts: { roles?: RoleCode[]; ownerIds?: (string | undefined)[]; entityId?: string }) {
   const a = actor();
   const s = useApp.getState();

@@ -57,7 +57,7 @@ export const PHOTOS = {
   analytics: P("1551288049-bebda4e38f71", "Analytics dashboard on a laptop screen", "Luke Chesser", "ল্যাপটপ স্ক্রিনে অ্যানালিটিক্স ড্যাশবোর্ড"),
 } as const;
 
-export type PhotoKey = keyof typeof PHOTOS;
+type PhotoKey = keyof typeof PHOTOS;
 
 const BY_ENTITY: Record<string, PhotoKey> = {
   // listings

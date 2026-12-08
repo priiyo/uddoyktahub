@@ -3,7 +3,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { as, collectErrors, db, switchTo } from "./helpers";
 
-const H = 3600_000;
 async function addOrder(page: Page, id: string, status: string, timeline: [string, number][]) {
   await page.evaluate(([id, status, timeline]) => {
     const st = (window as any).__demo.getState();

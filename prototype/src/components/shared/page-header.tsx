@@ -38,21 +38,6 @@ export function PageHeader({
   );
 }
 
-export function Section({ title, subtitle, action, children, className }: { title: React.ReactNode; subtitle?: React.ReactNode; action?: React.ReactNode; children: React.ReactNode; className?: string }) {
-  return (
-    <section className={cn("space-y-3", className)}>
-      <div className="flex items-end justify-between gap-3">
-        <div>
-          <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-ink-900">{title}</h2>
-          {subtitle && <p className="mt-0.5 text-[13px] text-ink-500">{subtitle}</p>}
-        </div>
-        {action}
-      </div>
-      {children}
-    </section>
-  );
-}
-
 export function KeyValue({ items, cols = 2 }: { items: { k: React.ReactNode; v: React.ReactNode }[]; cols?: 1 | 2 | 3 }) {
   return (
     <dl className={cn("grid gap-x-6 gap-y-3.5", cols === 1 ? "grid-cols-1" : cols === 2 ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1 sm:grid-cols-3")}>

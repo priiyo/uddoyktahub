@@ -27,7 +27,7 @@ export type User = {
   lockedUntil?: string;
 };
 
-export type OrgType = "personal" | "institution" | "sme" | "corporate" | "platform" | "provider";
+type OrgType = "personal" | "institution" | "sme" | "corporate" | "platform" | "provider";
 export type Org = {
   id: string;
   name: Bi;
@@ -296,7 +296,7 @@ export type Order = {
   sponsorProgrammeId?: string;
 };
 
-export type PaymentStatus = "created" | "pending" | "succeeded" | "failed" | "cancelled" | "refunded" | "partially_refunded";
+type PaymentStatus = "created" | "pending" | "succeeded" | "failed" | "cancelled" | "refunded" | "partially_refunded";
 export type Payment = {
   id: string;
   code: string;

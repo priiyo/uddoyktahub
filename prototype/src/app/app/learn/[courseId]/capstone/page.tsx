@@ -11,7 +11,7 @@ const UNLOCK = 60; // working assumption: capstone opens at 60% course progress
 /** L-05 Capstone (CP/FS "capstone → offer" chain; FR-LMS-010/011). Reviewed by the trainer at L-12. */
 export default function CapstonePage() {
   const { courseId } = useParams<{ courseId: string }>();
-  const { tx, L, num } = useI18n();
+  const { tx, num } = useI18n();
   return (
     <CourseFrame courseId={courseId} active="capstone">
       {({ c, e }) => {

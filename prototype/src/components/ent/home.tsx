@@ -14,7 +14,7 @@ import { Checkbox, Input } from "@/components/ui/form";
 import { toast } from "@/components/ui/toast";
 import { useNow } from "@/components/academy/catalogue-parts";
 import { readiness, milestones, READINESS } from "@/services/ent";
-import { coursePct, lessonsOf, resumeLesson } from "@/services/academy";
+import { coursePct, resumeLesson } from "@/services/academy";
 import { audit } from "@/services/core";
 import { cn, uid, daysFromNow } from "@/lib/utils";
 import { EASE, EntHero, Panel, Ring, ghostOnDark, useCount } from "./kit";

@@ -20,7 +20,7 @@ type Dim = "district" | "category" | "status" | "month";
 
 /** X-23 Analytics explorer: pick a metric and a breakdown; export CSV (FR-ANL-003). */
 export default function AnalyticsExplorer() {
-  const { tx, num, bdt, L } = useI18n();
+  const { tx, num, bdt } = useI18n();
   const st = useApp();
   const [metric, setMetric] = useState<Metric>("gmv");
   const [dim, setDim] = useState<Dim>("district");

@@ -2,7 +2,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { as, collectErrors, db, simulatePay } from "./helpers";
 
-const cards = (page: Page) => page.locator("main h3, main [data-course-card]").filter({ hasNotText: /^$/ });
 const countLine = (page: Page) => page.getByText(/\d+ of \d+ courses/);
 
 test.describe("ACA catalogue", () => {

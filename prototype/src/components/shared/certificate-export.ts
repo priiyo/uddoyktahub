@@ -12,7 +12,7 @@ type Face = { family: string; file: string; weight: string; style?: string; rang
 const BN = "U+0951-0952, U+0964-0965, U+0980-09FE, U+200C-200D, U+25CC";
 const LATIN = "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD";
 
-export const CERT_FACES: Face[] = [
+const CERT_FACES: Face[] = [
   { family: "UH Cert Cinzel", file: "cinzel-latin.woff2", weight: "400 900" },
   { family: "UH Cert Script", file: "great-vibes-latin.woff2", weight: "400" },
   { family: "UH Cert Sign", file: "allura-latin.woff2", weight: "400" },

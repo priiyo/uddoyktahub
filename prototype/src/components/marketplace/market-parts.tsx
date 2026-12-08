@@ -7,7 +7,7 @@ import { useI18n } from "@/i18n";
 import { Cover } from "@/components/shared/cards";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import type { Category, Listing, User } from "@/data/types";
+import type { Category, Listing } from "@/data/types";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const from = (l: Listing) => Math.min(...l.packages.map((p) => p.price));
@@ -141,53 +141,3 @@ export function CategoryTiles({ cats, listings, active, onPick }: { cats: Catego
   );
 }
 
-/** Top-rated sellers, initials only (sample people). */
-export function FeaturedSellers({ listings, users }: { listings: Listing[]; users: User[] }) {
-  const { tx, L, num, lang } = useI18n();
-  const reduce = useReducedMotion();
-  const bySeller = new Map<string, Listing[]>();
-  listings.forEach((l) => bySeller.set(l.sellerId, [...(bySeller.get(l.sellerId) ?? []), l]));
-  const sellers = [...bySeller.entries()]
-    .map(([id, ls]) => ({ u: users.find((u) => u.id === id), ls, rating: Math.max(...ls.map((x) => x.rating)), orders: ls.reduce((s, x) => s + x.orders, 0) }))
-    .filter((s) => s.u)
-    .sort((a, b) => b.rating - a.rating || b.orders - a.orders)
-    .slice(0, 4);
-  return (
-    <section className="mt-16 bg-[#eaf2ee] py-14">
-      <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <h2 className="text-[28px] font-semibold tracking-[-0.02em] text-ink-900 sm:text-[38px]">{tx("Featured", "বিশেষ")} <span className="font-display font-normal text-brand-600 italic">{tx("sellers.", "বিক্রেতা।")}</span></h2>
-          <p className="text-[13px] text-ink-500">{tx("Sample sellers in this demo", "এই ডেমোর নমুনা বিক্রেতা")}</p>
-        </div>
-        <div className="mt-6 flex gap-4 overflow-x-auto pb-2 [scrollbar-width:none] md:grid md:grid-cols-4 md:overflow-visible">
-          {sellers.map((s, i) => {
-            const u = s.u!;
-            const top = s.ls[0];
-            const name = lang === "bn" ? u.nameBn : u.name;
-            const initials = u.name.split(" ").map((w) => w[0]).slice(0, 2).join("");
-            return (
-              <motion.div key={u.id} initial={reduce ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1, duration: 0.6, ease: EASE }} whileHover={reduce ? undefined : { y: -6 }} className="w-[260px] shrink-0 md:w-auto">
-                <Link href={`/marketplace/${top.slug}`} className="group block overflow-hidden rounded-2xl border border-black/[0.06] bg-white transition-shadow hover:shadow-[0_24px_48px_-28px_rgba(16,48,42,0.55)]">
-                  <div className="relative h-24 overflow-hidden">
-                    <Cover hue={u.avatarHue} photoId={top.id} src={top.cover} width={420} className="h-full w-full transition-transform duration-700 group-hover:scale-110" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-white/60 to-transparent" />
-                  </div>
-                  <div className="relative px-4 pb-4">
-                    <span className="-mt-7 flex h-14 w-14 items-center justify-center rounded-2xl border-4 border-white text-[15px] font-semibold text-white shadow-md" style={{ background: `hsl(${u.avatarHue} 50% 40%)` }}>{initials}</span>
-                    <p className="mt-2 flex items-center gap-1 font-semibold text-ink-900">{name}<BadgeCheck className="h-4 w-4 text-market-600" /></p>
-                    <p className="text-[12.5px] text-ink-500">{top.district}</p>
-                    <p className="mt-2 line-clamp-1 text-[13px] text-ink-700">{L(top.title)}</p>
-                    <div className="mt-3 flex items-center gap-3 border-t border-black/[0.05] pt-3 text-[12.5px] text-ink-600">
-                      <span className="flex items-center gap-1"><Star className="h-3.5 w-3.5 fill-gold-400 text-gold-400" />{s.rating.toFixed(1)}</span>
-                      <span>{tx(`${s.orders} orders`, `${num(s.orders)}টি অর্ডার`)}</span>
-                    </div>
-                  </div>
-                </Link>
-              </motion.div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}

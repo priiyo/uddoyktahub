@@ -72,7 +72,7 @@ export type Db = {
   studioFeedback: T.StudioFeedback[];
 };
 
-export type Session = {
+type Session = {
   userId: string | null;
   role: T.RoleCode | null;
   orgId: string | null;
@@ -101,7 +101,7 @@ export type AppState = Db & {
   resetDemo: () => void;
 };
 
-export function seedDb(): Db {
+function seedDb(): Db {
   // Deep-copy so the seed modules are never mutated.
   return JSON.parse(
     JSON.stringify({
@@ -186,11 +186,6 @@ export const useApp = create<AppState>()(
 /** Other device-kept stores (e.g. AI chats) register here so "Reset demo" clears them too. */
 const resetHooks: (() => void)[] = [];
 export function onDemoReset(f: () => void) { resetHooks.push(f); }
-
-/** True once the persisted store has been rehydrated on the client. */
-export function useHydrated() {
-  return useApp.persist?.hasHydrated?.() ?? false;
-}
 
 /** DEMO test hook: lets the e2e suite and QA scripts read state and switch persona. Prototype only; no real data exists. */
 if (typeof window !== "undefined") (window as unknown as { __demo?: typeof useApp }).__demo = useApp;

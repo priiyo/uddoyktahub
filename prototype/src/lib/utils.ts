@@ -9,7 +9,7 @@ export type Lang = "en" | "bn";
 export type Bi = { en: string; bn: string };
 
 const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
-export function toBnDigits(s: string | number) {
+function toBnDigits(s: string | number) {
   return String(s).replace(/[0-9]/g, (d) => BN_DIGITS[Number(d)]);
 }
 
@@ -79,11 +79,6 @@ export function normalizeBdPhone(s: string) {
   const d = s.replace(/[^\d+]/g, "").replace(/^\+?88/, "");
   return d;
 }
-export function fmtBdPhone(s: string, lang: Lang = "en") {
-  const d = normalizeBdPhone(s);
-  const out = d.length === 11 ? `+880 ${d.slice(1, 5)}-${d.slice(5)}` : s;
-  return lang === "bn" ? toBnDigits(out) : out;
-}
 export function maskPhone(s: string) {
   const d = normalizeBdPhone(s);
   return d.length === 11 ? `+880 ${d.slice(1, 3)}••-•••${d.slice(8)}` : "••••";
@@ -97,17 +92,6 @@ export function maskEmail(s: string) {
 export function uid(prefix = "id") {
   return `${prefix}_${Math.random().toString(36).slice(2, 8)}${Date.now().toString(36).slice(-3)}`;
 }
-export function seqId(prefix: string, n: number, width = 4) {
-  return `${prefix}-${String(n).padStart(width, "0")}`;
-}
-export function slugify(s: string) {
-  return s
-    .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, "")
-    .trim()
-    .replace(/\s+/g, "-")
-    .slice(0, 60);
-}
 export function initials(name: string) {
   return name
     .split(/\s+/)
@@ -118,12 +102,6 @@ export function initials(name: string) {
     .toUpperCase();
 }
 export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-export function clamp(n: number, a: number, b: number) {
-  return Math.max(a, Math.min(b, n));
-}
-export function sum(arr: number[]) {
-  return arr.reduce((a, b) => a + b, 0);
-}
 export function daysFromNow(days: number, hour = 10) {
   const d = new Date();
   d.setDate(d.getDate() + days);

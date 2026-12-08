@@ -17,7 +17,7 @@ import { isPaidOrder } from "@/services/metrics";
 
 /** F-13 Fee schedule: commission and VAT settings; changes need a second approver (FR-PAY-006, BR-010, maker-checker). */
 export default function Fees() {
-  const { tx, num, bdt, rel } = useI18n();
+  const { tx, num, bdt } = useI18n();
   const { role } = useSession();
   const st = useApp();
   const c = st.config;

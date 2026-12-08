@@ -22,7 +22,7 @@ export async function payInvoice(invoiceId: string, method: Payment["method"], o
   return pay;
 }
 
-export function applyInvoicePaid(pay: Payment) {
+function applyInvoicePaid(pay: Payment) {
   const s = st();
   const inv = s.invoices.find((x) => x.id === pay.invoiceId);
   if (!inv || inv.status === "paid") return;

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowLeft, ArrowRight, BookOpen, CalendarClock, Check, CheckCircle2, Download, FileQuestion, FileText, Flag, MessageCircleQuestion, Pause, Play, Video } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, CalendarClock, Check, CheckCircle2, Download, FileQuestion, FileText, Flag, Pause, Play, Video } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
@@ -24,7 +24,7 @@ import type { Course, Lesson } from "@/data/types";
 const TABS = ["overview", "quiz", "resources"] as const;
 
 function FakeVideo({ c, l, onEnd }: { c: Course; l: Lesson; onEnd: () => void }) {
-  const { tx, num } = useI18n();
+  const { tx } = useI18n();
   const [playing, setPlaying] = useState(false);
   const [t, setT] = useState(0);
   const dur = Math.max(20, Math.min(l.minutes * 4, 60)); // compressed demo duration in seconds

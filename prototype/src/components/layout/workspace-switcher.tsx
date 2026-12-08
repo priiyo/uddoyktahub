@@ -11,7 +11,7 @@ import { toast } from "@/components/ui/toast";
 import { audit } from "@/services/core";
 import type { RoleCode } from "@/data/types";
 
-export function OrgGlyph({ name, hue, size = 28 }: { name: string; hue: string; size?: number }) {
+function OrgGlyph({ name, hue, size = 28 }: { name: string; hue: string; size?: number }) {
   return (
     <span className="flex shrink-0 items-center justify-center rounded-md text-[11px] font-bold text-white" style={{ width: size, height: size, background: hue }}>
       {name.replace(/[^A-Za-zঀ-৿]/g, "").slice(0, 1)}

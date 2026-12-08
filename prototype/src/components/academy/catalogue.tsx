@@ -7,7 +7,7 @@ import { ArrowRight, Search, SlidersHorizontal, Star, X } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { useHydrated, useSession } from "@/hooks/use-session";
-import { coursePct, lessonsOf, resumeLesson, isLive } from "@/services/academy";
+import { coursePct, resumeLesson, isLive } from "@/services/academy";
 import { Cover } from "@/components/shared/cards";
 import { Avatar } from "@/components/ui/avatar";
 import { Select } from "@/components/ui/form";

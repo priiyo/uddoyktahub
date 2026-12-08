@@ -7,7 +7,7 @@ import type { Org, OrgInvite, RoleCode, User } from "@/data/types";
 
 /** FR-ORG-003: invitations are stored on the organization; the invitee must accept before a membership exists. */
 const norm = (c: string) => (c.includes("@") ? c.trim().toLowerCase() : normalizeBdPhone(c));
-export const inviteMatches = (i: OrgInvite, u: User) => norm(i.contact) === u.email.toLowerCase() || norm(i.contact) === u.phone;
+const inviteMatches = (i: OrgInvite, u: User) => norm(i.contact) === u.email.toLowerCase() || norm(i.contact) === u.phone;
 
 export function inviteMember(org: Org, contact: string, roles: RoleCode[]): { ok: true } | { ok: false; error: "member" | "pending" } {
   const st = useApp.getState();
@@ -24,7 +24,7 @@ export function inviteMember(org: Org, contact: string, roles: RoleCode[]): { ok
   return { ok: true };
 }
 
-export function setInviteStatus(orgId: string, inviteId: string, status: OrgInvite["status"]) {
+function setInviteStatus(orgId: string, inviteId: string, status: OrgInvite["status"]) {
   const st = useApp.getState();
   const org = st.orgs.find((o) => o.id === orgId);
   if (!org) return;

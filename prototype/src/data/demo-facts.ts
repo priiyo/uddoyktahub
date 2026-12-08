@@ -34,7 +34,7 @@ export const HERO_ORDER = { code: "ORD-2026-1175", unit: 2200, qty: 3 } as const
 export const heroOrderTotal = HERO_ORDER.unit * HERO_ORDER.qty;
 
 /** One tagline everywhere (B8), SRS §1 journey. */
-export const TAGLINE = {
+const TAGLINE = {
   steps: [
     { en: "Learn", bn: "শিখুন" },
     { en: "Build", bn: "গড়ুন" },

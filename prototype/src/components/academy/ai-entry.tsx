@@ -10,7 +10,7 @@ import { AiTutor } from "@/components/academy/ai-tutor";
 import { Sheet } from "@/components/ui/dialog";
 
 /** True when the learner-facing assistant should be shown to this person (ENT role, flag on). */
-export function useLearnerAi() {
+function useLearnerAi() {
   const { role } = useSession();
   const on = useFlag("ai.assistant");
   return role === "ENT" && on;

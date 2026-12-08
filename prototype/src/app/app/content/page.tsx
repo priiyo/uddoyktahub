@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { BookOpen, Eye, FilePlus2, Library, Newspaper, Plus, Send } from "lucide-react";
+import { BookOpen, Eye, Library, Newspaper, Plus, Send } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
@@ -13,10 +13,9 @@ import { DataTable } from "@/components/shared/data-table";
 import { StatusBadge } from "@/components/shared/status";
 import { Button } from "@/components/ui/button";
 import { Tabs } from "@/components/ui/tabs";
-import { toast } from "@/components/ui/toast";
 import { audit } from "@/services/core";
 import { lessonsOf, isLive } from "@/services/academy";
-import { uid, daysFromNow } from "@/lib/utils";
+import { uid } from "@/lib/utils";
 
 /** D16 Content & Knowledge: courses, resources, knowledge base, publishing. */
 export default function ContentHome() {

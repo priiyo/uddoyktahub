@@ -9,7 +9,7 @@ import { PageHeader, KeyValue } from "@/components/shared/page-header";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs } from "@/components/ui/tabs";
-import { Field, Input, Textarea } from "@/components/ui/form";
+import { Field, Input } from "@/components/ui/form";
 import { StatusBadge, statusLabel } from "@/components/shared/status";
 import { EmptyState } from "@/components/ui/empty";
 import { Timeline } from "@/components/shared/timeline";

@@ -10,10 +10,10 @@ import { cn } from "@/lib/utils";
 import type { Course, Enrollment } from "@/data/types";
 import { EASE } from "./kit";
 
-export type StepState = "done" | "now" | "next";
+type StepState = "done" | "now" | "next";
 
 /** The five things that make up finishing a course, worked out from the learner's real data. */
-export function useCourseSteps(c: Course, e?: Enrollment, userId?: string) {
+function useCourseSteps(c: Course, e?: Enrollment, userId?: string) {
   const { tx, num } = useI18n();
   const subs = useApp((s) => s.submissions);
   const certs = useApp((s) => s.certificates);

@@ -194,33 +194,6 @@ export function RunningCohortCard({ h, c, joined, count, i }: { h: Cohort; c: Co
 
 /* ───────────────────────── Card C (photo overlay, most joined) ───────────────────────── */
 
-export function SpotlightCard({ c, rank, big }: { c: Course; rank: number; big?: boolean }) {
-  const { tx, L, num, dec, bdt } = useI18n();
-  const reduce = useReducedMotion();
-  const level = useLevel();
-  return (
-    <motion.div initial={reduce ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ delay: rank * 0.1, duration: 0.7, ease: EASE }} className="min-w-0">
-      <Link href={`/programmes/${c.slug}`} className={cn("group relative block overflow-hidden rounded-[22px] text-white", big ? "h-[320px] sm:h-[380px]" : "h-[320px] sm:h-[380px]")}>
-        <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.05]"><Cover hue={c.hue} photoId={c.id} src={c.cover} width={big ? 900 : 600} className="h-full w-full" /></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0c2620]/95 via-[#0c2620]/35 to-[#0c2620]/5" />
-        <div className="absolute top-4 left-4 flex gap-1.5">
-          <span className="rounded-full bg-white/90 px-2.5 py-1 text-[11.5px] font-semibold text-night-900">{rank === 0 ? tx("Most joined", "সর্বাধিক ভর্তি") : tx("Learners’ favourite", "শিক্ষার্থীদের প্রিয়")}</span>
-        </div>
-        <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-          <p className="text-[12.5px] text-white/70">{level(c.level)} · {langLabel(c.language)} · {num(c.hours)} {tx("hrs", "ঘণ্টা")}</p>
-          <p className={cn("mt-1.5 max-w-[460px] leading-tight font-semibold", big ? "text-[22px] sm:text-[28px]" : "text-[20px] sm:text-[22px]")}>{L(c.title)}</p>
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-white/80">
-            <span className="flex items-center gap-1"><Users className="h-4 w-4" />{tx(`${num(c.learners)} learners`, `${num(c.learners)} জন শিক্ষার্থী`)}</span>
-            {c.rating > 0 && <span className="flex items-center gap-1"><Star className="h-4 w-4 fill-lime-300 text-lime-300" />{dec(c.rating)}</span>}
-            <span className="font-semibold text-lime-300">{c.price === 0 ? tx("Free", "বিনামূল্যে") : bdt(c.price)}</span>
-          </div>
-          <span className="mt-4 inline-flex h-9 translate-y-1 items-center gap-1.5 rounded-full bg-lime-300 px-4 text-[13px] font-semibold text-night-900 opacity-90 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">{tx("View course", "কোর্স দেখুন")}<ArrowRight className="h-4 w-4" /></span>
-        </div>
-      </Link>
-    </motion.div>
-  );
-}
-
 /* ───────────────────────── Card A (regular course) ───────────────────────── */
 
 export function CatalogueCard({ c, trainer, saved, onSave }: { c: Course; trainer?: User; saved: boolean; onSave: () => void }) {

@@ -1,14 +1,11 @@
 "use client";
 import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import { ChevronDown, Info, ListTree } from "lucide-react";
+import { Info } from "lucide-react";
 import { Tooltip } from "@/components/ui/tooltip";
 import trace from "@/data/trace/dashboards.json";
 import { useI18n } from "@/i18n";
 import { StatusTag } from "@/components/ui/demo";
-import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "./page-header";
-import { cn } from "@/lib/utils";
 
 type Fn = { name: string; support: string; refs: string; status: "A" | "B" | "C" | "D" | "E"; note: string };
 type Dash = { id: string; name: string; users: string; route: string; functions: Fn[] };
@@ -24,56 +21,6 @@ const NAMES_BN: Record<string, string> = {
 export function dashName(id: string, lang: "en" | "bn") {
   const d = DASHBOARDS.find((x) => x.id === id);
   return lang === "bn" ? NAMES_BN[id] : d?.name ?? id;
-}
-
-/** Shows exactly which Appendix F functions this dashboard covers and how (A–E), plus any blueprint additions kept separate. */
-export function FunctionPanel({ id }: { id: string }) {
-  const { tx } = useI18n();
-  const [open, setOpen] = useState(false);
-  const d = DASHBOARDS.find((x) => x.id === id);
-  if (!d) return null;
-  const adds = DASH_ADDITIONS.filter((a) => a.dashboard === id);
-  const counts = d.functions.reduce<Record<string, number>>((a, f) => ((a[f.status] = (a[f.status] ?? 0) + 1), a), {});
-  return (
-    <div className="mb-6 overflow-hidden rounded-lg border border-line bg-surface">
-      <button onClick={() => setOpen(!open)} aria-expanded={open} className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-[13px] hover:bg-ink-50/60">
-        <ListTree className="h-4 w-4 text-ink-400" />
-        <span className="font-medium text-ink-800">{tx("SRS Appendix F functions on this dashboard", "এই ড্যাশবোর্ডে SRS পরিশিষ্ট F-এর ফাংশন")}</span>
-        <span className="hidden gap-1 sm:flex">
-          {Object.entries(counts).map(([k, v]) => (
-            <span key={k} className="rounded bg-ink-100 px-1.5 text-[11px] font-semibold text-ink-600 tabular">
-              {k}×{v}
-            </span>
-          ))}
-        </span>
-        <ChevronDown className={cn("ml-auto h-4 w-4 text-ink-400 transition-transform", open && "rotate-180")} />
-      </button>
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }} className="overflow-hidden">
-            <ul className="divide-y divide-line border-t border-line">
-              {d.functions.map((f) => (
-                <li key={f.name} className="flex flex-col gap-1 px-4 py-2.5 text-[12.5px] sm:flex-row sm:items-center sm:gap-3">
-                  <span className="w-48 shrink-0 font-medium text-ink-900 capitalize">{f.name}</span>
-                  <StatusTag status={f.status} />
-                  <span className="text-ink-500">{f.support}</span>
-                  <span className="text-ink-400 sm:ml-auto sm:text-right">{f.refs}{f.note ? ` · ${f.note}` : ""}</span>
-                </li>
-              ))}
-              {adds.map((a) => (
-                <li key={a.name} className="flex flex-col gap-1 bg-gold-50/50 px-4 py-2.5 text-[12.5px] sm:flex-row sm:items-center sm:gap-3">
-                  <span className="w-48 shrink-0 font-medium text-ink-900">{a.name}</span>
-                  <StatusTag status={a.status} />
-                  <Badge tone="gold">{tx("Blueprint addition, not in App F", "ব্লুপ্রিন্ট সংযোজন, পরিশিষ্ট F-এ নেই")}</Badge>
-                  <span className="text-ink-400 sm:ml-auto">{a.refs}</span>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
 }
 
 export function DashHeader({ id, title, subtitle, actions }: { id: string; title?: React.ReactNode; subtitle?: React.ReactNode; actions?: React.ReactNode }) {
@@ -102,7 +49,7 @@ export function PlaceholderPanel({ title, status, note, children }: { title: str
 }
 
 /** Small (i) button that shows a note on hover and toggles it on tap (phones have no hover). */
-export function InfoNote({ note }: { note: React.ReactNode }) {
+function InfoNote({ note }: { note: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   return (
     <>

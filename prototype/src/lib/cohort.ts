@@ -6,5 +6,3 @@ export function cohortHeadcount(c: Cohort, enrollments: Enrollment[]): number {
   return live + (c.offRoster ?? 0);
 }
 
-/** A cohort that already started is not "upcoming". */
-export const isUpcoming = (c: Cohort) => c.status === "planned";

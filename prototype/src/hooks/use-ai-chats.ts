@@ -4,7 +4,7 @@ import { persist } from "zustand/middleware";
 import { onDemoReset } from "@/store";
 
 export type ChatMsg = { id: string; who: "me" | "ai"; text: string; logId?: string; rated?: "up" | "down"; reported?: boolean; hid?: boolean };
-export type Chat = { id: string; userId: string; title: string; at: string; msgs: ChatMsg[] };
+type Chat = { id: string; userId: string; title: string; at: string; msgs: ChatMsg[] };
 
 /** Learner's assistant conversations, kept on this device (DEMO). */
 type S = {

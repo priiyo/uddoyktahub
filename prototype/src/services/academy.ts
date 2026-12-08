@@ -67,7 +67,7 @@ export function completeLesson(userId: string, courseId: string, lessonId: strin
   return { pct, finished };
 }
 
-export function issueCertificate(userId: string, courseId: string) {
+function issueCertificate(userId: string, courseId: string) {
   const st = useApp.getState();
   if (st.certificates.some((c) => c.userId === userId && c.courseId === courseId && c.status === "valid")) return;
   const code = nextCode("UH-CRT", st.certificates.map((c) => ({ code: c.code })));
