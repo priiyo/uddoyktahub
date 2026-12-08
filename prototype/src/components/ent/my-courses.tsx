@@ -64,7 +64,6 @@ export function MyCourses() {
       <EntHero
         eyebrow={tx("Learn", "শিখুন")}
         title={tx("My courses", "আমার কোর্স")}
-        sub={tx("Each course has five steps: lessons, a quiz, assignments, a capstone, then your certificate.", "প্রতিটি কোর্সে পাঁচটি ধাপ: পাঠ, কুইজ, অ্যাসাইনমেন্ট, ক্যাপস্টোন, তারপর সনদ।")}
         actions={<>
           <Link href="/programmes"><Button variant="ghost" className={ghostOnDark}><Compass className="h-4 w-4" />{tx("Browse courses", "কোর্স দেখুন")}</Button></Link>
         </>}

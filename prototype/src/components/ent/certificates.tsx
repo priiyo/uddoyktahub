@@ -86,7 +86,7 @@ export function Certificates() {
       <EntHero
         eyebrow={tx("Learn", "শিখুন")}
         title={tx("Certificates", "সনদপত্র")}
-        sub={tx("Every certificate carries a code that anyone, such as a buyer or an employer, can check online.", "প্রতিটি সনদে একটি কোড থাকে যা ক্রেতা বা নিয়োগকর্তা যে কেউ অনলাইনে যাচাই করতে পারেন।")}
+        sub={tx("Anyone can check a certificate by its code.", "সনদের কোড দিয়ে যে কেউ যাচাই করতে পারেন।")}
         actions={<Link href="/verify-certificate"><Button variant="ghost" className={ghostOnDark}><Search className="h-4 w-4" />{tx("Check a certificate", "সনদ যাচাই করুন")}</Button></Link>}
         art={
           <div className="flex items-center justify-center gap-5 lg:justify-end">
@@ -143,8 +143,8 @@ export function Certificates() {
         </div>
       )}
 
-      <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-[1.4fr_1fr]">
-        <Panel icon="truck" tone="#1d7340" title={tx("On the way", "পথে আছে")} sub={tx("Finish every lesson to unlock the certificate.", "সব পাঠ শেষ করলে সনদ খুলবে।")}>
+      <div className="mt-6">
+        <Panel icon="truck" tone="#1d7340" title={tx("On the way", "পথে আছে")}>
           <ul className="space-y-3">
             {onTheWay.map(({ e, c }, i) => {
               const pct = coursePct(c, e.completedLessons);
@@ -162,18 +162,6 @@ export function Certificates() {
             })}
             {onTheWay.length === 0 && <li className="text-[13px] text-ink-500">{tx("No course in progress.", "কোনো কোর্স চলছে না।")} <Link href="/programmes" className="font-semibold text-brand-700">{tx("Find one", "কোর্স খুঁজুন")}</Link></li>}
           </ul>
-        </Panel>
-        <Panel delay={0.06} icon="shield" tone="#0f5c4d" title={tx("How checking works", "যাচাই কীভাবে হয়")}>
-          <ol className="space-y-3">
-            {[
-              tx("Each certificate has its own code, like UH-CRT-2026-0412.", "প্রতিটি সনদের নিজস্ব কোড থাকে, যেমন UH-CRT-2026-0412।"),
-              tx("Share the link or code with a buyer or employer.", "ক্রেতা বা নিয়োগকর্তাকে লিংক বা কোড দিন।"),
-              tx("They open the check page and see if it is valid or revoked.", "তাঁরা যাচাই পাতায় দেখেন সনদটি বৈধ নাকি বাতিল।"),
-            ].map((t, i) => (
-              <li key={i} className="flex gap-3 text-[13px] text-ink-700"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-night-900 text-[11px] font-semibold text-lime-300">{num(i + 1)}</span>{t}</li>
-            ))}
-          </ol>
-          <p className="mt-4 text-[11.5px] text-ink-400">{tx("DEMO certificates are sample records, not real credentials.", "ডেমো সনদগুলো নমুনা রেকর্ড, আসল সনদ নয়।")}</p>
         </Panel>
       </div>
 

@@ -18,7 +18,6 @@ import { studioChecklist } from "@/services/studio";
 export default function StudioDashboard() {
   const { tx, L, num, bdt } = useI18n();
   const aiLogs = useApp((s) => s.aiLogs);
-  const commission = useApp((s) => s.config.commissionPct);
   return (
     <StudioShell hideTabs>
       {({ w, offers, openAi, aiOn }) => {
@@ -38,7 +37,7 @@ export default function StudioDashboard() {
             <EntHero
               eyebrow={<span className="flex items-center gap-2">{tx("Business Studio", "বিজনেস স্টুডিও")} · <SavedPill at={w.savedAt} dark /></span>}
               title={w.businessName}
-              sub={tx(`${list.filter((x) => x.done).length} of ${list.length} launch steps done. Each tile below opens the part to work on.`, `${num(list.length)}টির মধ্যে ${num(list.filter((x) => x.done).length)}টি চালুর ধাপ শেষ। নিচের প্রতিটি টাইল কাজের অংশ খোলে।`)}
+              sub={tx(`${list.filter((x) => x.done).length} of ${list.length} launch steps done.`, `${num(list.length)}টির মধ্যে ${num(list.filter((x) => x.done).length)}টি চালুর ধাপ শেষ।`)}
               actions={<><Link href="/app/studio"><Button variant="lime">{tx("Open studio", "স্টুডিও খুলুন")}<ArrowRight className="h-4 w-4" /></Button></Link>{aiOn && <AiButton onClick={openAi} />}</>}
               art={
                 <Link href="/app/studio/launch" className="group flex items-center justify-center gap-5 lg:justify-end">
@@ -57,8 +56,8 @@ export default function StudioDashboard() {
               ))}
             </Stagger>
             <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-3">
-              <Card className="rounded-[20px] p-5 lg:col-span-2"><p className="mb-3 font-semibold text-ink-900">{tx("Offers", "অফার")}</p><ul className="divide-y divide-line">{offers.map((o) => <li key={o.id}><Link href={`/app/studio/offers/${o.id}`} className="flex items-center gap-3 py-2.5"><span className="flex-1 text-[13.5px] font-medium">{L(o.title)}</span><span className="text-[12.5px] text-ink-500 tabular">{bdt(o.packages[0]?.price ?? 0)}+</span><StatusBadge status={o.status} /></Link></li>)}{offers.length === 0 && <li className="py-4 text-[13px] text-ink-500">{tx("No offers yet.", "এখনো কোনো অফার নেই।")}</li>}</ul><p className="mt-3 text-[12px] text-ink-400">{tx(`Pricing uses a ${commission}% platform fee from configuration (sample; pending approval).`, `দামে কনফিগারেশন থেকে ${num(commission)}% প্ল্যাটফর্ম ফি (নমুনা; অনুমোদন বাকি)।`)}</p></Card>
-              {aiOn && <Card className="rounded-[20px] p-5"><p className="flex items-center gap-1.5 font-semibold text-ink-900"><AiMark className="h-4 w-4 text-[#6b4ab0]" />{tx("AI assistant", "এআই সহকারী")} <span className="rounded bg-gold-50 px-1 text-[10px] font-bold text-gold-700">B · DEMO</span></p><p className="mt-1 text-[12.5px] text-ink-500">{tx(`${myAi.length} suggestions requested · ${myAi.filter((a) => a.accepted).length} used`, `${num(myAi.length)}টি পরামর্শ চাওয়া · ${num(myAi.filter((a) => a.accepted).length)}টি ব্যবহৃত`)}</p><p className="mt-3 text-[12px] text-ink-400">{tx("Simulated replies, labelled and logged. Provider not chosen (TBD-11).", "সিমুলেটেড উত্তর, চিহ্নিত ও লগকৃত। প্রোভাইডার নির্ধারিত হয়নি (TBD-11)।")}</p></Card>}
+              <Card className="rounded-[20px] p-5 lg:col-span-2"><p className="mb-3 font-semibold text-ink-900">{tx("Offers", "অফার")}</p><ul className="divide-y divide-line">{offers.map((o) => <li key={o.id}><Link href={`/app/studio/offers/${o.id}`} className="flex items-center gap-3 py-2.5"><span className="flex-1 text-[13.5px] font-medium">{L(o.title)}</span><span className="text-[12.5px] text-ink-500 tabular">{bdt(o.packages[0]?.price ?? 0)}+</span><StatusBadge status={o.status} /></Link></li>)}{offers.length === 0 && <li className="py-4 text-[13px] text-ink-500">{tx("No offers yet.", "এখনো কোনো অফার নেই।")}</li>}</ul></Card>
+              {aiOn && <Card className="rounded-[20px] p-5"><p className="flex items-center gap-1.5 font-semibold text-ink-900"><AiMark className="h-4 w-4 text-[#6b4ab0]" />{tx("AI assistant", "এআই সহকারী")} <span className="rounded bg-gold-50 px-1 text-[10px] font-bold text-gold-700">B · DEMO</span></p><p className="mt-1 text-[12.5px] text-ink-500">{tx(`${myAi.length} suggestions requested · ${myAi.filter((a) => a.accepted).length} used`, `${num(myAi.length)}টি পরামর্শ চাওয়া · ${num(myAi.filter((a) => a.accepted).length)}টি ব্যবহৃত`)}</p></Card>}
             </div>
             <div className="mt-5"><PlaceholderPanel status="C" title={tx("Branding kit", "ব্র্যান্ডিং কিট")} note={tx("Logo, colours and brand guidelines appear only in SRS appendices (no FR), so this is UI-only. Upload brand files under Documents.", "লোগো, রং ও ব্র্যান্ড নির্দেশিকা শুধু SRS পরিশিষ্টে আছে (FR নেই), তাই এটি শুধু UI। ব্র্যান্ড ফাইল ডকুমেন্টে আপলোড করুন।")}><div className="flex gap-2">{["#0F5C4D", "#E8A33D", "#14213D", "#F7F7F4"].map((c) => <span key={c} className="flex h-10 w-16 items-end rounded-md p-1 text-[9px] font-mono text-white ring-1 ring-line" style={{ background: c, color: c === "#F7F7F4" ? "#14213D" : "#fff" }}>{c}</span>)}<Palette className="ml-2 h-5 w-5 self-center text-ink-300" /></div></PlaceholderPanel></div>
           </div>

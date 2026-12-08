@@ -66,7 +66,6 @@ export function LearnDashboard() {
       <EntHero
         eyebrow={<>{tx("Learning dashboard", "শিক্ষা ড্যাশবোর্ড")}</>}
         title={tx("Your learning", "আপনার শেখা")}
-        sub={tx("Ten minutes a day is enough to finish a course in a month.", "দিনে দশ মিনিট শিখলেই এক মাসে একটি কোর্স শেষ।")}
         actions={<>
           {cc && nxt ? <Link href={`/app/learn/${cc.id}/${nxt.id}`}><Button variant="lime">{tx("Continue", "চালিয়ে যান")}<ArrowRight className="h-4 w-4" /></Button></Link> : <Link href="/programmes"><Button variant="lime">{tx("Find a course", "কোর্স খুঁজুন")}</Button></Link>}
           <Link href="/app/learn"><Button variant="ghost" className={ghostOnDark}><BookOpen className="h-4 w-4" />{tx("My courses", "আমার কোর্স")}</Button></Link>

@@ -50,7 +50,7 @@ export function ReadinessPage() {
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0 space-y-5">
-          <Panel icon="list" tone="#c27a12" title={tx("Still to do", "বাকি আছে")} sub={tx("Tap a step to go where you finish it.", "যেখানে শেষ করবেন সেখানে যেতে ধাপে চাপুন।")}>
+          <Panel icon="list" tone="#c27a12" title={tx("Still to do", "বাকি আছে")}>
             {left.length === 0 ? <p className="text-[13.5px] text-ink-500">{tx("Every step is done.", "সব ধাপ শেষ।")}</p> : (
               <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {left.map((c, i) => (
@@ -107,7 +107,6 @@ export function MilestonesPage() {
       <EntHero
         eyebrow={tx("Milestones", "মাইলফলক")}
         title={got === ms.length ? tx("All four milestones reached", "চারটি মাইলফলকই অর্জিত") : tx(`${got} of ${ms.length} milestones reached`, `${num(ms.length)}টির মধ্যে ${num(got)}টি মাইলফলক অর্জিত`)}
-        sub={tx("These are recorded from real platform events, never typed in.", "এগুলো প্ল্যাটফর্মের প্রকৃত ঘটনা থেকে লিপিবদ্ধ, হাতে লেখা নয়।")}
         art={
           <div className="relative mx-auto max-w-[380px] py-4">
             <div className="absolute top-[30px] right-[10%] left-[10%] h-[3px] rounded-full bg-white/10" />

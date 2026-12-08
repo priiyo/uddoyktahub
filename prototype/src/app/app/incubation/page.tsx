@@ -12,7 +12,7 @@ import { Field, Select, Textarea } from "@/components/ui/form";
 import { StatusBadge } from "@/components/shared/status";
 import { ApprovalTracker } from "@/components/shared/approval-tracker";
 import { ProgressRing } from "@/components/ui/progress";
-import { SimNotice, StatusTag } from "@/components/ui/demo";
+import { SimNotice } from "@/components/ui/demo";
 import { toast } from "@/components/ui/toast";
 import { audit } from "@/services/core";
 import { daysFromNow, uid } from "@/lib/utils";
@@ -35,11 +35,11 @@ export default function Incubation() {
   const readiness = w ? Math.round((Object.values(w.readiness).filter(Boolean).length / Math.max(1, Object.keys(w.readiness).length)) * 100) : 20;
   return (
     <div className="mx-auto max-w-3xl">
-      <PageHeader title={tx("Incubation", "ইনকিউবেশন")} meta={<StatusTag status="C" refs="AP-05" />} subtitle={tx("Structured support for businesses ready to grow.", "বাড়তে প্রস্তুত ব্যবসার জন্য কাঠামোবদ্ধ সহায়তা।")} />
+      <PageHeader title={tx("Incubation", "ইনকিউবেশন")} subtitle={tx("Structured support for businesses ready to grow.", "বাড়তে প্রস্তুত ব্যবসার জন্য কাঠামোবদ্ধ সহায়তা।")} />
       <SimNotice tone="info" className="mb-4">{tx("Incubation is listed only in the SRS appendix with no functional requirement. This screen is a UI prototype pending decision AP-05; nothing here is an approved feature.", "ইনকিউবেশন শুধু SRS পরিশিষ্টে আছে, কোনো কার্যকরী চাহিদা নেই। এই স্ক্রিন AP-05 সিদ্ধান্তের অপেক্ষায় থাকা UI প্রোটোটাইপ; এখানে কিছুই অনুমোদিত ফিচার নয়।")}</SimNotice>
       {app && app.status !== "draft" && <ApprovalTracker className="mb-4" state={app.status === "accepted" ? "approved" : app.status === "rejected" ? "rejected" : "waiting"} reviewer={tx("Programme team", "কর্মসূচি টিম")} outcome={tx("Accepted", "গৃহীত")} submittedAt={app.submittedAt} decidedAt={app.status === "accepted" || app.status === "rejected" ? app.decidedAt : undefined} decidedBy={app.status === "accepted" || app.status === "rejected" ? app.decidedBy : undefined} note={app.reviewNote}
         title={app.status === "accepted" ? tx("You're accepted into the programme", "আপনি কর্মসূচিতে গৃহীত") : app.status === "rejected" ? tx("Not selected this round", "এই দফায় নির্বাচিত হননি") : app.status === "shortlisted" ? tx("Shortlisted: waiting for the final decision", "সংক্ষিপ্ত তালিকায়: চূড়ান্ত সিদ্ধান্তের অপেক্ষায়") : tx("Application received: waiting for review", "আবেদন পাওয়া গেছে: পর্যালোচনার অপেক্ষায়")}
-        body={app.status === "shortlisted" ? tx("The programme team scored your application and put you on the shortlist. You will be notified of the final decision.", "কর্মসূচি টিম আপনার আবেদনে স্কোর দিয়ে শর্টলিস্টে রেখেছে। চূড়ান্ত সিদ্ধান্ত নোটিফিকেশনে জানানো হবে।") : app.status === "submitted" ? tx("The programme team reviews and scores each application. You will get a notification when they decide.", "কর্মসূচি টিম প্রতিটি আবেদন পর্যালোচনা ও স্কোর করে। সিদ্ধান্ত হলে নোটিফিকেশন পাবেন।") : undefined} />}
+        body={app.status === "shortlisted" ? tx("You will be notified of the final decision.", "চূড়ান্ত সিদ্ধান্ত নোটিফিকেশনে জানানো হবে।") : app.status === "submitted" ? tx("You will get a notification when they decide.", "সিদ্ধান্ত হলে নোটিফিকেশন পাবেন।") : undefined} />}
       {app ? (
         <Card className="flex flex-wrap items-center gap-5 p-5">
           <ProgressRing value={app.readinessScore} size={76}><span className="text-[15px] font-semibold">{num(app.readinessScore)}</span></ProgressRing>

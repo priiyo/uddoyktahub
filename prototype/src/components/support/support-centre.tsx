@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowLeft, ArrowRight, Check, ChevronDown, CreditCard, GraduationCap, LifeBuoy, MessageCircle, Package, Plus, Search, ThumbsUp, UserRound, Wrench, X, HelpCircle, Clock } from "lucide-react";
+import { ArrowLeft, Check, ChevronDown, CreditCard, GraduationCap, LifeBuoy, Package, Plus, Search, ThumbsUp, UserRound, Wrench, X, HelpCircle } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
@@ -76,13 +76,7 @@ function HeroArt({ t, onOpen }: { t?: Ticket; onOpen: (id: string) => void }) {
           <div className="mt-4"><TicketTrack t={t} dark /></div>
         </button>
       ) : (
-        <div>
-          <p className="text-[11.5px] text-white/55">{tx("How we reply", "আমরা কীভাবে উত্তর দিই")}</p>
-          <ul className="mt-2 space-y-2 text-[13px] text-white/80">
-            <li className="flex items-center gap-2"><Clock className="h-4 w-4 text-lime-300" />{tx("Most tickets get a first reply within one working day (sample target).", "বেশিরভাগ টিকিটে এক কার্যদিবসে প্রথম উত্তর (নমুনা লক্ষ্য)।")}</li>
-            <li className="flex items-center gap-2"><MessageCircle className="h-4 w-4 text-lime-300" />{tx("Replies arrive here and in your notifications.", "উত্তর এখানে ও নোটিফিকেশনে আসে।")}</li>
-          </ul>
-        </div>
+        <p className="text-[13px] text-white/70">{tx("Replies arrive here and in your notifications.", "উত্তর এখানে ও নোটিফিকেশনে আসে।")}</p>
       )}
     </motion.div>
   );
@@ -265,12 +259,6 @@ export function SupportCentre() {
               </ul>
             )}
           </Panel>
-          <motion.div initial={reduce ? false : { opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, ease: EASE }} className="relative overflow-hidden rounded-[20px] bg-night-900 p-5 text-white">
-            <span className="cta-ring pointer-events-none absolute -top-12 -right-10 h-36 w-36 rounded-full border-[14px] border-lime-300/10" aria-hidden />
-            <p className="relative text-[15.5px] font-semibold">{tx("Can't find it?", "খুঁজে পাচ্ছেন না?")}</p>
-            <p className="relative mt-1 text-[13px] text-white/70">{tx("Open a ticket. A person from support replies here.", "টিকিট খুলুন। সাপোর্টের একজন এখানে উত্তর দেবেন।")}</p>
-            <Button variant="lime" size="sm" className="relative mt-3" onClick={() => go("new")}>{tx("Open a ticket", "টিকিট খুলুন")}<ArrowRight className="h-4 w-4" /></Button>
-          </motion.div>
         </div>
       </div>
     </div>
