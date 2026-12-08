@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/shared/status";
 import { EmptyState } from "@/components/ui/empty";
 import { canSeeCohort } from "@/lib/access";
+import { SwitchToOrg } from "@/components/shared/switch-to-org";
 import { useSession } from "@/hooks/use-session";
 import { BarChart } from "@/components/charts";
 import { programmeMetrics } from "@/services/outcomes";
@@ -26,7 +27,7 @@ export default function CohortOverview() {
   const who = { userId: user?.id, role, orgId: session.orgId };
   const c = st.cohorts.find((x) => x.id === cohortId);
   if (!c) return <EmptyState title={tx("Cohort not found", "ব্যাচ পাওয়া যায়নি")} />;
-  if (!canSeeCohort(st, cohortId, who)) return <EmptyState kind="lock" title={tx("Cohort not found", "ব্যাচ পাওয়া যায়নি")} body={tx("This cohort belongs to another organization or trainer. Switch workspace if it is yours.", "এই ব্যাচ অন্য প্রতিষ্ঠান বা প্রশিক্ষকের। আপনার হলে ওয়ার্কস্পেস বদলান।")} />;
+  if (!canSeeCohort(st, cohortId, who)) return <EmptyState kind="lock" title={tx("Cohort not found", "ব্যাচ পাওয়া যায়নি")} body={tx("This cohort belongs to another organization or trainer. Switch workspace if it is yours.", "এই ব্যাচ অন্য প্রতিষ্ঠান বা প্রশিক্ষকের। আপনার হলে ওয়ার্কস্পেস বদলান।")} action={<SwitchToOrg orgId={st.cohorts.find((x) => x.id === cohortId)?.orgId} roles={["INS"]} />} />;
   const course = st.courses.find((x) => x.id === c.courseId)!;
   const p = st.programmes.find((x) => x.id === c.programmeId);
   const all = programmeMetrics(st, [c.programmeId]);

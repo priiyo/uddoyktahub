@@ -98,6 +98,9 @@ test.describe("INS institution", () => {
     await as(page, "u_nusrat", "INS");
     const ch = await db<string>(page, `(s) => s.cohorts.find((c) => c.orgId === "o_sonar").id`);
     await page.goto(`/app/institution/cohorts/${ch}/learners`);
+    // Nusrat's active workspace is another institution: the record page offers to switch (tenant isolation).
+    await page.getByRole("button", { name: /Switch to/ }).click();
+    await expect.poll(() => db(page, `(s) => s.session.orgId`)).toBe("o_sonar");
     await page.getByRole("button", { name: /Invite/ }).first().click();
     const dlg = page.getByRole("dialog");
     await dlg.getByLabel("Mobile number").fill("123");

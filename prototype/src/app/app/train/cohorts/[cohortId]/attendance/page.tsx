@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Avatar } from "@/components/ui/avatar";
 import { EmptyState } from "@/components/ui/empty";
 import { canSeeCohort } from "@/lib/access";
+import { SwitchToOrg } from "@/components/shared/switch-to-org";
 import { toast } from "@/components/ui/toast";
 import { attendanceRate, markAttendance } from "@/services/academy";
 import { audit } from "@/services/core";
@@ -39,7 +40,7 @@ export default function Attendance() {
   const [cur, setCur] = useState(sessions[sessions.length - 1]);
   const ro = isReadOnly(role);
   if (!c) return <EmptyState title={tx("Cohort not found", "ব্যাচ পাওয়া যায়নি")} />;
-  if (!canSeeCohort(st, cohortId, who)) return <EmptyState kind="lock" title={tx("Cohort not found", "ব্যাচ পাওয়া যায়নি")} body={tx("This cohort belongs to another organization or trainer.", "এই ব্যাচ অন্য প্রতিষ্ঠান বা প্রশিক্ষকের।")} />;
+  if (!canSeeCohort(st, cohortId, who)) return <EmptyState kind="lock" title={tx("Cohort not found", "ব্যাচ পাওয়া যায়নি")} body={tx("This cohort belongs to another organization or trainer.", "এই ব্যাচ অন্য প্রতিষ্ঠান বা প্রশিক্ষকের।")} action={<SwitchToOrg orgId={st.cohorts.find((x) => x.id === cohortId)?.orgId} roles={["INS"]} />} />;
   const label = { present: tx("Present", "উপস্থিত"), late: tx("Late", "দেরি"), absent: tx("Absent", "অনুপস্থিত") };
   function allPresent() {
     es.forEach((e) => !e.attendance[cur] && markAttendance(e.id, cur, "present"));
