@@ -1,5 +1,6 @@
 "use client";
 import { create } from "zustand";
+import { apiLogout, apiSwitchRole } from "@/services/api";
 import { persist, createJSONStorage } from "zustand/middleware";
 import type * as T from "@/data/types";
 import { entProfiles, tasks, portfolio, learningLog } from "@/data/seed/ent";
@@ -139,8 +140,15 @@ export const useApp = create<AppState>()(
             },
           };
         }),
-      signOut: () => set({ session: emptySession }),
-      switchContext: (orgId, role) => set((s) => ({ session: { ...s.session, orgId, role } })),
+      signOut: () => {
+        apiLogout();
+        set({ session: emptySession });
+      },
+      switchContext: (orgId, role) =>
+        set((s) => {
+          apiSwitchRole(role, s.orgs.find((o) => o.id === orgId)?.name.en);
+          return { session: { ...s.session, orgId, role } };
+        }),
       setMfaVerified: (v) => set((s) => ({ session: { ...s.session, mfaVerified: v } })),
       add: (key, item) => set((s) => ({ [key]: [item, ...(s[key] as unknown[])] }) as Partial<AppState>),
       patch: (key, id, p) =>

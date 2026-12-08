@@ -12,7 +12,8 @@ import { Avatar } from "@/components/ui/avatar";
 import { SimNotice } from "@/components/ui/demo";
 import { toast } from "@/components/ui/toast";
 import { DEMO_OTP, DEMO_PASSWORD } from "@/data/seed/people";
-import { checkOtp, completeLogin, findUser, otpError, passwordLogin, sendOtp, otpTtlMs } from "@/services/auth";
+import { adoptApiUser, checkOtp, completeLogin, findUser, otpError, passwordLogin, sendOtp, otpTtlMs } from "@/services/auth";
+import { API_ENABLED, apiSendOtp, apiVerifyOtp, rememberApiSession, type ApiError } from "@/services/api";
 import { ROLES, ROLE_ORDER } from "@/lib/rbac";
 import { OtpInput } from "@/components/shared/otp-input";
 import { BD_PHONE, cn } from "@/lib/utils";
@@ -37,6 +38,23 @@ function LoginInner() {
   const [busy, setBusy] = useState(false);
   const [pending, setPending] = useState<User | null>(null);
   const [sentTo, setSentTo] = useState("");
+  // Real API sign-in (when the site is connected to the backend): DEMO code returned by the server, consent for new accounts.
+  const [demoCode, setDemoCode] = useState("");
+  const [needConsent, setNeedConsent] = useState(false);
+  const [consent, setConsent] = useState(false);
+  const viaApi = API_ENABLED && mode === "phone";
+
+  async function apiSend() {
+    try {
+      const r = await apiSendOtp(identifier);
+      setDemoCode(r.demoCode ?? "");
+      setSentTo(r.phoneNumber);
+      return true;
+    } catch (e) {
+      setErr((e as ApiError).status === 429 ? tx("Please wait a minute before asking for another code.", "নতুন কোড চাওয়ার আগে এক মিনিট অপেক্ষা করুন।") : (e as ApiError).detail || tx("Could not reach the server.", "সার্ভারে পৌঁছানো যায়নি।"));
+      return false;
+    }
+  }
 
   function finish(u: User, mfa: boolean) {
     completeLogin(u.id, mfa);
@@ -51,6 +69,12 @@ function LoginInner() {
     if (mode === "phone") {
       if (!BD_PHONE.test(identifier.replace(/[\s-]/g, ""))) return setErr(tx("Enter a Bangladeshi mobile number like 01712 345678.", "০১৭১২ ৩৪৫৬৭৮-এর মতো বাংলাদেশি মোবাইল নম্বর দিন।"));
       setBusy(true);
+      if (API_ENABLED) {
+        const ok = await apiSend();
+        setBusy(false);
+        if (ok) setStep("otp");
+        return;
+      }
       const u = findUser(identifier);
       const r = await sendOtp(identifier, "login");
       setBusy(false);
@@ -83,6 +107,31 @@ function LoginInner() {
 
   async function submitCode(e: React.FormEvent) {
     e.preventDefault();
+    if (viaApi && step === "otp") {
+      if (needConsent && !consent) return setErr(tx("Accept the Terms and Privacy Notice to create your account.", "অ্যাকাউন্ট খুলতে শর্তাবলি ও গোপনীয়তা নীতি মেনে নিন।"));
+      setBusy(true);
+      try {
+        const r = await apiVerifyOtp({ phoneNumber: identifier, code, ...(needConsent ? { acceptTerms: true, acceptPrivacy: true, preferredLocale: lang } : {}) });
+        rememberApiSession(r.me);
+        const u = adoptApiUser(r.me);
+        setBusy(false);
+        if (u.mfaEnabled) {
+          setPending(u);
+          setCode("");
+          setStep("mfa");
+          return;
+        }
+        finish(u, false);
+      } catch (e) {
+        setBusy(false);
+        const er = e as ApiError;
+        if (er.status === 422) {
+          setNeedConsent(true);
+          setErr(tx("No account uses this number yet. Accept the terms below to create one.", "এই নম্বরে এখনো অ্যাকাউন্ট নেই। নিচের শর্ত মেনে নিয়ে নতুন অ্যাকাউন্ট খুলুন।"));
+        } else setErr(er.status === 403 ? er.detail : tx("The code is wrong or has expired. Send a new code.", "কোডটি ভুল বা মেয়াদোত্তীর্ণ। নতুন কোড পাঠান।"));
+      }
+      return;
+    }
     setBusy(true);
     const res = await checkOtp(code, step === "otp" ? "login" : undefined);
     setBusy(false);
@@ -179,6 +228,11 @@ function LoginInner() {
                 {mode === "phone" ? tx("Send code", "কোড পাঠান") : tx("Sign in", "সাইন ইন")}
               </Button>
             </form>
+            {viaApi && (
+              <p className="mt-3 rounded-md bg-brand-50 px-3 py-2 text-[12.5px] text-brand-700" data-testid="api-signin-note">
+                {tx("Mobile OTP signs you in on the real UddoyktaHub server (DEMO data). Workspaces still use sample data in this browser.", "মোবাইল ওটিপি আসল উদ্যোক্তাহাব সার্ভারে সাইন ইন করে (ডেমো ডেটা)। ওয়ার্কস্পেসগুলো এখনো এই ব্রাউজারের নমুনা ডেটা ব্যবহার করে।")}
+              </p>
+            )}
             <SimNotice className="mt-5">
               {tx("Password: ", "পাসওয়ার্ড: ")}
               <b>{DEMO_PASSWORD}</b>
@@ -268,21 +322,40 @@ function LoginInner() {
                 invalid={!!err}
                 label={tx("Verification code", "যাচাই কোড")}
               />
+              {viaApi && needConsent && step === "otp" && (
+                <label className="flex items-start gap-2 text-[13px] text-ink-700">
+                  <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-4 w-4 accent-brand-600" />
+                  <span>
+                    {tx("I accept the ", "আমি ")}
+                    <Link href="/legal/terms" className="font-medium text-brand-600 hover:underline">{tx("Terms", "শর্তাবলি")}</Link>
+                    {tx(" and the ", " ও ")}
+                    <Link href="/legal/privacy" className="font-medium text-brand-600 hover:underline">{tx("Privacy Notice", "গোপনীয়তা নীতি")}</Link>
+                    {tx(".", " মেনে নিচ্ছি।")}
+                  </span>
+                </label>
+              )}
               {err && <p className="text-[13px] text-danger-600" role="alert">{err}</p>}
               <Button type="submit" size="lg" className="w-full" loading={busy} disabled={code.length !== 6}>
                 {tx("Verify and continue", "যাচাই করে এগিয়ে যান")}
               </Button>
               {step === "otp" && (
-                <button type="button" onClick={async () => { await sendOtp(identifier, "login"); setCode(""); setErr(""); toast.info(tx("New code sent", "নতুন কোড পাঠানো হয়েছে"), sentTo, true); }} className="w-full text-center text-[13px] font-medium text-brand-600 hover:underline">
+                <button type="button" onClick={async () => { setErr(""); if (viaApi ? !(await apiSend()) : (await sendOtp(identifier, "login"), false)) return; setCode(""); toast.info(tx("New code sent", "নতুন কোড পাঠানো হয়েছে"), sentTo, true); }} className="w-full text-center text-[13px] font-medium text-brand-600 hover:underline">
                   {tx("Resend code", "আবার কোড পাঠান")}
                 </button>
               )}
             </form>
-            <SimNotice className="mt-5">
-              {tx("Code: ", "কোড: ")}
-              <b className="tabular">{DEMO_OTP}</b>
-              {tx(" · No SMS or email is sent (simulated outbox).", " · কোনো এসএমএস বা ইমেইল পাঠানো হয় না (অনুকরণকৃত আউটবক্স)।")}
-            </SimNotice>
+            {viaApi && step === "otp" ? (
+              <SimNotice className="mt-5">
+                {tx("Real server sign-in. No SMS gateway is connected yet, so the server shows the code here: ", "আসল সার্ভারে সাইন ইন। এখনো এসএমএস গেটওয়ে যুক্ত হয়নি, তাই সার্ভার কোডটি এখানে দেখাচ্ছে: ")}
+                <b className="tabular" data-testid="api-demo-code">{demoCode || "—"}</b>
+              </SimNotice>
+            ) : (
+              <SimNotice className="mt-5">
+                {tx("Code: ", "কোড: ")}
+                <b className="tabular">{DEMO_OTP}</b>
+                {tx(" · No SMS or email is sent (simulated outbox).", " · কোনো এসএমএস বা ইমেইল পাঠানো হয় না (অনুকরণকৃত আউটবক্স)।")}
+              </SimNotice>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

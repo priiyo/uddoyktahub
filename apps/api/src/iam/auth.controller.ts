@@ -38,6 +38,8 @@ import { AuthGuard, type AuthedRequest } from './auth.guard.js';
 import { OtpThrottle } from './otp-throttle.js';
 import { normalizeBdMobile } from './phone.js';
 import { AUTH } from './tokens.js';
+import { DevSmsSender, SMS_SENDER, type SmsSender } from './sms.js';
+import { loadEnv } from '../config/env.js';
 
 const BLOCKED = new Set(['suspended', 'closed']);
 
@@ -52,7 +54,10 @@ export class AuthController {
     @Inject(DB) private readonly db: Database,
     private readonly access: AccessService,
     private readonly audit: AuditService,
+    @Inject(SMS_SENDER) private readonly sms: SmsSender,
   ) {}
+
+  private readonly demoEcho = loadEnv().OTP_DEMO_ECHO;
 
   private get ready(): Auth {
     if (!this.auth) throw new ServiceUnavailableException('Sign-in needs a database');
@@ -74,7 +79,13 @@ export class AuthController {
     }
     await auth.api.sendPhoneNumberOTP({ body: { phoneNumber: phone }, headers: fromNodeHeaders(req.headers) });
     // Same answer whether or not an account exists (no account enumeration).
-    return { sent: true, phoneNumber: phone, expiresInSeconds: OTP_TTL_SECONDS, retryAfterSeconds: OtpThrottle.COOLDOWN_MS / 1000 };
+    const res: SendOtpResponse = { sent: true, phoneNumber: phone, expiresInSeconds: OTP_TTL_SECONDS, retryAfterSeconds: OtpThrottle.COOLDOWN_MS / 1000 };
+    // DEMO hosting without an SMS gateway: hand the code back (dev sender only, see OTP_DEMO_ECHO).
+    if (this.demoEcho && this.sms instanceof DevSmsSender) {
+      const code = this.sms.lastTo(phone)?.text.match(/\d{6}/)?.[0];
+      if (code) res.demoCode = code;
+    }
+    return res;
   }
 
   @Post('otp/verify')

@@ -63,6 +63,10 @@ curl localhost:4000/api/v1/me -b cookies.txt
 
 New numbers need `"acceptTerms":true,"acceptPrivacy":true` on verify; they start as Entrepreneur (ENT). Endpoints and request/response shapes: http://localhost:4000/api/docs.
 
+### Online demo: website sign-in on the real API
+
+The live site's **Mobile OTP** sign-in talks to the hosted API (Vercel project `uddoyktahub-api`, database on Neon). The web app proxies `/api/v1/*` to the API when it is built with `API_ORIGIN` set, so the session cookie stays on the site's own domain. No SMS gateway is connected, so the API runs with `OTP_DEMO_ECHO=true` and the login page shows the code, labelled DEMO. Password and persona sign-in still use the in-browser demo, and the workspaces still use in-browser sample data. The API's Vercel build migrates the database and loads the DEMO data (`node dist/db/cli.js deploy`).
+
 ### Academy API (SRS §4.4, blueprint EP-037..054)
 
 Courses with versions and review (draft → in review → published → retired; the reviewer is never the submitter), programmes, cohorts with seats/enrolment window/self-enrol policy, staff, nomination/invitation/self-enrolment with institution override, attendance with reasons for changes, lesson progress, auto-scored quizzes, rubric marking, and certificates with a public check at `GET /api/v1/certificates/verify/{code}`. The DEMO seed adds one published course and an open cohort (Jamuna University, trainer Tanvir 01810000202, learner Rahima 01710000101). Rules the SRS leaves open (who approves programmes, eligibility beyond self-enrol, the certificate rule TBD-07) are working assumptions marked in the code. Not built yet: bulk import (EP-047/048), cohort export (EP-055), feedback (EP-056).

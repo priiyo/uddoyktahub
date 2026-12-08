@@ -19,8 +19,16 @@ const EnvSchema = z
     RUN_MIGRATIONS: z.stringbool().default(false),
     /** Load DEMO roles, organizations and personas when the API starts (never real data). */
     SEED_DEMO: z.stringbool().default(false),
+    /**
+     * DEMO only: return the sign-in code in the /auth/otp/send response so a hosted demo works without an SMS
+     * gateway. Allowed only with SMS_PROVIDER=dev; must be off once a real gateway is connected.
+     */
+    OTP_DEMO_ECHO: z.stringbool().default(false),
+    /** Behind a reverse proxy (Vercel, the web app's /api rewrite): take the client IP from X-Forwarded-For. */
+    TRUST_PROXY: z.stringbool().default(false),
   })
   .transform((e) => ({ ...e, BETTER_AUTH_SECRET: e.BETTER_AUTH_SECRET ?? (e.NODE_ENV === 'production' ? '' : DEV_SECRET) }))
+  .refine((e) => !e.OTP_DEMO_ECHO || e.SMS_PROVIDER === 'dev', { message: 'OTP_DEMO_ECHO only works with SMS_PROVIDER=dev', path: ['OTP_DEMO_ECHO'] })
   .refine((e) => e.BETTER_AUTH_SECRET.length >= 32, {
     message: 'BETTER_AUTH_SECRET (32+ characters) is required in production',
     path: ['BETTER_AUTH_SECRET'],

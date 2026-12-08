@@ -24,6 +24,7 @@ import { BD_PHONE, normalizeBdPhone } from "@/lib/utils";
 import { DEMO_OTP } from "@/data/seed/people";
 import { downloadText } from "@/lib/download";
 import { answerInvite, myInvites } from "@/services/org";
+import { ServerAccount } from "@/components/account/server-account";
 
 /** S-03 Account: profile, security (MFA, password, sessions), consents, data export and deletion request (FR-IAM-*, FR-GOV-001/002). */
 export default function Account() {
@@ -68,6 +69,7 @@ export default function Account() {
   return (
     <div className="mx-auto max-w-3xl">
       <PageHeader title={tx("Account", "অ্যাকাউন্ট")} subtitle={tx("Your profile, sign-in security and privacy.", "আপনার প্রোফাইল, সাইন-ইন নিরাপত্তা ও গোপনীয়তা।")} />
+      <ServerAccount />
       {myInvites(user).length > 0 && (
         <Card className="mb-4 border-brand-500/30 p-4">
           <p className="mb-2 text-[14px] font-semibold text-ink-900">{tx("Organization invitations", "প্রতিষ্ঠানের আমন্ত্রণ")}</p>

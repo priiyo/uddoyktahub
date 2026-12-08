@@ -133,3 +133,40 @@ export async function registerAccount(input: { name: string; nameBn?: string; id
   audit("account.register", "user", id, { detail: `intent=${input.intent}; consents captured (FR-IAM-009)${d ? `; signup details: ${JSON.stringify(input.intent === "learn" ? { stage: d.stage, pathways: d.pathways } : input.intent === "sell" ? { sellAs: d.sellAs, offer: d.offer, category: d.category, coverage: d.coverage } : input.intent === "buy" ? { type: d.buyerType, needs: d.needs } : { kind: d.orgKind, mode: d.mode, seats: d.seats })}` : ""}` });
   return { ok: true as const, user };
 }
+
+/**
+ * After a real API sign-in: the matching local profile (DEMO personas share phone numbers with the API seed), or a
+ * new local profile mirroring the API account so the in-browser workspaces open. Roles come from the API.
+ */
+export function adoptApiUser(me: import("./api").ApiMe): User {
+  const st = useApp.getState();
+  const local = me.user.phoneNumber ? findUser(normalizeBdPhone(me.user.phoneNumber)) : undefined;
+  if (local) return local;
+  const id = `u_api_${me.user.id}`;
+  const existing = st.users.find((u) => u.id === id);
+  if (existing) return existing;
+  const now = new Date().toISOString();
+  const name = me.user.displayName.startsWith("+") ? maskPhone(me.user.phoneNumber ?? "") : me.user.displayName;
+  const user: User = {
+    id,
+    name,
+    nameBn: name,
+    email: `${id}@api.uddoyktahub.test`,
+    phone: normalizeBdPhone(me.user.phoneNumber ?? ""),
+    avatarHue: Math.floor(Math.random() * 360),
+    district: "Dhaka",
+    headline: { en: "New member", bn: "নতুন সদস্য" },
+    mfaEnabled: false,
+    status: "active",
+    createdAt: now,
+    lastActiveAt: now,
+    persona: { en: "Signed in through the API (DEMO server)", bn: "এপিআই দিয়ে সাইন ইন (ডেমো সার্ভার)" },
+    langPref: me.user.preferredLocale,
+  };
+  const orgId = `o_api_${me.user.id}`;
+  const roles = [...new Set(me.roles.map((r) => r.role))] as RoleCode[];
+  st.add("users", user);
+  st.add("orgs", { id: orgId, name: { en: `${name}'s workspace`, bn: `${name}-এর ওয়ার্কস্পেস` }, type: "personal", district: "Dhaka", verified: "unverified", createdAt: now });
+  st.setDb({ memberships: [...st.memberships, { userId: id, orgId, roles: roles.length ? roles : ["ENT"] }] });
+  return user;
+}

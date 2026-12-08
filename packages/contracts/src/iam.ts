@@ -29,6 +29,7 @@ export const SendOtpResponseSchema = z.object({
   phoneNumber: z.string().describe('Normalized E.164 number the code was sent to'),
   expiresInSeconds: z.number().int(),
   retryAfterSeconds: z.number().int(),
+  demoCode: z.string().optional().describe('DEMO only: the code itself, returned while no SMS gateway is connected (OTP_DEMO_ECHO)'),
 });
 export type SendOtpResponse = z.infer<typeof SendOtpResponseSchema>;
 
