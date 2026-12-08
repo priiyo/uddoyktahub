@@ -15,7 +15,7 @@ import { toast } from "@/components/ui/toast";
 import { cn, uid } from "@/lib/utils";
 
 /** Glossy green orb (original art): layered radial gradients, slow drift. */
-function Orb({ size = 84 }: { size?: number }) {
+export function Orb({ size = 84 }: { size?: number }) {
   const reduce = useReducedMotion();
   return (
     <div className="relative" style={{ width: size, height: size }} aria-hidden>
