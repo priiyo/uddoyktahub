@@ -37,7 +37,7 @@ export function InstitutionHome() {
       <EntHero
         eyebrow={<span className="flex items-center gap-2">{orgName(org?.id)}</span>}
         title={tx(`${m.firstTxn} of ${m.enrolled} beneficiaries made a first verified sale`, `${num(m.enrolled)} জনের মধ্যে ${num(m.firstTxn)} জন প্রথম যাচাইকৃত বিক্রি করেছেন`)}
-        sub={tx(`Programmes you fund or run. Target ${target} beneficiaries. A sale counts only when the payment provider confirms it.`, `আপনার অর্থায়িত বা পরিচালিত কর্মসূচি। লক্ষ্য ${num(target)} জন। পেমেন্ট প্রোভাইডার নিশ্চিত করলে তবেই বিক্রি গণ্য।`)}
+        sub={tx(`Target ${target} beneficiaries`, `লক্ষ্য ${num(target)} জন`)}
         actions={<><Link href="/app/institution/reports"><Button variant="lime"><FileText className="h-4 w-4" />{tx("Sponsor report", "স্পনসর রিপোর্ট")}</Button></Link><Link href="/app/institution/programmes?new=1"><Button variant="ghost" className={ghostOnDark}><Plus className="h-4 w-4" />{tx("New programme", "নতুন কর্মসূচি")}</Button></Link></>}
         art={
           <div className="space-y-2.5">
@@ -78,7 +78,7 @@ export function InstitutionHome() {
         </Panel>
           <Link href={`/app/institution/cohorts/${m.cohorts[0]?.id ?? ""}/learners`} className="flex items-center gap-3 rounded-[20px] bg-night-900 p-5 text-white transition hover:bg-night-800">
             <GraduationCap className="h-7 w-7 text-lime-300" />
-            <span className="flex-1"><b className="block text-[14px] font-semibold">{tx("Invite beneficiaries in bulk", "একসঙ্গে উপকারভোগী আমন্ত্রণ")}</b><span className="text-[12px] text-white/60">{tx("Upload a CSV or add learners to a cohort.", "CSV আপলোড করুন বা ব্যাচে শিক্ষার্থী যোগ করুন।")}</span></span>
+            <span className="flex-1"><b className="block text-[14px] font-semibold">{tx("Invite beneficiaries in bulk", "একসঙ্গে উপকারভোগী আমন্ত্রণ")}</b></span>
             <ArrowRight className="h-4 w-4 text-lime-300" />
           </Link>
         </div>

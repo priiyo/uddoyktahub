@@ -26,7 +26,6 @@ export default function ContentHome() {
   const router = useRouter();
   const [tab, setTab] = useState<"courses" | "kb">("courses");
   const courses = st.courses.filter((c) => role !== "TRN" || c.trainerId === user?.id);
-  const canPublish = role === "ADM";
   function newCourse() {
     const id = uid("c");
     st.add("courses", { id, slug: id, title: { en: "Untitled course", bn: "শিরোনামহীন কোর্স" }, summary: { en: "", bn: "" }, category: "business", level: "beginner", language: "both", hours: 1, price: 0, trainerId: user!.id, hue: 170, rating: 0, learners: 0, outcomes: [], modules: [{ id: `${id}-m1`, title: { en: "Module 1", bn: "মডিউল ১" }, lessons: [{ id: `${id}-m1-l1`, title: { en: "Welcome", bn: "স্বাগতম" }, kind: "video", minutes: 5 }] }], status: "draft", version: 0, updatedAt: new Date().toISOString() });
@@ -74,7 +73,6 @@ export default function ContentHome() {
             ]} />
         )}
       </div>
-      {!canPublish && <p className="mt-3 text-[12px] text-ink-500">{tx("Trainers submit for review; an administrator publishes (proposed permission, pending AP-08).", "প্রশিক্ষক পর্যালোচনায় জমা দেন; অ্যাডমিন প্রকাশ করেন (প্রস্তাবিত অনুমতি, AP-08 বাকি)।")}</p>}
     </div>
   );
 }

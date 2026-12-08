@@ -49,7 +49,7 @@ export function LiveClassesPanel({ trainerId }: { trainerId: string }) {
   const fc = courses.find((c) => c.id === form.courseId);
 
   return (
-    <Panel icon="cal" tone="#b4412f" title={tx("Live classes", "লাইভ ক্লাস")} sub={tx("Schedule, go live, then add the recording.", "সময় ঠিক করুন, লাইভে যান, পরে রেকর্ডিং দিন।")}
+    <Panel icon="cal" tone="#b4412f" title={tx("Live classes", "লাইভ ক্লাস")}
       action={<Button size="sm" variant="secondary" onClick={() => setOpen(true)}><CalendarPlus className="h-4 w-4" />{tx("Schedule", "নির্ধারণ")}</Button>}>
       <div className="mb-4 grid grid-cols-7 gap-1.5">
         {days.map((d, k) => {
