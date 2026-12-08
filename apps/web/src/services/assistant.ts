@@ -1,4 +1,5 @@
 import { useApp } from "@/store";
+import { apiActive, apiPost, type ApiError } from "@/services/api";
 import { audit, latency } from "@/services/core";
 import { uid } from "@/lib/utils";
 
@@ -45,6 +46,7 @@ export function aiUsedToday(userId: string) {
 
 /** SIM-14: ask the learning assistant. Logs feature, template version and a redacted prompt (FR-AI-007). */
 export async function askAssistant(userId: string, context: string, question: string, lang: "en" | "bn") {
+  if (apiActive()) return askServer(userId, context, question, lang);
   await latency(900);
   const out = BANK[pick(question)][lang];
   const id = uid("ai");
@@ -53,7 +55,28 @@ export async function askAssistant(userId: string, context: string, question: st
 }
 
 /** FR-AI-008: route an unsafe or wrong reply to the AI review queue (admin AI governance). */
+/**
+ * After a real server sign-in the API answers (EP-128): it applies the admin kill switch, the daily quota of the
+ * plan, redaction and refusals. Its provider is a DEMO template until the AI provider is chosen (TBD-11).
+ */
+async function askServer(userId: string, context: string, question: string, lang: "en" | "bn") {
+  const feature = pick(question) === "explain" ? "learning_explanation" : "task_guidance";
+  let out: string;
+  let id = uid("ai");
+  try {
+    const r = await apiPost<{ id: string; text: string | null; message?: string }>("/ai/drafts", { feature, input: question.slice(0, 2000), locale: lang });
+    id = `srv_${r.id}`;
+    out = r.text ?? r.message ?? "";
+  } catch (e) {
+    const err = e as ApiError;
+    out = err.status === 503 || err.status === 429 ? err.detail : lang === "bn" ? "সার্ভারে পৌঁছানো যায়নি। একটু পরে আবার চেষ্টা করুন।" : "Could not reach the server. Please try again shortly.";
+  }
+  useApp.getState().add("aiLogs", { id, userId, feature: "learning-assistant", prompt: `[server ${feature}] ${context}: ${redact(question).text}`, output: out, at: new Date().toISOString(), accepted: false });
+  return { id, out };
+}
+
 export function reportAi(logId: string, reason: string) {
+  if (logId.startsWith("srv_") && apiActive()) void apiPost(`/ai/requests/${logId.slice(4)}/report`, { reason: "other", details: reason.slice(0, 1000) }).catch(() => undefined);
   useApp.getState().patch("aiLogs", logId, { reported: reason });
   audit("ai.reported", "ai", logId, { severity: "notice", detail: reason });
 }

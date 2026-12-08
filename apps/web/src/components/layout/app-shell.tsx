@@ -1,4 +1,5 @@
 "use client";
+import { ServerDashboard } from "@/components/server/server-dashboard";
 import "@/lib/test-hooks";
 import { ensureLiveSchedule } from "@/services/live";
 import { AiLauncher, AssistantSheet } from "@/components/academy/ai-entry";
@@ -241,7 +242,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <AnnouncementBar />
         <main id="main" className="flex-1 px-4 pt-5 pb-[calc(var(--dock-space)+40px)] sm:px-6 lg:px-8 lg:pb-16">
           <div key={pathname + (role ?? "")} className="page-in mx-auto w-full max-w-[1240px]">
-            {needsMfa ? <MfaGate /> : !allowed ? <Restricted path={pathname} /> : offFlag ? <FeatureOff label={offFlag.label[db.lang] ?? offFlag.label.en} /> : children}
+            {needsMfa ? <MfaGate /> : !allowed ? <Restricted path={pathname} /> : offFlag ? <FeatureOff label={offFlag.label[db.lang] ?? offFlag.label.en} /> : <><ServerDashboard pathname={pathname} />{children}</>}
           </div>
         </main>
       </div>

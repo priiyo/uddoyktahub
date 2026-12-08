@@ -68,3 +68,28 @@ export function apiSwitchRole(role: RoleCode, orgName?: string) {
   if (!match) return;
   void call("/me/context", { body: { role, orgId: match.orgId } }).catch(() => undefined);
 }
+
+// ---------- Server data for signed-in pages (backend plan step 4) ----------
+
+export const apiGet = <T>(path: string) => call<T>(path);
+export const apiPost = <T>(path: string, body: unknown = {}) => call<T>(path, { body });
+
+/** True when this browser holds a real API session, so pages can show server data next to the DEMO data. */
+export const apiActive = () => API_ENABLED && !!apiSession();
+
+/** Makes the API's active role match the page's role before a role-scoped call (FR-IAM-008). */
+export async function apiEnsureRole(role: RoleCode | null | undefined, orgName?: string) {
+  const s = apiSession();
+  if (!s || !role) return false;
+  const match = s.roles.find((r) => r.role === role && (!orgName || r.orgName === orgName)) ?? s.roles.find((r) => r.role === role);
+  if (!match) return false;
+  await call("/me/context", { body: { role, orgId: match.orgId } });
+  return true;
+}
+
+export type ApiWidget = { key: string; label: string; value: number | string | null; unit?: "count" | "BDT" | "%"; note?: string };
+export type ApiDashboard = { id: string; name: string; status: "live" | "placeholder"; note?: string; at: string; widgets: ApiWidget[] };
+export type ApiNotification = { id: string; code: string; title: string; body: string | null; readAt: string | null; at: string };
+export const apiDashboard = (id: string) => call<ApiDashboard>(`/dashboards/${id}`);
+export const apiNotifications = (locale: "bn" | "en") => call<{ unread: number; items: ApiNotification[] }>(`/me/notifications?locale=${locale}`);
+export const apiMarkNotificationsRead = (ids?: string[]) => call<{ marked: number }>("/me/notifications/read", { body: ids ? { ids } : {} });

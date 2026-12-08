@@ -1,4 +1,6 @@
 import { useApp } from "@/store";
+import { apiActive } from "@/services/api";
+import { isServerId, serverCreateTicket, serverTicketAction } from "@/services/server-sync";
 import { renderTemplate } from "@/services/templates";
 import { actor, audit, latency, nextCode, notify, outbox, guard } from "./core";
 import { uid } from "@/lib/utils";
@@ -10,6 +12,7 @@ const st = () => useApp.getState();
 export const SLA_HOURS: Record<Ticket["priority"], number> = { urgent: 4, high: 8, normal: 24, low: 72 };
 
 export async function createTicket(t: { subject: string; category: Ticket["category"]; priority: Ticket["priority"]; text: string; file?: string }) {
+  if (apiActive()) return serverCreateTicket(t);
   await latency(400);
   const s = st();
   const me = actor().id;
@@ -24,6 +27,7 @@ export async function createTicket(t: { subject: string; category: Ticket["categ
 }
 
 export function replyTicket(id: string, text: string, internal = false) {
+  if (isServerId(id)) return void serverTicketAction(id, { action: "comment", note: text, internal });
   const s = st();
   const t = s.tickets.find((x) => x.id === id)!;
   const me = actor().id;
@@ -35,9 +39,22 @@ export function replyTicket(id: string, text: string, internal = false) {
 
 export function setTicket(id: string, p: Partial<Pick<Ticket, "status" | "priority" | "assignee">>) {
   guard("ticket.update", { roles: ["SUP", "ADM"], entityId: id });
+  if (isServerId(id)) return void serverSetTicket(id, p);
   const s = st();
   const t = s.tickets.find((x) => x.id === id)!;
   s.patch("tickets", id, p);
   if (p.status === "resolved") notify(t.userId, { en: "Ticket resolved", bn: "টিকিট সমাধান হয়েছে" }, { en: `${t.code}. Reply to reopen.`, bn: `${t.code}। আবার খুলতে উত্তর দিন।` }, "system", "/app/support");
   audit("ticket.update", "ticket", t.code, { detail: JSON.stringify(p) });
+}
+
+/** Server tickets: status and owner changes become ticket actions (EP-127); a higher priority is an escalation. */
+async function serverSetTicket(id: string, p: Partial<Pick<Ticket, "status" | "priority" | "assignee">>) {
+  const t = st().tickets.find((x) => x.id === id);
+  if (p.assignee) return serverTicketAction(id, { action: "assign" });
+  if (p.status === "resolved") return serverTicketAction(id, { action: "resolve", note: "Resolved by support" });
+  if (p.status === "closed") return serverTicketAction(id, { action: "close" });
+  if (p.status === "pending") return serverTicketAction(id, { action: "wait" });
+  if (p.status === "open") return serverTicketAction(id, { action: t && ["resolved", "closed"].includes(t.status) ? "reopen" : "assign" });
+  const rank = { low: 0, normal: 1, high: 2, urgent: 3 };
+  if (p.priority && t && rank[p.priority] > rank[t.priority]) return serverTicketAction(id, { action: "escalate", note: `Priority raised to ${p.priority}` });
 }

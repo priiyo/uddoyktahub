@@ -1,4 +1,5 @@
 "use client";
+import { syncTickets, useServerSync } from "@/services/server-sync";
 import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -23,6 +24,8 @@ function Inner() {
   const { tx, rel, bdt } = useI18n();
   const { user } = useSession();
   const st = useApp();
+  const syncRole = useApp((x) => x.session.role);
+  useServerSync(syncTickets, [syncRole]);
   const sp = useSearchParams();
   const [tab, setTab] = useState<"mine" | "open" | "pending" | "done">("open");
   const [sel, setSel] = useState<string | null>(sp.get("t"));

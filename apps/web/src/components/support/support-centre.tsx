@@ -1,4 +1,5 @@
 "use client";
+import { syncTickets, useServerSync } from "@/services/server-sync";
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, Check, ChevronDown, CreditCard, GraduationCap, LifeBuoy, Package, Plus, Search, ThumbsUp, UserRound, Wrench, X, HelpCircle } from "lucide-react";
@@ -87,6 +88,8 @@ export function SupportCentre() {
   const { tx, L, rel, num, lang } = useI18n();
   const { user } = useSession();
   const st = useApp();
+  const syncRole = useApp((x) => x.session.role);
+  useServerSync(syncTickets, [syncRole]);
   const reduce = useReducedMotion();
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<Article["category"] | "all">("all");
