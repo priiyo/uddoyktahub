@@ -29,8 +29,8 @@ export function guard(action: string, opts: { roles?: RoleCode[]; ownerIds?: (st
 }
 
 /** Append-only audit trail (FR-ADM-005, FR-GOV-*) – simulated, stored in the browser. */
-export function audit(action: string, entity: string, entityId: string, opts: { severity?: AuditEvent["severity"]; detail?: string } = {}) {
-  const a = actor();
+export function audit(action: string, entity: string, entityId: string, opts: { severity?: AuditEvent["severity"]; detail?: string; system?: boolean } = {}) {
+  const a = opts.system ? { id: "SYSTEM", role: "SYSTEM" as const, orgId: undefined } : actor();
   useApp.getState().add("audit", {
     id: uid("ae"),
     at: new Date().toISOString(),

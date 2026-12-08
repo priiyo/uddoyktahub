@@ -11,7 +11,7 @@ import collections, datetime, glob, json, os, re, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 AUD = os.path.join(ROOT, "docs", "audit")
 DATA = os.path.join(AUD, "data")
-NOW = datetime.datetime.utcnow().strftime("%d %b %Y %H:%M UTC")
+NOW = datetime.datetime.now(datetime.UTC).strftime("%d %b %Y %H:%M UTC")
 
 e2e_path = sys.argv[1]
 sweep = json.load(open(sys.argv[2])) if len(sys.argv) > 2 and os.path.exists(sys.argv[2]) else None
@@ -79,15 +79,18 @@ DASH = [("D01", "Visitor / public home"), ("D02", "Entrepreneur home"), ("D03", 
         ("D17", "Campaigns / leads (App F only)"), ("D18", "Platform admin"), ("D19", "Auditor"), ("D20", "Analytics")]
 
 BLOCKED = [
-    ("FR-ORD-007 seller response window (auto-expiry of unanswered paid orders)", "Window length is a business decision; decline-with-reason is built (BUG-018), auto-expiry is not."),
     ("Real PSP, SMS and email delivery", "External services are out of prototype scope (AP-22). All are simulated and labelled DEMO; callbacks, outbox and duplicates are tested."),
     ("Server-side security", "Frontend-only prototype. Service-layer and record checks are simulated in the browser (BUG-033..036); a backend must repeat them."),
     ("Real AI provider (FR-AI-003/006 filtering, redaction)", "AI is canned sample text. Labelling, logging, never-auto-apply and quota are tested."),
-    ("Dispute timelines and evidence rules", "Policy not approved; shown as working assumptions."),
     ("Mentorship and incubation rules (AP-05), incubation scoring weights", "Appendix-only features; built as labelled working assumptions."),
-    ("VAT treatment and fee/pricing values", "Sample values (commission 10%, plans 499/999/1,999); need finance/tax advice."),
-    ("Seller verification gate for studio offers (BR-003)", "Now enforced (BUG-031). Confirm you want Mitu's sample offer to wait for her verification in the demo story."),
     ("Logo change", "On hold by your instruction; not touched."),
+]
+DECIDED = [
+    ("FR-ORD-007 seller response window", "Decided 08 Dec 2026: 48 hours. Built: unanswered paid orders expire, are cancelled with a refund request for Finance, both sides notified, audited (POL-ORD-01..03)."),
+    ("Dispute timelines", "Decided 08 Dec 2026: open until 7 days after delivery; seller replies within 3 days, overdue replies alert operations. Built and tested (POL-DSP-01..04). Evidence rules and the decision stay with operations."),
+    ("VAT, fee and plan values", "Decided 08 Dec 2026: stay as labelled sample values (10% commission, 499/999/1,999). No change."),
+    ("BR-003 effect on Mitu's sample offer", "Decided 08 Dec 2026: keep as is; her offer waits for seller verification."),
+    ("Merge and go live", "Approved 08 Dec 2026: audit branch merged to main and deployed."),
 ]
 NOT_TESTED = [
     "Cross-browser (Firefox, Safari) and real phones: only Chrome (desktop and emulated widths) was used.",
@@ -138,6 +141,7 @@ PH = [("1 Inventory", "Done"), ("2 Registration, verification, login, profile", 
       ("8 Authorization and security (simulated)", "Done"), ("9 Responsive, visual, animation", "Done" if sweep else "Partly done (see AUDIT_PROGRESS)"), ("10 Technical checks, regression", "Done")]
 lines += [f"| {a} | {b} |" for a, b in PH]
 lines += ["\n## BLOCKED (needs your decision or outside scope)\n"] + [f"- **{a}**: {b}" for a, b in BLOCKED]
+lines += ["\n## DECIDED by the project owner (08 Dec 2026)\n"] + [f"- **{a}**: {b}" for a, b in DECIDED]
 lines += ["\n## NOT TESTED\n"] + [f"- {x}" for x in NOT_TESTED]
 w("AUDIT_MASTER_CHECKLIST.md", "\n".join(lines) + "\n")
 

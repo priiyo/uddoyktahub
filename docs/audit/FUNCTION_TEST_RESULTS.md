@@ -1,8 +1,8 @@
 # Function test results
 
-Generated 08 Dec 2026 02:33 UTC. Source: final run of the whole Playwright suite on the production build (`full3.json`). Each row is one test case; most check several sub-functions (validation, state change, feedback, persistence).
+Generated 08 Dec 2026 05:45 UTC. Source: final run of the whole Playwright suite on the production build (`full4.json`). Each row is one test case; most check several sub-functions (validation, state change, feedback, persistence).
 
-Totals: 164 test cases. PASS 164, FAIL 0, NOT TESTED 0.
+Totals: 172 test cases. PASS 172, FAIL 0, NOT TESTED 0.
 
 
 ## Academy
@@ -208,6 +208,19 @@ Totals: 164 test cases. PASS 164, FAIL 0, NOT TESTED 0.
 | PASS | ADM-CFG-01 configuration validates ranges, saves with audit, and OTP validity drives the login message | audit-platform.spec.ts |  |
 | PASS | ADM-TAX-01 categories: add, refuse duplicate, hide stops it in the offer editor | audit-platform.spec.ts |  |
 | PASS | ADM-SES-01 idle session ends after the configured minutes | audit-platform.spec.ts |  |
+
+## audit-policy.spec.ts
+
+| Status | Test case | Spec | Note |
+|---|---|---|---|
+| PASS | POL-ORD-01 paid order unanswered for 49 h expires: cancelled, refund requested, both notified, audited | audit-policy.spec.ts |  |
+| PASS | POL-ORD-02 within the window both sides see the deadline and the seller can still start | audit-policy.spec.ts |  |
+| PASS | POL-ORD-03 the service refuses to start an order whose window has passed (even before the sweep runs) | audit-policy.spec.ts |  |
+| PASS | POL-DSP-01 delivered 8 days ago: window closed in UI and refused by the service | audit-policy.spec.ts |  |
+| PASS | POL-DSP-02 buyer opens within the window, seller replies before the deadline, buyer is told | audit-policy.spec.ts |  |
+| PASS | POL-DSP-03 only the order's seller can reply; a stranger cannot open a dispute | audit-policy.spec.ts |  |
+| PASS | POL-DSP-04 seller reply overdue after 3 days: operations alerted once and shown in the queue | audit-policy.spec.ts |  |
+| PASS | POL-CFG-01 admin sees 48 h / 7 d / 3 d and a change applies to the deadline | audit-policy.spec.ts |  |
 
 ## Permissions and security
 

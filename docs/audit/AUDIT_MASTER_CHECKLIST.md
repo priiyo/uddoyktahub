@@ -1,13 +1,13 @@
 # Audit master checklist
 
-Generated 08 Dec 2026 02:33 UTC from test and crawler evidence in `docs/audit/data/`. Hierarchy: Platform > user class > dashboard > module > function > test case.
+Generated 08 Dec 2026 05:45 UTC from test and crawler evidence in `docs/audit/data/`. Hierarchy: Platform > user class > dashboard > module > function > test case.
 
 ## Coverage summary
 
 - User classes: 12 of 12 identified and exercised (crawler per role + tests)
 - Dashboards: 20 of 20 identified; 20 individually checked by `audit-dashboards.spec.ts`
 - Routes: 138 in the route list (110 static, 28 dynamic)
-- Automated function test cases: 164 (164 PASS, 0 FAIL, 0 NOT TESTED)
+- Automated function test cases: 172 (172 PASS, 0 FAIL, 0 NOT TESTED)
 - Interactive elements exercised by the crawler: 3838 across 12 roles (latest run per role)
 - Bugs: 38 found, 38 fixed, 37 retested by an automated test, 0 open
 
@@ -73,6 +73,7 @@ Each dashboard was opened by its owner role and checked for: load without errors
 | Business Studio | 4 | 4 | 0 | 0 |
 | Communication | 1 | 1 | 0 | 0 |
 | Administration | 3 | 3 | 0 | 0 |
+| audit-policy.spec.ts | 8 | 8 | 0 | 0 |
 | Permissions and security | 9 | 9 | 0 | 0 |
 | Original suite: commerce | 5 | 5 | 0 | 0 |
 | Original suite: finance | 6 | 6 | 0 | 0 |
@@ -95,15 +96,19 @@ Each dashboard was opened by its owner role and checked for: load without errors
 
 ## BLOCKED (needs your decision or outside scope)
 
-- **FR-ORD-007 seller response window (auto-expiry of unanswered paid orders)**: Window length is a business decision; decline-with-reason is built (BUG-018), auto-expiry is not.
 - **Real PSP, SMS and email delivery**: External services are out of prototype scope (AP-22). All are simulated and labelled DEMO; callbacks, outbox and duplicates are tested.
 - **Server-side security**: Frontend-only prototype. Service-layer and record checks are simulated in the browser (BUG-033..036); a backend must repeat them.
 - **Real AI provider (FR-AI-003/006 filtering, redaction)**: AI is canned sample text. Labelling, logging, never-auto-apply and quota are tested.
-- **Dispute timelines and evidence rules**: Policy not approved; shown as working assumptions.
 - **Mentorship and incubation rules (AP-05), incubation scoring weights**: Appendix-only features; built as labelled working assumptions.
-- **VAT treatment and fee/pricing values**: Sample values (commission 10%, plans 499/999/1,999); need finance/tax advice.
-- **Seller verification gate for studio offers (BR-003)**: Now enforced (BUG-031). Confirm you want Mitu's sample offer to wait for her verification in the demo story.
 - **Logo change**: On hold by your instruction; not touched.
+
+## DECIDED by the project owner (08 Dec 2026)
+
+- **FR-ORD-007 seller response window**: Decided 08 Dec 2026: 48 hours. Built: unanswered paid orders expire, are cancelled with a refund request for Finance, both sides notified, audited (POL-ORD-01..03).
+- **Dispute timelines**: Decided 08 Dec 2026: open until 7 days after delivery; seller replies within 3 days, overdue replies alert operations. Built and tested (POL-DSP-01..04). Evidence rules and the decision stay with operations.
+- **VAT, fee and plan values**: Decided 08 Dec 2026: stay as labelled sample values (10% commission, 499/999/1,999). No change.
+- **BR-003 effect on Mitu's sample offer**: Decided 08 Dec 2026: keep as is; her offer waits for seller verification.
+- **Merge and go live**: Approved 08 Dec 2026: audit branch merged to main and deployed.
 
 ## NOT TESTED
 

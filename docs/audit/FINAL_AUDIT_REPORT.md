@@ -1,6 +1,8 @@
 # UddoyktaHub prototype: A-to-Z functional audit, final report
 
-Run: 07 Dec 2026 23:33 UTC to 08 Dec 2026 ~02:40 UTC (overnight, autonomous). Branch `claude/project-thread-5w8n0m`. **Not merged to `main`**, so the live Vercel site does not have these fixes yet; merging needs your OK.
+Run: 07 Dec 2026 23:33 UTC to 08 Dec 2026 ~02:40 UTC (overnight, autonomous). Branch `claude/project-thread-5w8n0m`, merged to `main` on 08 Dec 2026 with your approval and deployed to https://uddoyktahub.vercel.app.
+
+**Update 08 Dec 2026 (after your decisions):** the 48-hour order response window and the dispute time limits are built and tested (8 new tests, section 4). The full suite is now 172 of 172.
 
 This is a frontend-only prototype. Everything below was tested in the browser against the simulated data layer. It says nothing about production-grade security: a real backend must repeat every access check.
 
@@ -11,7 +13,7 @@ This is a frontend-only prototype. Everything below was tested in the browser ag
 | User classes (SRS 2.3) | 12 | 12 | each crawled + role tests |
 | Dashboards D01-D20 | 20 | 20 | D08/D17 are App F-only labelled placeholders |
 | Routes | 138 (110 static, 28 dynamic) | 135 opened in sweeps | 3 dynamic routes not reached by the sweep crawler (article detail, order cancel, RFQ quote); covered by tests instead |
-| Automated test cases | 164 | 164 | 13 spec files |
+| Automated test cases | 172 | 172 | 14 spec files (8 added for your 08 Dec decisions) |
 | Interactive controls clicked by crawler | 3,838 | 3,838 | every button/link/tab per page, per role |
 | End-to-end journeys | 8 (J1-J8) | 8 | |
 | Seed integrity checks | 563 | 563 | 0 issues |
@@ -22,9 +24,9 @@ This is a frontend-only prototype. Everything below was tested in the browser ag
 
 | Status | Count |
 |---|---|
-| PASS | 164 automated test cases (plus all crawler, integrity, probe and sweep checks) |
+| PASS | 172 automated test cases (plus all crawler, integrity, probe and sweep checks) |
 | FAIL | 0 at the final run |
-| BLOCKED | 9 items (section 5) |
+| BLOCKED | 5 items, all outside prototype scope (section 5); 4 business items decided by you on 08 Dec |
 | NOT TESTED | 7 areas (section 6) |
 
 Crawler outcomes that were not a clean response (NO-RESPONSE / CLICK-FAILED) were triaged one by one: pre-selected tabs, active filters, locked published forms, continuously animated cards and the wallet flag that is locked by design (BR-012). None was a defect after triage. Details in `FUNCTION_TEST_RESULTS.md`.
@@ -54,22 +56,24 @@ Full list with steps, cause, files and retest evidence: `BUG_REGISTER.md` and `B
 
 ## 4. Behaviour changes you should know about
 
+- **Your decision, FR-ORD-007 (48 hours):** a seller must start or decline a paid order within 48 hours. Both sides see the deadline on the order. If nobody acts, the order expires: it is cancelled by the system, a refund request goes to Finance (no money moves), both sides are notified and it is audited. The service also refuses a late "start". Admins can change the hours in Configuration (the SRS says "configured window").
+- **Your decision, disputes (7 days / 3 days):** a buyer or seller can open a dispute until 7 days after delivery. After that the order page says the window has closed and the service refuses. When a dispute opens, the seller must reply within 3 days. The seller has a reply box on the dispute page, and the buyer and ops see the deadline. If it passes, operations are alerted once and the queue shows "Seller reply overdue". Operations still make the decision. Both numbers are in Configuration.
+- **Your decision, values:** commission, plan prices and VAT stay as labelled sample values. Mitu's offer keeps waiting for verification (BR-003 unchanged).
+
 - **BR-003 is now enforced.** Ops cannot approve a listing until the seller's verification is approved. The seed now has approved verifications for every seller with a live listing, and a pending one for Mitu, so **Mitu's sample offer waits for verification** in the demo story.
 - Records are now private to their owners and organizations. An institution admin who opens another org's cohort gets a "Switch to {org}" button if they belong to that org.
 - Admin settings now take effect: the AI daily quota (FR-AI-005), the OTP expiry and the idle session timeout.
 - Order detail and all two-column pages no longer scroll sideways at tablet and laptop widths, and the app header fits at 768 px.
 
-## 5. BLOCKED (needs your decision or is outside prototype scope)
+## 5. BLOCKED (outside prototype scope)
 
-1. FR-ORD-007 seller response window: how long before an unanswered paid order expires. Decline with reason is built; auto-expiry is not.
-2. Real PSP, SMS and email delivery: out of scope (AP-22). All simulated and labelled DEMO.
-3. Server-side security: frontend-only prototype. A backend must repeat every check.
-4. Real AI provider (filtering, redaction): AI is sample text. Labels, logging, never-auto-apply and quota are tested.
-5. Dispute timelines and evidence rules: shown as working assumptions.
-6. Mentorship and incubation rules (AP-05), incubation scoring weights: labelled working assumptions.
-7. VAT treatment, fee and plan values: sample values (10% commission, 499/999/1,999).
-8. BR-003 effect on Mitu's sample offer: please confirm you want it to wait for verification.
-9. Logo change: on hold by your instruction; not touched.
+1. Real PSP, SMS and email delivery: out of scope (AP-22). All simulated and labelled DEMO.
+2. Server-side security: frontend-only prototype. A backend must repeat every check.
+3. Real AI provider (filtering, redaction): AI is sample text. Labels, logging, never-auto-apply and quota are tested.
+4. Mentorship and incubation rules (AP-05), incubation scoring weights: labelled working assumptions.
+5. Logo change: on hold by your instruction; not touched.
+
+Decided by you on 08 Dec 2026 and closed: seller response window (48 h, built), dispute limits (7 days / 3 days, built), sample values kept, BR-003 kept for Mitu, merge and go live.
 
 ## 6. NOT TESTED
 
@@ -83,9 +87,8 @@ Full list with steps, cause, files and retest evidence: `BUG_REGISTER.md` and `B
 
 ## 7. Remaining work
 
-- Your decisions on the 9 BLOCKED items.
-- Your OK to merge the branch to `main` (this deploys to the live site).
 - Optional next audit round: cross-browser, axe accessibility, native Bangla review.
+- Mentorship/incubation rules (AP-05) when you are ready to decide them.
 
 ## 8. Files
 

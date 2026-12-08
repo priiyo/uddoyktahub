@@ -215,7 +215,7 @@ export const flags: FeatureFlag[] = [
   { key: "wallet", label: { en: "Wallet / escrow / payouts", bn: "ওয়ালেট / এসক্রো / পেআউট" }, enabled: false, scope: "global", note: "Out of MVP scope (BR-012, C-02). Cannot be enabled." },
 ];
 
-export const configSeed: PlatformConfig = { commissionPct: 10, vatPct: 15, otpTtlSec: 300, sessionMinutes: 30, maxUploadMb: 10, aiQuotaPerDay: 20, pendingFeeChange: { value: 9, by: "u_shirin", at: daysFromNow(-1) } };
+export const configSeed: PlatformConfig = { commissionPct: 10, vatPct: 15, otpTtlSec: 300, sessionMinutes: 30, maxUploadMb: 10, aiQuotaPerDay: 20, sellerResponseHours: 48, disputeWindowDays: 7, disputeReplyDays: 3, pendingFeeChange: { value: 9, by: "u_shirin", at: daysFromNow(-1) } };
 
 export const campaigns: Campaign[] = [
   { id: "cp1", name: "Eid gifting – sellers", channel: "email", audience: "Sellers in craft & food", status: "running", sent: 1840, opened: 1012, converted: 96, startAt: daysFromNow(-3) },

@@ -1,6 +1,7 @@
 import { useApp } from "@/store";
 import { renderTemplate } from "@/services/templates";
-import { actor, audit, latency, nextCode, notify, outbox } from "./core";
+import { actor, audit, guard, latency, nextCode, notify, outbox } from "./core";
+import { canOpenDispute, respondBy, runPolicySweep } from "./policy";
 import { daysFromNow, uid } from "@/lib/utils";
 import type { Listing, Order, OrderStatus, Payment, Pkg, RFQ } from "@/data/types";
 
@@ -89,6 +90,9 @@ export function applyOrderPaid(pay: Payment) {
 export function orderAction(orderId: string, action: string, note?: string, files?: string[]) {
   const s = st();
   const o = s.orders.find((x) => x.id === orderId)!;
+  // FR-ORD-007 (Boss decision 08 Dec 2026): a paid order not accepted or declined within the window has expired.
+  const rb = respondBy(o);
+  if (rb && Date.now() > rb.getTime()) { runPolicySweep(); throw new Error("ORDER_EXPIRED"); }
   const t = TRANSITIONS[o.status].find((x) => x.action === action);
   if (!t) throw new Error("Transition not allowed");
   // The service enforces who may act, not only the UI (FR-ORD-006 valid transitions; DEMO, front-end only).
@@ -115,6 +119,10 @@ export function addOrderNote(orderId: string, note: string) {
 export function raiseDispute(orderId: string, reason: string, detail: string) {
   const s = st();
   const o = s.orders.find((x) => x.id === orderId)!;
+  // UC-10: buyer or seller of the order may open a dispute, within 7 days after delivery (Boss decision 08 Dec 2026).
+  guard("dispute.open", { ownerIds: [o.buyerId, o.sellerId], entityId: o.code });
+  const can = canOpenDispute(o);
+  if (!can.ok) { audit("dispute.open_refused", "order", o.code, { severity: "notice", detail: can.reason }); throw new Error(can.reason === "window" ? "DISPUTE_WINDOW_CLOSED" : "DISPUTE_NOT_ALLOWED"); }
   const code = nextCode("DSP-2026", s.disputes);
   s.add("disputes", { id: uid("dsp"), code, orderId, raisedBy: actor().id, reason, detail, status: "open", createdAt: now(), notes: [] });
   s.patch("orders", orderId, { status: "disputed", timeline: pushTimeline(o, "disputed", reason) });

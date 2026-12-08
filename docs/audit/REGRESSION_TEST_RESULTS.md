@@ -1,6 +1,6 @@
 # Regression test results
 
-Generated 08 Dec 2026 02:33 UTC. Full suite (original 21 tests + all audit specs) on the production build (`next build` + `next start`), after all fixes.
+Generated 08 Dec 2026 05:45 UTC. Full suite (original 21 tests + all audit specs) on the production build (`next build` + `next start`), after all fixes.
 
 | Spec | Tests | PASS | FAIL |
 |---|---|---|---|
@@ -13,11 +13,12 @@ Generated 08 Dec 2026 02:33 UTC. Full suite (original 21 tests + all audit specs
 | audit-market.spec.ts | 8 | 8 | 0 |
 | audit-modules.spec.ts | 8 | 8 | 0 |
 | audit-platform.spec.ts | 8 | 8 | 0 |
+| audit-policy.spec.ts | 8 | 8 | 0 |
 | audit-security.spec.ts | 9 | 9 | 0 |
 | commerce.spec.ts | 5 | 5 | 0 |
 | finance.spec.ts | 6 | 6 | 0 |
 | platform.spec.ts | 10 | 10 | 0 |
-| **Total** | **164** | **164** | **0** |
+| **Total** | **172** | **172** | **0** |
 
 ## Other regression checks
 

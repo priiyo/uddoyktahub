@@ -1,6 +1,6 @@
 # Bug register
 
-Generated 08 Dec 2026 02:33 UTC from `docs/audit/data/bugs.json`. 38 bugs: CRITICAL 0, HIGH 8, MEDIUM 16, LOW 14. Fixed 38; open 0.
+Generated 08 Dec 2026 05:45 UTC from `docs/audit/data/bugs.json`. 38 bugs: CRITICAL 0, HIGH 8, MEDIUM 16, LOW 14. Fixed 38; open 0.
 
 | ID | Severity | Status | Module | Function | Route |
 |---|---|---|---|---|---|

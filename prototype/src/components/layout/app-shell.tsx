@@ -1,6 +1,7 @@
 "use client";
 import "@/lib/test-hooks";
 import { ensureLiveSchedule } from "@/services/live";
+import { runPolicySweep } from "@/services/policy";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -191,6 +192,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const db = useApp();
   // Give sample live lessons a stored schedule once, before any page clones course data (DEMO).
   useEffect(() => { if (hydrated) ensureLiveSchedule(); }, [hydrated]);
+  // Order response window and dispute reply deadlines (FR-ORD-007/012, Boss decision 08 Dec 2026). Checked on load and every minute.
+  useEffect(() => {
+    if (!hydrated) return;
+    runPolicySweep();
+    const t = setInterval(() => runPolicySweep(), 60_000);
+    return () => clearInterval(t);
+  }, [hydrated]);
   const { session, user, role } = useSession();
   const pathname = usePathname();
   const router = useRouter();

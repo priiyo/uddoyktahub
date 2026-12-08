@@ -1,14 +1,20 @@
 # Audit progress and resume checkpoint
 
-Started 07 Dec 2026 23:33 UTC (overnight autonomous run). Branch `claude/project-thread-5w8n0m` (not merged to `main`; `main` auto-deploys to Vercel).
+Started 07 Dec 2026 23:33 UTC (overnight autonomous run). Branch `claude/project-thread-5w8n0m`, merged to `main` 08 Dec 2026 (auto-deploys to Vercel).
 
 ## Final checkpoint (08 Dec 2026 ~02:40 UTC)
 
 - All 10 phases completed.
 - Last completed: Phase 9 (responsive sweep at 360/390/768/1024/1440 px EN and 360 px Bangla, reduced motion) and Phase 10 (full regression on the production build).
 - Open bugs: 0 (38 found, 38 fixed and retested).
-- Blocked items: 9, listed in `FINAL_AUDIT_REPORT.md` and `AUDIT_MASTER_CHECKLIST.md`. They need a business decision or are outside prototype scope.
+- Blocked items: 5 (outside prototype scope), listed in `FINAL_AUDIT_REPORT.md` and `AUDIT_MASTER_CHECKLIST.md`. They need a business decision or are outside prototype scope.
 - Next task if resumed: none required. Optional: Firefox/Safari pass, axe accessibility scan, native Bangla review.
+
+## Update 08 Dec 2026 (your decisions)
+
+- Built FR-ORD-007 48-hour expiry and dispute limits (7 days after delivery, seller reply in 3 days): `src/services/policy.ts`, order, dispute, ops disputes and configuration pages; tests `e2e/audit-policy.spec.ts` (8/8).
+- Full suite 172/172 on the production build; sweep 360 EN/BN and 768 clean after the change.
+- Merged to `main` and deployed.
 
 ## Phase log
 

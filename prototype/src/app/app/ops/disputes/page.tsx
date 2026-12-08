@@ -19,6 +19,7 @@ import { toast } from "@/components/ui/toast";
 import { disputeNote, resolveDispute } from "@/services/ops";
 import { isReadOnly } from "@/lib/rbac";
 import { cn } from "@/lib/utils";
+import { disputeReplyDays, disputeWindowDays, sellerReplyBy } from "@/services/policy";
 
 /** X-04 Dispute handling (FR-ORD-010, WF-09). Resolution for the buyer creates a refund request for Finance; it never moves money itself. */
 export default function Disputes() {
@@ -43,7 +44,7 @@ export default function Disputes() {
       <Tabs id="dsp" value={tab} onChange={(t) => { setTab(t); setSel(null); }} tabs={[{ value: "open", label: tx("Open", "খোলা"), count: st.disputes.filter((x) => x.status === "open" || x.status === "investigating").length }, { value: "done", label: tx("Resolved", "নিষ্পত্তি") }]} />
       {rows.length === 0 || !d || !o ? <EmptyState title={tx("No disputes here", "এখানে কোনো বিরোধ নেই")} /> : (
         <div className="mt-4 grid gap-4 lg:grid-cols-[300px_1fr]">
-          <ul className="space-y-2">{rows.map((x) => <li key={x.id}><button onClick={() => setSel(x.id)} className={cn("w-full rounded-lg border p-3 text-left", d.id === x.id ? "border-brand-500 bg-brand-50/50" : "border-line bg-surface hover:bg-ink-50")}><div className="flex items-center justify-between gap-2"><b className="text-[13.5px] font-medium text-ink-900">{x.code}</b><StatusBadge status={x.status} /></div><p className="text-[12.5px] text-ink-600">{x.reason}</p><p className="text-[12px] text-ink-400">{rel(x.createdAt)}</p></button></li>)}</ul>
+          <ul className="space-y-2">{rows.map((x) => <li key={x.id}><button onClick={() => setSel(x.id)} className={cn("w-full rounded-lg border p-3 text-left", d.id === x.id ? "border-brand-500 bg-brand-50/50" : "border-line bg-surface hover:bg-ink-50")}><div className="flex items-center justify-between gap-2"><b className="text-[13.5px] font-medium text-ink-900">{x.code}</b><StatusBadge status={x.status} /></div><p className="text-[12.5px] text-ink-600">{x.reason}</p><p className="text-[12px] text-ink-400">{rel(x.createdAt)}</p>{(x.status === "open" || x.status === "investigating") && !x.sellerRespondedAt && Date.now() > sellerReplyBy(x).getTime() && <span className="mt-1 inline-block rounded bg-danger-50 px-1.5 text-[11px] font-semibold text-danger-700">{tx("Seller reply overdue", "বিক্রেতার উত্তর বিলম্বিত")}</span>}</button></li>)}</ul>
           <div className="space-y-4">
             <Card className="p-5">
               <div className="flex flex-wrap items-center gap-2"><Scale className="h-5 w-5 text-ink-500" /><p className="text-[17px] font-semibold text-ink-900">{d.code} · {d.reason}</p><StatusBadge status={d.status} /></div>
@@ -55,6 +56,7 @@ export default function Disputes() {
                 { k: tx("Buyer", "ক্রেতা"), v: name(o.buyerId) },
                 { k: tx("Seller", "বিক্রেতা"), v: name(o.sellerId) },
                 { k: tx("Assignee", "দায়িত্বপ্রাপ্ত"), v: name(d.assignee) },
+                { k: tx("Seller reply", "বিক্রেতার উত্তর"), v: <span data-testid="ops-reply-status">{d.sellerRespondedAt ? tx(`Replied ${dateTime(d.sellerRespondedAt)}`, `উত্তর ${dateTime(d.sellerRespondedAt)}`) : Date.now() > sellerReplyBy(d).getTime() ? <span className="text-danger-700">{tx(`Overdue since ${dateTime(sellerReplyBy(d).toISOString())}`, `${dateTime(sellerReplyBy(d).toISOString())} থেকে বিলম্বিত`)}</span> : tx(`Due by ${dateTime(sellerReplyBy(d).toISOString())}`, `${dateTime(sellerReplyBy(d).toISOString())}-এর মধ্যে`)}</span> },
               ]} /></div>
             </Card>
             <div className="grid gap-4 md:grid-cols-2">
@@ -72,7 +74,7 @@ export default function Disputes() {
                 <Button onClick={() => { setRes("resolved_buyer"); setAmt(o.amount); }}>{tx("Resolve for buyer (refund)", "ক্রেতার পক্ষে (রিফান্ড)")}</Button>
               </Card>
             )}
-            <SimNotice>{tx("Dispute timelines and evidence rules are working assumptions pending policy approval.", "বিরোধের সময়সীমা ও প্রমাণের নিয়ম নীতিমালা অনুমোদন পর্যন্ত কার্যকর অনুমান।")}</SimNotice>
+            <SimNotice>{tx(`Time limits decided by the project owner (08 Dec 2026): a dispute can be opened until ${disputeWindowDays()} days after delivery, and the seller must reply within ${disputeReplyDays()} days. Evidence rules and the decision itself stay with operations.`, `প্রকল্প মালিকের সিদ্ধান্ত (০৮ ডিসেম্বর ২০২৬): ডেলিভারির ${disputeWindowDays()} দিন পর্যন্ত বিরোধ খোলা যায়, এবং বিক্রেতাকে ${disputeReplyDays()} দিনের মধ্যে উত্তর দিতে হয়। প্রমাণের নিয়ম ও সিদ্ধান্ত অপারেশনসের।`)}</SimNotice>
           </div>
         </div>
       )}

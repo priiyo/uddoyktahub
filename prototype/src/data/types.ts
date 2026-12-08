@@ -387,6 +387,10 @@ export type Dispute = {
   createdAt: string;
   assignee?: string;
   notes: { at: string; by: string; text: string }[];
+  /** Seller's first reply (Boss decision 08 Dec 2026: seller replies within 3 days). */
+  sellerRespondedAt?: string;
+  /** Set once when the seller reply deadline passed without a reply (ops were alerted). */
+  replyOverdueAt?: string;
 };
 
 export type Ticket = {
@@ -526,6 +530,12 @@ export type PlatformConfig = {
   sessionMinutes: number;
   maxUploadMb: number;
   aiQuotaPerDay: number;
+  /** FR-ORD-007 seller response window in hours (Boss decision 08 Dec 2026: 48). */
+  sellerResponseHours?: number;
+  /** FR-ORD-012 dispute window after delivery in days (Boss decision 08 Dec 2026: 7). */
+  disputeWindowDays?: number;
+  /** Seller reply deadline after a dispute opens, in days (Boss decision 08 Dec 2026: 3). */
+  disputeReplyDays?: number;
   pendingFeeChange?: { value: number; by: string; at: string };
   lastFeeDecision?: { value: number; from: number; by: string; at: string; approved: boolean; decidedBy: string; decidedAt: string };
   /** Admin-edited message templates (FR-COM-002); defaults live in data/templates.ts. */
