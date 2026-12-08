@@ -49,7 +49,7 @@ function Inner() {
             { key: "o", header: tx("Orders", "অর্ডার"), cell: (l) => num(l.orders), sort: (l) => l.orders, hideOnMobile: true },
             { key: "s", header: tx("Status", "অবস্থা"), cell: (l) => <StatusBadge status={l.status} /> },
             { key: "a", header: "", cell: (l) => <span className="flex justify-end gap-1" onClick={(e) => e.stopPropagation()}>
-              {(l.status === "published" || l.status === "suspended") && <Button size="sm" variant="ghost" aria-label={l.status === "published" ? tx("Pause", "বিরতি") : tx("Resume", "চালু")} onClick={() => { setListingPaused(l.id, l.status === "published"); toast.success(l.status === "published" ? tx("Listing paused", "লিস্টিং বিরতিতে") : tx("Listing live again", "লিস্টিং আবার সক্রিয়")); }}>{l.status === "published" ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}</Button>}
+              {(l.status === "published" || (l.status === "suspended" && l.pausedBySeller)) && <Button size="sm" variant="ghost" aria-label={l.status === "published" ? tx("Pause", "বিরতি") : tx("Resume", "চালু")} onClick={() => { setListingPaused(l.id, l.status === "published"); toast.success(l.status === "published" ? tx("Listing paused", "লিস্টিং বিরতিতে") : tx("Listing live again", "লিস্টিং আবার সক্রিয়")); }}>{l.status === "published" ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}</Button>}
               <Link href={`/app/sell/listings/${l.id}/edit`}><Button size="sm" variant="ghost" aria-label={tx("Edit", "সম্পাদনা")}><Pencil className="h-4 w-4" /></Button></Link></span> },
           ]} />
       </div>

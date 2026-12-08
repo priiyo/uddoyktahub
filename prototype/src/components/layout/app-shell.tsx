@@ -1,4 +1,5 @@
 "use client";
+import "@/lib/test-hooks";
 import { ensureLiveSchedule } from "@/services/live";
 import { useEffect, useState } from "react";
 import Link from "next/link";

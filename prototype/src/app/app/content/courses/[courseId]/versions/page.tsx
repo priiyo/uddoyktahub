@@ -10,6 +10,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/shared/status";
 import { EmptyState } from "@/components/ui/empty";
+import { canEditCourse } from "@/lib/access";
 import { toast } from "@/components/ui/toast";
 import { audit } from "@/services/core";
 
@@ -17,10 +18,12 @@ import { audit } from "@/services/core";
 export default function CourseVersions() {
   const { courseId } = useParams<{ courseId: string }>();
   const { tx, L, num, dateTime } = useI18n();
-  const { role } = useSession();
+  const { role, user, session } = useSession();
+  const who = { userId: user?.id, role, orgId: session.orgId };
   const st = useApp();
   const c = st.courses.find((x) => x.id === courseId);
   if (!c) return <EmptyState title={tx("Course not found", "কোর্স পাওয়া যায়নি")} />;
+  if (!canEditCourse(st, courseId, who)) return <EmptyState kind="lock" title={tx("Course not found", "কোর্স পাওয়া যায়নি")} body={tx("You can only see versions of courses you teach.", "শুধু নিজের কোর্সের সংস্করণ দেখতে পারবেন।")} />;
   const vs = st.courseVersions.filter((v) => v.courseId === c.id).sort((a, b) => b.version - a.version);
   return (
     <div>

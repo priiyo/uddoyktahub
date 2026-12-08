@@ -221,6 +221,8 @@ export type Listing = {
   hue: number;
   tags: string[];
   status: "draft" | "pending" | "published" | "changes" | "suspended";
+  /** True only when the seller paused it; a suspension by marketplace operations cannot be lifted by the seller (BR-004). */
+  pausedBySeller?: boolean;
   delivery: "online" | "onsite" | "both";
   createdAt: string;
   featured?: boolean;

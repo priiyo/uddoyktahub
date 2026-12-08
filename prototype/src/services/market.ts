@@ -181,3 +181,12 @@ export function publishOfferAsListing(offerId: string) {
   notify(o.ownerId, { en: "Your offer is live 🎉", bn: "আপনার অফার প্রকাশিত 🎉" }, o.title, "moderation", `/marketplace/${o.id}`);
   return id;
 }
+
+/** Who may see an order (FR-IAM-007 tenant isolation): its buyer or seller, colleagues in the buyer's organization, and
+ *  platform staff who handle orders (ops, support, admin, finance, auditor). Frontend simulation of a server-side check. */
+export function canViewOrder(o: { buyerId: string; sellerId: string; buyerOrgId?: string }, userId?: string | null, role?: string | null, orgId?: string | null) {
+  if (!userId) return false;
+  if (userId === o.buyerId || userId === o.sellerId) return true;
+  if (role && ["OPS", "SUP", "ADM", "FIN", "AUD"].includes(role)) return true;
+  return !!o.buyerOrgId && o.buyerOrgId === orgId && ["BUY", "SME", "INS"].includes(role ?? "");
+}

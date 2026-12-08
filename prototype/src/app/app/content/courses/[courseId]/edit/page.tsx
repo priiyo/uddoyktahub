@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Field, Input, Select, Textarea } from "@/components/ui/form";
 import { StatusBadge } from "@/components/shared/status";
 import { EmptyState } from "@/components/ui/empty";
+import { canEditCourse } from "@/lib/access";
 import { toast } from "@/components/ui/toast";
 import { audit, notify } from "@/services/core";
 import { lessonsOf } from "@/services/academy";
@@ -26,7 +27,8 @@ import type { Course, Lesson } from "@/data/types";
 export default function CourseEditor() {
   const { courseId } = useParams<{ courseId: string }>();
   const { tx, L, num, date } = useI18n();
-  const { role } = useSession();
+  const { role, user, session } = useSession();
+  const who = { userId: user?.id, role, orgId: session.orgId };
   const st = useApp();
   const c = st.courses.find((x) => x.id === courseId);
   const [d, setD] = useState<Course | null>(c ? structuredClone(c) : null);
@@ -37,6 +39,7 @@ export default function CourseEditor() {
   const [note, setNote] = useState("");
   useEffect(() => { if (c && !d) setD(structuredClone(c)); }, [c, d]);
   if (!c || !d) return <EmptyState title={tx("Course not found", "কোর্স পাওয়া যায়নি")} />;
+  if (!canEditCourse(st, courseId, who)) return <EmptyState kind="lock" title={tx("Course not found", "কোর্স পাওয়া যায়নি")} body={tx("You can only edit courses you teach.", "শুধু নিজের কোর্স সম্পাদনা করতে পারবেন।")} />;
   const waiting = role !== "ADM" && d.status === "review";
   const live = d.status === "published" && !editing;
   const ro = role === "AUD" || waiting || live;

@@ -11,6 +11,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Avatar } from "@/components/ui/avatar";
 import { EmptyState } from "@/components/ui/empty";
+import { canSeeCohort } from "@/lib/access";
 import { toast } from "@/components/ui/toast";
 import { attendanceRate, markAttendance } from "@/services/academy";
 import { audit } from "@/services/core";
@@ -27,7 +28,8 @@ const OPTS = [
 export default function Attendance() {
   const { cohortId } = useParams<{ cohortId: string }>();
   const { tx, L, num } = useI18n();
-  const { role } = useSession();
+  const { role, user, session } = useSession();
+  const who = { userId: user?.id, role, orgId: session.orgId };
   const st = useApp();
   const c = st.cohorts.find((x) => x.id === cohortId);
   const es = st.enrollments.filter((e) => e.cohortId === cohortId && e.status !== "withdrawn");
@@ -37,6 +39,7 @@ export default function Attendance() {
   const [cur, setCur] = useState(sessions[sessions.length - 1]);
   const ro = isReadOnly(role);
   if (!c) return <EmptyState title={tx("Cohort not found", "ব্যাচ পাওয়া যায়নি")} />;
+  if (!canSeeCohort(st, cohortId, who)) return <EmptyState kind="lock" title={tx("Cohort not found", "ব্যাচ পাওয়া যায়নি")} body={tx("This cohort belongs to another organization or trainer.", "এই ব্যাচ অন্য প্রতিষ্ঠান বা প্রশিক্ষকের।")} />;
   const label = { present: tx("Present", "উপস্থিত"), late: tx("Late", "দেরি"), absent: tx("Absent", "অনুপস্থিত") };
   function allPresent() {
     es.forEach((e) => !e.attendance[cur] && markAttendance(e.id, cur, "present"));

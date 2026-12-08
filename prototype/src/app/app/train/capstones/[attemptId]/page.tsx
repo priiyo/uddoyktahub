@@ -12,6 +12,7 @@ import { Field, Textarea } from "@/components/ui/form";
 import { Avatar } from "@/components/ui/avatar";
 import { StatusBadge } from "@/components/shared/status";
 import { EmptyState } from "@/components/ui/empty";
+import { canMarkSubmission } from "@/lib/access";
 import { toast } from "@/components/ui/toast";
 import { gradeSubmission } from "@/services/academy";
 import { useSession } from "@/hooks/use-session";
@@ -28,13 +29,15 @@ const RUBRIC = [
 export default function CapstoneReview() {
   const { attemptId } = useParams<{ attemptId: string }>();
   const { tx, L, num, dateTime } = useI18n();
-  const { role } = useSession();
+  const { role, user, session } = useSession();
+  const who = { userId: user?.id, role, orgId: session.orgId };
   const router = useRouter();
   const st = useApp();
   const s = st.submissions.find((x) => x.id === attemptId);
   const [marks, setMarks] = useState<Record<string, number>>({ customer: 20, offer: 20, price: 20, channel: 20 });
   const [fb, setFb] = useState(s?.feedback ?? "");
   if (!s) return <EmptyState title={tx("Capstone not found", "ক্যাপস্টোন পাওয়া যায়নি")} />;
+  if (!canMarkSubmission(st, attemptId, who)) return <EmptyState kind="lock" title={tx("Capstone not found", "ক্যাপস্টোন পাওয়া যায়নি")} body={tx("Only the course trainer can review this capstone.", "শুধু কোর্সের প্রশিক্ষক এই ক্যাপস্টোন দেখতে পারবেন।")} />;
   const u = st.users.find((x) => x.id === s.userId)!;
   const c = st.courses.find((x) => x.id === s.courseId)!;
   const total = Object.values(marks).reduce((a, b) => a + b, 0);

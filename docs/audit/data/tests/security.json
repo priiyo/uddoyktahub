@@ -1,0 +1,465 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/user/uddoyktahub/prototype/node_modules/@playwright/test/cli.js",
+      "test",
+      "e2e/audit-security.spec.ts",
+      "--reporter=json"
+    ],
+    "configFile": "/home/user/uddoyktahub/prototype/playwright.config.ts",
+    "rootDir": "/home/user/uddoyktahub/prototype/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/user/uddoyktahub/prototype/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/home/user/uddoyktahub/prototype/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/user/uddoyktahub/prototype/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/home/user/uddoyktahub/prototype/e2e",
+        "snapshotDir": "/home/user/uddoyktahub/prototype/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:3001",
+          "trace": "off",
+          "launchOptions": {
+            "executablePath": "/usr/bin/google-chrome"
+          },
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "audit-security.spec.ts",
+      "file": "audit-security.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "SEC service-layer authorization",
+          "file": "audit-security.spec.ts",
+          "line": 13,
+          "column": 6,
+          "specs": [
+            {
+              "title": "SEC-01 a learner cannot approve moderation, verify sellers, resolve disputes, suspend users or change config",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2950,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T01:38:02.444Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ce42f8b1b27a209935ff-ec352e32d5cda0387eb9",
+              "file": "audit-security.spec.ts",
+              "line": 14,
+              "column": 3
+            },
+            {
+              "title": "SEC-02 a tampered session role that the user does not hold is refused (role spoofing)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2577,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"not held\"\u001b[39m\nReceived string:    \u001b[31m\"role ENT\"\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"not held\"\u001b[39m\nReceived string:    \u001b[31m\"role ENT\"\u001b[39m\n    at /home/user/uddoyktahub/prototype/e2e/audit-security.spec.ts:36:110",
+                        "location": {
+                          "file": "/home/user/uddoyktahub/prototype/e2e/audit-security.spec.ts",
+                          "column": 110,
+                          "line": 36
+                        },
+                        "snippet": " \u001b[90m 34 |\u001b[39m     expect(\u001b[36mawait\u001b[39m call(page\u001b[33m,\u001b[39m \u001b[32m\"admin\"\u001b[39m\u001b[33m,\u001b[39m \u001b[32m\"setUserStatus\"\u001b[39m\u001b[33m,\u001b[39m [\u001b[32m\"u_farhan\"\u001b[39m\u001b[33m,\u001b[39m \u001b[32m\"suspended\"\u001b[39m\u001b[33m,\u001b[39m \u001b[32m\"spoof\"\u001b[39m]))\u001b[33m.\u001b[39mtoMatch(\u001b[35m/Not allowed/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 35 |\u001b[39m     expect(\u001b[36mawait\u001b[39m call(page\u001b[33m,\u001b[39m \u001b[32m\"billing\"\u001b[39m\u001b[33m,\u001b[39m \u001b[32m\"decideFee\"\u001b[39m\u001b[33m,\u001b[39m [\u001b[36mtrue\u001b[39m]))\u001b[33m.\u001b[39mtoMatch(\u001b[35m/Not allowed/\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 36 |\u001b[39m     expect(\u001b[36mawait\u001b[39m db(page\u001b[33m,\u001b[39m \u001b[32m`(s) => s.audit.filter((a) => a.action === \"access.denied\").slice(-1)[0].detail`\u001b[39m))\u001b[33m.\u001b[39mtoContain(\u001b[32m\"not held\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 37 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 38 |\u001b[39m   test(\u001b[32m\"SEC-03 finance actions need Finance: ops and auditor cannot approve refunds, settle, reconcile or change fees\"\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 39 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mas\u001b[39m(page\u001b[33m,\u001b[39m \u001b[32m\"u_arif\"\u001b[39m\u001b[33m,\u001b[39m \u001b[32m\"OPS\"\u001b[39m)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/uddoyktahub/prototype/e2e/audit-security.spec.ts",
+                            "column": 110,
+                            "line": 36
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"not held\"\u001b[39m\nReceived string:    \u001b[31m\"role ENT\"\u001b[39m\n\n  34 |     expect(await call(page, \"admin\", \"setUserStatus\", [\"u_farhan\", \"suspended\", \"spoof\"])).toMatch(/Not allowed/);\n  35 |     expect(await call(page, \"billing\", \"decideFee\", [true])).toMatch(/Not allowed/);\n> 36 |     expect(await db(page, `(s) => s.audit.filter((a) => a.action === \"access.denied\").slice(-1)[0].detail`)).toContain(\"not held\");\n     |                                                                                                              ^\n  37 |   });\n  38 |   test(\"SEC-03 finance actions need Finance: ops and auditor cannot approve refunds, settle, reconcile or change fees\", async ({ page }) => {\n  39 |     await as(page, \"u_arif\", \"OPS\");\n    at /home/user/uddoyktahub/prototype/e2e/audit-security.spec.ts:36:110"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T01:38:05.590Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/user/uddoyktahub/prototype/test-results/audit-security-SEC-service-be206-d-is-refused-role-spoofing-/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/uddoyktahub/prototype/e2e/audit-security.spec.ts",
+                        "column": 110,
+                        "line": 36
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "ce42f8b1b27a209935ff-b08499f976a9e2e39356",
+              "file": "audit-security.spec.ts",
+              "line": 29,
+              "column": 3
+            },
+            {
+              "title": "SEC-03 finance actions need Finance: ops and auditor cannot approve refunds, settle, reconcile or change fees",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2791,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T01:38:08.794Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ce42f8b1b27a209935ff-059edc83c9b1223b76bb",
+              "file": "audit-security.spec.ts",
+              "line": 38,
+              "column": 3
+            },
+            {
+              "title": "SEC-04 ownership: another seller cannot edit, submit or pause a listing; another trainer cannot grade; another user cannot answer a mentor request",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3450,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T01:38:11.886Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ce42f8b1b27a209935ff-d7be5d91abaab25874ba",
+              "file": "audit-security.spec.ts",
+              "line": 50,
+              "column": 3
+            },
+            {
+              "title": "SEC-05 a seller cannot lift a suspension made by operations (resume only what they paused)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2952,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T01:38:15.353Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ce42f8b1b27a209935ff-7ccbff7b1a8673ccda3c",
+              "file": "audit-security.spec.ts",
+              "line": 63,
+              "column": 3
+            },
+            {
+              "title": "SEC-06 order actions: the wrong party is refused by the service (BUG-019 regression)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2168,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T01:38:18.320Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ce42f8b1b27a209935ff-8233ab4281d9ec829ab6",
+              "file": "audit-security.spec.ts",
+              "line": 77,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "SEC route and record access",
+          "file": "audit-security.spec.ts",
+          "line": 87,
+          "column": 6,
+          "specs": [
+            {
+              "title": "SEC-07 direct URLs: signed-out users go to login; other roles get the restricted page",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5926,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T01:38:20.499Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ce42f8b1b27a209935ff-4f2efbf732b2b55fb629",
+              "file": "audit-security.spec.ts",
+              "line": 88,
+              "column": 3
+            },
+            {
+              "title": "SEC-08 another buyer's order, another org's cohort and another user's invoice are not shown",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4449,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T01:38:26.450Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ce42f8b1b27a209935ff-109a87c01da9e120b6d8",
+              "file": "audit-security.spec.ts",
+              "line": 100,
+              "column": 3
+            },
+            {
+              "title": "SEC-09 sign out clears the session and protected pages need sign-in again",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2176,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T01:38:30.917Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ce42f8b1b27a209935ff-c18d8588b6cba6764792",
+              "file": "audit-security.spec.ts",
+              "line": 117,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-08T01:38:01.713Z",
+    "duration": 31503.638,
+    "expected": 8,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

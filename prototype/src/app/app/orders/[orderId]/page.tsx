@@ -21,14 +21,14 @@ import { FileDrop } from "@/components/shared/file-drop";
 import { EmptyState } from "@/components/ui/empty";
 import { Celebrate } from "@/components/academy/celebrate";
 import { toast } from "@/components/ui/toast";
-import { addOrderNote, leaveReview, orderAction } from "@/services/market";
+import { addOrderNote, canViewOrder, leaveReview, orderAction } from "@/services/market";
 import { cn } from "@/lib/utils";
 
 
 function Detail() {
   const { orderId } = useParams<{ orderId: string }>();
   const { tx, L, bdt, num, date, dateTime, lang } = useI18n();
-  const { user, role } = useSession();
+  const { user, role, session } = useSession();
   const router = useRouter();
   const sp = useSearchParams();
   const st = useApp();
@@ -42,6 +42,7 @@ function Detail() {
   const [rcpt, setRcpt] = useState(false);
   useEffect(() => { if (sp.get("cancel") === "1") setDlg("cancel"); }, [sp]);
   if (!o) return <EmptyState title={tx("Order not found", "অর্ডার পাওয়া যায়নি")} action={<Link href="/app/orders"><Button size="sm">{tx("All orders", "সব অর্ডার")}</Button></Link>} />;
+  if (!canViewOrder(o, user?.id, role, session.orgId)) return <EmptyState kind="lock" title={tx("Order not found", "অর্ডার পাওয়া যায়নি")} body={tx("You can only open orders you are part of.", "শুধু নিজের অর্ডার খুলতে পারবেন।")} action={<Link href="/app/orders"><Button size="sm">{tx("All orders", "সব অর্ডার")}</Button></Link>} />;
   const isBuyer = user?.id === o.buyerId;
   const isSeller = user?.id === o.sellerId;
   const party_ok = isBuyer || isSeller;

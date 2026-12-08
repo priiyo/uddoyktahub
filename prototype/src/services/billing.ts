@@ -1,6 +1,6 @@
 import { useApp } from "@/store";
 import { renderTemplate } from "@/services/templates";
-import { actor, audit, latency, nextCode, notify, outbox } from "./core";
+import { actor, audit, latency, nextCode, notify, outbox, guard } from "./core";
 import { applyOrderPaid } from "./market";
 import { daysFromNow, uid } from "@/lib/utils";
 import { planPrice, PLANS } from "@/data/plans";
@@ -68,6 +68,7 @@ export function cancelSubscription(subId: string) {
 
 /** Blueprint addition (D13, status B): simulate a PSP status change arriving as a verified callback. */
 export function simulatePspEvent(paymentId: string, outcome: "succeeded" | "failed") {
+  guard("psp.simulate", { roles: ["FIN", "ADM"], entityId: paymentId });
   const s = st();
   const pay = s.payments.find((x) => x.id === paymentId)!;
   const updated: Payment = { ...pay, status: outcome, callbacks: [...pay.callbacks, { at: now(), event: `payment.${outcome}`, verified: true }] };
@@ -78,6 +79,7 @@ export function simulatePspEvent(paymentId: string, outcome: "succeeded" | "fail
 
 /** F-11: mark payments as matched against the PSP settlement file (DEMO). */
 export function reconcile(ids: string[]) {
+  guard("payment.reconcile", { roles: ["FIN"] });
   const s = st();
   ids.forEach((id) => s.patch("payments", id, { reconciled: true }));
   audit("reconciliation.match", "payment", `${ids.length} items`, { detail: ids.map((i) => s.payments.find((p) => p.id === i)?.code).join(", ") });
@@ -96,6 +98,7 @@ export function requestRefund(paymentId: string, amount: number, reason: string)
 
 /** F-12 checker step: the approver must not be the requester (BR maker-checker). */
 export function decideRefund(refundId: string, approve: boolean, note: string) {
+  guard("refund.decide", { roles: ["FIN"], entityId: refundId });
   const s = st();
   const r = s.refunds.find((x) => x.id === refundId)!;
   if (r.requestedBy === actor().id) throw new Error("maker-checker");
@@ -106,6 +109,7 @@ export function decideRefund(refundId: string, approve: boolean, note: string) {
 
 /** Simulated PSP refund execution. Money returns through the provider; the platform holds no balance. */
 export async function processRefund(refundId: string) {
+  guard("refund.process", { roles: ["FIN"], entityId: refundId });
   await latency(700);
   const s = st();
   const r = s.refunds.find((x) => x.id === refundId)!;
@@ -120,12 +124,14 @@ export async function processRefund(refundId: string) {
 
 /** F-13 maker step: propose a commission change; it waits for a second approver in X-09. */
 export function proposeFee(value: number) {
+  guard("fee.propose", { roles: ["FIN", "ADM"] });
   const s = st();
   s.setDb({ config: { ...s.config, pendingFeeChange: { value, by: actor().id, at: now() } } });
   audit("fee.change.proposed", "config", "commissionPct", { detail: `${s.config.commissionPct}% → ${value}% (awaiting checker)`, severity: "warning" });
 }
 
 export function decideFee(approve: boolean) {
+  guard("fee.decide", { roles: ["FIN", "ADM"] });
   const s = st();
   const p = s.config.pendingFeeChange;
   if (!p) return;
@@ -137,6 +143,7 @@ export function decideFee(approve: boolean) {
 
 /** F-14: settlement statements are records; hold/release and adjustments are audited. No payout is executed (AP-02). */
 export function setSettlementStatus(id: string, status: "scheduled" | "on_hold" | "processing" | "settled", note: string) {
+  guard("settlement.status", { roles: ["FIN"], entityId: id });
   const s = st();
   const x = s.settlements.find((y) => y.id === id)!;
   s.patch("settlements", id, { status, settledAt: status === "settled" ? now() : x.settledAt });
@@ -144,6 +151,7 @@ export function setSettlementStatus(id: string, status: "scheduled" | "on_hold" 
 }
 
 export function addAdjustment(id: string, amount: number, note: string) {
+  guard("settlement.adjust", { roles: ["FIN"], entityId: id });
   const s = st();
   const x = s.settlements.find((y) => y.id === id)!;
   s.patch("settlements", id, { net: x.net + amount });

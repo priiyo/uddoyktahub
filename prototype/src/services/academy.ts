@@ -1,5 +1,5 @@
 import { useApp } from "@/store";
-import { audit, latency, notify, nextCode } from "./core";
+import { audit, latency, notify, nextCode, guard } from "./core";
 import { uid } from "@/lib/utils";
 import type { Course } from "@/data/types";
 
@@ -92,6 +92,7 @@ export async function submitWork(userId: string, courseId: string, lessonId: str
 export function gradeSubmission(id: string, score: number, feedback: string, returned = false) {
   const st = useApp.getState();
   const s = st.submissions.find((x) => x.id === id)!;
+  guard("submission.grade", { roles: ["ADM"], ownerIds: [st.courses.find((c) => c.id === s.courseId)?.trainerId], entityId: id });
   st.patch("submissions", id, { status: returned ? "returned" : "graded", score, feedback });
   audit(returned ? "submission.return" : "submission.grade", "submission", id, { detail: `${score}` });
   notify(s.userId, { en: returned ? "Work returned for changes" : "Work graded", bn: returned ? "পরিবর্তনের জন্য ফেরত" : "মূল্যায়ন সম্পন্ন" }, { en: `Score ${score}/100. ${feedback}`, bn: `স্কোর ${score}/১০০। ${feedback}` }, "learning", "/app/learn");
@@ -117,6 +118,7 @@ export function attendanceRate(att: Record<string, string>) {
 }
 
 export function markAttendance(enrollmentId: string, session: string, value: "present" | "absent" | "late") {
+  guard("attendance.mark", { roles: ["TRN", "INS", "ADM"], entityId: enrollmentId });
   const st = useApp.getState();
   st.patch("enrollments", enrollmentId, (e) => ({ attendance: { ...e.attendance, [session]: value } }));
 }

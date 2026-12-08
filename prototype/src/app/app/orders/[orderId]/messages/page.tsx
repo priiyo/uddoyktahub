@@ -11,6 +11,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Avatar } from "@/components/ui/avatar";
 import { Input } from "@/components/ui/form";
+import { canViewOrder } from "@/services/market";
 import { EmptyState } from "@/components/ui/empty";
 import { notify, audit } from "@/services/core";
 import { uid, cn } from "@/lib/utils";
@@ -21,7 +22,7 @@ const OFF_PLATFORM = /(01[3-9]\d{8}|bkash|nagad|whatsapp|@gmail|send money)/i;
 export default function OrderMessages() {
   const { orderId } = useParams<{ orderId: string }>();
   const { tx, L, dateTime } = useI18n();
-  const { user } = useSession();
+  const { user, role, session } = useSession();
   const st = useApp();
   const o = st.orders.find((x) => x.id === orderId);
   const [text, setText] = useState("");
@@ -30,6 +31,7 @@ export default function OrderMessages() {
   const th = st.threads.find((t) => t.orderId === orderId);
   useEffect(() => { end.current?.scrollIntoView({ behavior: "smooth" }); }, [th?.messages.length]);
   if (!o || !user) return <EmptyState title={tx("Order not found", "অর্ডার পাওয়া যায়নি")} />;
+  if (!canViewOrder(o, user.id, role, session.orgId)) return <EmptyState kind="lock" title={tx("Order not found", "অর্ডার পাওয়া যায়নি")} />;
   const party = user.id === o.buyerId || user.id === o.sellerId;
   const other = st.users.find((u) => u.id === (user.id === o.buyerId ? o.sellerId : o.buyerId))!;
   function send(e: React.FormEvent) {

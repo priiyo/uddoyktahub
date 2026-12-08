@@ -1,5 +1,5 @@
 import { useApp } from "@/store";
-import { actor, audit, latency, notify } from "./core";
+import { actor, audit, guard, latency, notify } from "./core";
 import { uid } from "@/lib/utils";
 import type { Listing } from "@/data/types";
 
@@ -42,7 +42,11 @@ export function newListingDraft(userId: string, orgId: string): Listing {
 }
 
 export function saveListing(id: string, partial: Partial<Listing>) {
-  st().patch("listings", id, partial);
+  guard("listing.save", { roles: ["OPS", "ADM"], ownerIds: [st().listings.find((x) => x.id === id)?.sellerId], entityId: id });
+  // Status only changes through submit, moderation or pause; the one direct change allowed is withdrawing a pending review back to draft.
+  const cur = st().listings.find((x) => x.id === id);
+  const { status, pausedBySeller: _p, ...safe } = partial; // eslint-disable-line @typescript-eslint/no-unused-vars
+  st().patch("listings", id, status === "draft" && cur?.status === "pending" ? { ...safe, status } : safe);
 }
 
 /** FR-MKT-003: new or edited listings go to moderation before going public. */
@@ -50,12 +54,18 @@ export async function submitListing(id: string) {
   await latency(400);
   const s = st();
   const l = s.listings.find((x) => x.id === id)!;
-  s.patch("listings", id, { status: "pending" });
+  guard("listing.submit", { ownerIds: [l.sellerId], entityId: id });
+  if (l.status === "suspended" && !l.pausedBySeller) audit("listing.resubmit_after_suspension", "listing", id, { severity: "notice" });
+  s.patch("listings", id, { status: "pending", pausedBySeller: false });
   s.add("moderation", { id: uid("mod"), kind: "listing", refId: id, title: l.title.en, reason: "New or edited listing", reporter: actor().id, status: "pending", createdAt: now(), aiFlag: /whatsapp|bkash|01[3-9]\d{8}/i.test(l.description.en + l.summary.en) ? "Possible off-platform contact" : undefined });
   audit("listing.submit", "listing", id);
 }
 
 export function setListingPaused(id: string, paused: boolean) {
-  st().patch("listings", id, { status: paused ? "suspended" : "published" });
+  const l = st().listings.find((x) => x.id === id)!;
+  guard("listing.pause", { ownerIds: [l.sellerId], entityId: id });
+  // Seller may pause a live listing, and resume only a listing they paused themselves (ops suspensions stay until re-review).
+  if (paused ? l.status !== "published" : !(l.status === "suspended" && l.pausedBySeller)) { audit("listing.pause_denied", "listing", id, { severity: "warning" }); throw new Error("NOT_ALLOWED"); }
+  st().patch("listings", id, { status: paused ? "suspended" : "published", pausedBySeller: paused });
   audit(paused ? "listing.pause" : "listing.resume", "listing", id);
 }

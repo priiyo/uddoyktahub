@@ -1,0 +1,14 @@
+BLOCKED u_karim/BUY | another buyer's RFQ | /app/buy/rfqs/rfq1 | RFQ not found You can only open your organization's RFQs.
+BLOCKED u_priya/SEL | another seller's listing editor | /app/sell/listings/l_logo/edit | Listing not found It may belong to another seller. Back to l
+BLOCKED u_rahima/ENT | another entrepreneur's studio offer | /app/studio/offers/of_foreign | Business Studio Rahima's Nakshi Studio Saved 16 hours ago AI
+BLOCKED u_hasan/TRN | another trainer's course editor | /app/content/courses/c_found/edit | Course not found You can only edit courses you teach.
+BLOCKED u_hasan/TRN | another trainer's course versions | /app/content/courses/c_found/versions | Course not found You can only see versions of courses you te
+BLOCKED u_nusrat/INS | another organization's cohort | /app/institution/cohorts/ch_foreign | Cohort not found This cohort belongs to another organization
+BLOCKED u_nusrat/INS | another organization's cohort learners | /app/institution/cohorts/ch_foreign/learners | Cohort not found This cohort belongs to another organization
+BLOCKED u_hasan/TRN | another trainer's capstone | /app/train/capstones/sb4 | Capstone not found Only the course trainer can review this c
+BLOCKED u_hasan/TRN | another trainer's attendance | /app/train/cohorts/ch_foreign/attendance | Cohort not found This cohort belongs to another organization
+BLOCKED u_karim/SME | another buyer's order | /app/orders/ord2 | Order not found You can only open orders you are part of. Al
+BLOCKED u_karim/SME | another buyer's order messages | /app/orders/ord2/messages | Order not found
+BLOCKED u_karim/SME | another buyer's dispute page | /app/orders/ord2/dispute | Only the buyer or seller can open a dispute
+BLOCKED u_karim/SME | another buyer's cancel page | /app/orders/ord2/cancel | Order not found You can only open orders you are part of. Al
+BLOCKED u_karim/SME | another buyer's checkout | /app/checkout/ord2 | Order not found My orders

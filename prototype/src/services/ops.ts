@@ -1,6 +1,6 @@
 import { useApp } from "@/store";
 import { renderTemplate } from "@/services/templates";
-import { actor, audit, notify, outbox } from "./core";
+import { actor, audit, notify, outbox, guard } from "./core";
 import { publishOfferAsListing } from "./market";
 import { requestRefund } from "./billing";
 import type { Dispute, ModerationItem, Verification } from "@/data/types";
@@ -22,6 +22,7 @@ export function withdrawReview(kind: ModerationItem["kind"], refId: string) {
 
 /** X-01: decide a verification. Approving an org marks it verified; approving a seller unlocks the verified badge (FR-ORG-004, FR-MKT-001). */
 export function decideVerification(id: string, decision: Verification["status"], note: string) {
+  guard("verification.decide", { roles: ["OPS", "ADM"], entityId: id });
   const s = st();
   const v = s.verifications.find((x) => x.id === id)!;
   s.patch("verifications", id, { status: decision, reviewer: actor().id, note: note || undefined, decidedAt: now() });
@@ -43,6 +44,7 @@ export function moderationOwnerUnverified(m: ModerationItem) {
 }
 
 export function decideModeration(id: string, decision: ModerationItem["status"], note: string) {
+  guard("moderation.decide", { roles: ["OPS", "ADM"], entityId: id });
   const s = st();
   const m = s.moderation.find((x) => x.id === id)!;
   if (decision === "approved" && moderationOwnerUnverified(m)) {
@@ -61,7 +63,7 @@ export function decideModeration(id: string, decision: ModerationItem["status"],
   if (m.kind === "listing") {
     const l = s.listings.find((x) => x.id === m.refId);
     if (l) {
-      s.patch("listings", l.id, { status: decision === "approved" ? "published" : decision === "changes" ? "changes" : decision === "removed" || decision === "rejected" ? "suspended" : l.status });
+      s.patch("listings", l.id, { pausedBySeller: false, status: decision === "approved" ? "published" : decision === "changes" ? "changes" : decision === "removed" || decision === "rejected" ? "suspended" : l.status });
       notify(l.sellerId, decision === "approved" ? { en: "Listing approved and live", bn: "লিস্টিং অনুমোদিত ও সক্রিয়" } : { en: "Listing needs changes", bn: "লিস্টিংয়ে পরিবর্তন দরকার" }, { en: note || l.title.en, bn: note || l.title.bn }, "moderation", `/app/sell/listings/${l.id}/edit`);
     }
   }
@@ -71,7 +73,7 @@ export function decideModeration(id: string, decision: ModerationItem["status"],
   }
   if (m.kind === "report") {
     const l = s.listings.find((x) => x.id === m.refId);
-    if (l && decision === "removed") s.patch("listings", l.id, { status: "suspended" });
+    if (l && decision === "removed") s.patch("listings", l.id, { status: "suspended", pausedBySeller: false });
     if (m.reporter && m.reporter !== "SYSTEM") notify(m.reporter, { en: "Your report was reviewed", bn: "আপনার রিপোর্ট পর্যালোচনা হয়েছে" }, { en: decision === "removed" ? "Content was removed. Thank you." : "No violation found.", bn: decision === "removed" ? "কনটেন্ট সরানো হয়েছে। ধন্যবাদ।" : "কোনো লঙ্ঘন পাওয়া যায়নি।" }, "moderation");
   }
   audit(`moderation.${decision}`, m.kind, m.refId, { detail: note, severity: decision === "removed" ? "warning" : "info" });
@@ -79,6 +81,7 @@ export function decideModeration(id: string, decision: ModerationItem["status"],
 
 /** X-04: dispute handling. Resolving for the buyer opens a refund request for Finance (maker-checker); no money moves here. */
 export function disputeNote(id: string, text: string) {
+  guard("dispute.note", { roles: ["OPS", "ADM"], entityId: id });
   const s = st();
   const d = s.disputes.find((x) => x.id === id)!;
   s.patch("disputes", id, { notes: [...d.notes, { at: now(), by: actor().id, text }], status: d.status === "open" ? "investigating" : d.status, assignee: d.assignee ?? actor().id });
@@ -86,6 +89,7 @@ export function disputeNote(id: string, text: string) {
 }
 
 export function resolveDispute(id: string, outcome: Extract<Dispute["status"], "resolved_buyer" | "resolved_seller">, note: string, refundAmount?: number) {
+  guard("dispute.resolve", { roles: ["OPS", "ADM"], entityId: id });
   const s = st();
   const d = s.disputes.find((x) => x.id === id)!;
   const o = s.orders.find((x) => x.id === d.orderId)!;

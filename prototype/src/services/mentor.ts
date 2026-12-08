@@ -1,6 +1,6 @@
 import { useApp } from "@/store";
 import { renderTemplate } from "@/services/templates";
-import { audit, latency, notify, outbox } from "./core";
+import { audit, guard, latency, notify, outbox } from "./core";
 import { daysFromNow, uid } from "@/lib/utils";
 
 /** Mentorship is an appendix-only feature (no SRS FR). Working assumption AP-05: request → accept/decline → complete with notes. */
@@ -18,6 +18,7 @@ export async function requestSession(mentorId: string, menteeId: string, topic: 
 export function respondSession(id: string, accept: boolean) {
   const st = useApp.getState();
   const r = st.mentorRequests.find((x) => x.id === id)!;
+  guard("mentor.respond", { ownerIds: [st.mentors.find((m) => m.id === r.mentorId)?.userId], entityId: id });
   st.patch("mentorRequests", id, { status: accept ? "accepted" : "declined" });
   audit(accept ? "mentor.accept" : "mentor.decline", "mentor_request", id);
   const mentee = st.users.find((u) => u.id === r.menteeId)!;
@@ -28,6 +29,7 @@ export function respondSession(id: string, accept: boolean) {
 export function completeSession(id: string, notes: string, followUp?: string) {
   const st = useApp.getState();
   const r = st.mentorRequests.find((x) => x.id === id)!;
+  guard("mentor.complete", { ownerIds: [st.mentors.find((m) => m.id === r.mentorId)?.userId], entityId: id });
   st.patch("mentorRequests", id, { status: "completed", notes });
   if (followUp) st.add("tasks", { id: uid("tk"), userId: r.menteeId, title: { en: followUp, bn: followUp }, due: daysFromNow(14), done: false, source: "mentor" });
   audit("mentor.complete", "mentor_request", id);

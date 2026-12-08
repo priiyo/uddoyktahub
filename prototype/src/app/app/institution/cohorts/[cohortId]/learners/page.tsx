@@ -14,6 +14,7 @@ import { Dialog } from "@/components/ui/dialog";
 import { Field, Input, Textarea } from "@/components/ui/form";
 import { ProgressBar } from "@/components/ui/progress";
 import { EmptyState } from "@/components/ui/empty";
+import { canSeeCohort } from "@/lib/access";
 import { SimNotice } from "@/components/ui/demo";
 import { toast } from "@/components/ui/toast";
 import { audit, notify, outbox, actor } from "@/services/core";
@@ -29,7 +30,8 @@ type Row = { id: string; e?: Enrollment; i?: Inv };
 export default function CohortLearners() {
   const { cohortId } = useParams<{ cohortId: string }>();
   const { tx, L, num } = useI18n();
-  const { role } = useSession();
+  const { role, user, session } = useSession();
+  const who = { userId: user?.id, role, orgId: session.orgId };
   const st = useApp();
   const [inv, setInv] = useState(false);
   const [mode, setMode] = useState<"one" | "csv">("one");
@@ -39,6 +41,7 @@ export default function CohortLearners() {
   const [last, setLast] = useState<string[]>([]);
   const c = st.cohorts.find((x) => x.id === cohortId);
   if (!c) return <EmptyState title={tx("Cohort not found", "ব্যাচ পাওয়া যায়নি")} />;
+  if (!canSeeCohort(st, cohortId, who)) return <EmptyState kind="lock" title={tx("Cohort not found", "ব্যাচ পাওয়া যায়নি")} body={tx("This cohort belongs to another organization or trainer. Switch workspace if it is yours.", "এই ব্যাচ অন্য প্রতিষ্ঠান বা প্রশিক্ষকের। আপনার হলে ওয়ার্কস্পেস বদলান।")} />;
   const course = st.courses.find((x) => x.id === c.courseId)!;
   const invites = c.invites ?? [];
   const rows: Row[] = [

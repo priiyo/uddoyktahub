@@ -1,7 +1,7 @@
 import { useApp } from "@/store";
 import type { IncubationApp } from "@/data/types";
 import { INC_SAMPLE, incTotal } from "@/data/incubation";
-import { actor, audit, notify } from "@/services/core";
+import { actor, audit, notify, guard } from "@/services/core";
 
 /** Adds the sample applicants once for saved demos created before they existed. */
 export function ensureIncubationSeed() {
@@ -11,6 +11,7 @@ export function ensureIncubationSeed() {
 }
 
 export function scoreApplication(id: string, scores: Record<string, number>) {
+  guard("incubation.score", { roles: ["INS", "ADM"], entityId: id });
   const st = useApp.getState();
   const a = st.incubation.find((x) => x.id === id);
   if (!a) return;
@@ -26,6 +27,7 @@ const MSG: Record<"shortlisted" | "accepted" | "rejected", { en: string; bn: str
 };
 
 export function decideApplication(id: string, status: "shortlisted" | "accepted" | "rejected", note: string) {
+  guard("incubation.decide", { roles: ["INS", "ADM"], entityId: id });
   const st = useApp.getState();
   const a = st.incubation.find((x) => x.id === id) as IncubationApp | undefined;
   if (!a) return;

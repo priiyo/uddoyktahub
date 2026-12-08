@@ -10,6 +10,24 @@ export function actor() {
   return { id: s.userId ?? "anonymous", role: (s.role ?? "VIS") as RoleCode, orgId: s.orgId ?? undefined };
 }
 
+/**
+ * Service-layer permission check (FR-IAM-007; audit phase 8). The UI already hides these actions, but a hidden button is not
+ * authorization: the action itself refuses unless the active role is allowed AND is really held by the user in the active
+ * organization (so a tampered session role is refused). Refusals are audited. FRONTEND SIMULATION ONLY: production needs the
+ * same checks on the server.
+ */
+export class Forbidden extends Error {}
+export function guard(action: string, opts: { roles?: RoleCode[]; ownerIds?: (string | undefined)[]; entityId?: string }) {
+  const a = actor();
+  const s = useApp.getState();
+  const holds = s.memberships.some((m) => m.userId === a.id && m.orgId === a.orgId && m.roles.includes(a.role));
+  const byRole = !!opts.roles?.includes(a.role) && holds;
+  const byOwner = !!opts.ownerIds?.some((o) => o && o === a.id);
+  if (byRole || byOwner) return;
+  audit("access.denied", action, opts.entityId ?? "-", { severity: "warning", detail: `role ${a.role}${holds ? "" : " (not held)"}` });
+  throw new Forbidden(`Not allowed: ${action}`);
+}
+
 /** Append-only audit trail (FR-ADM-005, FR-GOV-*) – simulated, stored in the browser. */
 export function audit(action: string, entity: string, entityId: string, opts: { severity?: AuditEvent["severity"]; detail?: string } = {}) {
   const a = actor();

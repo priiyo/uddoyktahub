@@ -1,6 +1,6 @@
 import { useApp } from "@/store";
 import { renderTemplate } from "@/services/templates";
-import { actor, audit, latency, nextCode, notify, outbox } from "./core";
+import { actor, audit, latency, nextCode, notify, outbox, guard } from "./core";
 import { uid } from "@/lib/utils";
 import type { Ticket } from "@/data/types";
 
@@ -34,6 +34,7 @@ export function replyTicket(id: string, text: string, internal = false) {
 }
 
 export function setTicket(id: string, p: Partial<Pick<Ticket, "status" | "priority" | "assignee">>) {
+  guard("ticket.update", { roles: ["SUP", "ADM"], entityId: id });
   const s = st();
   const t = s.tickets.find((x) => x.id === id)!;
   s.patch("tickets", id, p);
