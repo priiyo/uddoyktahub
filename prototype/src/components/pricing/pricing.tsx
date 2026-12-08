@@ -83,23 +83,25 @@ export function Pricing() {
               whileHover={reduce ? undefined : { y: -6 }}
               className={cn(
                 "relative flex min-w-0 flex-col overflow-hidden rounded-[24px] p-6 transition-shadow",
-                hot ? "featured-plan text-ink-900 lg:-mt-4 lg:mb-4" : "border border-black/[0.06] bg-white shadow-[0_20px_44px_-30px_rgba(16,48,42,0.45)] hover:shadow-[0_26px_50px_-28px_rgba(16,48,42,0.5)]",
+                hot ? "featured-plan text-ink-900 lg:-mt-4 lg:mb-4 lg:scale-[1.04]" : "border border-black/[0.06] bg-white shadow-[0_20px_44px_-30px_rgba(16,48,42,0.45)] hover:shadow-[0_26px_50px_-28px_rgba(16,48,42,0.5)]",
               )}
             >
+              <div className={cn("relative", hot && "featured-head -mx-6 -mt-6 px-6 pt-6 pb-4 text-white")}>
               <div className="relative flex items-center justify-between">
-                <p className={cn("text-[17px] font-semibold", "text-ink-900")}>{L(p.name)}</p>
-                {hot && <span className="inline-flex items-center gap-1 rounded-full bg-brand-600 px-2.5 py-1 text-[11px] font-semibold text-white"><Star className="h-3 w-3 fill-white" strokeWidth={0} aria-hidden />{tx("Most popular", "সবচেয়ে জনপ্রিয়")}</span>}
+                <p className={cn("text-[17px] font-semibold", hot ? "text-white" : "text-ink-900")}>{L(p.name)}</p>
+                {hot && <span className="inline-flex items-center gap-1 rounded-full bg-gold-300 px-2.5 py-1 text-[11px] font-semibold text-brand-900 shadow-[0_4px_10px_-4px_rgba(7,43,37,0.5)]"><Star className="h-3 w-3 fill-brand-900" strokeWidth={0} aria-hidden />{tx("Most popular", "সবচেয়ে জনপ্রিয়")}</span>}
               </div>
-              <p className={cn("relative mt-1 min-h-[38px] text-[13px]", hot ? "text-ink-600" : "text-ink-500")}>{L(p.tagline)}</p>
+              <p className={cn("relative mt-1 min-h-[38px] text-[13px]", hot ? "text-white/80" : "text-ink-500")}>{L(p.tagline)}</p>
               <div className="relative mt-5 flex h-[46px] items-end gap-1 overflow-hidden">
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.span key={`${p.id}-${cycle}`} initial={reduce ? false : { y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -30, opacity: 0 }} transition={{ duration: 0.4, ease: EASE }} className="text-[38px] leading-none font-semibold tracking-tight tabular">
                     {bdt(price)}
                   </motion.span>
                 </AnimatePresence>
-                <span className={cn("pb-1 text-[13px]", "text-ink-500")}>/{cycle === "yearly" ? tx("year", "বছর") : tx("month", "মাস")}</span>
+                <span className={cn("pb-1 text-[13px]", hot ? "text-white/70" : "text-ink-500")}>/{cycle === "yearly" ? tx("year", "বছর") : tx("month", "মাস")}</span>
               </div>
-              <p className={cn("relative mt-1 h-4 text-[12px]", "text-brand-700")}>{cycle === "yearly" && p.monthly > 0 ? tx(`You save ${bdt(p.monthly * 2)} a year`, `বছরে ${bdt(p.monthly * 2)} সাশ্রয়`) : ""}</p>
+              <p className={cn("relative mt-1 h-4 text-[12px]", hot ? "text-gold-200" : "text-brand-700")}>{cycle === "yearly" && p.monthly > 0 ? tx(`You save ${bdt(p.monthly * 2)} a year`, `বছরে ${bdt(p.monthly * 2)} সাশ্রয়`) : ""}</p>
+              </div>
               <Link href={signedIn ? "/app/billing/subscription" : `/register?plan=${p.id}`} className="relative mt-5">
                 <Button className="w-full" variant={p.id === "free" ? "secondary" : "primary"}>
                   {p.id === "free" ? tx("Start free", "ফ্রিতে শুরু") : tx(`Get ${p.name.en}`, `${p.name.bn} নিন`)}
