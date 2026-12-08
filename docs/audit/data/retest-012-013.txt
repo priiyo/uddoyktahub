@@ -1,0 +1,2 @@
+BUG-012 PASS: acted on "Verification taking long", selected after = "Verification taking long"
+BUG-013 PASS: order ord1 seller links=0, payer links=1

@@ -99,7 +99,7 @@ export default function CourseEditor() {
       <Dialog open={askChanges} onOpenChange={setAskChanges} title={tx("Request changes", "পরিবর্তন চান")} footer={<Button disabled={note.trim().length < 5} onClick={requestChanges}><Send className="h-4 w-4" />{tx("Send to trainer", "প্রশিক্ষককে পাঠান")}</Button>}>
         <Field label={tx("What should the trainer fix?", "প্রশিক্ষক কী ঠিক করবেন?")} htmlFor="rn"><Textarea id="rn" rows={4} value={note} onChange={(e) => setNote(e.target.value)} /></Field>
       </Dialog>
-      <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="space-y-5">
           <Card>
             <CardHeader title={tx("Course details", "কোর্সের বিবরণ")} />

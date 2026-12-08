@@ -64,7 +64,7 @@ export function OpsHome() {
         }
       />
 
-      <div className="grid items-start gap-5 lg:grid-cols-[1fr_340px]">
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         <Panel icon="list" tone="#0f5c4d" title={tx("Work queue, oldest first", "কাজের সারি, পুরোনো আগে")} sub={tx(`${queue.length} items`, `${num(queue.length)}টি কাজ`)}>
           {queue.length === 0 ? <p className="text-[13px] text-ink-500">{tx("All clear.", "সব পরিষ্কার।")}</p> : (
             <ul className="-mx-2 space-y-1">

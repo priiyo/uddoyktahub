@@ -63,7 +63,7 @@ function ListingDetailInner() {
     <div className="mx-auto max-w-[1240px] px-4 py-8 sm:px-6">
       <nav className="mb-4 text-[12.5px] text-ink-500"><Link href="/marketplace" className="hover:text-ink-900">{tx("Marketplace", "মার্কেটপ্লেস")}</Link> / <Link href={`/marketplace?cat=${l.category}`} className="hover:text-ink-900">{L(st.categories.find((c) => c.id === l.category)?.name ?? { en: l.category, bn: l.category })}</Link></nav>
       {l.status !== "published" && <SimNotice className="mb-4">{tx(`Status: ${l.status}. Only you and marketplace operations can see this.`, `অবস্থা: ${l.status}। শুধু আপনি ও মার্কেটপ্লেস অপারেশনস দেখতে পারেন।`)}</SimNotice>}
-      <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
         <div className="min-w-0 space-y-6">
           <div>
             <h1 className="text-[26px] leading-tight font-semibold tracking-[-0.03em] text-ink-900 sm:text-[30px]">{L(l.title)}</h1>

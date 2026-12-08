@@ -157,13 +157,13 @@ function CommandPalette() {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="hidden h-8.5 w-64 items-center gap-2 rounded-md border border-line bg-surface px-2.5 text-[13px] text-ink-400 shadow-xs transition-colors hover:border-line-strong md:flex"
+        className="hidden h-8.5 w-64 items-center gap-2 rounded-md border border-line bg-surface px-2.5 text-[13px] text-ink-400 shadow-xs transition-colors hover:border-line-strong lg:flex"
       >
         <Search className="h-4 w-4" />
         <span className="flex-1 text-left">{tx("Search or jump to…", "খুঁজুন বা যান…")}</span>
         <kbd className="rounded border border-line bg-ink-50 px-1.5 text-[10.5px] font-medium text-ink-500">Ctrl K</kbd>
       </button>
-      <button onClick={() => setOpen(true)} className="flex h-8.5 w-8.5 items-center justify-center rounded-md text-ink-500 hover:bg-ink-100 md:hidden" aria-label={tx("Search", "খুঁজুন")}>
+      <button onClick={() => setOpen(true)} className="flex h-8.5 w-8.5 items-center justify-center rounded-md text-ink-500 hover:bg-ink-100 lg:hidden" aria-label={tx("Search", "খুঁজুন")}>
         <Search className="h-4.5 w-4.5" />
       </button>
       <D.Root open={open} onOpenChange={setOpen}>

@@ -38,7 +38,7 @@ export default function MentorSessions() {
     <div>
       <PageHeader title={tx("Mentoring sessions", "মেন্টরিং সেশন")} subtitle={tx(`${num(mentor.sessions)} sessions delivered · rating ${mentor.rating}`, `${num(mentor.sessions)}টি সেশন · রেটিং ${num(mentor.rating)}`)} />
       <SimNotice tone="info" className="mb-4">{tx("Mentorship appears in the SRS appendices only; this flow is a labelled working assumption (AP-05). Video calls are not part of the prototype.", "মেন্টরশিপ শুধু SRS পরিশিষ্টে আছে; এই প্রবাহটি চিহ্নিত কার্যকর অনুমান (AP-05)। ভিডিও কল প্রোটোটাইপে নেই।")}</SimNotice>
-      <div className="grid gap-5 lg:grid-cols-[1fr_280px]">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_280px]">
         <div>
           <Tabs id="ms" value={tab} onChange={setTab} tabs={[{ value: "requested", label: tx("Requests", "অনুরোধ"), count: all.filter((r) => r.status === "requested").length }, { value: "accepted", label: tx("Upcoming", "আসন্ন"), count: all.filter((r) => r.status === "accepted").length }, { value: "completed", label: tx("Past", "অতীত"), count: all.filter((r) => r.status === "completed").length }]} />
           <div className="mt-4 space-y-3">

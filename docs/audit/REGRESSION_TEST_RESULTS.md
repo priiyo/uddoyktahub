@@ -1,0 +1,28 @@
+# Regression test results
+
+Generated 08 Dec 2026 02:33 UTC. Full suite (original 21 tests + all audit specs) on the production build (`next build` + `next start`), after all fixes.
+
+| Spec | Tests | PASS | FAIL |
+|---|---|---|---|
+| audit-academy.spec.ts | 9 | 9 | 0 |
+| audit-auth.spec.ts | 22 | 22 | 0 |
+| audit-consistency.spec.ts | 6 | 6 | 0 |
+| audit-dashboards.spec.ts | 54 | 54 | 0 |
+| audit-identity.spec.ts | 11 | 11 | 0 |
+| audit-journeys.spec.ts | 8 | 8 | 0 |
+| audit-market.spec.ts | 8 | 8 | 0 |
+| audit-modules.spec.ts | 8 | 8 | 0 |
+| audit-platform.spec.ts | 8 | 8 | 0 |
+| audit-security.spec.ts | 9 | 9 | 0 |
+| commerce.spec.ts | 5 | 5 | 0 |
+| finance.spec.ts | 6 | 6 | 0 |
+| platform.spec.ts | 10 | 10 | 0 |
+| **Total** | **164** | **164** | **0** |
+
+## Other regression checks
+
+- TypeScript: `npx tsc --noEmit` clean.
+- Production build: `next build` succeeded, no warnings.
+- Seed integrity: `node scripts/audit/integrity.mjs` 563 checks, 0 issues.
+- Direct-URL probe: `node scripts/audit/idor.mjs` 14 of 14 foreign records blocked.
+- Responsive sweep: 360px en: 0 overflow, 0 errors on 135 pages; 390px en: 0 overflow, 0 errors on 135 pages; 768px en: 0 overflow, 0 errors on 135 pages; 1024px en: 0 overflow, 0 errors on 135 pages; 1440px en: 0 overflow, 0 errors on 135 pages; 360px bn: 0 overflow, 0 errors on 135 pages.

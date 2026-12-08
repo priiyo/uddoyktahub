@@ -47,7 +47,7 @@ export function SupportHome() {
         }
       />
 
-      <div className="grid items-start gap-5 lg:grid-cols-[1fr_340px]">
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         <Panel icon="life" tone="#2563a8" title={tx("Tickets needing a reply", "উত্তর বাকি টিকিট")} sub={tx("Bar = share of the response time used (targets are assumptions)", "বার = সাড়ার সময়ের কতটা গেছে (লক্ষ্যমাত্রা অনুমান)")} action={<Link href="/app/support/console" className={linkCls}>{tx("Console", "কনসোল")}</Link>}>
           {active.length === 0 ? <p className="text-[13px] text-ink-500">{tx("All replied.", "সবগুলোর উত্তর দেওয়া হয়েছে।")}</p> : (
             <ul className="-mx-2 space-y-1">{active.map((t) => { const u = used(t); const late = u >= 1; return (

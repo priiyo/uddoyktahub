@@ -48,7 +48,7 @@ export function ReadinessPage() {
         }
       />
 
-      <div className="grid gap-5 lg:grid-cols-[1fr_340px]">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0 space-y-5">
           <Panel icon="list" tone="#c27a12" title={tx("Still to do", "বাকি আছে")} sub={tx("Tap a step to go where you finish it.", "যেখানে শেষ করবেন সেখানে যেতে ধাপে চাপুন।")}>
             {left.length === 0 ? <p className="text-[13.5px] text-ink-500">{tx("Every step is done.", "সব ধাপ শেষ।")}</p> : (

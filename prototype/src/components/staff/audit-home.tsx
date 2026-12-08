@@ -38,7 +38,7 @@ export function AuditHome() {
         }
       />
 
-      <div className="grid items-start gap-5 lg:grid-cols-[1fr_340px]">
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         <Panel icon="alert" tone="#b42318" title={<span className="flex items-center gap-2">{tx("Suspicious activity", "সন্দেহজনক কার্যক্রম")}<StatusTag status="B" refs="FR-GOV-005" /></span>} sub={tx("DEMO alerts. Only the bulk-export rule comes from the SRS; the others are suggestions.", "ডেমো সতর্কতা। শুধু বাল্ক-রপ্তানি নিয়মটি SRS থেকে; বাকিগুলো পরামর্শ।")} action={<Link href="/app/audit/security" className={linkCls}>{tx("All", "সব")}</Link>}>
           <ul className="space-y-2">{alerts.length ? alerts.slice(0, 6).map((a) => (
             <li key={a.id} className={`flex items-start gap-3 rounded-xl border-l-[3px] bg-ink-50/70 px-3 py-2.5 ${a.severity === "critical" ? "border-danger-600" : "border-gold-400"}`}>

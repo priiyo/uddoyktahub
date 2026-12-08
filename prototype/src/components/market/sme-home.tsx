@@ -42,7 +42,7 @@ export function SmeHome() {
       />
       {sub?.status === "past_due" && <Link href="/app/billing/subscription" className="mb-5 flex items-center gap-3 rounded-2xl border border-warning-600/30 bg-warning-50 px-4 py-3 text-[13px] text-warning-700"><Wallet className="h-4 w-4" />{tx("Your Growth plan payment is overdue. Update payment to keep premium tools.", "গ্রোথ প্ল্যানের পেমেন্ট বকেয়া। প্রিমিয়াম টুল রাখতে পেমেন্ট হালনাগাদ করুন।")}<ArrowRight className="ml-auto h-4 w-4" /></Link>}
 
-      <div className="grid gap-5 lg:grid-cols-[1fr_330px]">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_330px]">
         <Panel icon="box" tone="#1d7340" title={tx("Orders", "অর্ডার")} action={<Link href="/app/orders" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("All orders", "সব অর্ডার")}</Link>}>
           <ul className="space-y-2.5">
             {orders.slice(0, 5).map((o) => { const s = st.users.find((u) => u.id === o.sellerId); return (

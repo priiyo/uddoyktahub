@@ -50,7 +50,7 @@ export default function CapstoneReview() {
   return (
     <div>
       <PageHeader crumbs={[{ label: tx("Marking", "মূল্যায়ন"), href: "/app/train/marking" }, { label: tx("Capstone", "ক্যাপস্টোন") }]} title={tx(`Capstone review: ${u.name}`, `ক্যাপস্টোন পর্যালোচনা: ${u.nameBn}`)} meta={<StatusBadge status={s.status} />} />
-      <div className="grid gap-5 lg:grid-cols-[1fr_360px]">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
         <Card>
           <CardHeader title={tx("Submission", "জমা")} icon={<FileText className="h-4 w-4" />} />
           <div className="space-y-4 px-5 pb-5">

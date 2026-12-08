@@ -62,7 +62,7 @@ export function BuyerHome() {
         }
       />
 
-      <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="min-w-0 space-y-5">
           <Panel icon="truck" tone="#1d7340" title={tx("Live order tracking", "লাইভ অর্ডার ট্র্যাকিং")} action={<Link href="/app/orders" className="text-[12.5px] font-semibold text-brand-700 hover:underline">{tx("All orders", "সব অর্ডার")}</Link>}>
             {!lead ? (

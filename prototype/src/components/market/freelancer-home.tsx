@@ -79,7 +79,7 @@ export function FreelancerHome() {
         }
       />
 
-      <div className="grid gap-5 lg:grid-cols-[1fr_340px]">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0 space-y-5">
           <Panel icon="spark" tone="#b04a1e" title={tx("Skills", "দক্ষতা")} sub={tx("Clients search by these words.", "ক্লায়েন্ট এই শব্দ দিয়ে খোঁজেন।")}>
             <div id="skills" className="flex flex-wrap gap-2">

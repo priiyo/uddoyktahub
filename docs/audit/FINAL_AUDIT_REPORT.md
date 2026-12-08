@@ -1,0 +1,92 @@
+# UddoyktaHub prototype: A-to-Z functional audit, final report
+
+Run: 07 Dec 2026 23:33 UTC to 08 Dec 2026 ~02:40 UTC (overnight, autonomous). Branch `claude/project-thread-5w8n0m`. **Not merged to `main`**, so the live Vercel site does not have these fixes yet; merging needs your OK.
+
+This is a frontend-only prototype. Everything below was tested in the browser against the simulated data layer. It says nothing about production-grade security: a real backend must repeat every access check.
+
+## 1. Coverage
+
+| Area | Identified | Exercised | Notes |
+|---|---|---|---|
+| User classes (SRS 2.3) | 12 | 12 | each crawled + role tests |
+| Dashboards D01-D20 | 20 | 20 | D08/D17 are App F-only labelled placeholders |
+| Routes | 138 (110 static, 28 dynamic) | 135 opened in sweeps | 3 dynamic routes not reached by the sweep crawler (article detail, order cancel, RFQ quote); covered by tests instead |
+| Automated test cases | 164 | 164 | 13 spec files |
+| Interactive controls clicked by crawler | 3,838 | 3,838 | every button/link/tab per page, per role |
+| End-to-end journeys | 8 (J1-J8) | 8 | |
+| Seed integrity checks | 563 | 563 | 0 issues |
+| Direct-URL (IDOR) probes | 14 | 14 | all blocked |
+| Responsive runs | 6 (360/390/768/1024/1440 EN, 360 BN) | 6 x 135 pages | 0 overflow, 0 console errors |
+
+## 2. Results
+
+| Status | Count |
+|---|---|
+| PASS | 164 automated test cases (plus all crawler, integrity, probe and sweep checks) |
+| FAIL | 0 at the final run |
+| BLOCKED | 9 items (section 5) |
+| NOT TESTED | 7 areas (section 6) |
+
+Crawler outcomes that were not a clean response (NO-RESPONSE / CLICK-FAILED) were triaged one by one: pre-selected tabs, active filters, locked published forms, continuously animated cards and the wallet flag that is locked by design (BR-012). None was a defect after triage. Details in `FUNCTION_TEST_RESULTS.md`.
+
+## 3. Bugs
+
+38 found, 38 fixed, 38 retested (37 by an automated test, 1 by script + crawler), 0 open.
+
+| Severity | Found | Fixed |
+|---|---|---|
+| CRITICAL | 0 | 0 |
+| HIGH | 8 | 8 |
+| MEDIUM | 16 | 16 |
+| LOW | 14 | 14 |
+
+HIGH bugs, all fixed:
+- BUG-009: inviting an org member only showed a toast. Nothing was stored and the invitee could never join.
+- BUG-018: a seller could not decline a paid order with a reason (FR-ORD-007).
+- BUG-019: any signed-in user could run any order step; only the buttons were hidden.
+- BUG-031: listings went public while seller verification was still pending (BR-003).
+- BUG-033: 33 privileged actions (ops, finance, admin, support, trainer, mentor) were protected only by hidden buttons. A tampered session role was trusted. There is now a service-layer `guard()` that checks the role is really held in the active organization and writes `access.denied` to the audit log.
+- BUG-034: a seller could resume an ops-suspended listing straight to public.
+- BUG-035: any user could open any order, with its amounts, files and messages, by URL.
+- BUG-036: 8 detail pages showed (some editable) other users' or organizations' RFQs, courses, cohorts, capstones and offers by URL.
+
+Full list with steps, cause, files and retest evidence: `BUG_REGISTER.md` and `BUG_FIX_LOG.md`.
+
+## 4. Behaviour changes you should know about
+
+- **BR-003 is now enforced.** Ops cannot approve a listing until the seller's verification is approved. The seed now has approved verifications for every seller with a live listing, and a pending one for Mitu, so **Mitu's sample offer waits for verification** in the demo story.
+- Records are now private to their owners and organizations. An institution admin who opens another org's cohort gets a "Switch to {org}" button if they belong to that org.
+- Admin settings now take effect: the AI daily quota (FR-AI-005), the OTP expiry and the idle session timeout.
+- Order detail and all two-column pages no longer scroll sideways at tablet and laptop widths, and the app header fits at 768 px.
+
+## 5. BLOCKED (needs your decision or is outside prototype scope)
+
+1. FR-ORD-007 seller response window: how long before an unanswered paid order expires. Decline with reason is built; auto-expiry is not.
+2. Real PSP, SMS and email delivery: out of scope (AP-22). All simulated and labelled DEMO.
+3. Server-side security: frontend-only prototype. A backend must repeat every check.
+4. Real AI provider (filtering, redaction): AI is sample text. Labels, logging, never-auto-apply and quota are tested.
+5. Dispute timelines and evidence rules: shown as working assumptions.
+6. Mentorship and incubation rules (AP-05), incubation scoring weights: labelled working assumptions.
+7. VAT treatment, fee and plan values: sample values (10% commission, 499/999/1,999).
+8. BR-003 effect on Mitu's sample offer: please confirm you want it to wait for verification.
+9. Logo change: on hold by your instruction; not touched.
+
+## 6. NOT TESTED
+
+- Firefox, Safari and real phones (only Chrome at emulated widths).
+- Automated accessibility scan (axe) and screen-reader pass.
+- Unit/component tests (the project has none).
+- Performance and load NFRs (not measurable in a browser-only prototype).
+- Real video playback, live-class video and real file contents (simulated).
+- PWA install/offline.
+- Bangla wording quality (coverage and switching tested; native review still needed).
+
+## 7. Remaining work
+
+- Your decisions on the 9 BLOCKED items.
+- Your OK to merge the branch to `main` (this deploys to the live site).
+- Optional next audit round: cross-browser, axe accessibility, native Bangla review.
+
+## 8. Files
+
+`AUDIT_MASTER_CHECKLIST.md`, `FUNCTION_TEST_RESULTS.md`, `BUG_REGISTER.md`, `BUG_FIX_LOG.md`, `REGRESSION_TEST_RESULTS.md`, `AUDIT_PROGRESS.md`, this report. Raw evidence in `docs/audit/data/`. This audit does not claim 100% coverage: it covers what is listed above.

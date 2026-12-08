@@ -61,7 +61,7 @@ export function FinanceHome() {
         }
       />
 
-      <div className="grid items-start gap-5 lg:grid-cols-[1fr_340px]">
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         <Panel icon="alert" tone="#c27a12" title={tx("Needs attention", "মনোযোগ প্রয়োজন")}>
           <ul className="grid gap-3 sm:grid-cols-2">
             {tasks.map((t) => (
@@ -79,7 +79,7 @@ export function FinanceHome() {
         </Panel>
       </div>
 
-      <div className="mt-5 grid items-start gap-5 lg:grid-cols-[1fr_340px]">
+      <div className="mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         <Panel icon="card" tone="#0f5c4d" title={tx("Latest payments", "সাম্প্রতিক পেমেন্ট")} action={<Link href="/app/finance/transactions" className={linkCls}>{tx("All transactions", "সব লেনদেন")}</Link>}>
           <ul className="-mx-2 space-y-1">{[...st.payments].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 6).map((p) => (
             <li key={p.id}><Link href={`/app/payments/${p.id}`} className="flex items-center gap-3 rounded-xl px-2 py-2.5 text-[13px] hover:bg-ink-50">

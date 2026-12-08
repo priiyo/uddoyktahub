@@ -124,7 +124,7 @@ export function SupportCentre() {
   if (mode === "new") return (
     <div className="mx-auto max-w-5xl">
       <button onClick={() => go("home")} className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-3 py-1.5 text-[13px] font-medium text-ink-700 hover:text-ink-900"><ArrowLeft className="h-4 w-4" />{tx("Back to support", "সহায়তায় ফিরুন")}</button>
-      <div className="grid gap-5 lg:grid-cols-[1fr_300px]">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_300px]">
         <Panel icon="life" tone="#2563a8" title={tx("Open a ticket", "টিকিট খুলুন")} sub={tx("Tell us what happened. We reply in this page.", "কী হয়েছে লিখুন। আমরা এই পাতাতেই উত্তর দেব।")}>
           <div className="space-y-5">
             <div>
@@ -195,7 +195,7 @@ export function SupportCentre() {
         })}
       </div>
 
-      <div className="mt-4 grid gap-5 lg:grid-cols-[1fr_340px]">
+      <div className="mt-4 grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         {/* answers */}
         <div className="min-w-0">
           <h2 className="mb-3 text-[17px] font-semibold text-ink-900">{q ? tx("Results", "ফলাফল") : cat === "all" ? tx("Common questions", "সাধারণ প্রশ্ন") : L(catOf(cat))}</h2>

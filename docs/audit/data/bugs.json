@@ -212,8 +212,8 @@
   "cause": "Selected ticket defaulted to rows[0] and was not pinned when acted on",
   "files": "src/app/app/support/console/page.tsx",
   "fix": "Acting on a ticket pins it as the selected ticket",
-  "status": "FIXED-AWAITING-RETEST",
-  "retest": "Pending"
+  "status": "FIXED",
+  "retest": "PASS: scripts/audit/retest-012-013.mjs (08 Dec) + crawl-run2"
  },
  {
   "id": "BUG-013",
@@ -230,8 +230,8 @@
   "cause": "Link shown to every viewer",
   "files": "src/app/app/orders/[orderId]/page.tsx",
   "fix": "Payment rows are links only for the payer and finance/admin/auditor",
-  "status": "FIXED-AWAITING-RETEST",
-  "retest": "Pending"
+  "status": "FIXED",
+  "retest": "PASS: scripts/audit/retest-012-013.mjs (08 Dec) + crawl-run2"
  },
  {
   "id": "BUG-014",
@@ -646,5 +646,41 @@
   "fix": "Record rules: RFQ = buyer/buyer org/staff; course = its trainer/ADM/AUD; cohort = INS of the cohort's org, its trainer, ADM/AUD; capstone = course trainer; offer = owner/OPS/ADM/AUD",
   "status": "FIXED",
   "retest": "PASS: idor.mjs 14/14 blocked, SEC-08"
+ },
+ {
+  "id": "BUG-037",
+  "sev": "LOW",
+  "role": "All signed-in roles",
+  "dash": "All",
+  "module": "Layout",
+  "sub": "Top bar",
+  "fn": "App header at tablet width",
+  "route": "/app/* (84 pages)",
+  "steps": "node scripts/sweep.mjs 768 en",
+  "expected": "No sideways scroll at 768 px",
+  "actual": "Header right side 8 to 24 px wider than the screen (full search box + name + role at tablet width)",
+  "cause": "Wide search box shown from md (768) while the sidebar only appears at lg",
+  "files": "src/components/layout/topbar.tsx",
+  "fix": "Compact search icon until lg, full search box from lg",
+  "status": "FIXED",
+  "retest": "PASS: sweep 768 en, 135 pages, no issues"
+ },
+ {
+  "id": "BUG-038",
+  "sev": "LOW",
+  "role": "BUY (and any two-column page)",
+  "dash": "D11",
+  "module": "Orders",
+  "sub": "Order detail",
+  "fn": "Order detail at 1024 px",
+  "route": "/app/orders/[id] (+21 two-column layouts)",
+  "steps": "node scripts/sweep.mjs 1024 en",
+  "expected": "No sideways scroll",
+  "actual": "Order page 121 px wider than the screen; side panel pushed off-screen",
+  "cause": "Grid column 1fr kept its content's minimum width",
+  "files": "22 files using lg:grid-cols-[1fr_Npx]",
+  "fix": "Use minmax(0,1fr) for the main column",
+  "status": "FIXED",
+  "retest": "PASS: sweep 1024 en, 135 pages, no issues"
  }
 ]

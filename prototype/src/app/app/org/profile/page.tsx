@@ -85,7 +85,7 @@ export default function OrgProfile() {
           title={state === "approved" ? tx("Organization verified", "প্রতিষ্ঠান যাচাইকৃত") : state === "rejected" ? tx("Verification declined", "যাচাই নাকচ") : state === "changes" ? tx("Ops needs more information", "অপস আরও তথ্য চেয়েছে") : tx("Waiting for verification", "যাচাইয়ের অপেক্ষায়")}
           body={state === "approved" ? tx("The verified badge shows on quotes, invoices and your profile.", "কোটেশন, ইনভয়েস ও প্রোফাইলে যাচাইকৃত ব্যাজ দেখায়।") : state === "waiting" ? tx("Trade licence is locked until ops decides.", "অপস সিদ্ধান্ত না নেওয়া পর্যন্ত ট্রেড লাইসেন্স লক।") : tx("Upload clearer documents and submit again.", "আরও স্পষ্ট ডকুমেন্ট দিয়ে আবার জমা দিন।")} />;
       })()}
-      <div className="grid gap-5 lg:grid-cols-[1fr_340px]">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0 space-y-5">
         <Panel icon="file" tone="#0f5c4d" title={tx("Details", "বিবরণ")} sub={tx("Shown to sellers on quotes and invoices.", "কোটেশন ও ইনভয়েসে বিক্রেতারা দেখেন।")}>
           <div className="grid gap-4 sm:grid-cols-2">

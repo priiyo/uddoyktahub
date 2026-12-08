@@ -169,7 +169,7 @@ function ApplicantIncubation() {
           </div>
         )}
       />
-      <div className="grid gap-5 lg:grid-cols-[1fr_1fr]">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_1fr]">
         {my && (
           <Panel icon="flag" tone="#7a3670" title={tx("My programme milestones", "আমার কর্মসূচির মাইলফলক")}>
             <ul className="space-y-2.5">
