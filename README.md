@@ -2,7 +2,7 @@
 
 B2B2C entrepreneurship platform: Learn → Build → Launch → Earn → Scale.
 
-> **Status: DEMO prototype + backend foundation.** The web app is a front-end interactive prototype built after the written go-ahead for the prototype build (AP-20, 06 Dec 2026); its data still lives in the browser and everything simulated is marked DEMO. The API (`apps/api`) is being built now: so far it has the project skeleton, database connection and a health endpoint, but no business features yet. There is no real payment, message or personal data, and no wallet or escrow. This is not a production system and makes no claim of SRS compliance.
+> **Status: DEMO prototype + backend foundation.** The web app is a front-end interactive prototype built after the written go-ahead for the prototype build (AP-20, 06 Dec 2026); its data still lives in the browser and everything simulated is marked DEMO. The API (`apps/api`) is being built now: it has all 102 blueprint database tables, phone-OTP sign-in with sessions, the 12 roles with the PROPOSED permission matrix (AP-08), consent records and an audit trail. No SMS gateway is connected yet: sign-in codes are printed in the API log. There is no real payment, message or personal data, and no wallet or escrow. This is not a production system and makes no claim of SRS compliance.
 
 ## What is where (one repository, frontend and backend together)
 
@@ -46,7 +46,22 @@ cd apps/web && npx playwright test         # web e2e (needs the web server on :3
 cd apps/web && node scripts/sweep.mjs 360 en   # 360px layout sweep
 ```
 
-Database tables go in `apps/api/src/db/schema/`; `pnpm db:generate` writes a migration to `apps/api/drizzle/`, `pnpm db:migrate` applies it.
+### Database
+
+- Tables are **generated** from the blueprint workbook: `pnpm --filter @uddoyktahub/api schema:gen` (needs Python + openpyxl) rewrites `apps/api/src/db/schema/*.ts`; then `pnpm db:generate` writes a SQL migration to `apps/api/drizzle/`. Don't edit the schema files by hand.
+- `pnpm db:migrate` applies migrations. `pnpm --filter @uddoyktahub/api db:seed` loads the 12 roles and the proposed permission matrix; `db:seed:demo` also loads the fictional DEMO organizations and personas (same phone numbers as the web prototype, e.g. Admin = 01710001010).
+
+### Sign in to the API (phone OTP)
+
+```bash
+curl -X POST localhost:4000/api/v1/auth/otp/send   -H 'content-type: application/json' -d '{"phoneNumber":"01710001010"}'
+# the 6-digit code appears in the API log (no SMS gateway yet)
+curl -X POST localhost:4000/api/v1/auth/otp/verify -H 'content-type: application/json' -c cookies.txt \
+     -d '{"phoneNumber":"01710001010","code":"123456"}'
+curl localhost:4000/api/v1/me -b cookies.txt
+```
+
+New numbers need `"acceptTerms":true,"acceptPrivacy":true` on verify; they start as Entrepreneur (ENT). Endpoints and request/response shapes: http://localhost:4000/api/docs.
 
 ## Run with Docker
 
@@ -54,6 +69,7 @@ Everything (web + API + database) with one command:
 
 ```bash
 docker compose up --build    # web http://localhost:3000 · API http://localhost:4000/api/docs
+docker compose logs api      # sign-in codes show up here
 ```
 
 Ready-made images (published by GitHub Actions on every push to `main`):
