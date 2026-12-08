@@ -3,6 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { MessageSquarePlus, Scale } from "lucide-react";
 import { useApp } from "@/store";
+import { syncOps, useServerSync } from "@/services/server-sync";
 import { useI18n, Code } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { PageHeader, KeyValue } from "@/components/shared/page-header";
@@ -26,6 +27,7 @@ export default function Disputes() {
   const { tx, L, bdt, rel, dateTime, lang } = useI18n();
   const { role } = useSession();
   const st = useApp();
+  useServerSync(syncOps, []);
   // Support sees disputes/complaints to route escalations (App F D14); decisions stay with Operations (UC-10).
   const ro = isReadOnly(role) || role === "SUP";
   const [tab, setTab] = useState<"open" | "done">("open");

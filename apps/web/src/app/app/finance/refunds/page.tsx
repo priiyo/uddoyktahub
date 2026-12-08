@@ -3,6 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Check, Play, X } from "lucide-react";
 import { useApp } from "@/store";
+import { syncRefunds, useServerSync } from "@/services/server-sync";
 import { useI18n, Code } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { PageHeader } from "@/components/shared/page-header";
@@ -23,6 +24,7 @@ export default function Refunds() {
   const { tx, bdt, rel } = useI18n();
   const { user, role } = useSession();
   const st = useApp();
+  useServerSync(syncRefunds, []);
   // Reconcile and refund decisions are Finance-only (guarded in services/billing); Admin and Auditor view only.
   const ro = role !== "FIN";
   const [tab, setTab] = useState<"requested" | "approved" | "done">("requested");

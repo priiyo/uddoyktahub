@@ -36,8 +36,11 @@ services:
       # Create tables and load roles on start; SEED_DEMO adds the fictional DEMO personas.
       RUN_MIGRATIONS: "true"
       SEED_DEMO: "true"
-      # No SMS gateway yet: sign-in codes appear in `docker compose logs api`.
+      # No SMS gateway yet: sign-in codes appear in `docker compose logs api` and, as a DEMO, on the login page.
       SMS_PROVIDER: dev
+      OTP_DEMO_ECHO: "true"
+      # Requests arrive through the web app's /api/v1 proxy; use the forwarded client address for OTP limits.
+      TRUST_PROXY: "true"
     ports:
       - "4000:4000"
     depends_on:
@@ -49,6 +52,9 @@ services:
     build:
       context: .
       dockerfile: apps/web/Dockerfile
+      args:
+        # The browser only talks to localhost:3000; the web server forwards /api/v1 to the api container.
+        API_ORIGIN: http://api:4000
     image: uddoyktahub:local
     ports:
       - "3000:3000"

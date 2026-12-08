@@ -4,6 +4,7 @@ import { actor, audit, notify, outbox, guard } from "./core";
 import { publishOfferAsListing } from "./market";
 import { requestRefund } from "./billing";
 import type { Dispute, ModerationItem, Verification } from "@/data/types";
+import { isServerId, serverDecideVerification, serverModerate, serverResolveDispute } from "./server-sync";
 
 const now = () => new Date().toISOString();
 const st = () => useApp.getState();
@@ -23,6 +24,7 @@ export function withdrawReview(kind: ModerationItem["kind"], refId: string) {
 /** X-01: decide a verification. Approving an org marks it verified; approving a seller unlocks the verified badge (FR-ORG-004, FR-MKT-001). */
 export function decideVerification(id: string, decision: Verification["status"], note: string) {
   guard("verification.decide", { roles: ["OPS", "ADM"], entityId: id });
+  if (isServerId(id)) return void serverDecideVerification(id, decision, note);
   const s = st();
   const v = s.verifications.find((x) => x.id === id)!;
   s.patch("verifications", id, { status: decision, reviewer: actor().id, note: note || undefined, decidedAt: now() });
@@ -45,6 +47,7 @@ export function moderationOwnerUnverified(m: ModerationItem) {
 
 export function decideModeration(id: string, decision: ModerationItem["status"], note: string) {
   guard("moderation.decide", { roles: ["OPS", "ADM"], entityId: id });
+  if (isServerId(id)) return void serverModerate(id, decision, note);
   const s = st();
   const m = s.moderation.find((x) => x.id === id)!;
   if (decision === "approved" && moderationOwnerUnverified(m)) {
@@ -82,6 +85,7 @@ export function decideModeration(id: string, decision: ModerationItem["status"],
 /** X-04: dispute handling. Resolving for the buyer opens a refund request for Finance (maker-checker); no money moves here. */
 export function disputeNote(id: string, text: string) {
   guard("dispute.note", { roles: ["OPS", "ADM"], entityId: id });
+  // Server disputes have no internal-notes endpoint yet; the note stays in this browser only.
   const s = st();
   const d = s.disputes.find((x) => x.id === id)!;
   s.patch("disputes", id, { notes: [...d.notes, { at: now(), by: actor().id, text }], status: d.status === "open" ? "investigating" : d.status, assignee: d.assignee ?? actor().id });
@@ -90,6 +94,7 @@ export function disputeNote(id: string, text: string) {
 
 export function resolveDispute(id: string, outcome: Extract<Dispute["status"], "resolved_buyer" | "resolved_seller">, note: string, refundAmount?: number) {
   guard("dispute.resolve", { roles: ["OPS", "ADM"], entityId: id });
+  if (isServerId(id)) return void serverResolveDispute(id, outcome, note, refundAmount, st().orders.find((o) => o.id === st().disputes.find((d) => d.id === id)?.orderId)?.amount);
   const s = st();
   const d = s.disputes.find((x) => x.id === id)!;
   const o = s.orders.find((x) => x.id === d.orderId)!;

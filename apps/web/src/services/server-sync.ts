@@ -5,7 +5,7 @@
  */
 import { useEffect } from "react";
 import { useApp } from "@/store";
-import type { Certificate, Course, Dispute, Enrollment, IncubationApp, Invoice, Subscription, Lesson, Listing, Mentor, MentorRequest, Offer, Order, OrderStatus, Payment, Pkg, StudioWorkspace, Ticket, User } from "@/data/types";
+import type { Certificate, Course, Dispute, Enrollment, IncubationApp, Invoice, ModerationItem, Refund, Subscription, Verification, Lesson, Listing, Mentor, MentorRequest, Offer, Order, OrderStatus, Payment, Pkg, StudioWorkspace, Ticket, User } from "@/data/types";
 import { PLAN_SECTIONS } from "@/data/seed/platform";
 import { toast } from "@/components/ui/toast";
 import { apiActive, apiEnsureRole, apiGet, apiPost, apiSession } from "@/services/api";
@@ -608,6 +608,85 @@ export async function serverPayInvoice(invoiceId: string, outcome: "succeeded" |
 export async function serverCancelSubscription(subId: string) {
   await apiPost(`/subscriptions/${raw(subId)}/change`, { action: "cancel" });
   await syncSubscription();
+}
+
+// ---------- Staff desks: moderation, verification, disputes (OPS) and refunds (FIN) ----------
+
+type ApiModeration = { id: string; titleEn: string | null; changeNote: string | null; seller: string | null; orgName: string | null; submittedAt: string };
+type ApiCase = { id: string; status: string; subjectType: string; createdAt: string; reason: string | null; orgId: string; orgName: string | null; orgType: string | null; evidence: { type: string; scanStatus: string }[] };
+type ApiDisputeRow = { id: string; status: string; reasonCode: string; details: string; raisedBy: string; orderId: string; createdAt: string };
+type ApiRefund = { id: string; orderId: string | null; amountBdt: number; reason: string; requestedBy: string | null; status: string; createdAt: string };
+
+/** Local stand-in for a server organization, so desks can show its name. */
+function localOrg(orgId: string, name: string | null, type: string | null) {
+  const id = `o_api_org_${orgId}`;
+  const st = useApp.getState();
+  if (!st.orgs.some((o) => o.id === id)) st.add("orgs", { id, name: { en: name ?? "Organization", bn: name ?? "প্রতিষ্ঠান" }, type: (type === "institution" ? "institution" : "business") as never, district: "Dhaka", verified: "pending", createdAt: new Date().toISOString() } as never);
+  return id;
+}
+
+/** Operations queues from the server, next to the DEMO items. */
+export async function syncOps() {
+  if (!apiActive()) return;
+  const role = useApp.getState().session.role;
+  if (role !== "OPS" && role !== "ADM") return;
+  await ensureRole();
+  const [mod, cases, disp] = await Promise.all([
+    apiGet<{ items: ApiModeration[] }>("/ops/moderation").catch(() => ({ items: [] as ApiModeration[] })),
+    apiGet<{ items: ApiCase[] }>("/ops/verification-cases").catch(() => ({ items: [] as ApiCase[] })),
+    apiGet<{ items: ApiDisputeRow[] }>("/ops/disputes").catch(() => ({ items: [] as ApiDisputeRow[] })),
+  ]);
+  const moderation: ModerationItem[] = mod.items.map((m) => ({ id: `srv_${m.id}`, kind: "listing", refId: `srv_${m.id}`, title: m.titleEn ?? "Listing", reason: [m.changeNote, m.seller && `Seller: ${m.seller}`, m.orgName].filter(Boolean).join(" · "), status: "pending", createdAt: m.submittedAt }));
+  const verifications: Verification[] = cases.items.map((c) => ({ id: `srv_${c.id}`, subjectType: "org", subjectId: localOrg(c.orgId, c.orgName, c.orgType), docs: c.evidence.map((e) => `${e.type} (${e.scanStatus})`), status: c.status === "resubmission" ? "info_requested" : "pending", submittedAt: c.createdAt, note: c.reason ?? undefined }));
+  const full = await Promise.all(disp.items.map((d) => apiGet<ApiOrder>(`/orders/${d.orderId}`).catch(() => null)));
+  const mapped = full.filter((o): o is ApiOrder => !!o).map(toOrder);
+  const disputes: Dispute[] = disp.items.map((d) => ({ id: `srv_${d.id}`, code: code("DSP", d.id), orderId: `srv_${d.orderId}`, raisedBy: localUser(d.raisedBy, null), reason: d.reasonCode.replace(/_/g, " "), detail: d.details, status: d.status === "under_review" ? "investigating" : "open", createdAt: d.createdAt, notes: [] }));
+  const st = useApp.getState();
+  const orderIds = new Set(mapped.map((m) => m.order.id));
+  st.setDb({
+    moderation: [...moderation, ...st.moderation.filter((m) => !isServerId(m.id))],
+    verifications: [...verifications, ...st.verifications.filter((v) => !isServerId(v.id))],
+    orders: [...mapped.map((m) => m.order), ...st.orders.filter((o) => !orderIds.has(o.id))],
+    disputes: [...disputes, ...st.disputes.filter((d) => !isServerId(d.id))],
+  });
+}
+
+const staffFail = (e: unknown) => {
+  toast.error(serverError(e) ?? "The server refused this decision");
+};
+
+/** EP-078: approve / return / reject a listing (BR-003 and "not your own listing" are checked by the server). */
+export function serverModerate(id: string, decision: ModerationItem["status"], note: string) {
+  const action = decision === "approved" ? "approve" : decision === "changes" ? "request_revision" : "reject";
+  return apiPost(`/ops/moderation/listing/${raw(id)}`, { action, reason: note || undefined }).then(() => syncOps()).catch(staffFail);
+}
+
+export function serverDecideVerification(id: string, decision: Verification["status"], note: string) {
+  const d = decision === "approved" ? "approve" : decision === "rejected" ? "reject" : "resubmission";
+  return apiPost(`/ops/verification-cases/${raw(id)}/decision`, { decision: d, reason: note || undefined }).then(() => syncOps()).catch(staffFail);
+}
+
+/** EP-096: release to the seller, or a full/partial refund request that Finance must approve. */
+export function serverResolveDispute(id: string, outcome: "resolved_buyer" | "resolved_seller", note: string, refundBdt?: number, paidBdt?: number) {
+  const body = outcome === "resolved_seller" ? { outcome: "release", note } : refundBdt && paidBdt && refundBdt < paidBdt ? { outcome: "refund_partial", refundBdt, note } : { outcome: "refund_full", note };
+  return apiPost(`/ops/disputes/${raw(id)}/resolution`, body).then(() => syncOps()).catch(staffFail);
+}
+
+/** Finance refund desk (EP-107/108): maker-checker is enforced by the server. */
+export async function syncRefunds() {
+  if (!apiActive()) return;
+  const role = useApp.getState().session.role;
+  if (role !== "FIN" && role !== "AUD" && role !== "ADM") return;
+  await ensureRole();
+  const r = await apiGet<{ items: ApiRefund[] }>("/finance/refunds");
+  const STATUS: Record<string, Refund["status"]> = { requested: "requested", rejected: "rejected", completed: "processed", approved: "approved" };
+  const refunds: Refund[] = r.items.map((x) => ({ id: `srv_${x.id}`, code: code("RF", x.id), paymentId: `srv_pay_${x.id}`, orderId: x.orderId ? `srv_${x.orderId}` : undefined, amount: x.amountBdt, reason: x.reason, requestedBy: x.requestedBy ? localUser(x.requestedBy, null) : "SYSTEM", status: STATUS[x.status] ?? "requested", createdAt: x.createdAt }));
+  const st = useApp.getState();
+  st.setDb({ refunds: [...refunds, ...st.refunds.filter((x) => !isServerId(x.id))] });
+}
+
+export function serverDecideRefund(id: string, approve: boolean, note: string) {
+  return apiPost(`/finance/refunds/${raw(id)}/decision`, { decision: approve ? "approve" : "reject", note }).then(() => syncRefunds()).catch(staffFail);
 }
 
 /** Loads a module's server records when a page opens (no-op without a server session). */

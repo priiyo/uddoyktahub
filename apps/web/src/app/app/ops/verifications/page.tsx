@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Building2, Check, FileText, HelpCircle, User, X } from "lucide-react";
 import { useApp } from "@/store";
+import { syncOps, useServerSync } from "@/services/server-sync";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
 import { PageHeader, KeyValue } from "@/components/shared/page-header";
@@ -23,6 +24,7 @@ export default function Verifications() {
   const { tx, L, rel, date } = useI18n();
   const { role } = useSession();
   const st = useApp();
+  useServerSync(syncOps, []);
   const ro = isReadOnly(role);
   const [tab, setTab] = useState<"open" | "done">("open");
   const [sel, setSel] = useState<string | null>(null);
