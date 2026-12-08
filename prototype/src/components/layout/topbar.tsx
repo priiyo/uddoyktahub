@@ -22,6 +22,7 @@ import { toast } from "@/components/ui/toast";
 import { Logo } from "@/components/shared/logo";
 import { NavList } from "./sidebar";
 import { Dock, type DockItem } from "./dock";
+import { AiMark } from "@/components/shared/ai-mark";
 import { useScrolled } from "@/hooks/use-scrolled";
 import { WorkspaceSwitcher } from "./workspace-switcher";
 import { audit } from "@/services/core";
@@ -306,6 +307,8 @@ function shortLabel(t: string) {
   return last.charAt(0).toUpperCase() + last.slice(1);
 }
 
+const AiMarkLime = ({ className }: { className?: string }) => <AiMark dark className={className} />;
+
 /** G4 bottom dock for the workspace on phones/tablets: Home, two key areas for the role, inbox, menu. */
 function AppDock({ onMenu }: { onMenu: () => void }) {
   const { tx, L } = useI18n();
@@ -319,9 +322,12 @@ function AppDock({ onMenu }: { onMenu: () => void }) {
   const home = sections[0]?.items[0];
   const picks = sections.slice(1).map((x) => x.items[0]).filter((it) => it && it.href !== home?.href).slice(0, 2);
   const on = (href: string, exact?: boolean) => pathname === href || (!exact && pathname.startsWith(href + "/"));
+  // Learners get the assistant in the middle of the dock (Boss, 08 Dec: keep AI up front for learners).
+  const ai = role === "ENT" && show("/app/assistant");
+  const mid = ai ? [picks[0], { href: "/app/assistant", label: tx("Ask AI", "এআই"), icon: on("/app/assistant") ? AiMark : AiMarkLime }].filter(Boolean) as typeof picks : picks;
   const items: DockItem[] = [
     ...(home ? [{ href: home.href, label: tx("Home", "হোম"), icon: Home, on: on(home.href, true) }] : []),
-    ...picks.map((it) => ({ href: it.href, label: shortLabel(L(it.label)), icon: it.icon, on: on(it.href, it.exact) })),
+    ...mid.map((it) => ({ href: it.href, label: typeof it.label === "string" ? it.label : shortLabel(L(it.label)), icon: it.icon, on: on(it.href, "exact" in it ? it.exact : false), ai: it.href === "/app/assistant" })),
     { href: "/app/notifications", label: tx("Inbox", "ইনবক্স"), icon: Bell, on: on("/app/notifications"), badge: unread },
   ];
   return <Dock items={items} onMenu={onMenu} menuLabel={tx("Menu", "মেনু")} menuAria={tx("Open menu", "মেনু খুলুন")} ariaLabel={tx("Quick navigation", "দ্রুত নেভিগেশন")} />;

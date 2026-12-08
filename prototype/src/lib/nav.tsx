@@ -4,18 +4,20 @@ import {
   Network, Package, PieChart, Plug, Receipt, RefreshCcw, Rocket, Scale, ScrollText, Server, Settings2, Shield, ShieldCheck, ShoppingBag, Sparkles,
   Sprout, Store, Tags, Target, Users, UsersRound, Wallet, Wrench, type LucideIcon, Landmark, CalendarCheck, FileStack, Layers, Bot, Database, Archive,
 } from "lucide-react";
+import { AiMark } from "@/components/shared/ai-mark";
 import type { RoleCode } from "@/data/types";
 import type { Bi } from "./utils";
 
-export type NavItem = { href: string; label: Bi; icon: LucideIcon; dash?: string; exact?: boolean };
+export type NavIcon = LucideIcon | React.ComponentType<{ className?: string }>;
+export type NavItem = { href: string; label: Bi; icon: NavIcon; dash?: string; exact?: boolean };
 export type NavSection = { title?: Bi; items: NavItem[] };
 
-const i = (href: string, en: string, bn: string, icon: LucideIcon, dash?: string, exact?: boolean): NavItem => ({ href, label: { en, bn }, icon, dash, exact });
+const i = (href: string, en: string, bn: string, icon: NavIcon, dash?: string, exact?: boolean): NavItem => ({ href, label: { en, bn }, icon, dash, exact });
 const s = (en: string | null, bn: string | null, items: NavItem[]): NavSection => ({ title: en && bn ? { en, bn } : undefined, items });
 
 export const NAV: Record<Exclude<RoleCode, "VIS">, NavSection[]> = {
   ENT: [
-    s(null, null, [i("/app/start", "Home", "হোম", LayoutDashboard, "D06", true), i("/app/learn/dashboard", "Learning dashboard", "শিক্ষা ড্যাশবোর্ড", Gauge, "D05")]),
+    s(null, null, [i("/app/start", "Home", "হোম", LayoutDashboard, "D06", true), i("/app/learn/dashboard", "Learning dashboard", "শিক্ষা ড্যাশবোর্ড", Gauge, "D05"), i("/app/assistant", "Ask the assistant", "সহকারীকে জিজ্ঞেস", AiMark)]),
     s("Learn", "শিখুন", [i("/app/learn", "My courses", "আমার কোর্স", BookOpen, undefined, true), i("/programmes", "Course catalogue", "কোর্স ক্যাটালগ", Compass), i("/app/learn/certificates", "Certificates", "সনদপত্র", Award)]),
     s("Build", "গড়ুন", [i("/app/studio/dashboard", "Business Studio", "বিজনেস স্টুডিও", Lightbulb, "D09"), i("/app/start/readiness", "Readiness", "প্রস্তুতি", ClipboardCheck), i("/app/portfolio", "Portfolio", "পোর্টফোলিও", FolderKanban), i("/app/milestones", "Milestones", "মাইলফলক", Target)]),
     s("Grow", "এগিয়ে যান", [i("/app/mentors", "Mentors", "মেন্টর", UsersRound), i("/app/incubation/dashboard", "Incubation", "ইনকিউবেশন", Sprout, "D12")]),

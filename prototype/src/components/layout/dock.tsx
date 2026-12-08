@@ -5,7 +5,7 @@ import { Menu as MenuIcon } from "lucide-react";
 import { useScrolled } from "@/hooks/use-scrolled";
 import { cn } from "@/lib/utils";
 
-export type DockItem = { href: string; label: string; icon: React.ComponentType<{ className?: string }>; on?: boolean; badge?: number };
+export type DockItem = { href: string; label: string; icon: React.ComponentType<{ className?: string }>; on?: boolean; badge?: number; ai?: boolean };
 
 /** Shared bottom dock (public site and workspace). Dark glass, large tap targets, labels always visible. */
 export function Dock({ items, onMenu, menuLabel, menuAria, ariaLabel = "Quick navigation" }: { items: DockItem[]; onMenu: () => void; menuLabel: string; menuAria?: string; ariaLabel?: string }) {
@@ -18,7 +18,7 @@ export function Dock({ items, onMenu, menuLabel, menuAria, ariaLabel = "Quick na
           return (
             <Link key={it.href + it.label} href={it.href} aria-current={it.on ? "page" : undefined} className="group relative flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-2xl focus-visible:outline-lime-300">
               {it.on && <motion.span layoutId="dock-on" className="absolute inset-0 rounded-2xl bg-white/[0.14] ring-1 ring-white/15 ring-inset" transition={{ type: "spring", stiffness: 420, damping: 36 }} />}
-              <span className={cn("relative flex h-7 w-11 items-center justify-center rounded-full transition-colors", it.on ? "bg-lime-300 text-night-900" : "text-white/90 group-hover:text-white")}>
+              <span className={cn("relative flex h-7 w-11 items-center justify-center rounded-full transition-colors", it.on ? "bg-lime-300 text-night-900" : it.ai ? "bg-lime-300/15 ring-1 ring-lime-300/60" : "text-white/90 group-hover:text-white")}>
                 <I className="h-[18px] w-[18px]" />
                 {!!it.badge && <span className="absolute -top-1 right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger-600 px-1 text-[10px] font-bold text-white ring-2 ring-night-900">{it.badge}</span>}
               </span>

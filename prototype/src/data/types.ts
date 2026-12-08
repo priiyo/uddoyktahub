@@ -564,7 +564,7 @@ export type ApiService = {
   calls24h: number;
 };
 
-export type AiLog = { id: string; userId: string; feature: string; prompt: string; output: string; at: string; accepted: boolean };
+export type AiLog = { id: string; userId: string; feature: string; prompt: string; output: string; at: string; accepted: boolean; reported?: string };
 
 export type EntProfile = {
   id: string; // = userId
