@@ -33,7 +33,7 @@ export function SupportHome() {
       <EntHero
         eyebrow={<span className="flex items-center gap-2">{tx("Customer support", "গ্রাহক সহায়তা")}</span>}
         title={active.length ? tx(`${active.length} ticket${active.length === 1 ? "" : "s"} need a reply`, `${num(active.length)}টি টিকিটে উত্তর বাকি`) : tx("Every ticket has a reply", "সব টিকিটের উত্তর দেওয়া হয়েছে")}
-        sub={breached.length ? tx(`${breached.length} past the response target. Tickets, disputes and complaints in one view.`, `${num(breached.length)}টি লক্ষ্য সময় পেরিয়েছে। টিকিট, বিরোধ ও অভিযোগ এক নজরে।`) : tx("Tickets, disputes and complaints in one view.", "টিকিট, বিরোধ ও অভিযোগ এক নজরে।")}
+        sub={breached.length ? tx(`${breached.length} past the response target`, `${num(breached.length)}টি লক্ষ্য সময় পেরিয়েছে`) : tx("Tickets, disputes and complaints in one view.", "টিকিট, বিরোধ ও অভিযোগ এক নজরে।")}
         actions={<><Link href="/app/support/console"><Button variant="lime"><LifeBuoy className="h-4 w-4" />{tx("Open console", "কনসোল খুলুন")}</Button></Link><Link href="/app/ops/disputes"><Button variant="ghost" className={ghostOnDark}><Scale className="h-4 w-4" />{tx("Disputes", "বিরোধ")}</Button></Link></>}
         art={
           <div className="ml-auto flex max-w-[400px] items-center gap-5 rounded-2xl border border-white/10 bg-white/[0.05] p-4">
@@ -48,7 +48,7 @@ export function SupportHome() {
       />
 
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <Panel icon="life" tone="#2563a8" title={tx("Tickets needing a reply", "উত্তর বাকি টিকিট")} sub={tx("Bar = share of the response time used (targets are assumptions)", "বার = সাড়ার সময়ের কতটা গেছে (লক্ষ্যমাত্রা অনুমান)")} action={<Link href="/app/support/console" className={linkCls}>{tx("Console", "কনসোল")}</Link>}>
+        <Panel icon="life" tone="#2563a8" title={tx("Tickets needing a reply", "উত্তর বাকি টিকিট")} action={<Link href="/app/support/console" className={linkCls}>{tx("Console", "কনসোল")}</Link>}>
           {active.length === 0 ? <p className="text-[13px] text-ink-500">{tx("All replied.", "সবগুলোর উত্তর দেওয়া হয়েছে।")}</p> : (
             <ul className="-mx-2 space-y-1">{active.map((t) => { const u = used(t); const late = u >= 1; return (
               <li key={t.id}><Link href={`/app/support/console?t=${t.id}`} className="block rounded-xl px-2 py-2.5 hover:bg-ink-50">

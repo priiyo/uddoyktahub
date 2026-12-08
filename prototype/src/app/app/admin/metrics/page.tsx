@@ -45,7 +45,7 @@ export default function PlatformMetrics() {
       </div>
       <Card className="mt-5 p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <div><p className="font-semibold text-ink-900">{tx("GMV and revenue are different numbers", "GMV ও আয় আলাদা সংখ্যা")}</p><p className="text-[12px] text-ink-500">{tx("Last 6 months. Earlier months are labelled sample history; the current month adds live demo activity.", "শেষ ৬ মাস। আগের মাসগুলো নমুনা ইতিহাস; চলতি মাসে লাইভ ডেমো কার্যক্রম যোগ হয়।")}</p></div>
+          <div><p className="font-semibold text-ink-900">{tx("GMV and revenue are different numbers", "GMV ও আয় আলাদা সংখ্যা")}</p></div>
           <Legend items={[{ label: "GMV", value: bdt(k.gmv), color: "#9fb8b1" }, { label: tx("Revenue", "আয়"), value: bdt(k.revenue), color: "#1d7a65" }]} />
         </div>
         <div className="mt-4"><BarChart labels={k.months.map((m) => date(`${m}-01`, "month"))} series={[{ name: "GMV", values: k.gmvSeries, color: "#9fb8b1" }, { name: lang === "bn" ? "আয়" : "Revenue", values: k.revSeries, color: "#1d7a65" }]} format={(n) => bdt(n)} /></div>

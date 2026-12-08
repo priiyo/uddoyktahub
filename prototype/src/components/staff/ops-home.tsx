@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight, BadgeCheck, Flag, Scale, ShieldCheck, Timer } from "lucide-react";
+import { ArrowRight, BadgeCheck, Flag, Scale, ShieldCheck } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { Button } from "@/components/ui/button";
@@ -89,7 +89,7 @@ export function OpsHome() {
         </div>
       </div>
 
-      <div className="mt-5"><PlaceholderPanel status="C" title={tx("Service monitoring", "সেবা পর্যবেক্ষণ")} note={tx("Uptime and response-time monitoring needs real infrastructure. UI placeholder; see integrations health for simulated provider status.", "আপটাইম ও রেসপন্স-টাইম পর্যবেক্ষণে আসল অবকাঠামো দরকার। UI প্লেসহোল্ডার; সিমুলেটেড প্রোভাইডার অবস্থার জন্য ইন্টিগ্রেশন হেলথ দেখুন।")}><span className="inline-flex items-center gap-1.5 text-[12.5px] text-ink-500"><Timer className="h-4 w-4" />{tx("Target SLA for first response: pending TBD-08", "প্রথম সাড়ার লক্ষ্য SLA: TBD-08 বাকি")}</span></PlaceholderPanel></div>
+      <div className="mt-5"><PlaceholderPanel status="C" title={tx("Service monitoring", "সেবা পর্যবেক্ষণ")} note={tx("Uptime and response-time monitoring needs real infrastructure. UI placeholder; see integrations health for simulated provider status.", "আপটাইম ও রেসপন্স-টাইম পর্যবেক্ষণে আসল অবকাঠামো দরকার। UI প্লেসহোল্ডার; সিমুলেটেড প্রোভাইডার অবস্থার জন্য ইন্টিগ্রেশন হেলথ দেখুন।")}></PlaceholderPanel></div>
     </div>
   );
 }

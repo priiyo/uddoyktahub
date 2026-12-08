@@ -89,8 +89,8 @@ export function FinanceHome() {
             </Link></li>))}</ul>
         </Panel>
         <section className="min-w-0 rounded-[20px] bg-night-900 p-5 text-white">
-          <div className="flex flex-wrap items-center gap-2"><Zap className="h-4 w-4 text-lime-300" /><p className="font-semibold">{tx("PSP simulator", "পিএসপি সিমুলেটর")}</p><StatusTag status="B" /><span className="rounded bg-white/10 px-1.5 py-0.5 text-[10.5px] font-semibold text-white/70">{tx("Blueprint addition", "ব্লুপ্রিন্ট সংযোজন")}</span></div>
-          <p className="mt-1.5 text-[12.5px] text-white/60">{tx("Send a verified provider callback for a pending payment, to show how statuses change. Not an SRS requirement; a prototype demo device.", "অপেক্ষমাণ পেমেন্টে যাচাইকৃত প্রোভাইডার কলব্যাক পাঠান, অবস্থা কীভাবে বদলায় দেখতে। SRS চাহিদা নয়; প্রোটোটাইপ ডেমো উপকরণ।")}</p>
+          <div className="flex flex-wrap items-center gap-2"><Zap className="h-4 w-4 text-lime-300" /><p className="font-semibold">{tx("PSP simulator", "পিএসপি সিমুলেটর")}</p><StatusTag status="B" /></div>
+          <p className="mt-1.5 text-[12.5px] text-white/60">{tx("Send a provider callback for a pending payment.", "অপেক্ষমাণ পেমেন্টে প্রোভাইডার কলব্যাক পাঠান।")}</p>
           {pending.length === 0 ? <p className="mt-3 flex items-center gap-2 text-[13px] text-mint-400"><CheckCircle2 className="h-4 w-4" />{tx("No pending payments.", "কোনো অপেক্ষমাণ পেমেন্ট নেই।")}</p> : (
             <div className="mt-3 space-y-2">
               <select aria-label={tx("Pending payment", "অপেক্ষমাণ পেমেন্ট")} className="h-9 w-full rounded-lg border border-white/15 bg-white/[0.06] px-2 text-[13px] text-white [&>option]:text-ink-900" value={pick || pending[0].id} onChange={(e) => setPick(e.target.value)}>{pending.map((p) => <option key={p.id} value={p.id}>{p.code} · {bdt(p.amount)} · {dateTime(p.createdAt)}</option>)}</select>
