@@ -316,3 +316,6 @@
 .wa-float { animation: card-bob 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 .wa-float-2 { animation-duration: 7.5s; animation-delay: -2s; }
 @media (prefers-reduced-motion: reduce) { .wa-float { animation: none; } }
+.ia-float { animation: card-bob 5.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.ia-float-2 { animation-duration: 7s; animation-delay: -2.5s; }
+@media (prefers-reduced-motion: reduce) { .ia-float { animation: none; } }

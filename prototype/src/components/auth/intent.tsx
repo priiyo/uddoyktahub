@@ -40,7 +40,7 @@ export const EMPTY_DETAILS: IntentDetails = {
   orgName: "", orgKind: "institution", mode: "blended", seats: 60,
 };
 
-export const ACCENT: Record<Intent, string> = { learn: "#3c4aa8", sell: "#1d7340", buy: "#b04a1e", institution: "#7a3670" };
+export const ACCENT: Record<Intent, string> = { learn: "#0f6b5a", sell: "#1d7340", buy: "#3f7a2a", institution: "#0c4b3f" };
 
 export function detailsValid(i: Intent, d: IntentDetails) {
   if (i === "learn") return d.pathways.length > 0;
@@ -203,7 +203,7 @@ export function IntentForm({ intent, d, set }: { intent: Intent; d: IntentDetail
             {cats.map((c) => {
               const on = d.needs.includes(c.id);
               return (
-                <button key={c.id} type="button" aria-pressed={on} onClick={() => set({ needs: toggle(d.needs, c.id) })} className={cn("flex items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-[12.5px] font-medium transition-colors", on ? "bg-studio-50 text-ink-900" : "border-line bg-surface text-ink-700 hover:border-ink-200")} style={on ? { borderColor: a } : undefined}>
+                <button key={c.id} type="button" aria-pressed={on} onClick={() => set({ needs: toggle(d.needs, c.id) })} className={cn("flex items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-[12.5px] font-medium transition-colors", on ? "bg-brand-50 text-ink-900" : "border-line bg-surface text-ink-700 hover:border-ink-200")} style={on ? { borderColor: a } : undefined}>
                   <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded border" style={{ borderColor: on ? a : "#cfd5db", background: on ? a : "#fff" }}>{on && <Check className="h-3 w-3 text-white" />}</span>
                   <span className="truncate">{L(c.name)}</span>
                 </button>
@@ -225,7 +225,7 @@ export function IntentForm({ intent, d, set }: { intent: Intent; d: IntentDetail
         <Label>{tx("You are", "আপনি")}</Label>
         <div className="grid grid-cols-3 gap-2">
           {([["institution", tx("Institution or NGO", "প্রতিষ্ঠান বা এনজিও"), <GraduationCap key="i" className="h-4 w-4" />], ["training", tx("Training partner", "প্রশিক্ষণ পার্টনার"), <Handshake key="t" className="h-4 w-4" />], ["sponsor", tx("Corporate sponsor", "কর্পোরেট স্পনসর"), <Building2 key="s" className="h-4 w-4" />]] as const).map(([v, l, ic]) => (
-            <button key={v} type="button" aria-pressed={d.orgKind === v} onClick={() => set({ orgKind: v })} className={cn("flex flex-col items-center gap-2 rounded-2xl border px-2 py-3.5 text-center text-[12px] leading-tight font-medium transition-all", d.orgKind === v ? "text-ink-900" : "border-line text-ink-600 hover:border-ink-200")} style={d.orgKind === v ? { borderColor: a, boxShadow: `0 0 0 1px ${a}`, background: "#f6edf4" } : undefined}>
+            <button key={v} type="button" aria-pressed={d.orgKind === v} onClick={() => set({ orgKind: v })} className={cn("flex flex-col items-center gap-2 rounded-2xl border px-2 py-3.5 text-center text-[12px] leading-tight font-medium transition-all", d.orgKind === v ? "text-ink-900" : "border-line text-ink-600 hover:border-ink-200")} style={d.orgKind === v ? { borderColor: a, boxShadow: `0 0 0 1px ${a}`, background: "#eef7f4" } : undefined}>
               <span className="flex h-9 w-9 items-center justify-center rounded-xl" style={{ background: d.orgKind === v ? a : "#f1f4f2", color: d.orgKind === v ? "#fff" : "#5b6472" }}>{ic}</span>{l}
             </button>
           ))}
@@ -239,7 +239,7 @@ export function IntentForm({ intent, d, set }: { intent: Intent; d: IntentDetail
         <Label hint={tx("You can change this later", "পরে বদলানো যাবে")}>{tx("Learners in your first cohort", "প্রথম ব্যাচে শিক্ষার্থী")}</Label>
         <div className="flex items-center gap-4">
           <input type="range" min={10} max={300} step={10} value={d.seats} onChange={(e) => set({ seats: Number(e.target.value) })} aria-label={tx("Seats", "আসন")} className="flex-1" style={{ accentColor: a }} />
-          <span className="w-14 rounded-lg bg-inst-50 py-1.5 text-center text-[15px] font-semibold tabular text-inst-600">{d.seats}</span>
+          <span className="w-14 rounded-lg bg-brand-50 py-1.5 text-center text-[15px] font-semibold tabular text-brand-600">{d.seats}</span>
         </div>
       </div>
     </div>
@@ -273,7 +273,7 @@ export function IntentPreview({ intent, d, name }: { intent: Intent; d: IntentDe
           <ol className="mt-4 space-y-2.5">
             {steps.map((s, k) => (
               <li key={k} className="flex items-center gap-2.5 text-[12.5px]">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold" style={{ background: k === 0 ? a : "#eef0fb", color: k === 0 ? "#fff" : a }}>{num(k + 1)}</span>
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold" style={{ background: k === 0 ? a : "#e6f3ee", color: k === 0 ? "#fff" : a }}>{num(k + 1)}</span>
                 <AnimatePresence mode="wait"><motion.span key={s} {...pop} className="truncate">{s}</motion.span></AnimatePresence>
               </li>
             ))}
@@ -327,7 +327,7 @@ export function IntentPreview({ intent, d, name }: { intent: Intent; d: IntentDe
           <div className="mt-3 flex min-h-[28px] flex-wrap gap-1.5">
             <AnimatePresence initial={false}>
               {d.needs.length === 0 ? <motion.span key="none" {...pop} className="text-[12px] text-ink-400">{tx("Pick what you buy →", "কী কেনেন বাছুন →")}</motion.span>
-                : d.needs.slice(0, 4).map((n) => <motion.span key={n} layout {...pop} className="rounded-full bg-studio-50 px-2.5 py-1 text-[11.5px] font-semibold text-studio-600">{cat(n)}</motion.span>)}
+                : d.needs.slice(0, 4).map((n) => <motion.span key={n} layout {...pop} className="rounded-full bg-brand-50 px-2.5 py-1 text-[11.5px] font-semibold text-brand-600">{cat(n)}</motion.span>)}
             </AnimatePresence>
           </div>
           <div className="mt-4 grid grid-cols-3 gap-1.5 text-center text-[10.5px] text-ink-500">
@@ -351,7 +351,7 @@ export function IntentPreview({ intent, d, name }: { intent: Intent; d: IntentDe
   return (
     <div className="w-[300px] space-y-3">
       <div className={card}>
-        <div className="flex items-center justify-between text-[11.5px] text-ink-500"><span>{tx("Sponsor report", "স্পনসর রিপোর্ট")}</span><span className="rounded-full bg-inst-50 px-2 py-0.5 font-semibold text-inst-600">{tx("Sample", "নমুনা")}</span></div>
+        <div className="flex items-center justify-between text-[11.5px] text-ink-500"><span>{tx("Sponsor report", "স্পনসর রিপোর্ট")}</span><span className="rounded-full bg-brand-50 px-2 py-0.5 font-semibold text-brand-600">{tx("Sample", "নমুনা")}</span></div>
         <p className="mt-1 truncate text-[16px] font-semibold">{org}</p>
         <p className="text-[11.5px] text-ink-500">{d.mode === "online" ? tx("Online cohort", "অনলাইন ব্যাচ") : d.mode === "in-person" ? tx("In-person cohort", "সরাসরি ব্যাচ") : tx("Blended cohort", "মিশ্র ব্যাচ")} · {num(d.seats)} {tx("seats", "আসন")}</p>
         <div className="mt-4 space-y-2">
