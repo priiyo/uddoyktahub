@@ -18,3 +18,12 @@ describe('loadEnv auth secret', () => {
     expect(loadEnv({ NODE_ENV: 'production', BETTER_AUTH_SECRET: 'x'.repeat(32) }).BETTER_AUTH_SECRET).toHaveLength(32);
   });
 });
+
+describe('loadEnv demo switches', () => {
+  it('keeps OTP_DEMO_ECHO and TRUST_PROXY off unless set', () => {
+    const env = loadEnv({});
+    expect(env.OTP_DEMO_ECHO).toBe(false);
+    expect(env.TRUST_PROXY).toBe(false);
+    expect(loadEnv({ OTP_DEMO_ECHO: 'true', SMS_PROVIDER: 'dev' }).OTP_DEMO_ECHO).toBe(true);
+  });
+});

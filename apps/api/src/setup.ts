@@ -7,7 +7,9 @@ import { API_VERSION } from './health/health.service.js';
 
 /** Shared by main.ts and the e2e tests so both run the exact same app. */
 export function configureApp(app: INestApplication, env: Env) {
-  (app.getHttpAdapter().getInstance() as { disable?: (k: string) => void }).disable?.('x-powered-by');
+  const http = app.getHttpAdapter().getInstance() as { disable?: (k: string) => void; set?: (k: string, v: unknown) => void };
+  http.disable?.('x-powered-by');
+  if (env.TRUST_PROXY) http.set?.('trust proxy', true);
   app.setGlobalPrefix(API_PREFIX);
   app.useGlobalFilters(new ProblemFilter());
   app.enableCors({ origin: env.CORS_ORIGINS.split(',').map((o) => o.trim()), credentials: true });
