@@ -4,20 +4,19 @@ import { test, expect } from "@playwright/test";
 import { as, db, collectErrors } from "./helpers";
 
 test.describe("RD-AI learner assistant", () => {
-  test("RD-AI-01 home card: chip asks, answer shows with AI label, log written, full chat continues the same conversation", async ({ page }) => {
+  test("RD-AI-01 assistant page: typed question gets an AI-labelled answer and a log entry (card removed from home 08 Dec)", async ({ page }) => {
     const errs = collectErrors(page);
     await as(page, "u_rahima", "ENT");
     await page.goto("/app/start");
-    const card = page.getByRole("region", { name: "Learning assistant" });
-    await expect(card).toBeVisible();
+    await expect(page.getByRole("region", { name: "Learning assistant" })).toHaveCount(0);
+    await page.goto("/app/assistant");
     const before = await db<number>(page, `(s) => s.aiLogs.length`);
-    await card.getByRole("button", { name: "How do I price my first package?" }).click();
-    await expect(card.getByText(/cost \+ your time \+ a fair margin/)).toBeVisible({ timeout: 8000 });
-    await expect(card.getByText(/AI-generated advice/)).toBeVisible();
+    const box = page.getByRole("textbox", { name: "Question for the assistant" }).first();
+    await box.fill("How do I price my first package?");
+    await box.press("Enter");
+    await expect(page.getByText(/cost \+ your time \+ a fair margin/).first()).toBeVisible({ timeout: 8000 });
+    await expect(page.getByText(/AI-generated advice/).first()).toBeVisible();
     expect(await db<number>(page, `(s) => s.aiLogs.length`)).toBe(before + 1);
-    await card.getByRole("link", { name: /Full chat/ }).click();
-    await page.waitForURL(/\/app\/assistant/);
-    await expect(page.getByText(/cost \+ your time \+ a fair margin/).first()).toBeVisible();
     errs.assertNone();
   });
 
@@ -65,25 +64,25 @@ test.describe("RD-AI learner assistant", () => {
 
   test("RD-AI-06 Reset demo also clears the device's chat history (no chats pointing at wiped AI logs)", async ({ page }) => {
     await as(page, "u_rahima", "ENT");
-    await page.goto("/app/start");
-    const card = page.getByRole("region", { name: "Learning assistant" });
-    await card.getByRole("button", { name: "Give me a local example" }).click();
-    await expect(card.getByText(/Mymensingh/)).toBeVisible({ timeout: 8000 });
+    await page.goto("/app/assistant");
+    const box = page.getByRole("textbox", { name: "Question for the assistant" }).first();
+    await box.fill("Give me a local example");
+    await box.press("Enter");
+    await expect(page.getByText(/Mymensingh/).first()).toBeVisible({ timeout: 8000 });
     await page.evaluate(() => (window as any).__demo.getState().resetDemo());
-    await expect(card.getByRole("button", { name: "Give me a local example" })).toBeVisible();
     await page.reload();
-    await expect(page.getByRole("region", { name: "Learning assistant" }).getByRole("button", { name: "Give me a local example" })).toBeVisible();
+    await expect(page.getByText(/Mymensingh/)).toHaveCount(0);
   });
 
-  test("RD-AI-05 Bangla: card and full chat render in Bangla and answer in Bangla", async ({ page }) => {
+  test("RD-AI-05 Bangla: assistant page renders in Bangla and answers in Bangla", async ({ page }) => {
     const errs = collectErrors(page);
     await as(page, "u_rahima", "ENT", "bn");
-    await page.goto("/app/start");
-    const card = page.getByRole("region", { name: "শেখার সহকারী" });
-    await expect(card).toBeVisible();
-    await expect(card.getByText("হ্যালো রহিমা")).toBeVisible();
-    await card.getByRole("button", { name: "একটা স্থানীয় উদাহরণ দিন" }).click();
-    await expect(card.getByText(/ময়মনসিংহের/)).toBeVisible({ timeout: 8000 });
+    await page.goto("/app/assistant");
+    await expect(page.getByText("হ্যালো রহিমা").first()).toBeVisible();
+    const box = page.getByRole("textbox", { name: "সহকারীর জন্য প্রশ্ন" }).first();
+    await box.fill("একটা স্থানীয় উদাহরণ দিন");
+    await box.press("Enter");
+    await expect(page.getByText(/ময়মনসিংহের/).first()).toBeVisible({ timeout: 8000 });
     errs.assertNone();
   });
 });
