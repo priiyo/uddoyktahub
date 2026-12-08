@@ -556,5 +556,23 @@
   "fix": "decideModeration refuses approval (audited, error shown) while the owner is unverified; queue shows a BR-003 warning with a link to verifications; editor tells unverified sellers; seed now has approved verifications for sellers with live listings and a pending one for Mitu (her offer is in the queue). Existing tests updated to verify Babul first",
   "status": "FIXED",
   "retest": "PASS: platform Moderation, commerce Seller onboarding, J3"
+ },
+ {
+  "id": "BUG-032",
+  "sev": "MEDIUM",
+  "role": "BUY, SEL, FIN, AUD",
+  "dash": "D10, D11, D14",
+  "module": "Sample data",
+  "sub": "Reviews and invoices (FR-ORD-013, paid-only-from-PSP rule)",
+  "fn": "Seed integrity",
+  "route": "/marketplace/*, /app/billing/invoices",
+  "steps": "Run scripts/audit/integrity.mjs on fresh sample data",
+  "expected": "Every review belongs to a completed order; every paid invoice has a verified payment",
+  "actual": "Reviews rv4-rv6 pointed to non-existent orders 'x','y','z'; invoice INV-2026-0215 was paid with no payment record",
+  "cause": "Placeholder ids in seed",
+  "files": "src/data/seed/commerce.ts",
+  "fix": "Added completed historical orders ORD-2026-1085/1092/1097 (with their auto-generated verified payments) for those reviews and a verified bKash payment for INV-2026-0215",
+  "status": "FIXED",
+  "retest": "PASS: integrity.mjs 563 checks, 0 issues; DC-06"
  }
 ]

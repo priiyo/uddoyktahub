@@ -1,0 +1,355 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/user/uddoyktahub/prototype/node_modules/@playwright/test/cli.js",
+      "test",
+      "e2e/audit-consistency.spec.ts",
+      "--reporter=json"
+    ],
+    "configFile": "/home/user/uddoyktahub/prototype/playwright.config.ts",
+    "rootDir": "/home/user/uddoyktahub/prototype/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/user/uddoyktahub/prototype/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/home/user/uddoyktahub/prototype/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/user/uddoyktahub/prototype/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/home/user/uddoyktahub/prototype/e2e",
+        "snapshotDir": "/home/user/uddoyktahub/prototype/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:3001",
+          "trace": "off",
+          "launchOptions": {
+            "executablePath": "/usr/bin/google-chrome"
+          },
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "audit-consistency.spec.ts",
+      "file": "audit-consistency.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "DC data consistency",
+          "file": "audit-consistency.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "DC-01 profile name change shows in the top bar, the public seller profile and after reload",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 13273,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('header, aside').first()\nExpected pattern: \u001b[32m/Farhan Kabir Studio|FK/\u001b[39m\nReceived string:  \u001b[31m\"UddoyktaHubFFarhan Design LabSeller / service providerSeller dashboardD10Freelancer viewD07SellListingsRFQ inboxOrdersEarningsProfileSeller verificationPortfolioPlanNotifications1Help & supportPrototype coverageDEMO · Sample data. Payments, SMS and email are simulated.\"\u001b[39m\nTimeout: 10000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('header, aside').first() with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('header, aside').first()\u001b[22m\n\u001b[2m    24 × locator resolved to <aside class=\"sticky top-0 hidden h-dvh shrink-0 flex-col bg-night-900 text-white lg:flex\">…</aside>\u001b[22m\n\u001b[2m       - unexpected value \"UddoyktaHubFFarhan Design LabSeller / service providerSeller dashboardD10Freelancer viewD07SellListingsRFQ inboxOrdersEarningsProfileSeller verificationPortfolioPlanNotifications1Help & supportPrototype coverageDEMO · Sample data. Payments, SMS and email are simulated.\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('header, aside').first()\nExpected pattern: \u001b[32m/Farhan Kabir Studio|FK/\u001b[39m\nReceived string:  \u001b[31m\"UddoyktaHubFFarhan Design LabSeller / service providerSeller dashboardD10Freelancer viewD07SellListingsRFQ inboxOrdersEarningsProfileSeller verificationPortfolioPlanNotifications1Help & supportPrototype coverageDEMO · Sample data. Payments, SMS and email are simulated.\"\u001b[39m\nTimeout: 10000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('header, aside').first() with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('header, aside').first()\u001b[22m\n\u001b[2m    24 × locator resolved to <aside class=\"sticky top-0 hidden h-dvh shrink-0 flex-col bg-night-900 text-white lg:flex\">…</aside>\u001b[22m\n\u001b[2m       - unexpected value \"UddoyktaHubFFarhan Design LabSeller / service providerSeller dashboardD10Freelancer viewD07SellListingsRFQ inboxOrdersEarningsProfileSeller verificationPortfolioPlanNotifications1Help & supportPrototype coverageDEMO · Sample data. Payments, SMS and email are simulated.\"\u001b[22m\n\n    at /home/user/uddoyktahub/prototype/e2e/audit-consistency.spec.ts:15:57",
+                        "location": {
+                          "file": "/home/user/uddoyktahub/prototype/e2e/audit-consistency.spec.ts",
+                          "column": 57,
+                          "line": 15
+                        },
+                        "snippet": " \u001b[90m 13 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mreload()\u001b[33m;\u001b[39m\n \u001b[90m 14 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m\"Name (English)\"\u001b[39m))\u001b[33m.\u001b[39mtoHaveValue(\u001b[32m\"Farhan Kabir Studio\"\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 15 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m\"header, aside\"\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoContainText(\u001b[35m/Farhan Kabir Studio|FK/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 16 |\u001b[39m     \u001b[36mconst\u001b[39m slug \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m db\u001b[33m<\u001b[39m\u001b[33mstring\u001b[39m\u001b[33m>\u001b[39m(page\u001b[33m,\u001b[39m \u001b[32m`(s) => { const u = s.users.find((u) => u.id === \"u_farhan\"); return u.slug || u.id; }`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 17 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m`/sellers/${slug}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 18 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m\"main\"\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m\"Farhan Kabir Studio\"\u001b[39m)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/uddoyktahub/prototype/e2e/audit-consistency.spec.ts",
+                            "column": 57,
+                            "line": 15
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('header, aside').first()\nExpected pattern: \u001b[32m/Farhan Kabir Studio|FK/\u001b[39m\nReceived string:  \u001b[31m\"UddoyktaHubFFarhan Design LabSeller / service providerSeller dashboardD10Freelancer viewD07SellListingsRFQ inboxOrdersEarningsProfileSeller verificationPortfolioPlanNotifications1Help & supportPrototype coverageDEMO · Sample data. Payments, SMS and email are simulated.\"\u001b[39m\nTimeout: 10000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('header, aside').first() with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('header, aside').first()\u001b[22m\n\u001b[2m    24 × locator resolved to <aside class=\"sticky top-0 hidden h-dvh shrink-0 flex-col bg-night-900 text-white lg:flex\">…</aside>\u001b[22m\n\u001b[2m       - unexpected value \"UddoyktaHubFFarhan Design LabSeller / service providerSeller dashboardD10Freelancer viewD07SellListingsRFQ inboxOrdersEarningsProfileSeller verificationPortfolioPlanNotifications1Help & supportPrototype coverageDEMO · Sample data. Payments, SMS and email are simulated.\"\u001b[22m\n\n\n  13 |     await page.reload();\n  14 |     await expect(page.getByLabel(\"Name (English)\")).toHaveValue(\"Farhan Kabir Studio\");\n> 15 |     await expect(page.locator(\"header, aside\").first()).toContainText(/Farhan Kabir Studio|FK/);\n     |                                                         ^\n  16 |     const slug = await db<string>(page, `(s) => { const u = s.users.find((u) => u.id === \"u_farhan\"); return u.slug || u.id; }`);\n  17 |     await page.goto(`/sellers/${slug}`);\n  18 |     await expect(page.locator(\"main\")).toContainText(\"Farhan Kabir Studio\");\n    at /home/user/uddoyktahub/prototype/e2e/audit-consistency.spec.ts:15:57"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T01:28:31.970Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/user/uddoyktahub/prototype/test-results/audit-consistency-DC-data--15e45-er-profile-and-after-reload/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/uddoyktahub/prototype/e2e/audit-consistency.spec.ts",
+                        "column": 57,
+                        "line": 15
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "17c93c851fc6fca021fc-deb30fa32ab4a5dcccc6",
+              "file": "audit-consistency.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "DC-02 data survives reload and navigation (RFQ draft list, saved course, wishlist)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6903,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T01:28:46.022Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "17c93c851fc6fca021fc-7b414722dc2dfed79aa6",
+              "file": "audit-consistency.spec.ts",
+              "line": 21,
+              "column": 3
+            },
+            {
+              "title": "DC-03 switching organization changes the active context and what the org pages show",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4006,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T01:28:53.136Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "17c93c851fc6fca021fc-b709c7a13b646ad2cb53",
+              "file": "audit-consistency.spec.ts",
+              "line": 39,
+              "column": 3
+            },
+            {
+              "title": "DC-04 switching role changes the navigation and accessible pages",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5087,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T01:28:57.161Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "17c93c851fc6fca021fc-9a9bc288f90c91ccd5d1",
+              "file": "audit-consistency.spec.ts",
+              "line": 53,
+              "column": 3
+            },
+            {
+              "title": "DC-05 one order shows the same status, amount and payment to buyer, seller, finance and on the payment record",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3788,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T01:29:02.265Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "17c93c851fc6fca021fc-934ee6d2aa60ff8f2ece",
+              "file": "audit-consistency.spec.ts",
+              "line": 65,
+              "column": 3
+            },
+            {
+              "title": "DC-06 seed data passes the relational integrity check (no orphan references, duplicates or impossible states)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1405,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T01:29:06.068Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "17c93c851fc6fca021fc-5635c18188ab010a6283",
+              "file": "audit-consistency.spec.ts",
+              "line": 83,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-08T01:28:31.191Z",
+    "duration": 36403.425,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}
