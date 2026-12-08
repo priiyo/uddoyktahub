@@ -2,7 +2,7 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
-import { Award, Check, Copy, Download, Lock, Search, ShieldCheck } from "lucide-react";
+import { Award, Check, Copy, Download, FileText, Lock, Search, ShieldCheck } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { useSession } from "@/hooks/use-session";
@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { StatusBadge } from "@/components/shared/status";
 import { CertificateArt } from "@/components/shared/certificate";
+import { downloadCertificatePng, printCertificatePdf } from "@/components/shared/certificate-export";
 import { toast } from "@/components/ui/toast";
 import { audit } from "@/services/core";
 import { coursePct, lessonsOf, resumeLesson } from "@/services/academy";
@@ -52,7 +53,23 @@ export function Certificates() {
   const reduce = useReducedMotion();
   const [view, setView] = useState<Certificate | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
+  const [busy, setBusy] = useState<"png" | "pdf" | null>(null);
+  const artRef = useRef<SVGSVGElement>(null);
   if (!user) return null;
+  const save = async (kind: "png" | "pdf") => {
+    if (!view || !artRef.current) return;
+    setBusy(kind);
+    try {
+      if (kind === "png") await downloadCertificatePng(artRef.current, view.code);
+      else await printCertificatePdf(artRef.current, view.code);
+      audit("certificate.download", "certificate", view.code, { detail: kind });
+      if (kind === "png") toast.success(tx("Certificate downloaded", "সনদ ডাউনলোড হয়েছে"));
+    } catch {
+      toast.error(tx("Could not prepare the file. Allow pop-ups and try again.", "ফাইল তৈরি করা যায়নি। পপ-আপ চালু করে আবার চেষ্টা করুন।"));
+    } finally {
+      setBusy(null);
+    }
+  };
   const mine = st.certificates.filter((c) => c.userId === user.id);
   const valid = mine.filter((c) => c.status === "valid");
   const onTheWay = st.enrollments.filter((e) => e.userId === user.id && e.status === "active").map((e) => ({ e, c: st.courses.find((x) => x.id === e.courseId)! })).filter(({ c }) => !mine.some((m) => m.courseId === c.id));
@@ -160,8 +177,8 @@ export function Certificates() {
         </Panel>
       </div>
 
-      <Dialog open={!!view} onOpenChange={(v) => !v && setView(null)} size="lg" title={tx("Certificate", "সনদ")} footer={<><span className="mr-auto flex items-center gap-1.5 text-[12px] text-ink-500"><ShieldCheck className="h-3.5 w-3.5 text-brand-600" />{tx("Anyone can check it at /verify-certificate", "/verify-certificate-এ যে কেউ যাচাই করতে পারেন")}</span><Button onClick={() => { audit("certificate.download", "certificate", view!.code); window.print(); }}><Download className="h-4 w-4" />{tx("Print / save as PDF", "প্রিন্ট / PDF সংরক্ষণ")}</Button></>}>
-        <AnimatePresence>{view && <motion.div initial={{ scale: 0.9, opacity: 0, rotate: -2 }} animate={{ scale: 1, opacity: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 200, damping: 18 }}><CertificateArt c={view} big /></motion.div>}</AnimatePresence>
+      <Dialog open={!!view} onOpenChange={(v) => !v && setView(null)} size="xl" title={tx("Certificate", "সনদ")} footer={<><span className="mr-auto flex min-w-0 items-center gap-1.5 text-[12px] text-ink-500"><ShieldCheck className="h-3.5 w-3.5 shrink-0 text-brand-600" />{tx("Anyone can check it at /verify-certificate", "/verify-certificate-এ যে কেউ যাচাই করতে পারেন")}</span><Button variant="secondary" loading={busy === "pdf"} disabled={!!busy} onClick={() => save("pdf")}><FileText className="h-4 w-4" />PDF</Button><Button loading={busy === "png"} disabled={!!busy} onClick={() => save("png")}><Download className="h-4 w-4" />{tx("Download PNG", "PNG ডাউনলোড")}</Button></>}>
+        <AnimatePresence>{view && <motion.div initial={{ scale: 0.9, opacity: 0, rotate: -2 }} animate={{ scale: 1, opacity: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 200, damping: 18 }}><CertificateArt ref={artRef} c={view} big /></motion.div>}</AnimatePresence>
       </Dialog>
     </div>
   );
