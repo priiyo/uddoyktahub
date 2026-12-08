@@ -27,7 +27,7 @@ function LoginInner() {
   const params = useSearchParams();
   const users = useApp((s) => s.users);
   const memberships = useApp((s) => s.memberships);
-  const [mode, setMode] = useState<"password" | "phone">("password");
+  const [mode, setMode] = useState<"password" | "phone">(API_ENABLED ? "phone" : "password");
   const [showPersonas, setShowPersonas] = useState(false);
   const [step, setStep] = useState<"form" | "otp" | "mfa">("form");
   const [identifier, setIdentifier] = useState("");
