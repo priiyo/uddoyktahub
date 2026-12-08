@@ -8,7 +8,7 @@ lists and the phase notes, which are stated as such.
 """
 import collections, datetime, glob, json, os, re, sys
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
 AUD = os.path.join(ROOT, "docs", "audit")
 DATA = os.path.join(AUD, "data")
 NOW = datetime.datetime.now(datetime.UTC).strftime("%d %b %Y %H:%M UTC")
@@ -16,7 +16,7 @@ NOW = datetime.datetime.now(datetime.UTC).strftime("%d %b %Y %H:%M UTC")
 e2e_path = sys.argv[1]
 sweep = json.load(open(sys.argv[2])) if len(sys.argv) > 2 and os.path.exists(sys.argv[2]) else None
 bugs = json.load(open(os.path.join(DATA, "bugs.json")))
-routes = json.load(open(os.path.join(ROOT, "prototype", "src", "data", "trace", "routes.json")))
+routes = json.load(open(os.path.join(ROOT, "apps", "web", "src", "data", "trace", "routes.json")))
 
 # ---------- tests ----------
 def walk(s, out, file=None):
