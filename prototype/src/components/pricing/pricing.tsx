@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowRight, Building2, Check, ChevronDown, Minus, Percent, Sparkles } from "lucide-react";
+import { ArrowRight, Building2, Check, ChevronDown, Minus, Percent, Sparkles, Star } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
 import { Button } from "@/components/ui/button";
@@ -83,37 +83,38 @@ export function Pricing() {
               whileHover={reduce ? undefined : { y: -6 }}
               className={cn(
                 "relative flex min-w-0 flex-col overflow-hidden rounded-[24px] p-6 transition-shadow",
-                hot ? "bg-night-800 text-white shadow-[0_30px_60px_-24px_rgba(12,38,32,0.8)] ring-2 ring-lime-300 lg:-mt-4 lg:mb-4" : "border border-black/[0.06] bg-white shadow-[0_20px_44px_-30px_rgba(16,48,42,0.45)] hover:shadow-[0_26px_50px_-28px_rgba(16,48,42,0.5)]",
+                hot ? "featured-plan text-ink-900 lg:-mt-4 lg:mb-4" : "border border-black/[0.06] bg-white shadow-[0_20px_44px_-30px_rgba(16,48,42,0.45)] hover:shadow-[0_26px_50px_-28px_rgba(16,48,42,0.5)]",
               )}
             >
-              {hot && <div className="glow-pulse pointer-events-none absolute -top-20 -right-16 h-56 w-56 rounded-full bg-[radial-gradient(closest-side,rgba(200,241,105,0.28),transparent)]" aria-hidden />}
+              {hot && <div className="glow-pulse pointer-events-none absolute -top-24 -right-20 h-64 w-64 rounded-full bg-[radial-gradient(closest-side,rgba(200,241,105,0.55),transparent)]" aria-hidden />}
+              {hot && <div className="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-lime-300 via-[#9be37f] to-mint-400" aria-hidden />}
               <div className="relative flex items-center justify-between">
-                <p className={cn("text-[17px] font-semibold", hot ? "text-white" : "text-ink-900")}>{L(p.name)}</p>
-                {hot && <span className="rounded-full bg-lime-300 px-2.5 py-1 text-[11px] font-semibold text-night-900">{tx("Most popular", "সবচেয়ে জনপ্রিয়")}</span>}
+                <p className={cn("text-[17px] font-semibold", "text-ink-900")}>{L(p.name)}</p>
+                {hot && <span className="inline-flex items-center gap-1 rounded-full bg-night-900 px-2.5 py-1 text-[11px] font-semibold text-lime-300 shadow-[0_6px_14px_-6px_rgba(8,19,15,0.6)]"><Star className="h-3 w-3 fill-lime-300" strokeWidth={0} aria-hidden />{tx("Most popular", "সবচেয়ে জনপ্রিয়")}</span>}
               </div>
-              <p className={cn("relative mt-1 min-h-[38px] text-[13px]", hot ? "text-white/65" : "text-ink-500")}>{L(p.tagline)}</p>
+              <p className={cn("relative mt-1 min-h-[38px] text-[13px]", hot ? "text-ink-600" : "text-ink-500")}>{L(p.tagline)}</p>
               <div className="relative mt-5 flex h-[46px] items-end gap-1 overflow-hidden">
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.span key={`${p.id}-${cycle}`} initial={reduce ? false : { y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -30, opacity: 0 }} transition={{ duration: 0.4, ease: EASE }} className="text-[38px] leading-none font-semibold tracking-tight tabular">
                     {bdt(price)}
                   </motion.span>
                 </AnimatePresence>
-                <span className={cn("pb-1 text-[13px]", hot ? "text-white/60" : "text-ink-500")}>/{cycle === "yearly" ? tx("year", "বছর") : tx("month", "মাস")}</span>
+                <span className={cn("pb-1 text-[13px]", "text-ink-500")}>/{cycle === "yearly" ? tx("year", "বছর") : tx("month", "মাস")}</span>
               </div>
-              <p className={cn("relative mt-1 h-4 text-[12px]", hot ? "text-lime-200" : "text-brand-700")}>{cycle === "yearly" && p.monthly > 0 ? tx(`You save ${bdt(p.monthly * 2)} a year`, `বছরে ${bdt(p.monthly * 2)} সাশ্রয়`) : ""}</p>
+              <p className={cn("relative mt-1 h-4 text-[12px]", "text-brand-700")}>{cycle === "yearly" && p.monthly > 0 ? tx(`You save ${bdt(p.monthly * 2)} a year`, `বছরে ${bdt(p.monthly * 2)} সাশ্রয়`) : ""}</p>
               <Link href={signedIn ? "/app/billing/subscription" : `/register?plan=${p.id}`} className="relative mt-5">
-                <Button className="w-full" variant={hot ? "lime" : p.id === "free" ? "secondary" : "primary"}>
+                <Button className={cn("w-full", hot && "bg-night-900 text-lime-300 shadow-[0_12px_24px_-12px_rgba(8,19,15,0.7)] hover:bg-night-800")} variant={p.id === "free" ? "secondary" : "primary"}>
                   {p.id === "free" ? tx("Start free", "ফ্রিতে শুরু") : tx(`Get ${p.name.en}`, `${p.name.bn} নিন`)}
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </Link>
-              <div className={cn("relative my-5 h-px", hot ? "bg-white/10" : "bg-black/[0.06]")} />
-              <p className={cn("relative text-[12px] font-semibold tracking-wide uppercase", hot ? "text-white/50" : "text-ink-400")}>{i === 0 ? tx("Includes", "যা থাকছে") : tx(`Everything in ${PLANS[i - 1].name.en}, plus`, `${PLANS[i - 1].name.bn}-এর সব, সঙ্গে`)}</p>
+              <div className={cn("relative my-5 h-px", hot ? "bg-night-900/10" : "bg-black/[0.06]")} />
+              <p className={cn("relative text-[12px] font-semibold tracking-wide uppercase", hot ? "text-brand-700" : "text-ink-400")}>{i === 0 ? tx("Includes", "যা থাকছে") : tx(`Everything in ${PLANS[i - 1].name.en}, plus`, `${PLANS[i - 1].name.bn}-এর সব, সঙ্গে`)}</p>
               <ul className="relative mt-3 space-y-2.5 text-[13.5px]">
                 {p.features.map((f, k) => (
                   <li key={k} className="flex gap-2.5">
-                    <span className={cn("mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full", hot ? "bg-lime-300 text-night-900" : "bg-brand-50 text-brand-700")}><Check className="h-3 w-3" strokeWidth={3} /></span>
-                    <span className={hot ? "text-white/90" : "text-ink-700"}>{L(f)}</span>
+                    <span className={cn("mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full", hot ? "bg-night-900 text-lime-300" : "bg-brand-50 text-brand-700")}><Check className="h-3 w-3" strokeWidth={3} /></span>
+                    <span className={hot ? "font-medium text-ink-900" : "text-ink-700"}>{L(f)}</span>
                   </li>
                 ))}
               </ul>
