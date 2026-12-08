@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+e2e
+test-results
+playwright-report
+.vercel
+.env*
+npm-debug.log*
+Dockerfile
+.dockerignore
+*.md

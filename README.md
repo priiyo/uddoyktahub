@@ -16,6 +16,21 @@ npx playwright test # e2e tests (needs the server on :3000, Chrome at /usr/bin/g
 node scripts/sweep.mjs 360 en   # 360px layout sweep
 ```
 
+## Run with Docker
+
+Ready-made image (published by GitHub Actions on every push to `main`):
+
+```bash
+docker run --rm -p 3000:3000 ghcr.io/priiyo/uddoyktahub:latest   # open http://localhost:3000
+```
+
+Or build it yourself from this repo:
+
+```bash
+docker compose up --build      # http://localhost:3000
+# or: docker build -t uddoyktahub ./prototype && docker run --rm -p 3000:3000 uddoyktahub
+```
+
 Reports: [feature coverage](docs/prototype/COVERAGE.md) · [test report](docs/prototype/TEST-REPORT.md) · in the app at `/app/coverage`.
 
 ## Contents
