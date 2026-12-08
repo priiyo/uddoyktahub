@@ -3,6 +3,7 @@
 import {
   check,
   index,
+  integer,
   jsonb,
   pgTable,
   text,
@@ -12,6 +13,7 @@ import {
 import type { AnyPgColumn } from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
 import { businessWorkspaces } from './biz.js';
+import { users } from './iam.js';
 import { programmes } from './lms.js';
 import { organizations } from './org.js';
 
@@ -39,6 +41,15 @@ export const incubationApplications = pgTable(
     stage: text('stage'),
     status: text('status'),
     milestones: jsonb('milestones'),
+    applicantUserId: uuid('applicant_user_id').references(
+      (): AnyPgColumn => users.id,
+    ), // not in workbook: see gen-schema.py
+    pitch: text('pitch'), // not in workbook: see gen-schema.py
+    scores: jsonb('scores'), // not in workbook: see gen-schema.py
+    totalScore: integer('total_score'), // not in workbook: see gen-schema.py
+    decisionNote: text('decision_note'), // not in workbook: see gen-schema.py
+    reviewedBy: uuid('reviewed_by').references((): AnyPgColumn => users.id), // not in workbook: see gen-schema.py
+    decidedAt: timestamp('decided_at', { withTimezone: true }), // not in workbook: see gen-schema.py
   },
   (t) => [
     index('incubation_applications_org_id_idx').on(t.orgId),

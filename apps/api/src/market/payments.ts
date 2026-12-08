@@ -22,12 +22,12 @@ import {
 } from '@nestjs/common';
 import { ApiBody, ApiHeader, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { PaymentIntentRequestSchema, PspCallbackSchema, RefundDecisionSchema, SimulatePaymentSchema } from '@uddoyktahub/contracts';
-import { and, asc, desc, eq, inArray } from 'drizzle-orm';
+import { and, asc, desc, eq, inArray, ne } from 'drizzle-orm';
 import type { z } from 'zod';
 import { openapi, ZodPipe } from '../common/zod.pipe.js';
 import { loadEnv } from '../config/env.js';
 import { DB, type Database } from '../db/database.module.js';
-import { disputes, feeSchedules, ledgerEntries, orderStatusHistory, orders, paymentIntents, pspCallbackEvents, refunds } from '../db/schema/index.js';
+import { disputes, entrepreneurProfiles, feeSchedules, ledgerEntries, milestoneEvents, orderStatusHistory, orders, paymentIntents, pspCallbackEvents, refunds, subscriptions } from '../db/schema/index.js';
 import { AuthGuard, RequireRoles, type AuthContext, type AuthedRequest } from '../iam/auth.guard.js';
 import { MarketPolicy, money, responseDue, toNum } from './policy.js';
 
@@ -76,10 +76,21 @@ export class PaymentsService {
     return this.intentView(row);
   }
 
+  /** Payment intent for a subscription (FR-SUB-003); the amount comes from the plan on the server. */
+  async subscriptionIntent(sub: typeof subscriptions.$inferSelect, amountBdt: string, payerUserId: string) {
+    const [row] = await this.db
+      .insert(paymentIntents)
+      .values({ orgId: sub.orgId, payerUserId, purpose: 'subscription', purposeId: sub.id, amountBdt, psp: this.env.PSP_PROVIDER, status: 'pending', idempotencyKey: `sub_${sub.id}_${randomUUID()}` })
+      .returning();
+    return this.intentView(row);
+  }
+
   intentView(p: typeof paymentIntents.$inferSelect) {
     return {
       id: p.id,
-      orderId: p.purposeId,
+      purpose: p.purpose,
+      orderId: p.purpose === 'order' ? p.purposeId : undefined,
+      subscriptionId: p.purpose === 'subscription' ? p.purposeId : undefined,
       amountBdt: toNum(p.amountBdt),
       currency: p.currency,
       psp: p.psp,
@@ -153,6 +164,7 @@ export class PaymentsService {
     }
     const result = await this.db.transaction(async (tx) => {
       await tx.update(paymentIntents).set({ status: 'paid', pspReference: parsed.pspReference }).where(eq(paymentIntents.id, p.id));
+      if (p.purpose === 'subscription') return this.activateSubscription(tx, p, parsed.pspReference);
       const [order] = await tx.select().from(orders).where(eq(orders.id, p.purposeId!));
       if (!order || order.status !== 'pending_payment') {
         // Paid after the order was cancelled: money came in but the order cannot go ahead, so Finance gets a refund request.
@@ -169,9 +181,44 @@ export class PaymentsService {
         { orgId: order.orgId, entryType: 'platform_fee', orderId: order.id, paymentIntentId: p.id, amountBdt: money(fee), direction: 'credit', reference: 'fee snapshot at order time (BR-010)' },
         { orgId: order.orgId, entryType: 'seller_payable', orderId: order.id, paymentIntentId: p.id, amountBdt: money(amount - fee), direction: 'credit', reference: 'record only: no wallet or payout (BR-012)' },
       ]);
+      await this.revenueMilestone(tx, order);
       return 'paid';
     });
     return finish(result);
+  }
+
+  /**
+   * Subscription paid (FR-SUB-003): the subscription becomes active for 30 days from now (or from the end of the
+   * current period when renewing). The whole amount is platform revenue, recorded once in the ledger.
+   */
+  private async activateSubscription(tx: Tx, p: typeof paymentIntents.$inferSelect, ref: string) {
+    const [sub] = await tx.select().from(subscriptions).where(eq(subscriptions.id, p.purposeId!));
+    await tx.insert(ledgerEntries).values([
+      { orgId: p.orgId, entryType: 'payment_captured', paymentIntentId: p.id, amountBdt: p.amountBdt, direction: 'debit', reference: ref },
+      { orgId: p.orgId, entryType: 'platform_fee', paymentIntentId: p.id, amountBdt: p.amountBdt, direction: 'credit', reference: 'subscription revenue' },
+    ]);
+    if (!sub || sub.status === 'cancelled' || sub.status === 'expired') {
+      await this.requestRefund(tx, p, Number(p.amountBdt), 'Payment arrived after the subscription was closed', null);
+      return 'paid_subscription_closed_refund_requested';
+    }
+    const base = sub.currentPeriodEnd && sub.currentPeriodEnd > new Date() ? sub.currentPeriodEnd : new Date();
+    await tx.update(subscriptions).set({ status: 'active', currentPeriodEnd: new Date(base.getTime() + 30 * 86_400_000) }).where(eq(subscriptions.id, sub.id));
+    // An upgrade or downgrade replaces the plan the person had: that one ends now.
+    await tx
+      .update(subscriptions)
+      .set({ status: 'cancelled', cancelAt: new Date() })
+      .where(and(eq(subscriptions.subscriberUserId, sub.subscriberUserId!), ne(subscriptions.id, sub.id), inArray(subscriptions.status, ['active', 'grace'])));
+    return 'paid';
+  }
+
+  /** FR-ENT-007: the seller's first verified revenue is recorded only here, from a verified gateway callback. */
+  private async revenueMilestone(tx: Tx, order: Order) {
+    const [profile] = await tx.select({ id: entrepreneurProfiles.id }).from(entrepreneurProfiles).where(eq(entrepreneurProfiles.userId, order.sellerUserId!));
+    if (!profile) return;
+    const existing = await tx.select({ kind: milestoneEvents.kind }).from(milestoneEvents).where(and(eq(milestoneEvents.profileId, profile.id), inArray(milestoneEvents.kind, ['first_order', 'first_verified_revenue'])));
+    const have = new Set(existing.map((e) => e.kind));
+    const add = (['first_order', 'first_verified_revenue'] as const).filter((k) => !have.has(k));
+    if (add.length) await tx.insert(milestoneEvents).values(add.map((kind) => ({ profileId: profile.id, kind, evidenceRef: `order ${order.id}`, orderId: order.id, verifiedAt: new Date() })));
   }
 
   /** A refund request waits for a Finance checker (FR-PAY-008, BR-011). requestedBy null = the system. */

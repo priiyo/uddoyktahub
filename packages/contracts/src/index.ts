@@ -9,3 +9,4 @@ export * from './health.js';
 export * from './iam.js';
 export * from './academy.js';
 export * from './market.js';
+export * from './modules.js';
