@@ -5,6 +5,7 @@ import { normalizeBdMobile } from '../../iam/phone.js';
 import { seedDemoAcademy } from './demo-academy.js';
 import { seedDemoMarket } from './demo-market.js';
 import { seedDemoModules } from './demo-modules.js';
+import { seedTemplates } from './templates.js';
 import { DEMO_ORGS, DEMO_PEOPLE, ROLE_DEFS } from './demo-data.js';
 import { PERMISSION_MATRIX } from './permission-matrix.js';
 
@@ -27,6 +28,7 @@ export async function seedReference(db: Database) {
     const rows = Object.entries(cap.grants).map(([role, scope]) => ({ roleId: roleIds.get(role)!, permissionId: perm.id, scopeRule: scope }));
     if (rows.length) await db.insert(rolePermissions).values(rows);
   }
+  await seedTemplates(db);
 }
 
 /** DEMO organizations and personas. Idempotent: re-running updates instead of duplicating. */
