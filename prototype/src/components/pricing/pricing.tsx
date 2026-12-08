@@ -86,11 +86,9 @@ export function Pricing() {
                 hot ? "featured-plan text-ink-900 lg:-mt-4 lg:mb-4" : "border border-black/[0.06] bg-white shadow-[0_20px_44px_-30px_rgba(16,48,42,0.45)] hover:shadow-[0_26px_50px_-28px_rgba(16,48,42,0.5)]",
               )}
             >
-              {hot && <div className="glow-pulse pointer-events-none absolute -top-24 -right-20 h-64 w-64 rounded-full bg-[radial-gradient(closest-side,rgba(200,241,105,0.55),transparent)]" aria-hidden />}
-              {hot && <div className="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-lime-300 via-[#9be37f] to-mint-400" aria-hidden />}
               <div className="relative flex items-center justify-between">
                 <p className={cn("text-[17px] font-semibold", "text-ink-900")}>{L(p.name)}</p>
-                {hot && <span className="inline-flex items-center gap-1 rounded-full bg-night-900 px-2.5 py-1 text-[11px] font-semibold text-lime-300 shadow-[0_6px_14px_-6px_rgba(8,19,15,0.6)]"><Star className="h-3 w-3 fill-lime-300" strokeWidth={0} aria-hidden />{tx("Most popular", "সবচেয়ে জনপ্রিয়")}</span>}
+                {hot && <span className="inline-flex items-center gap-1 rounded-full bg-brand-600 px-2.5 py-1 text-[11px] font-semibold text-white"><Star className="h-3 w-3 fill-white" strokeWidth={0} aria-hidden />{tx("Most popular", "সবচেয়ে জনপ্রিয়")}</span>}
               </div>
               <p className={cn("relative mt-1 min-h-[38px] text-[13px]", hot ? "text-ink-600" : "text-ink-500")}>{L(p.tagline)}</p>
               <div className="relative mt-5 flex h-[46px] items-end gap-1 overflow-hidden">
@@ -103,17 +101,17 @@ export function Pricing() {
               </div>
               <p className={cn("relative mt-1 h-4 text-[12px]", "text-brand-700")}>{cycle === "yearly" && p.monthly > 0 ? tx(`You save ${bdt(p.monthly * 2)} a year`, `বছরে ${bdt(p.monthly * 2)} সাশ্রয়`) : ""}</p>
               <Link href={signedIn ? "/app/billing/subscription" : `/register?plan=${p.id}`} className="relative mt-5">
-                <Button className={cn("w-full", hot && "bg-night-900 text-lime-300 shadow-[0_12px_24px_-12px_rgba(8,19,15,0.7)] hover:bg-night-800")} variant={p.id === "free" ? "secondary" : "primary"}>
+                <Button className="w-full" variant={p.id === "free" ? "secondary" : "primary"}>
                   {p.id === "free" ? tx("Start free", "ফ্রিতে শুরু") : tx(`Get ${p.name.en}`, `${p.name.bn} নিন`)}
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </Link>
-              <div className={cn("relative my-5 h-px", hot ? "bg-night-900/10" : "bg-black/[0.06]")} />
+              <div className={cn("relative my-5 h-px", hot ? "bg-brand-600/15" : "bg-black/[0.06]")} />
               <p className={cn("relative text-[12px] font-semibold tracking-wide uppercase", hot ? "text-brand-700" : "text-ink-400")}>{i === 0 ? tx("Includes", "যা থাকছে") : tx(`Everything in ${PLANS[i - 1].name.en}, plus`, `${PLANS[i - 1].name.bn}-এর সব, সঙ্গে`)}</p>
               <ul className="relative mt-3 space-y-2.5 text-[13.5px]">
                 {p.features.map((f, k) => (
                   <li key={k} className="flex gap-2.5">
-                    <span className={cn("mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full", hot ? "bg-night-900 text-lime-300" : "bg-brand-50 text-brand-700")}><Check className="h-3 w-3" strokeWidth={3} /></span>
+                    <span className={cn("mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full", hot ? "bg-brand-600 text-white" : "bg-brand-50 text-brand-700")}><Check className="h-3 w-3" strokeWidth={3} /></span>
                     <span className={hot ? "font-medium text-ink-900" : "text-ink-700"}>{L(f)}</span>
                   </li>
                 ))}

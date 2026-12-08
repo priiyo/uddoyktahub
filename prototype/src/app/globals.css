@@ -372,21 +372,10 @@
   .hero-under-nav { padding-top: calc(74px + env(safe-area-inset-top, 0px)); }
 }
 
-/* Pricing: featured plan. Light lime-tinted glass with a lime->mint gradient border and glow,
-   so it reads clearly against the dark hero it overlaps (Boss, 08 Dec). */
+/* Pricing: featured plan. Calm white card with a solid brand-green border and raised shadow,
+   so it separates from the dark hero without any bright glow (Boss, 08 Dec: lime glow hurt the eyes). */
 .featured-plan {
-  border: 2px solid transparent;
-  background:
-    linear-gradient(170deg, rgb(246 253 228 / 0.96) 0%, rgb(255 255 255 / 0.97) 46%, rgb(236 250 243 / 0.97) 100%) padding-box,
-    linear-gradient(140deg, #c8f169 0%, #8fe08a 45%, #3fd1a1 100%) border-box;
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  backdrop-filter: blur(16px) saturate(160%);
-  box-shadow:
-    0 0 0 6px rgb(200 241 105 / 0.16),
-    0 0 48px -6px rgb(200 241 105 / 0.55),
-    0 34px 64px -26px rgb(8 19 15 / 0.75),
-    inset 0 1px 0 rgb(255 255 255 / 0.9);
-}
-@media (prefers-reduced-transparency: reduce) {
-  .featured-plan { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  border: 2px solid var(--color-brand-500);
+  background: linear-gradient(180deg, var(--color-brand-50) 0%, #ffffff 38%);
+  box-shadow: 0 28px 56px -28px rgb(8 19 15 / 0.55), 0 8px 18px -10px rgb(15 92 77 / 0.25);
 }
