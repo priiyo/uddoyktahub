@@ -1,4 +1,5 @@
 "use client";
+import { syncTickets, useServerSync } from "@/services/server-sync";
 import Link from "next/link";
 import { AlarmClock, ArrowRight, Flag, LifeBuoy, Scale } from "lucide-react";
 import { useApp } from "@/store";
@@ -16,6 +17,8 @@ const COLORS = ["#1d7a65", "#2563a8", "#c98a1b", "#7a3670", "#8a8fa3", "#434a60"
 export function SupportHome() {
   const { tx, num, rel } = useI18n();
   const st = useApp();
+  const syncRole = useApp((x) => x.session.role);
+  useServerSync(syncTickets, [syncRole]);
   const now = Date.now();
   const active = st.tickets.filter((t) => t.status === "open" || t.status === "pending").sort((a, b) => a.slaDueAt.localeCompare(b.slaDueAt));
   const breached = active.filter((t) => new Date(t.slaDueAt).getTime() < now);
