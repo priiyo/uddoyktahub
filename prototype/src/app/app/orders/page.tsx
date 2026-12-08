@@ -43,7 +43,7 @@ export default function OrdersList() {
         art={
           <div className="grid grid-cols-3 gap-2.5">
             {([["active", Clock, tx("In progress", "চলমান"), nAct], ["done", CheckCircle2, tx("Completed", "সম্পন্ন"), mine.filter((o) => o.status === "completed").length], ["issues", AlertTriangle, tx("Cancelled / disputes", "বাতিল / বিরোধ"), mine.filter((o) => GROUPS.issues.includes(o.status)).length]] as const).map(([k, I, l, n], i) => (
-              <motion.button key={k} type="button" onClick={() => setTab(k)} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.08, duration: 0.5 }} className={`rounded-2xl border p-3 text-left transition ${tab === k ? "border-lime-300/60 bg-white/[0.1]" : "border-white/10 bg-white/[0.04] hover:bg-white/[0.08]"}`}>
+              <motion.button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.08, duration: 0.5 }} className={`rounded-2xl border p-3 text-left transition ${tab === k ? "border-lime-300/60 bg-white/[0.1]" : "border-white/10 bg-white/[0.04] hover:bg-white/[0.08]"}`}>
                 <I className={`h-4 w-4 ${k === "issues" ? "text-gold-300" : "text-lime-300"}`} />
                 <p className="mt-2 text-[24px] leading-none font-semibold tabular">{num(n)}</p>
                 <p className="mt-1 text-[11.5px] leading-tight text-white/60">{l}</p>

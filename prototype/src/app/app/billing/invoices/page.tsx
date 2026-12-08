@@ -51,7 +51,7 @@ export default function Invoices() {
         art={
           <div className="grid grid-cols-2 gap-2.5">
             {([[tx("To pay", "পরিশোধ বাকি"), dueSum, groups.due.length, "due"], [tx("Paid so far", "এ পর্যন্ত পরিশোধিত"), paidSum, groups.paid.length, "paid"]] as const).map(([l, v, n, k]) => (
-              <button key={k} type="button" onClick={() => setTab(k)} className={`rounded-2xl border p-3.5 text-left transition ${tab === k ? "border-lime-300/60 bg-white/[0.1]" : "border-white/10 bg-white/[0.04] hover:bg-white/[0.08]"}`}>
+              <button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)} className={`rounded-2xl border p-3.5 text-left transition ${tab === k ? "border-lime-300/60 bg-white/[0.1]" : "border-white/10 bg-white/[0.04] hover:bg-white/[0.08]"}`}>
                 <p className="text-[11.5px] text-white/60">{l}</p>
                 <p className="mt-1.5 text-[20px] leading-none font-semibold tabular">{bdt(v)}</p>
                 <p className="mt-1 text-[11.5px] text-white/45">{tx(`${n} invoice${n === 1 ? "" : "s"}`, `${num(n)}টি ইনভয়েস`)}</p>

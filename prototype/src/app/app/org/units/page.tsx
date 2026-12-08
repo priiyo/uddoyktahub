@@ -25,7 +25,7 @@ export default function OrgUnits() {
   function add(e: React.FormEvent) {
     e.preventDefault();
     const n = name.trim();
-    if (n.length < 2) return;
+    if (n.length < 2) return toast.error(tx("Enter a unit name (2+ characters)", "ইউনিটের নাম দিন (২+ অক্ষর)"));
     if (units.includes(n)) return toast.error(tx("That unit already exists", "এই ইউনিট আগে থেকেই আছে"));
     st.patch("orgs", org!.id, { units: [...units, n] });
     audit("org.unit_add", "org", org!.id, { detail: n });

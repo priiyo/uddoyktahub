@@ -1,4 +1,6 @@
 "use client";
+import { AfterHydration } from "@/components/shared/after-hydration";
+import Loading from "./loading";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { motion } from "motion/react";
@@ -13,7 +15,7 @@ import { EmptyState } from "@/components/ui/empty";
 import { DISTRICTS_BN } from "@/data/seed/people";
 
 /** P-05 Public seller profile (FR-MKT-001/008). */
-export default function SellerProfile() {
+function SellerProfileInner() {
   const { slug } = useParams<{ slug: string }>();
   const { tx, L, num, dec, lang, date } = useI18n();
   const st = useApp();
@@ -44,4 +46,8 @@ export default function SellerProfile() {
       </div>
     </div>
   );
+}
+
+export default function SellerProfile() {
+  return <AfterHydration fallback={<Loading />}><SellerProfileInner /></AfterHydration>;
 }

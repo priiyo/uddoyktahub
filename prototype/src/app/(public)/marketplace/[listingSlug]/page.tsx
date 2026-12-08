@@ -1,4 +1,6 @@
 "use client";
+import { AfterHydration } from "@/components/shared/after-hydration";
+import Loading from "./loading";
 import { useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -24,7 +26,7 @@ import type { Pkg } from "@/data/types";
 const BUYER_ROLES = ["BUY", "SME", "INS", "ENT"];
 
 /** P-04 Listing detail with packages and order start (FR-MKT-004/008, FR-ORD-005); M-05 report dialog (FR-MKT-009). */
-export default function ListingDetail() {
+function ListingDetailInner() {
   const { listingSlug } = useParams<{ listingSlug: string }>();
   const { tx, L, bdt, num, dec, date, lang } = useI18n();
   const router = useRouter();
@@ -129,4 +131,8 @@ export default function ListingDetail() {
       </Dialog>
     </div>
   );
+}
+
+export default function ListingDetail() {
+  return <AfterHydration fallback={<Loading />}><ListingDetailInner /></AfterHydration>;
 }

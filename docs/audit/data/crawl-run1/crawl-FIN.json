@@ -1,0 +1,2430 @@
+{
+ "role": "FIN",
+ "pages": [
+  {
+   "role": "FIN",
+   "path": "/app",
+   "pattern": "/app",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/finance",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/account",
+   "pattern": "/app/account",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/account",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/admin",
+   "pattern": "/app/admin",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/admin/ai",
+   "pattern": "/app/admin/ai",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/ai",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/admin/approvals",
+   "pattern": "/app/admin/approvals",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/admin/approvals",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/admin/configuration",
+   "pattern": "/app/admin/configuration",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/configuration",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/admin/content",
+   "pattern": "/app/admin/content",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/content",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/admin/data",
+   "pattern": "/app/admin/data",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/data",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/admin/devops",
+   "pattern": "/app/admin/devops",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/devops",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/admin/devops/dashboard",
+   "pattern": "/app/admin/devops/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/devops/dashboard",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/admin/flags",
+   "pattern": "/app/admin/flags",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/flags",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/admin/integrations",
+   "pattern": "/app/admin/integrations",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/integrations",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/admin/integrations/dashboard",
+   "pattern": "/app/admin/integrations/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/integrations/dashboard",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/admin/marketing",
+   "pattern": "/app/admin/marketing",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/marketing",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/admin/marketing/dashboard",
+   "pattern": "/app/admin/marketing/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/marketing/dashboard",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/admin/metrics",
+   "pattern": "/app/admin/metrics",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/metrics",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/admin/retention",
+   "pattern": "/app/admin/retention",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/retention",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/admin/roles",
+   "pattern": "/app/admin/roles",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/roles",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/admin/taxonomy",
+   "pattern": "/app/admin/taxonomy",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/taxonomy",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/admin/templates",
+   "pattern": "/app/admin/templates",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/templates",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/admin/users",
+   "pattern": "/app/admin/users",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/users",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/analytics",
+   "pattern": "/app/analytics",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/analytics",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/analytics/impact",
+   "pattern": "/app/analytics/impact",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/analytics/impact",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/audit",
+   "pattern": "/app/audit",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/audit",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/audit/log",
+   "pattern": "/app/audit/log",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/audit/log",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/audit/security",
+   "pattern": "/app/audit/security",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/audit/security",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/billing",
+   "pattern": "/app/billing",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/billing",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/billing/invoices",
+   "pattern": "/app/billing/invoices",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/billing/invoices",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/billing/subscription",
+   "pattern": "/app/billing/subscription",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/billing/subscription",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/buy",
+   "pattern": "/app/buy",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/buy",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/buy/rfqs",
+   "pattern": "/app/buy/rfqs",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/buy/rfqs",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/buy/rfqs/new",
+   "pattern": "/app/buy/rfqs/[rfqId]",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/buy/rfqs/new",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/buy/saved",
+   "pattern": "/app/buy/saved",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/buy/saved",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/checkout",
+   "pattern": "/app/checkout",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/checkout",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/content",
+   "pattern": "/app/content",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/content",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance",
+   "pattern": "/app/finance",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/finance",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/adjustments",
+   "pattern": "/app/finance/adjustments",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/finance/adjustments",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/fees",
+   "pattern": "/app/finance/fees",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/finance/fees",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/reconciliation",
+   "pattern": "/app/finance/reconciliation",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/finance/reconciliation",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/refunds",
+   "pattern": "/app/finance/refunds",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/finance/refunds",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/reports",
+   "pattern": "/app/finance/reports",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/finance/reports",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/transactions",
+   "pattern": "/app/finance/transactions",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/finance/transactions",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/incubation",
+   "pattern": "/app/incubation",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/incubation",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/incubation/dashboard",
+   "pattern": "/app/incubation/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/incubation/dashboard",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/incubation/progress",
+   "pattern": "/app/incubation/progress",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/incubation/progress",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/institution",
+   "pattern": "/app/institution",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/institution",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/institution/programmes",
+   "pattern": "/app/institution/programmes",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/institution/programmes",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/institution/reports",
+   "pattern": "/app/institution/reports",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/institution/reports",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/learn",
+   "pattern": "/app/learn",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/learn",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/learn/certificates",
+   "pattern": "/app/learn/certificates",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/learn/certificates",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/learn/dashboard",
+   "pattern": "/app/learn/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/learn/dashboard",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/mentoring",
+   "pattern": "/app/mentoring",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/mentoring",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/mentoring/sessions",
+   "pattern": "/app/mentoring/sessions",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/mentoring/sessions",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/mentors",
+   "pattern": "/app/mentors",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/mentors",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/milestones",
+   "pattern": "/app/milestones",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/milestones",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/notifications",
+   "pattern": "/app/notifications",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/notifications",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/ops",
+   "pattern": "/app/ops",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/ops",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/ops/disputes",
+   "pattern": "/app/ops/disputes",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/ops/disputes",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/ops/moderation",
+   "pattern": "/app/ops/moderation",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/ops/moderation",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/ops/reports",
+   "pattern": "/app/ops/reports",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/ops/reports",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/ops/verifications",
+   "pattern": "/app/ops/verifications",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/ops/verifications",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/orders",
+   "pattern": "/app/orders",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/orders",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/org",
+   "pattern": "/app/org",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/org",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/org/contracts",
+   "pattern": "/app/org/contracts",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/org/contracts",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/org/members",
+   "pattern": "/app/org/members",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/org/members",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/org/profile",
+   "pattern": "/app/org/profile",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/org/profile",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/org/units",
+   "pattern": "/app/org/units",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/org/units",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/payments",
+   "pattern": "/app/payments",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/payments",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/portfolio",
+   "pattern": "/app/portfolio",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/portfolio",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/sell",
+   "pattern": "/app/sell",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/sell/earnings",
+   "pattern": "/app/sell/earnings",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell/earnings",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/sell/freelancer",
+   "pattern": "/app/sell/freelancer",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell/freelancer",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/sell/listings",
+   "pattern": "/app/sell/listings",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell/listings",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/sell/onboarding",
+   "pattern": "/app/sell/onboarding",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell/onboarding",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/sell/rfqs",
+   "pattern": "/app/sell/rfqs",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell/rfqs",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/sme",
+   "pattern": "/app/sme",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sme",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/start",
+   "pattern": "/app/start",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/start",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/start/onboarding",
+   "pattern": "/app/start/onboarding",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/start/onboarding",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/start/pathways",
+   "pattern": "/app/start/pathways",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/start/pathways",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/start/readiness",
+   "pattern": "/app/start/readiness",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/start/readiness",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/studio",
+   "pattern": "/app/studio",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/studio/canvas",
+   "pattern": "/app/studio/canvas",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/canvas",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/studio/dashboard",
+   "pattern": "/app/studio/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/dashboard",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/studio/documents",
+   "pattern": "/app/studio/documents",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/documents",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/studio/feedback",
+   "pattern": "/app/studio/feedback",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/feedback",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/studio/launch",
+   "pattern": "/app/studio/launch",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/launch",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/studio/persona",
+   "pattern": "/app/studio/persona",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/persona",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/studio/pricing",
+   "pattern": "/app/studio/pricing",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/pricing",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/studio/publish",
+   "pattern": "/app/studio/publish",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/publish",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/studio/sme-readiness",
+   "pattern": "/app/studio/sme-readiness",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/sme-readiness",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/studio/templates",
+   "pattern": "/app/studio/templates",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/templates",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/support",
+   "pattern": "/app/support",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/support",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/support/console",
+   "pattern": "/app/support/console",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/support/console",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/support/dashboard",
+   "pattern": "/app/support/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/support/dashboard",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/train",
+   "pattern": "/app/train",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/train",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/train/cohorts",
+   "pattern": "/app/train/cohorts",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/train/cohorts",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/train/marking",
+   "pattern": "/app/train/marking",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/train/marking",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/payments/pay_pend1",
+   "pattern": "/app/payments/[intentId]",
+   "from": "/app",
+   "status": "OPEN",
+   "finalUrl": "/app/payments/pay_pend1",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/app/orders/ord5",
+   "pattern": "/app/orders/[orderId]",
+   "from": "/app/payments/pay_pend1",
+   "status": "OPEN",
+   "finalUrl": "/app/orders/ord5",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/marketplace/books-shapla",
+   "pattern": "/marketplace/[listingSlug]",
+   "from": "/app/orders/ord5",
+   "status": "OPEN",
+   "finalUrl": "/marketplace/books-shapla",
+   "errors": []
+  },
+  {
+   "role": "FIN",
+   "path": "/sellers/shapla",
+   "pattern": "/sellers/[slug]",
+   "from": "/marketplace/books-shapla",
+   "status": "OPEN",
+   "finalUrl": "/sellers/shapla",
+   "errors": [
+    "pageerror: Error: Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+   ]
+  },
+  {
+   "role": "FIN",
+   "path": "/legal/terms",
+   "pattern": "/legal/[doc]",
+   "from": "/marketplace/books-shapla",
+   "status": "OPEN",
+   "finalUrl": "/legal/terms",
+   "errors": []
+  }
+ ],
+ "results": [
+  {
+   "role": "FIN",
+   "path": "/app",
+   "kind": "link",
+   "label": "Reconcile",
+   "href": "/app/finance/reconciliation",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app",
+   "kind": "link",
+   "label": "Reports",
+   "href": "/app/finance/reports",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app",
+   "kind": "link",
+   "label": "1 refunds waiting (maker-checker)",
+   "href": "/app/finance/refunds",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app",
+   "kind": "link",
+   "label": "3 payments to reconcile",
+   "href": "/app/finance/reconciliation",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app",
+   "kind": "link",
+   "label": "2 failed (1) or pending (1) payments",
+   "href": "/app/finance/transactions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app",
+   "kind": "link",
+   "label": "3 open settlement statements",
+   "href": "/app/finance/adjustments",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app",
+   "kind": "link",
+   "label": "Fee change to 9% awaiting second approver",
+   "href": "/app/admin/approvals",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app",
+   "kind": "link",
+   "label": "All transactions",
+   "href": "/app/finance/transactions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app",
+   "kind": "link",
+   "label": "BK PAY-2026-5009 bKash · 8 Dec, 15:00 ৳2,500 Pending",
+   "href": "/app/payments/pay_pend1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app",
+   "kind": "link",
+   "label": "NA PAY-2026-5008 Nagad · 8 Dec, 14:00 ৳2,500 Failed",
+   "href": "/app/payments/pay_fail1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app",
+   "kind": "link",
+   "label": "BK PAY-2026-5000 bKash · 2 Dec, 16:00 ৳9,500 Succeeded",
+   "href": "/app/payments/pay_ord1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app",
+   "kind": "link",
+   "label": "NA PAY-2026-5001 Nagad · 26 Nov, 16:00 ৳7,050 Succeeded",
+   "href": "/app/payments/pay_ord2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app",
+   "kind": "link",
+   "label": "RO PAY-2026-5005 Rocket · 23 Nov, 16:00 ৳2,000 Succeeded",
+   "href": "/app/payments/pay_ord7",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app",
+   "kind": "link",
+   "label": "BK PAY-2026-5003 bKash · 20 Nov, 16:00 ৳72,000 Succeeded",
+   "href": "/app/payments/pay_ord4",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance",
+   "kind": "button:button",
+   "label": "Reconcile",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/finance/reconciliation"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance",
+   "kind": "button:button",
+   "label": "Reports",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/finance/reports"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance",
+   "kind": "select",
+   "label": "Pending payment",
+   "nth": 0,
+   "outcome": "SINGLE-OPTION"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance",
+   "kind": "button:button",
+   "label": "Send success",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance",
+   "kind": "button:button",
+   "label": "Send failure",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance",
+   "kind": "button",
+   "label": "SRS Appendix F functions on this dashboard B×2 A×2 E×1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "UddoyktaHub home",
+   "href": "/",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Finance dashboard D13",
+   "href": "/app/finance",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Transactions",
+   "href": "/app/finance/transactions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Reconciliation",
+   "href": "/app/finance/reconciliation",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Refunds",
+   "href": "/app/finance/refunds",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Settlements & adjustments",
+   "href": "/app/finance/adjustments",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Fee schedule",
+   "href": "/app/finance/fees",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Approvals (maker-checker)",
+   "href": "/app/admin/approvals",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Finance reports",
+   "href": "/app/finance/reports",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Notifications 1",
+   "href": "/app/notifications",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Help & support",
+   "href": "/app/support",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Prototype coverage",
+   "href": "/app/coverage",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/account",
+   "kind": "button",
+   "label": "Collapse sidebar",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Switch organization or role",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/account",
+   "kind": "button",
+   "label": "Search or jump to… Ctrl K",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/account",
+   "kind": "button",
+   "label": "বাংলায় দেখুন",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Notifications, 1 unread",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Account menu",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/account",
+   "kind": "button",
+   "label": "Dismiss announcement",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/account",
+   "kind": "tab",
+   "label": "Profile",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/account",
+   "kind": "tab",
+   "label": "Security",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/account",
+   "kind": "tab",
+   "label": "Privacy and data",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Change profile photo",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Add a photo",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/account",
+   "kind": "input",
+   "label": "Shirin Sultana",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/account",
+   "kind": "input",
+   "label": "শিরিন সুলতানা",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/account",
+   "kind": "input",
+   "label": "01810000808",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/account",
+   "kind": "select",
+   "label": "Dhaka Chattogram Rajshahi Khulna Sylhet Barishal Rangpur Mymensingh Ga",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/account",
+   "kind": "select",
+   "label": "English বাংলা",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select en->bn"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Save profile",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/admin/approvals",
+   "kind": "link",
+   "label": "Review",
+   "href": "/app/finance/refunds",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/admin/approvals",
+   "kind": "button:button",
+   "label": "Review",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/finance/refunds"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "Reconcile",
+   "href": "/app/finance/reconciliation",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "Reports",
+   "href": "/app/finance/reports",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "1 refunds waiting (maker-checker)",
+   "href": "/app/finance/refunds",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "3 payments to reconcile",
+   "href": "/app/finance/reconciliation",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "2 failed (1) or pending (1) payments",
+   "href": "/app/finance/transactions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "3 open settlement statements",
+   "href": "/app/finance/adjustments",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "Fee change to 9% awaiting second approver",
+   "href": "/app/admin/approvals",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "All transactions",
+   "href": "/app/finance/transactions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "BK PAY-2026-5009 bKash · 8 Dec, 15:00 ৳2,500 Pending",
+   "href": "/app/payments/pay_pend1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "NA PAY-2026-5008 Nagad · 8 Dec, 14:00 ৳2,500 Failed",
+   "href": "/app/payments/pay_fail1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "BK PAY-2026-5000 bKash · 2 Dec, 16:00 ৳9,500 Succeeded",
+   "href": "/app/payments/pay_ord1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "NA PAY-2026-5001 Nagad · 26 Nov, 16:00 ৳7,050 Succeeded",
+   "href": "/app/payments/pay_ord2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "RO PAY-2026-5005 Rocket · 23 Nov, 16:00 ৳2,000 Succeeded",
+   "href": "/app/payments/pay_ord7",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance",
+   "kind": "link",
+   "label": "BK PAY-2026-5003 bKash · 20 Nov, 16:00 ৳72,000 Succeeded",
+   "href": "/app/payments/pay_ord4",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance",
+   "kind": "button:button",
+   "label": "Reconcile",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/finance/reconciliation"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance",
+   "kind": "button:button",
+   "label": "Reports",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/finance/reports"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance",
+   "kind": "select",
+   "label": "Pending payment",
+   "nth": 0,
+   "outcome": "SINGLE-OPTION"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance",
+   "kind": "button:button",
+   "label": "Send success",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance",
+   "kind": "button:button",
+   "label": "Send failure",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance",
+   "kind": "button",
+   "label": "SRS Appendix F functions on this dashboard B×2 A×2 E×1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/adjustments",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/adjustments",
+   "kind": "select",
+   "label": "Status",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->scheduled"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/adjustments",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:settlements-DEMO.csv"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/adjustments",
+   "kind": "button",
+   "label": "Net owed",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/adjustments",
+   "kind": "button:button",
+   "label": "Download statement",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:STL-2026-11-A.csv"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/adjustments",
+   "kind": "button:button",
+   "label": "Download statement",
+   "nth": 1,
+   "outcome": "RESPONDED",
+   "note": "download:STL-2026-11-B.csv"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/adjustments",
+   "kind": "button:button",
+   "label": "Download statement",
+   "nth": 2,
+   "outcome": "RESPONDED",
+   "note": "download:STL-2026-12-A.csv"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/adjustments",
+   "kind": "button:button",
+   "label": "Adjust",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/adjustments",
+   "kind": "button:button",
+   "label": "Hold",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/adjustments",
+   "kind": "button:button",
+   "label": "Confirm settled",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/adjustments",
+   "kind": "button:button",
+   "label": "Download statement",
+   "nth": 3,
+   "outcome": "RESPONDED",
+   "note": "download:STL-2026-12-B.csv"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/adjustments",
+   "kind": "button:button",
+   "label": "Adjust",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/adjustments",
+   "kind": "button:button",
+   "label": "Hold",
+   "nth": 1,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/adjustments",
+   "kind": "button:button",
+   "label": "Issue",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/adjustments",
+   "kind": "button:button",
+   "label": "Download statement",
+   "nth": 4,
+   "outcome": "RESPONDED",
+   "note": "download:STL-2026-12-C.csv"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/adjustments",
+   "kind": "button:button",
+   "label": "Adjust",
+   "nth": 2,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/adjustments",
+   "kind": "button:button",
+   "label": "Release",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/fees",
+   "kind": "link",
+   "label": "Open approvals",
+   "href": "/app/admin/approvals",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/fees",
+   "kind": "button:button",
+   "label": "Open approvals",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/admin/approvals"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/reconciliation",
+   "kind": "button:button",
+   "label": "Load provider file",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/reconciliation",
+   "kind": "button:button",
+   "label": "Mark reconciled (0)",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/refunds",
+   "kind": "link",
+   "label": "PAY-2026-5005",
+   "href": "/app/payments/pay_ord7",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/refunds",
+   "kind": "tab",
+   "label": "To approve 1",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/refunds",
+   "kind": "tab",
+   "label": "To process 0",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/refunds",
+   "kind": "tab",
+   "label": "Closed 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/refunds",
+   "kind": "button:button",
+   "label": "Reject",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/refunds",
+   "kind": "button:button",
+   "label": "Approve",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/reports",
+   "kind": "select",
+   "label": "Period",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select 2026-12->2026-11"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/reports",
+   "kind": "button:button",
+   "label": "Print",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/reports",
+   "kind": "button:button",
+   "label": "CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:finance-2026-12.csv"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/transactions",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/transactions",
+   "kind": "select",
+   "label": "Status",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->succeeded"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/transactions",
+   "kind": "select",
+   "label": "Method",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->bkash"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/transactions",
+   "kind": "select",
+   "label": "Reconciled",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->y"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/transactions",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:transactions-DEMO.csv"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/transactions",
+   "kind": "button",
+   "label": "Amount",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/transactions",
+   "kind": "button",
+   "label": "When",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/transactions",
+   "kind": "button:button",
+   "label": "Refund",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/transactions",
+   "kind": "button:button",
+   "label": "Refund",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/transactions",
+   "kind": "button:button",
+   "label": "Refund",
+   "nth": 2,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/transactions",
+   "kind": "button:button",
+   "label": "Refund",
+   "nth": 3,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/transactions",
+   "kind": "button:button",
+   "label": "Refund",
+   "nth": 4,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/transactions",
+   "kind": "button:button",
+   "label": "Refund",
+   "nth": 5,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/finance/transactions",
+   "kind": "button:button",
+   "label": "Refund",
+   "nth": 6,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/notifications",
+   "kind": "link",
+   "label": "Refund needs approval RF-2026-0036 requested by operations (maker-chec",
+   "href": "/app/finance/refunds",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/notifications",
+   "kind": "button:button",
+   "label": "Mark all read",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/notifications",
+   "kind": "tab",
+   "label": "All 1",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/notifications",
+   "kind": "tab",
+   "label": "Unread 1",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/notifications",
+   "kind": "tab",
+   "label": "Preferences",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "4 In progress",
+   "nth": 0,
+   "outcome": "NO-RESPONSE"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "3 Completed",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "3 Cancelled / disputes",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "Active 4",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "Completed 3",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "Cancelled & disputes 3",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "All 10",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/orders",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:orders-DEMO.csv"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/orders",
+   "kind": "button",
+   "label": "Amount",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/orders",
+   "kind": "button",
+   "label": "Created",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/payments",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/payments",
+   "kind": "select",
+   "label": "Status",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->succeeded"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/payments",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:my-payments-DEMO.csv"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/support",
+   "kind": "input",
+   "label": "Search help",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "refund",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "certificate",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "bKash",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "quote",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Getting started",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Learning",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Selling",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Buying",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Payments",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Account",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Resources",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Create your account and verify your phone Getting started",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "One account, several roles Getting started",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "How certificates are issued and checked Learning",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "From Business Studio offer to marketplace listing Selling",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "When is an order counted as paid? Payments",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Cancellations and refunds Payments",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Requesting quotations (RFQ) Buying",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Your data and privacy choices Account",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "New ticket",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Open a ticket",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/payments/pay_pend1",
+   "kind": "link",
+   "label": "Payments",
+   "href": "/app/finance/transactions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/payments/pay_pend1",
+   "kind": "link",
+   "label": "ORD-2026-1190",
+   "href": "/app/orders/ord5",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/orders/ord5",
+   "kind": "link",
+   "label": "Orders",
+   "href": "/app/orders",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/orders/ord5",
+   "kind": "link",
+   "label": "View",
+   "href": "/marketplace/books-shapla",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/orders/ord5",
+   "kind": "link",
+   "label": "PAY-2026-5008 nagad · 8 Dec, 14:00 Failed",
+   "href": "/app/payments/pay_fail1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/app/orders/ord5",
+   "kind": "link",
+   "label": "PAY-2026-5009 bkash · 8 Dec, 15:00 Pending",
+   "href": "/app/payments/pay_pend1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/marketplace/books-shapla",
+   "kind": "link",
+   "label": "Marketplace",
+   "href": "/marketplace",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/marketplace/books-shapla",
+   "kind": "link",
+   "label": "Accounts & Compliance",
+   "href": "/marketplace?cat=finance",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/marketplace/books-shapla",
+   "kind": "link",
+   "label": "SD Shapla Das",
+   "href": "/sellers/shapla",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/marketplace/books-shapla",
+   "kind": "link",
+   "label": "Service Hasan Mahmud Trade licence, TIN & VAT registration guidance 4.",
+   "href": "/marketplace/vat-hasan",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/marketplace/books-shapla",
+   "kind": "link",
+   "label": "Digital Hasan Mahmud Business plan & cash-flow template pack (digital)",
+   "href": "/marketplace/template-hasan",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/marketplace/books-shapla",
+   "kind": "button",
+   "label": "Save",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/marketplace/books-shapla",
+   "kind": "button",
+   "label": "Save",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/marketplace/books-shapla",
+   "kind": "button",
+   "label": "Save",
+   "nth": 2,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "FIN",
+   "path": "/marketplace/books-shapla",
+   "kind": "tab",
+   "label": "Basic",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/marketplace/books-shapla",
+   "kind": "tab",
+   "label": "Standard",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/marketplace/books-shapla",
+   "kind": "tab",
+   "label": "Premium",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/marketplace/books-shapla",
+   "kind": "button:button",
+   "label": "Continue (৳4,750)",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/marketplace/books-shapla",
+   "kind": "button:button",
+   "label": "Ask the seller",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/marketplace/books-shapla",
+   "kind": "button",
+   "label": "Report this listing",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/sellers/shapla",
+   "kind": "link",
+   "label": "Business Foundations for New Entrepreneurs",
+   "href": "/verify-certificate?code=UH-CRT-2026-0389",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/sellers/shapla",
+   "kind": "link",
+   "label": "Service Shapla Das Monthly bookkeeping for small shops 4.8 (47) Barish",
+   "href": "/marketplace/books-shapla",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/sellers/shapla",
+   "kind": "button",
+   "label": "Save",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "FIN",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Terms of Use",
+   "href": "/legal/terms",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Privacy Notice",
+   "href": "/legal/privacy",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Cancellation & Refund Policy",
+   "href": "/legal/refunds",
+   "outcome": "LINK"
+  },
+  {
+   "role": "FIN",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Seller Terms",
+   "href": "/legal/seller-terms",
+   "outcome": "LINK"
+  }
+ ]
+}

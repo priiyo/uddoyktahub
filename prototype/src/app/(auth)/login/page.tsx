@@ -12,7 +12,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { SimNotice } from "@/components/ui/demo";
 import { toast } from "@/components/ui/toast";
 import { DEMO_OTP, DEMO_PASSWORD } from "@/data/seed/people";
-import { completeLogin, findUser, passwordLogin, sendOtp, verifyOtp } from "@/services/auth";
+import { checkOtp, completeLogin, findUser, otpError, passwordLogin, sendOtp } from "@/services/auth";
 import { ROLES, ROLE_ORDER } from "@/lib/rbac";
 import { OtpInput } from "@/components/shared/otp-input";
 import { BD_PHONE, cn } from "@/lib/utils";
@@ -83,10 +83,10 @@ function LoginInner() {
   async function submitCode(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
-    const ok = await verifyOtp(code);
+    const res = await checkOtp(code, step === "otp" ? "login" : undefined);
     setBusy(false);
-    if (!ok) {
-      setErr(tx("That code is not correct.", "কোডটি সঠিক নয়।"));
+    if (res !== "ok") {
+      setErr(otpError(res, tx));
       return;
     }
     if (step === "otp" && !pending) {
@@ -267,7 +267,7 @@ function LoginInner() {
                 {tx("Verify and continue", "যাচাই করে এগিয়ে যান")}
               </Button>
               {step === "otp" && (
-                <button type="button" onClick={async () => { await sendOtp(identifier, "login"); toast.info(tx("New code sent", "নতুন কোড পাঠানো হয়েছে"), sentTo, true); }} className="w-full text-center text-[13px] font-medium text-brand-600 hover:underline">
+                <button type="button" onClick={async () => { await sendOtp(identifier, "login"); setCode(""); setErr(""); toast.info(tx("New code sent", "নতুন কোড পাঠানো হয়েছে"), sentTo, true); }} className="w-full text-center text-[13px] font-medium text-brand-600 hover:underline">
                   {tx("Resend code", "আবার কোড পাঠান")}
                 </button>
               )}

@@ -1,6 +1,5 @@
 "use client";
 import { useState } from "react";
-import { renderTemplate } from "@/services/templates";
 import { UserPlus } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
@@ -14,7 +13,8 @@ import { Dialog } from "@/components/ui/dialog";
 import { Checkbox, Field, Input, Select } from "@/components/ui/form";
 import { SimNotice } from "@/components/ui/demo";
 import { toast } from "@/components/ui/toast";
-import { audit, outbox } from "@/services/core";
+import { audit } from "@/services/core";
+import { cancelInvite, inviteMember } from "@/services/org";
 import { ROLES } from "@/lib/rbac";
 import { maskEmail } from "@/lib/utils";
 import type { Membership, RoleCode } from "@/data/types";
@@ -36,15 +36,17 @@ export default function OrgMembers() {
   const rows = st.memberships.filter((m) => m.orgId === org.id).map((m) => ({ ...m, id: `${m.userId}|${m.orgId}` }));
   const admin = role === "INS" || role === "SME" || role === "BUY" || role === "ADM";
   function invite() {
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) && !/^01[3-9]\d{8}$/.test(email)) return setErr(tx("Enter an email address or BD mobile number", "ইমেইল বা বাংলাদেশি মোবাইল নম্বর দিন"));
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim()) && !/^(?:\+?88)?01[3-9]\d{8}$/.test(email.replace(/[\s-]/g, ""))) return setErr(tx("Enter an email address or BD mobile number", "ইমেইল বা বাংলাদেশি মোবাইল নম্বর দিন"));
     if (!roles.length) return setErr(tx("Pick at least one role", "অন্তত একটি ভূমিকা বাছুন"));
-    { const m = renderTemplate("org_invite", { org: org!.name.en, roles: roles.join(", ") }); outbox(email.includes("@") ? "email" : "sms", email, "org_invite", m.subject, m.body); }
-    audit("org.member_invite", "org", org!.id, { detail: roles.join(",") });
-    toast.success(tx("Invitation queued", "আমন্ত্রণ সারিতে"), tx("Simulated, not sent.", "সিমুলেটেড, পাঠানো হয়নি।"), true);
+    const r = inviteMember(org!, email.trim(), roles);
+    if (!r.ok) return setErr(r.error === "member" ? tx("This person is already a member", "ইনি আগেই সদস্য") : tx("An invitation to this contact is already pending", "এই ঠিকানায় একটি আমন্ত্রণ আগেই অপেক্ষমাণ"));
+    toast.success(tx("Invitation sent", "আমন্ত্রণ পাঠানো হয়েছে"), tx("Listed below as Invited until they accept. Simulated message, not sent.", "গ্রহণ না করা পর্যন্ত নিচে 'আমন্ত্রিত' হিসেবে থাকবে। সিমুলেটেড বার্তা, পাঠানো হয়নি।"), true);
     setInv(false); setEmail(""); setErr(false);
   }
   function saveRoles() {
     if (!edit) return;
+    if (!roles.length) return toast.error(tx("Pick at least one role", "অন্তত একটি ভূমিকা বাছুন"), tx("To take away all access, remove the member instead.", "সব প্রবেশাধিকার সরাতে সদস্যকে সরিয়ে দিন।"));
+    if (edit.userId === user?.id && role && edit.roles.includes(role) && !roles.includes(role)) return toast.error(tx("You can't remove your own current role", "নিজের বর্তমান ভূমিকা সরানো যাবে না"), tx("Ask another admin to change it.", "অন্য একজন অ্যাডমিনকে বলুন।"));
     st.setDb({ memberships: st.memberships.map((m) => (m.userId === edit.userId && m.orgId === edit.orgId ? { ...m, roles, unit: unit || undefined } : m)) });
     audit("org.member_roles", "membership", `${edit.userId}@${edit.orgId}`, { detail: roles.join(","), severity: "notice" });
     toast.success(tx("Roles updated", "ভূমিকা হালনাগাদ"));
@@ -82,9 +84,24 @@ export default function OrgMembers() {
           { key: "u", header: tx("Unit", "ইউনিট"), cell: (m) => m.unit ?? "—", hideOnMobile: true },
           { key: "s", header: tx("Status", "অবস্থা"), cell: (m) => st.users.find((u) => u.id === m.userId)?.status, hideOnMobile: true },
         ]} />
+      {(org.invites ?? []).some((i) => i.status === "invited") && (
+        <div className="mt-5 rounded-2xl border border-line bg-surface p-4">
+          <p className="mb-2 text-[13.5px] font-semibold text-ink-900">{tx("Pending invitations", "অপেক্ষমাণ আমন্ত্রণ")}</p>
+          <ul className="divide-y divide-line">
+            {(org.invites ?? []).filter((i) => i.status === "invited").map((i) => (
+              <li key={i.id} className="flex flex-wrap items-center gap-2 py-2 text-[13px]">
+                <span className="min-w-0 flex-1 truncate">{i.contact.includes("@") ? maskEmail(i.contact) : i.contact}</span>
+                <span className="flex flex-wrap gap-1">{i.roles.map((r) => <Badge key={r} tone="neutral">{L(ROLES[r].short)}</Badge>)}</span>
+                <Badge tone="warning">{tx("Invited", "আমন্ত্রিত")}</Badge>
+                {admin && <Button size="sm" variant="ghost" onClick={() => { cancelInvite(org.id, i.id); toast.info(tx("Invitation cancelled", "আমন্ত্রণ বাতিল")); }}>{tx("Cancel", "বাতিল")}</Button>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <Dialog open={inv} onOpenChange={setInv} title={tx("Invite member", "সদস্য আমন্ত্রণ")} footer={<Button onClick={invite}>{tx("Send invitation", "আমন্ত্রণ পাঠান")}</Button>}>
         <div className="space-y-4">
-          <Field label={tx("Email or mobile", "ইমেইল বা মোবাইল")} error={err}><Input value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
+          <Field label={tx("Email or mobile", "ইমেইল বা মোবাইল")} error={err}><Input value={email} onChange={(e) => { setEmail(e.target.value); setErr(false); }} /></Field>
           <Field label={tx("Roles", "ভূমিকা")}><div className="grid grid-cols-2 gap-2">{ORG_ROLES.map((r) => <Checkbox key={r} checked={roles.includes(r)} onChange={(v) => setRoles(v ? [...roles, r] : roles.filter((x) => x !== r))} label={L(ROLES[r].name)} />)}</div></Field>
         </div>
       </Dialog>

@@ -1,0 +1,2515 @@
+{
+ "role": "VIS",
+ "pages": [
+  {
+   "role": "VIS",
+   "path": "/",
+   "pattern": "/",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/",
+   "errors": []
+  },
+  {
+   "role": "VIS",
+   "path": "/contact",
+   "pattern": "/contact",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/contact",
+   "errors": []
+  },
+  {
+   "role": "VIS",
+   "path": "/help",
+   "pattern": "/help",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/help",
+   "errors": []
+  },
+  {
+   "role": "VIS",
+   "path": "/institutions",
+   "pattern": "/institutions",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/institutions",
+   "errors": []
+  },
+  {
+   "role": "VIS",
+   "path": "/login",
+   "pattern": "/login",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/login",
+   "errors": []
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "pattern": "/marketplace",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/marketplace",
+   "errors": []
+  },
+  {
+   "role": "VIS",
+   "path": "/plans",
+   "pattern": "/plans",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/plans",
+   "errors": []
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "pattern": "/programmes",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/programmes",
+   "errors": []
+  },
+  {
+   "role": "VIS",
+   "path": "/register",
+   "pattern": "/register",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/register",
+   "errors": []
+  },
+  {
+   "role": "VIS",
+   "path": "/register/verify",
+   "pattern": "/register/verify",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/register",
+   "errors": []
+  },
+  {
+   "role": "VIS",
+   "path": "/reset-password",
+   "pattern": "/reset-password",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/reset-password",
+   "errors": []
+  },
+  {
+   "role": "VIS",
+   "path": "/verify-certificate",
+   "pattern": "/verify-certificate",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/verify-certificate",
+   "errors": []
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes/freelancing-service-business",
+   "pattern": "/programmes/[slug]",
+   "from": "/",
+   "status": "OPEN",
+   "finalUrl": "/programmes/freelancing-service-business",
+   "errors": []
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace/logo-farhan",
+   "pattern": "/marketplace/[listingSlug]",
+   "from": "/",
+   "status": "OPEN",
+   "finalUrl": "/marketplace/logo-farhan",
+   "errors": []
+  },
+  {
+   "role": "VIS",
+   "path": "/legal/terms",
+   "pattern": "/legal/[doc]",
+   "from": "/",
+   "status": "OPEN",
+   "finalUrl": "/legal/terms",
+   "errors": []
+  },
+  {
+   "role": "VIS",
+   "path": "/sellers/farhan",
+   "pattern": "/sellers/[slug]",
+   "from": "/marketplace/logo-farhan",
+   "status": "OPEN",
+   "finalUrl": "/sellers/farhan",
+   "errors": []
+  }
+ ],
+ "results": [
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "UddoyktaHub home",
+   "href": "/",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Academy",
+   "href": "/programmes",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Marketplace",
+   "href": "/marketplace",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "For institutions",
+   "href": "/institutions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Pricing",
+   "href": "/plans",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Help",
+   "href": "/help",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Sign in",
+   "href": "/login",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Get started",
+   "href": "/register",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Join a cohort",
+   "href": "/register",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Try the demo",
+   "href": "/login",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "See pricing",
+   "href": "/plans",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "All courses",
+   "href": "/programmes",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Beginner বাংলা · EN Freelancing as a Service Business Package your ski",
+   "href": "/programmes/freelancing-service-business",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Beginner বাংলা Digital Marketing & Facebook Commerce Grow sales throug",
+   "href": "/programmes/digital-marketing-facebook-commerce",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Beginner বাংলা · EN Business Foundations for New Entrepreneurs Turn a ",
+   "href": "/programmes/business-foundations",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Academy Learn in a cohort, in Bangla.",
+   "href": "/programmes",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Business Studio Turn your project into an offer. ৳2,200",
+   "href": "/register",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Marketplace Sell to verified buyers.",
+   "href": "/marketplace",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Quotes Compare quotes SD FA PS",
+   "href": "/marketplace",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Payments No wallet, ever bKash Nagad Card",
+   "href": "/plans",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Sponsor reports Outcomes, not attendance",
+   "href": "/institutions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Mentoring A mentor replies",
+   "href": "/programmes",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Open this side",
+   "href": "/programmes",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Try it as one of them",
+   "href": "/login",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "This week's learning Sat Sun +18% Mon Tue Wed For learners Lessons, at",
+   "href": "/programmes",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Capstone submitted · Rahima Feedback due · 3 offers Attendance marked ",
+   "href": "/login",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Quote · ৳68,000 Quote · ৳72,000 For SMEs & buyers Post a request, comp",
+   "href": "/marketplace",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "For institutions & sponsors Every learner you fund, their offer, and w",
+   "href": "/institutions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "RA FA SD PS TH NK MI SB For the whole cohort Learners, trainers and me",
+   "href": "/programmes",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Browse the marketplace",
+   "href": "/marketplace",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Service Farhan Ahmed Logo & brand identity for small businesses 4.9 (8",
+   "href": "/marketplace/logo-farhan",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Product Rahima Akter Hand-stitched nakshi kantha cushion covers (set o",
+   "href": "/marketplace/kantha-rahima",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Service Priya Saha Product photography for e-commerce 4.9 (52) Dhaka F",
+   "href": "/marketplace/photo-priya",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Service Tanvir Hasan In-house digital marketing workshop for SMEs 4.9 ",
+   "href": "/marketplace/mkt_train-tanvir",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Funding a cohort for your district or campus? Sponsors get a report of",
+   "href": "/institutions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "See plans and pricing",
+   "href": "/plans",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Start your cohort",
+   "href": "/programmes",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Become a sponsor",
+   "href": "/institutions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Academy",
+   "href": "/programmes",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Marketplace",
+   "href": "/marketplace",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Plans",
+   "href": "/plans",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Verify a certificate",
+   "href": "/verify-certificate",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Institutions & sponsors",
+   "href": "/institutions",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Become a seller",
+   "href": "/register",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Contact sales",
+   "href": "/contact",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Help centre",
+   "href": "/help",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Terms",
+   "href": "/legal/terms",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Privacy",
+   "href": "/legal/privacy",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "link",
+   "label": "Refund policy",
+   "href": "/legal/refunds",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "button",
+   "label": "বাংলায় দেখুন",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "button:button",
+   "label": "Sign in",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "button:button",
+   "label": "Get started",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "button:button",
+   "label": "Join a cohort",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "button:button",
+   "label": "Try the demo",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "tab",
+   "label": "Learner Classes, capstone, next step",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "tab",
+   "label": "Seller Orders, payments, reviews",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "tab",
+   "label": "Sponsor Cohort outcomes, reports",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "button",
+   "label": "Save",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "button",
+   "label": "Save",
+   "nth": 1,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "button",
+   "label": "Save",
+   "nth": 2,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "VIS",
+   "path": "/",
+   "kind": "button",
+   "label": "Save",
+   "nth": 3,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "VIS",
+   "path": "/contact",
+   "kind": "link",
+   "label": "Open a support ticket",
+   "href": "/app/support",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/contact",
+   "kind": "input",
+   "label": "",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "VIS",
+   "path": "/contact",
+   "kind": "input",
+   "label": "",
+   "nth": 1,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "VIS",
+   "path": "/contact",
+   "kind": "input:email",
+   "label": "",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "VIS",
+   "path": "/contact",
+   "kind": "input:tel",
+   "label": "01XXXXXXXXX",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "VIS",
+   "path": "/contact",
+   "kind": "select",
+   "label": "Sponsor a cohort (institution) Corporate buying Selling on UddoyktaHub",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select other->institution"
+  },
+  {
+   "role": "VIS",
+   "path": "/contact",
+   "kind": "textarea",
+   "label": "",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "VIS",
+   "path": "/contact",
+   "kind": "button:submit",
+   "label": "Send message",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/help",
+   "kind": "link",
+   "label": "01 When is an order counted as paid? Payments",
+   "href": "/help?a=when-paid",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/help",
+   "kind": "link",
+   "label": "02 Create your account and verify your phone Getting started",
+   "href": "/help?a=create-account",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/help",
+   "kind": "link",
+   "label": "03 Cancellations and refunds Payments",
+   "href": "/help?a=refunds",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/help",
+   "kind": "link",
+   "label": "Contact us",
+   "href": "/contact",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/help",
+   "kind": "input",
+   "label": "Search help",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "VIS",
+   "path": "/help",
+   "kind": "button:button",
+   "label": "refund",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/help",
+   "kind": "button:button",
+   "label": "certificate",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/help",
+   "kind": "button:button",
+   "label": "bKash",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/help",
+   "kind": "button:button",
+   "label": "quote",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/help",
+   "kind": "button:button",
+   "label": "Getting started Accounts, roles, first steps 2 articles",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/help",
+   "kind": "button:button",
+   "label": "Learning Cohorts, courses, certificates 1 article",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/help",
+   "kind": "button:button",
+   "label": "Selling Studio, listings, orders 1 article",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/help",
+   "kind": "button:button",
+   "label": "Buying Ordering, quotes, delivery 1 article",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/help",
+   "kind": "button:button",
+   "label": "Payments bKash, Nagad, cards, refunds 2 articles",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/help",
+   "kind": "button:button",
+   "label": "Account Profile, privacy, security 1 article",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/help",
+   "kind": "button:button",
+   "label": "Resources Guides and templates 0 articles",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/help",
+   "kind": "button:button",
+   "label": "All questions 8",
+   "nth": 0,
+   "outcome": "NO-RESPONSE"
+  },
+  {
+   "role": "VIS",
+   "path": "/help",
+   "kind": "button:button",
+   "label": "Getting started 2",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/help",
+   "kind": "button:button",
+   "label": "Learning 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/help",
+   "kind": "button:button",
+   "label": "Selling 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/help",
+   "kind": "button:button",
+   "label": "Buying 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/help",
+   "kind": "button:button",
+   "label": "Payments 2",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/help",
+   "kind": "button:button",
+   "label": "Account 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/help",
+   "kind": "button:button",
+   "label": "Resources 0",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/help",
+   "kind": "button:button",
+   "label": "Create your account and verify your phone Getting started",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/help",
+   "kind": "button:button",
+   "label": "One account, several roles Getting started",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/help",
+   "kind": "button:button",
+   "label": "How certificates are issued and checked Learning",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/help",
+   "kind": "button:button",
+   "label": "From Business Studio offer to marketplace listing Selling",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/help",
+   "kind": "button:button",
+   "label": "When is an order counted as paid? Payments",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/help",
+   "kind": "button:button",
+   "label": "Cancellations and refunds Payments",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/help",
+   "kind": "button:button",
+   "label": "Requesting quotations (RFQ) Buying",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/help",
+   "kind": "button:button",
+   "label": "Your data and privacy choices Account",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/help",
+   "kind": "button:button",
+   "label": "Contact us",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /contact"
+  },
+  {
+   "role": "VIS",
+   "path": "/institutions",
+   "kind": "link",
+   "label": "Sponsor a cohort",
+   "href": "/contact?topic=institution",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/institutions",
+   "kind": "link",
+   "label": "Try the sponsor demo",
+   "href": "/login",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/institutions",
+   "kind": "link",
+   "label": "Talk to us",
+   "href": "/contact?topic=institution",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/institutions",
+   "kind": "button:button",
+   "label": "Sponsor a cohort",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /contact?topic=institution"
+  },
+  {
+   "role": "VIS",
+   "path": "/institutions",
+   "kind": "button:button",
+   "label": "Try the sponsor demo",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /login"
+  },
+  {
+   "role": "VIS",
+   "path": "/institutions",
+   "kind": "button:button",
+   "label": "Talk to us",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /contact?topic=institution"
+  },
+  {
+   "role": "VIS",
+   "path": "/login",
+   "kind": "link",
+   "label": "Create an account",
+   "href": "/register",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/login",
+   "kind": "link",
+   "label": "Forgot?",
+   "href": "/reset-password",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/login",
+   "kind": "link",
+   "label": "or continue as a Visitor (no sign-in) →",
+   "href": "/",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/login",
+   "kind": "button:button",
+   "label": "Demo: sign in as any of 11 personas ↓",
+   "nth": 0,
+   "outcome": "NO-RESPONSE"
+  },
+  {
+   "role": "VIS",
+   "path": "/login",
+   "kind": "tab",
+   "label": "Password",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "VIS",
+   "path": "/login",
+   "kind": "tab",
+   "label": "Mobile OTP",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/login",
+   "kind": "input",
+   "label": "name@example.com",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "VIS",
+   "path": "/login",
+   "kind": "input:password",
+   "label": "",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "VIS",
+   "path": "/login",
+   "kind": "button:button",
+   "label": "Show password",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/login",
+   "kind": "button:submit",
+   "label": "Sign in",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/login",
+   "kind": "button:button",
+   "label": "RA Rahima Akter Entrepreneur / learner +2",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/login",
+   "kind": "button:button",
+   "label": "TH Tanvir Hasan Trainer / mentor",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/login",
+   "kind": "button:button",
+   "label": "DN Dr. Nusrat Jahan Institution admin +1 · MFA",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/login",
+   "kind": "button:button",
+   "label": "KU Karim Uddin SME client +1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/login",
+   "kind": "button:button",
+   "label": "FA Farhan Ahmed Seller / service provider",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/login",
+   "kind": "button:button",
+   "label": "SI Sadia Islam Buyer / corporate buyer",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/login",
+   "kind": "button:button",
+   "label": "AC Arif Chowdhury Marketplace operations · MFA",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/login",
+   "kind": "button:button",
+   "label": "SS Shirin Sultana Finance · MFA",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/login",
+   "kind": "button:button",
+   "label": "MH Mahmud Hossain Support",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/login",
+   "kind": "button:button",
+   "label": "AR Ayesha Rahman Platform admin · MFA",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/login",
+   "kind": "button:button",
+   "label": "JS Jamal Sheikh Auditor · MFA",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "link",
+   "label": "Request quotes",
+   "href": "/app/buy/rfqs/new",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "link",
+   "label": "FA Farhan Ahmed Chattogram Logo & brand identity for small businesses ",
+   "href": "/marketplace/logo-farhan",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "link",
+   "label": "RA Rahima Akter Rajshahi Hand-stitched nakshi kantha cushion covers (s",
+   "href": "/marketplace/kantha-rahima",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "link",
+   "label": "PS Priya Saha Dhaka Product photography for e-commerce 4.9 175 orders",
+   "href": "/marketplace/photo-priya",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "link",
+   "label": "TH Tanvir Hasan Dhaka In-house digital marketing workshop for SMEs 4.9",
+   "href": "/marketplace/mkt_train-tanvir",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "link",
+   "label": "Service Farhan Ahmed Logo & brand identity for small businesses 4.9 (8",
+   "href": "/marketplace/logo-farhan",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "link",
+   "label": "Product Rahima Akter Hand-stitched nakshi kantha cushion covers (set o",
+   "href": "/marketplace/kantha-rahima",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "link",
+   "label": "Service Priya Saha Product photography for e-commerce 4.9 (52) Dhaka F",
+   "href": "/marketplace/photo-priya",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "link",
+   "label": "Service Shapla Das Monthly bookkeeping for small shops 4.8 (47) Barish",
+   "href": "/marketplace/books-shapla",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "link",
+   "label": "Digital Hasan Mahmud Business plan & cash-flow template pack (digital)",
+   "href": "/marketplace/template-hasan",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "link",
+   "label": "Service Ruma Parvin Bangla–English product descriptions & translation ",
+   "href": "/marketplace/write-ruma",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "link",
+   "label": "Service Farhan Ahmed Product packaging & label design 4.8 (41) Chattog",
+   "href": "/marketplace/pack-farhan",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "link",
+   "label": "Service Ruma Parvin Facebook page management (Bangla content) 4.7 (33)",
+   "href": "/marketplace/fb-ruma",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "link",
+   "label": "Service Hasan Mahmud Trade licence, TIN & VAT registration guidance 4.",
+   "href": "/marketplace/vat-hasan",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "link",
+   "label": "Product Lima Khatun Tangail & Jamdani handloom sarees (retail/bulk) 4.",
+   "href": "/marketplace/saree-lima",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "link",
+   "label": "Product Tania Akter Rajshahi mango pickle & chutney (wholesale) 4.5 (1",
+   "href": "/marketplace/mango-tania",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "link",
+   "label": "Service Rakibul Islam Online shop website with bKash/Nagad checkout (d",
+   "href": "/marketplace/web-rakib",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "link",
+   "label": "Service Tanvir Hasan In-house digital marketing workshop for SMEs 4.9 ",
+   "href": "/marketplace/mkt_train-tanvir",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "link",
+   "label": "Service Sohel Rana Office phone & laptop maintenance plan 4.3 (11) Ran",
+   "href": "/marketplace/repair-sohel",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "link",
+   "label": "Product Rahima Akter Corporate gift hampers with nakshi kantha 4.8 (12",
+   "href": "/marketplace/kantha_corp-rahima",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "input",
+   "label": "Search marketplace",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button:button",
+   "label": "Request quotes",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /login?next=%2Fapp%2Fbuy%2Frfqs%2Fnew"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button:button",
+   "label": "logo",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button:button",
+   "label": "nakshi kantha",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button:button",
+   "label": "bookkeeping",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button:button",
+   "label": "photography",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button:button",
+   "label": "Design & Branding 2 listings",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button:button",
+   "label": "Digital Marketing 1 listing",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button:button",
+   "label": "Web & Tech 2 listings",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button:button",
+   "label": "Accounts & Compliance 3 listings",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button:button",
+   "label": "Writing & Translation 1 listing",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button:button",
+   "label": "Photo & Video 1 listing",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button:button",
+   "label": "Handicrafts & Textiles 3 listings",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button:button",
+   "label": "Food & Agro 1 listing",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button:button",
+   "label": "Training & Coaching 1 listing",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button",
+   "label": "All 15",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button",
+   "label": "Design & Branding 2",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button",
+   "label": "Digital Marketing 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button",
+   "label": "Web & Tech 2",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button",
+   "label": "Accounts & Compliance 3",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button",
+   "label": "Writing & Translation 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button",
+   "label": "Photo & Video 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button",
+   "label": "Handicrafts & Textiles 3",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button",
+   "label": "Food & Agro 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button",
+   "label": "Training & Coaching 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "select",
+   "label": "Type",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->service"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "select",
+   "label": "District",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->Dhaka"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "select",
+   "label": "Budget",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->1000"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "select",
+   "label": "Sort",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select relevance->rating"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button",
+   "label": "Save",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button",
+   "label": "Save",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button",
+   "label": "Save",
+   "nth": 2,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button",
+   "label": "Save",
+   "nth": 3,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button",
+   "label": "Save",
+   "nth": 4,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button",
+   "label": "Save",
+   "nth": 5,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button",
+   "label": "Save",
+   "nth": 6,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button",
+   "label": "Save",
+   "nth": 7,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button",
+   "label": "Save",
+   "nth": 8,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button",
+   "label": "Save",
+   "nth": 9,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button",
+   "label": "Save",
+   "nth": 10,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button",
+   "label": "Save",
+   "nth": 11,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button",
+   "label": "Save",
+   "nth": 12,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button",
+   "label": "Save",
+   "nth": 13,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace",
+   "kind": "button",
+   "label": "Save",
+   "nth": 14,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/plans",
+   "kind": "link",
+   "label": "Start free",
+   "href": "/register?plan=free",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/plans",
+   "kind": "link",
+   "label": "Get Starter",
+   "href": "/register?plan=starter",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/plans",
+   "kind": "link",
+   "label": "Get Growth",
+   "href": "/register?plan=growth",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/plans",
+   "kind": "link",
+   "label": "Get Pro",
+   "href": "/register?plan=pro",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/plans",
+   "kind": "link",
+   "label": "Talk to us",
+   "href": "/contact",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/plans",
+   "kind": "link",
+   "label": "Visit help",
+   "href": "/help",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/plans",
+   "kind": "link",
+   "label": "Create a free account",
+   "href": "/register?plan=free",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/plans",
+   "kind": "radio",
+   "label": "Monthly",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "VIS",
+   "path": "/plans",
+   "kind": "radio",
+   "label": "Yearly 2 months free",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/plans",
+   "kind": "button:button",
+   "label": "Start free",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /register?plan=free"
+  },
+  {
+   "role": "VIS",
+   "path": "/plans",
+   "kind": "button:button",
+   "label": "Get Starter",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /register?plan=starter"
+  },
+  {
+   "role": "VIS",
+   "path": "/plans",
+   "kind": "button:button",
+   "label": "Get Growth",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /register?plan=growth"
+  },
+  {
+   "role": "VIS",
+   "path": "/plans",
+   "kind": "button:button",
+   "label": "Get Pro",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /register?plan=pro"
+  },
+  {
+   "role": "VIS",
+   "path": "/plans",
+   "kind": "button:button",
+   "label": "Do you hold my money?",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/plans",
+   "kind": "button:button",
+   "label": "What does selling cost?",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/plans",
+   "kind": "button:button",
+   "label": "Can I pay with bKash or Nagad?",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/plans",
+   "kind": "button:button",
+   "label": "Can I cancel anytime?",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/plans",
+   "kind": "button:button",
+   "label": "Create a free account",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /register?plan=free"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "link",
+   "label": "Next cohort Bogura Agri Cohort Starts in 09 days 10 hrs 11 min 04 sec ",
+   "href": "/programmes/agri-value-addition",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "link",
+   "label": "Running Week 11 of 13 Rajshahi Cohort 1 Business Foundations for New E",
+   "href": "/programmes/business-foundations",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "link",
+   "label": "Running Week 6 of 11 Rangpur Cohort 1 Digital Marketing & Facebook Com",
+   "href": "/programmes/digital-marketing-facebook-commerce",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "link",
+   "label": "Running Week 5 of 8 Launchpad Freelance Track Freelancing as a Service",
+   "href": "/programmes/freelancing-service-business",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "link",
+   "label": "Most joined Beginner · বাংলা · EN · 7 hrs Freelancing as a Service Bus",
+   "href": "/programmes/freelancing-service-business",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "link",
+   "label": "Learners’ favourite Beginner · বাংলা · 10 hrs Digital Marketing & Face",
+   "href": "/programmes/digital-marketing-facebook-commerce",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "link",
+   "label": "Beginner বাংলা · EN Digital & freelancing Freelancing as a Service Bus",
+   "href": "/programmes/freelancing-service-business",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "link",
+   "label": "Beginner বাংলা Marketing Digital Marketing & Facebook Commerce with Ta",
+   "href": "/programmes/digital-marketing-facebook-commerce",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "link",
+   "label": "Beginner বাংলা · EN Business Business Foundations for New Entrepreneur",
+   "href": "/programmes/business-foundations",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "link",
+   "label": "Intermediate বাংলা · EN Finance Bookkeeping, VAT & Cash Flow with Hasa",
+   "href": "/programmes/bookkeeping-vat-small-business",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "link",
+   "label": "Intermediate বাংলা · EN Craft & brand Branding & Packaging that Sells ",
+   "href": "/programmes/branding-packaging",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "link",
+   "label": "Intermediate বাংলা Agri & food Agri Value Addition & Food Safety with ",
+   "href": "/programmes/agri-value-addition",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "link",
+   "label": "Business Foundations for New Entrepreneurs 14 hrs",
+   "href": "/programmes/business-foundations",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "link",
+   "label": "Digital Marketing & Facebook Commerce 10 hrs",
+   "href": "/programmes/digital-marketing-facebook-commerce",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "link",
+   "label": "Freelancing as a Service Business 7 hrs",
+   "href": "/programmes/freelancing-service-business",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "link",
+   "label": "Bookkeeping, VAT & Cash Flow 12 hrs",
+   "href": "/programmes/bookkeeping-vat-small-business",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "link",
+   "label": "Branding & Packaging that Sells 8 hrs",
+   "href": "/programmes/branding-packaging",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "link",
+   "label": "Agri Value Addition & Food Safety 9 hrs",
+   "href": "/programmes/agri-value-addition",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "link",
+   "label": "Business Foundations for New Entrepreneurs",
+   "href": "/programmes/business-foundations",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "link",
+   "label": "Digital Marketing & Facebook Commerce",
+   "href": "/programmes/digital-marketing-facebook-commerce",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "link",
+   "label": "Branding & Packaging that Sells",
+   "href": "/programmes/branding-packaging",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "link",
+   "label": "Bookkeeping, VAT & Cash Flow",
+   "href": "/programmes/bookkeeping-vat-small-business",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "link",
+   "label": "Agri Value Addition & Food Safety",
+   "href": "/programmes/agri-value-addition",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "link",
+   "label": "Get in touch",
+   "href": "/contact",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "input",
+   "label": "Search courses",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "button:submit",
+   "label": "Search",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "button:button",
+   "label": "All 6",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "button:button",
+   "label": "Business 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "button:button",
+   "label": "Marketing 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "button:button",
+   "label": "Finance 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "button:button",
+   "label": "Digital & freelancing 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "button:button",
+   "label": "Craft & brand 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "button:button",
+   "label": "Agri & food 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "input",
+   "label": "Search courses",
+   "nth": 1,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "select",
+   "label": "Level",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->beginner"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "select",
+   "label": "Language",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->bn"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "select",
+   "label": "Price",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select ->free"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "select",
+   "label": "Sort",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select popular->rating"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "button:button",
+   "label": "Save course",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "button:button",
+   "label": "Save course",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "button:button",
+   "label": "Save course",
+   "nth": 2,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "button:button",
+   "label": "Save course",
+   "nth": 3,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "button:button",
+   "label": "Save course",
+   "nth": 4,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes",
+   "kind": "button:button",
+   "label": "Save course",
+   "nth": 5,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/register",
+   "kind": "link",
+   "label": "Sign in",
+   "href": "/login",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/register",
+   "kind": "button:button",
+   "label": "Continue",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/register/verify",
+   "kind": "link",
+   "label": "Sign in",
+   "href": "/login",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/register",
+   "kind": "button:button",
+   "label": "Continue",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/reset-password",
+   "kind": "link",
+   "label": "Back to sign in",
+   "href": "/login",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/reset-password",
+   "kind": "input",
+   "label": "",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "VIS",
+   "path": "/reset-password",
+   "kind": "button:submit",
+   "label": "Send code",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/verify-certificate",
+   "kind": "input",
+   "label": "Certificate code",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "VIS",
+   "path": "/verify-certificate",
+   "kind": "button:submit",
+   "label": "Verify",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/verify-certificate",
+   "kind": "button",
+   "label": "UH-CRT-2026-0412",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/verify-certificate",
+   "kind": "button",
+   "label": "UH-CRT-2026-0388",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes/freelancing-service-business",
+   "kind": "link",
+   "label": "Academy",
+   "href": "/programmes",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes/freelancing-service-business",
+   "kind": "button:button",
+   "label": "Enrol now",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /login?next=/programmes/freelancing-service-business"
+  },
+  {
+   "role": "VIS",
+   "path": "/programmes/freelancing-service-business",
+   "kind": "button",
+   "label": "1 Package your skill 3 lessons",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace/logo-farhan",
+   "kind": "link",
+   "label": "Marketplace",
+   "href": "/marketplace",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace/logo-farhan",
+   "kind": "link",
+   "label": "Design & Branding",
+   "href": "/marketplace?cat=design",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace/logo-farhan",
+   "kind": "link",
+   "label": "FA Farhan Ahmed",
+   "href": "/sellers/farhan",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace/logo-farhan",
+   "kind": "link",
+   "label": "Service Farhan Ahmed Product packaging & label design 4.8 (41) Chattog",
+   "href": "/marketplace/pack-farhan",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace/logo-farhan",
+   "kind": "button",
+   "label": "Save",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace/logo-farhan",
+   "kind": "button",
+   "label": "Report",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace/logo-farhan",
+   "kind": "button",
+   "label": "Report",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace/logo-farhan",
+   "kind": "button",
+   "label": "Save",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace/logo-farhan",
+   "kind": "tab",
+   "label": "Basic",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace/logo-farhan",
+   "kind": "tab",
+   "label": "Standard",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace/logo-farhan",
+   "kind": "tab",
+   "label": "Premium",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace/logo-farhan",
+   "kind": "button:button",
+   "label": "Continue (৳6,650)",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /login?next=/marketplace/logo-farhan"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace/logo-farhan",
+   "kind": "button:button",
+   "label": "Ask the seller",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /login?next=/marketplace/logo-farhan"
+  },
+  {
+   "role": "VIS",
+   "path": "/marketplace/logo-farhan",
+   "kind": "button",
+   "label": "Report this listing",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /login?next=/marketplace/logo-farhan"
+  },
+  {
+   "role": "VIS",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Terms of Use",
+   "href": "/legal/terms",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Privacy Notice",
+   "href": "/legal/privacy",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Cancellation & Refund Policy",
+   "href": "/legal/refunds",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Seller Terms",
+   "href": "/legal/seller-terms",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/sellers/farhan",
+   "kind": "link",
+   "label": "Service Farhan Ahmed Logo & brand identity for small businesses 4.9 (8",
+   "href": "/marketplace/logo-farhan",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/sellers/farhan",
+   "kind": "link",
+   "label": "Service Farhan Ahmed Product packaging & label design 4.8 (41) Chattog",
+   "href": "/marketplace/pack-farhan",
+   "outcome": "LINK"
+  },
+  {
+   "role": "VIS",
+   "path": "/sellers/farhan",
+   "kind": "button",
+   "label": "Save",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "VIS",
+   "path": "/sellers/farhan",
+   "kind": "button",
+   "label": "Save",
+   "nth": 1,
+   "outcome": "RESPONDED"
+  }
+ ]
+}

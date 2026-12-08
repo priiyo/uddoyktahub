@@ -38,7 +38,11 @@ export type Org = {
   tin?: string;
   createdAt: string;
   units?: string[];
+  /** FR-ORG-003: pending and past invitations. The invitee must accept before getting access. */
+  invites?: OrgInvite[];
 };
+
+export type OrgInvite = { id: string; contact: string; roles: RoleCode[]; by: string; at: string; status: "invited" | "accepted" | "declined" | "cancelled"; decidedAt?: string };
 
 export type Membership = { userId: string; orgId: string; roles: RoleCode[]; unit?: string };
 

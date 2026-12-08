@@ -1,0 +1,2021 @@
+{
+ "role": "SUP",
+ "pages": [
+  {
+   "role": "SUP",
+   "path": "/app",
+   "pattern": "/app",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/support/dashboard",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/account",
+   "pattern": "/app/account",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/account",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/admin",
+   "pattern": "/app/admin",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/admin/ai",
+   "pattern": "/app/admin/ai",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/ai",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/admin/approvals",
+   "pattern": "/app/admin/approvals",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/approvals",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/admin/configuration",
+   "pattern": "/app/admin/configuration",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/configuration",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/admin/content",
+   "pattern": "/app/admin/content",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/content",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/admin/data",
+   "pattern": "/app/admin/data",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/data",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/admin/devops",
+   "pattern": "/app/admin/devops",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/devops",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/admin/devops/dashboard",
+   "pattern": "/app/admin/devops/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/devops/dashboard",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/admin/flags",
+   "pattern": "/app/admin/flags",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/flags",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/admin/integrations",
+   "pattern": "/app/admin/integrations",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/integrations",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/admin/integrations/dashboard",
+   "pattern": "/app/admin/integrations/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/integrations/dashboard",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/admin/marketing",
+   "pattern": "/app/admin/marketing",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/marketing",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/admin/marketing/dashboard",
+   "pattern": "/app/admin/marketing/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/marketing/dashboard",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/admin/metrics",
+   "pattern": "/app/admin/metrics",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/metrics",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/admin/retention",
+   "pattern": "/app/admin/retention",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/retention",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/admin/roles",
+   "pattern": "/app/admin/roles",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/roles",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/admin/taxonomy",
+   "pattern": "/app/admin/taxonomy",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/taxonomy",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/admin/templates",
+   "pattern": "/app/admin/templates",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/templates",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/admin/users",
+   "pattern": "/app/admin/users",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/admin/users",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/analytics",
+   "pattern": "/app/analytics",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/analytics",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/analytics/impact",
+   "pattern": "/app/analytics/impact",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/analytics/impact",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/audit",
+   "pattern": "/app/audit",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/audit",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/audit/log",
+   "pattern": "/app/audit/log",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/audit/log",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/audit/security",
+   "pattern": "/app/audit/security",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/audit/security",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/billing",
+   "pattern": "/app/billing",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/billing",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/billing/invoices",
+   "pattern": "/app/billing/invoices",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/billing/invoices",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/billing/subscription",
+   "pattern": "/app/billing/subscription",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/billing/subscription",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/buy",
+   "pattern": "/app/buy",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/buy",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/buy/rfqs",
+   "pattern": "/app/buy/rfqs",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/buy/rfqs",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/buy/rfqs/new",
+   "pattern": "/app/buy/rfqs/[rfqId]",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/buy/rfqs/new",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/buy/saved",
+   "pattern": "/app/buy/saved",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/buy/saved",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/checkout",
+   "pattern": "/app/checkout",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/checkout",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/content",
+   "pattern": "/app/content",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/content",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/finance",
+   "pattern": "/app/finance",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/finance/adjustments",
+   "pattern": "/app/finance/adjustments",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance/adjustments",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/finance/fees",
+   "pattern": "/app/finance/fees",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance/fees",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/finance/reconciliation",
+   "pattern": "/app/finance/reconciliation",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance/reconciliation",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/finance/refunds",
+   "pattern": "/app/finance/refunds",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance/refunds",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/finance/reports",
+   "pattern": "/app/finance/reports",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance/reports",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/finance/transactions",
+   "pattern": "/app/finance/transactions",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/finance/transactions",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/incubation",
+   "pattern": "/app/incubation",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/incubation",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/incubation/dashboard",
+   "pattern": "/app/incubation/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/incubation/dashboard",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/incubation/progress",
+   "pattern": "/app/incubation/progress",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/incubation/progress",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/institution",
+   "pattern": "/app/institution",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/institution",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/institution/programmes",
+   "pattern": "/app/institution/programmes",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/institution/programmes",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/institution/reports",
+   "pattern": "/app/institution/reports",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/institution/reports",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/learn",
+   "pattern": "/app/learn",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/learn",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/learn/certificates",
+   "pattern": "/app/learn/certificates",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/learn/certificates",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/learn/dashboard",
+   "pattern": "/app/learn/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/learn/dashboard",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/mentoring",
+   "pattern": "/app/mentoring",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/mentoring",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/mentoring/sessions",
+   "pattern": "/app/mentoring/sessions",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/mentoring/sessions",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/mentors",
+   "pattern": "/app/mentors",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/mentors",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/milestones",
+   "pattern": "/app/milestones",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/milestones",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/notifications",
+   "pattern": "/app/notifications",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/notifications",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/ops",
+   "pattern": "/app/ops",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/ops",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/ops/disputes",
+   "pattern": "/app/ops/disputes",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/ops/disputes",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/ops/moderation",
+   "pattern": "/app/ops/moderation",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/ops/moderation",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/ops/reports",
+   "pattern": "/app/ops/reports",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/ops/reports",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/ops/verifications",
+   "pattern": "/app/ops/verifications",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/ops/verifications",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/orders",
+   "pattern": "/app/orders",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/orders",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/org",
+   "pattern": "/app/org",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/org",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/org/contracts",
+   "pattern": "/app/org/contracts",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/org/contracts",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/org/members",
+   "pattern": "/app/org/members",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/org/members",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/org/profile",
+   "pattern": "/app/org/profile",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/org/profile",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/org/units",
+   "pattern": "/app/org/units",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/org/units",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/payments",
+   "pattern": "/app/payments",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/payments",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/portfolio",
+   "pattern": "/app/portfolio",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/portfolio",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/sell",
+   "pattern": "/app/sell",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/sell/earnings",
+   "pattern": "/app/sell/earnings",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell/earnings",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/sell/freelancer",
+   "pattern": "/app/sell/freelancer",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell/freelancer",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/sell/listings",
+   "pattern": "/app/sell/listings",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell/listings",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/sell/onboarding",
+   "pattern": "/app/sell/onboarding",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell/onboarding",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/sell/rfqs",
+   "pattern": "/app/sell/rfqs",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sell/rfqs",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/sme",
+   "pattern": "/app/sme",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/sme",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/start",
+   "pattern": "/app/start",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/start",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/start/onboarding",
+   "pattern": "/app/start/onboarding",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/start/onboarding",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/start/pathways",
+   "pattern": "/app/start/pathways",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/start/pathways",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/start/readiness",
+   "pattern": "/app/start/readiness",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/start/readiness",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/studio",
+   "pattern": "/app/studio",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/studio/canvas",
+   "pattern": "/app/studio/canvas",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/canvas",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/studio/dashboard",
+   "pattern": "/app/studio/dashboard",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/dashboard",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/studio/documents",
+   "pattern": "/app/studio/documents",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/documents",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/studio/feedback",
+   "pattern": "/app/studio/feedback",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/feedback",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/studio/launch",
+   "pattern": "/app/studio/launch",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/launch",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/studio/persona",
+   "pattern": "/app/studio/persona",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/persona",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/studio/pricing",
+   "pattern": "/app/studio/pricing",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/pricing",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/studio/publish",
+   "pattern": "/app/studio/publish",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/publish",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/studio/sme-readiness",
+   "pattern": "/app/studio/sme-readiness",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/sme-readiness",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/studio/templates",
+   "pattern": "/app/studio/templates",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/studio/templates",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support",
+   "pattern": "/app/support",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/support",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support/console",
+   "pattern": "/app/support/console",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/support/console",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support/dashboard",
+   "pattern": "/app/support/dashboard",
+   "from": "routes.json",
+   "status": "OPEN",
+   "finalUrl": "/app/support/dashboard",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/train",
+   "pattern": "/app/train",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/train",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/train/cohorts",
+   "pattern": "/app/train/cohorts",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/train/cohorts",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/train/marking",
+   "pattern": "/app/train/marking",
+   "from": "routes.json",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/train/marking",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/orders/ord7",
+   "pattern": "/app/orders/[orderId]",
+   "from": "/app/ops/disputes",
+   "status": "OPEN",
+   "finalUrl": "/app/orders/ord7",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/marketplace/repair-sohel",
+   "pattern": "/marketplace/[listingSlug]",
+   "from": "/app/ops/reports",
+   "status": "OPEN",
+   "finalUrl": "/marketplace/repair-sohel",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/app/payments/pay_ord7",
+   "pattern": "/app/payments/[intentId]",
+   "from": "/app/orders/ord7",
+   "status": "ACCESS-DENIED",
+   "finalUrl": "/app/payments/pay_ord7",
+   "errors": []
+  },
+  {
+   "role": "SUP",
+   "path": "/sellers/sohel",
+   "pattern": "/sellers/[slug]",
+   "from": "/marketplace/repair-sohel",
+   "status": "OPEN",
+   "finalUrl": "/sellers/sohel",
+   "errors": [
+    "pageerror: Error: Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+   ]
+  },
+  {
+   "role": "SUP",
+   "path": "/legal/terms",
+   "pattern": "/legal/[doc]",
+   "from": "/marketplace/repair-sohel",
+   "status": "OPEN",
+   "finalUrl": "/legal/terms",
+   "errors": []
+  }
+ ],
+ "results": [
+  {
+   "role": "SUP",
+   "path": "/app",
+   "kind": "link",
+   "label": "Open console",
+   "href": "/app/support/console",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/app",
+   "kind": "link",
+   "label": "Disputes",
+   "href": "/app/ops/disputes",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/app",
+   "kind": "link",
+   "label": "Console",
+   "href": "/app/support/console",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/app",
+   "kind": "link",
+   "label": "High Payment deducted but order still pending in 13 hours",
+   "href": "/app/support/console?t=tk1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/app",
+   "kind": "link",
+   "label": "Normal Verification taking long in 18 hours",
+   "href": "/app/support/console?t=tk3",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/app",
+   "kind": "link",
+   "label": "Normal Cannot open lesson video on my phone tomorrow",
+   "href": "/app/support/console?t=tk2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/app",
+   "kind": "link",
+   "label": "Low How do I add product photos? in 2 days",
+   "href": "/app/support/console?t=tk5",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/app",
+   "kind": "link",
+   "label": "Open",
+   "href": "/app/ops/disputes",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/app",
+   "kind": "link",
+   "label": "Open",
+   "href": "/app/ops/reports",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support/dashboard",
+   "kind": "button:button",
+   "label": "Open console",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/support/console"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support/dashboard",
+   "kind": "button:button",
+   "label": "Disputes",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/ops/disputes"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support/dashboard",
+   "kind": "button",
+   "label": "SRS Appendix F functions on this dashboard A×4 C×1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "UddoyktaHub home",
+   "href": "/",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Support dashboard D14",
+   "href": "/app/support/dashboard",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Ticket console",
+   "href": "/app/support/console",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Order lookup",
+   "href": "/app/orders",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Notifications 1",
+   "href": "/app/notifications",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Help & support",
+   "href": "/app/support",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/account",
+   "kind": "link",
+   "label": "Prototype coverage",
+   "href": "/app/coverage",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/account",
+   "kind": "button",
+   "label": "Collapse sidebar",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Switch organization or role",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/account",
+   "kind": "button",
+   "label": "Search or jump to… Ctrl K",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/account",
+   "kind": "button",
+   "label": "বাংলায় দেখুন",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Notifications, 1 unread",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Account menu",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/account",
+   "kind": "button",
+   "label": "Dismiss announcement",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/account",
+   "kind": "tab",
+   "label": "Profile",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/account",
+   "kind": "tab",
+   "label": "Security",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/account",
+   "kind": "tab",
+   "label": "Privacy and data",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Change profile photo",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Add a photo",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/account",
+   "kind": "input",
+   "label": "Mahmud Hossain",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/account",
+   "kind": "input",
+   "label": "মাহমুদ হোসেন",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/account",
+   "kind": "input",
+   "label": "01910000909",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/account",
+   "kind": "select",
+   "label": "Dhaka Chattogram Rajshahi Khulna Sylhet Barishal Rangpur Mymensingh Ga",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/account",
+   "kind": "select",
+   "label": "English বাংলা",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select en->bn"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/account",
+   "kind": "button:button",
+   "label": "Save profile",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/notifications",
+   "kind": "link",
+   "label": "SLA breach risk TCK-2026-0310 is due in 2 hours. in 9 hours",
+   "href": "/app/support/console",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/notifications",
+   "kind": "button:button",
+   "label": "Mark all read",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/notifications",
+   "kind": "tab",
+   "label": "All 1",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/notifications",
+   "kind": "tab",
+   "label": "Unread 1",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/notifications",
+   "kind": "tab",
+   "label": "Preferences",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/ops/disputes",
+   "kind": "link",
+   "label": "ORD-2026-1168",
+   "href": "/app/orders/ord7",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/ops/disputes",
+   "kind": "tab",
+   "label": "Open 1",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/ops/disputes",
+   "kind": "tab",
+   "label": "Resolved",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/ops/disputes",
+   "kind": "button",
+   "label": "DSP-2026-0012 Investigating Service not delivered 3 days ago",
+   "nth": 0,
+   "outcome": "NO-RESPONSE"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/ops/reports",
+   "kind": "link",
+   "label": "Open public page",
+   "href": "/marketplace/repair-sohel",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/ops/reports",
+   "kind": "tab",
+   "label": "Pending 1",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/ops/reports",
+   "kind": "tab",
+   "label": "Decided",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/ops/reports",
+   "kind": "button",
+   "label": "REPORT Pending Report: ‘Office phone & laptop maintenance plan’ Report",
+   "nth": 0,
+   "outcome": "NO-RESPONSE"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "4 In progress",
+   "nth": 0,
+   "outcome": "NO-RESPONSE"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "3 Completed",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "3 Cancelled / disputes",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "Active 4",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "Completed 3",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "Cancelled & disputes 3",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/orders",
+   "kind": "tab",
+   "label": "All 10",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/orders",
+   "kind": "input",
+   "label": "Search table",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/orders",
+   "kind": "button:button",
+   "label": "Export CSV",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "download:orders-DEMO.csv"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/orders",
+   "kind": "button",
+   "label": "Amount",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/orders",
+   "kind": "button",
+   "label": "Created",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support",
+   "kind": "input",
+   "label": "Search help",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "refund",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "certificate",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "bKash",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "quote",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Getting started",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Learning",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Selling",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Buying",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Payments",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Account",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Resources",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Create your account and verify your phone Getting started",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "One account, several roles Getting started",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "How certificates are issued and checked Learning",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "From Business Studio offer to marketplace listing Selling",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "When is an order counted as paid? Payments",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Cancellations and refunds Payments",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Requesting quotations (RFQ) Buying",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Your data and privacy choices Account",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "New ticket",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support",
+   "kind": "button:button",
+   "label": "Open a ticket",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support/console",
+   "kind": "link",
+   "label": "ORD-2026-1182 · ৳9,500",
+   "href": "/app/orders/ord1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support/console",
+   "kind": "link",
+   "label": "ORD-2026-1190 · ৳2,500",
+   "href": "/app/orders/ord5",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support/console",
+   "kind": "link",
+   "label": "ORD-2026-1168 · ৳2,000",
+   "href": "/app/orders/ord7",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support/console",
+   "kind": "link",
+   "label": "ORD-2026-1110 · ৳6,650",
+   "href": "/app/orders/ord10",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support/console",
+   "kind": "tab",
+   "label": "Mine 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support/console",
+   "kind": "tab",
+   "label": "Open 3",
+   "nth": 0,
+   "outcome": "ALREADY-ACTIVE"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support/console",
+   "kind": "tab",
+   "label": "Waiting on customer 1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support/console",
+   "kind": "tab",
+   "label": "Resolved",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support/console",
+   "kind": "button",
+   "label": "High in 7 hours Payment deducted but order still pending TCK-2026-0310",
+   "nth": 0,
+   "outcome": "NO-RESPONSE"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support/console",
+   "kind": "button",
+   "label": "Normal 2 days ago Verification taking long TCK-2026-0298 · Tania Akter",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support/console",
+   "kind": "button",
+   "label": "Low in 9 hours How do I add product photos? TCK-2026-0312 · Babul Mia",
+   "nth": 0,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support/console",
+   "kind": "textarea",
+   "label": "Message",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "value accepted"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support/console",
+   "kind": "switch",
+   "label": "Internal note",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support/console",
+   "kind": "button:submit",
+   "label": "Send",
+   "nth": 0,
+   "outcome": "DISABLED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support/console",
+   "kind": "select",
+   "label": "open pending resolved closed",
+   "nth": 0,
+   "outcome": "NO-RESPONSE",
+   "note": "select value did not change"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support/console",
+   "kind": "select",
+   "label": "low normal high urgent",
+   "nth": 0,
+   "outcome": "RESPONDED",
+   "note": "select normal->low"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support/console",
+   "kind": "button:button",
+   "label": "Assign to me",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support/console",
+   "kind": "button:button",
+   "label": "Mark resolved",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support/dashboard",
+   "kind": "link",
+   "label": "Open console",
+   "href": "/app/support/console",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support/dashboard",
+   "kind": "link",
+   "label": "Disputes",
+   "href": "/app/ops/disputes",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support/dashboard",
+   "kind": "link",
+   "label": "Console",
+   "href": "/app/support/console",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support/dashboard",
+   "kind": "link",
+   "label": "High Payment deducted but order still pending in 12 hours",
+   "href": "/app/support/console?t=tk1",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support/dashboard",
+   "kind": "link",
+   "label": "Normal Verification taking long in 17 hours",
+   "href": "/app/support/console?t=tk3",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support/dashboard",
+   "kind": "link",
+   "label": "Normal Cannot open lesson video on my phone tomorrow",
+   "href": "/app/support/console?t=tk2",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support/dashboard",
+   "kind": "link",
+   "label": "Low How do I add product photos? in 2 days",
+   "href": "/app/support/console?t=tk5",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support/dashboard",
+   "kind": "link",
+   "label": "Open",
+   "href": "/app/ops/disputes",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support/dashboard",
+   "kind": "link",
+   "label": "Open",
+   "href": "/app/ops/reports",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support/dashboard",
+   "kind": "button:button",
+   "label": "Open console",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/support/console"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support/dashboard",
+   "kind": "button:button",
+   "label": "Disputes",
+   "nth": 0,
+   "outcome": "NAVIGATED",
+   "note": "-> /app/ops/disputes"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/support/dashboard",
+   "kind": "button",
+   "label": "SRS Appendix F functions on this dashboard A×4 C×1",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/orders/ord7",
+   "kind": "link",
+   "label": "Orders",
+   "href": "/app/orders",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/orders/ord7",
+   "kind": "link",
+   "label": "View",
+   "href": "/marketplace/repair-sohel",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/orders/ord7",
+   "kind": "link",
+   "label": "PAY-2026-5005 rocket · 23 Nov, 16:00 Succeeded",
+   "href": "/app/payments/pay_ord7",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/app/orders/ord7",
+   "kind": "button:button",
+   "label": "View receipt RCT-2026-1168",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/marketplace/repair-sohel",
+   "kind": "link",
+   "label": "Marketplace",
+   "href": "/marketplace",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/marketplace/repair-sohel",
+   "kind": "link",
+   "label": "Web & Tech",
+   "href": "/marketplace?cat=tech",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/marketplace/repair-sohel",
+   "kind": "link",
+   "label": "SR Sohel Rana",
+   "href": "/sellers/sohel",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/marketplace/repair-sohel",
+   "kind": "link",
+   "label": "Service Rakibul Islam Online shop website with bKash/Nagad checkout (d",
+   "href": "/marketplace/web-rakib",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/marketplace/repair-sohel",
+   "kind": "button",
+   "label": "Save",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/marketplace/repair-sohel",
+   "kind": "button",
+   "label": "Save",
+   "nth": 1,
+   "outcome": "NOT-FOUND-ON-RELOAD"
+  },
+  {
+   "role": "SUP",
+   "path": "/marketplace/repair-sohel",
+   "kind": "tab",
+   "label": "Basic",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/marketplace/repair-sohel",
+   "kind": "tab",
+   "label": "Standard",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/marketplace/repair-sohel",
+   "kind": "tab",
+   "label": "Premium",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/marketplace/repair-sohel",
+   "kind": "button:button",
+   "label": "Continue (৳3,800)",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/marketplace/repair-sohel",
+   "kind": "button:button",
+   "label": "Ask the seller",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/marketplace/repair-sohel",
+   "kind": "button",
+   "label": "Report this listing",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/sellers/sohel",
+   "kind": "link",
+   "label": "Service Sohel Rana Office phone & laptop maintenance plan 4.3 (11) Ran",
+   "href": "/marketplace/repair-sohel",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/sellers/sohel",
+   "kind": "button",
+   "label": "Save",
+   "nth": 0,
+   "outcome": "RESPONDED"
+  },
+  {
+   "role": "SUP",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Terms of Use",
+   "href": "/legal/terms",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Privacy Notice",
+   "href": "/legal/privacy",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Cancellation & Refund Policy",
+   "href": "/legal/refunds",
+   "outcome": "LINK"
+  },
+  {
+   "role": "SUP",
+   "path": "/legal/terms",
+   "kind": "link",
+   "label": "Seller Terms",
+   "href": "/legal/seller-terms",
+   "outcome": "LINK"
+  }
+ ]
+}

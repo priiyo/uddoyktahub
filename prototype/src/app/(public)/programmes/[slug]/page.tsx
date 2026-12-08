@@ -1,4 +1,6 @@
 "use client";
+import { AfterHydration } from "@/components/shared/after-hydration";
+import Loading from "./loading";
 import { useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -21,7 +23,7 @@ import { cn } from "@/lib/utils";
 
 const KIND_ICON = { video: PlayCircle, reading: BookOpen, quiz: FileQuestion, assignment: PenLine, live: Radio };
 
-export default function CourseDetail() {
+function CourseDetailInner() {
   const { slug } = useParams<{ slug: string }>();
   const { tx, L, bdt, num, dec, date, lang } = useI18n();
   const router = useRouter();
@@ -171,4 +173,8 @@ export default function CourseDetail() {
       </Dialog>
     </div>
   );
+}
+
+export default function CourseDetail() {
+  return <AfterHydration fallback={<Loading />}><CourseDetailInner /></AfterHydration>;
 }

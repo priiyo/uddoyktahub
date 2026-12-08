@@ -12,7 +12,8 @@ import { Checkbox, Field, Input, RadioCards, Select } from "@/components/ui/form
 import { SimNotice } from "@/components/ui/demo";
 import { OtpInput } from "@/components/shared/otp-input";
 import { toast } from "@/components/ui/toast";
-import { completeLogin, registerAccount, sendOtp, verifyOtp } from "@/services/auth";
+import { checkOtp, completeLogin, otpError, registerAccount, sendOtp } from "@/services/auth";
+import { PasswordInput } from "@/components/shared/password-input";
 import { DISTRICTS, DISTRICTS_BN } from "@/data/seed/people";
 import { BD_PHONE, cn } from "@/lib/utils";
 import { DEMO_OTP } from "@/data/seed/people";
@@ -79,10 +80,10 @@ export default function RegisterPage() {
   async function verify(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
-    const ok = await verifyOtp(code);
-    if (!ok) {
+    const res = await checkOtp(code, "register");
+    if (res !== "ok") {
       setBusy(false);
-      setCodeErr(tx("That code is not correct.", "কোডটি সঠিক নয়।"));
+      setCodeErr(otpError(res, tx));
       return;
     }
     const r = await registerAccount({ name: f.name.trim(), identifier: f.identifier.trim(), password: f.password, intent, district: f.district, lang, details: d });
@@ -166,7 +167,7 @@ export default function RegisterPage() {
                 <Input id="ident" value={f.identifier} onChange={(e) => setF({ ...f, identifier: e.target.value })} placeholder="01XXX XXXXXX / name@example.com" autoComplete="username" aria-invalid={!!err("identifier")} />
               </Field>
               <Field label={tx("Password", "পাসওয়ার্ড")} htmlFor="pw" required error={err("password")}>
-                <Input id="pw" type="password" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} autoComplete="new-password" aria-invalid={!!err("password")} />
+                <PasswordInput id="pw" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} autoComplete="new-password" aria-invalid={!!err("password")} />
                 <div className="mt-2 flex gap-1" aria-hidden>
                   {[1, 2, 3, 4].map((i) => (
                     <motion.div key={i} className="h-1 flex-1 rounded-full" animate={{ backgroundColor: pwS >= i ? (pwS <= 1 ? "#b42318" : pwS === 2 ? "#cc8622" : "#16794a") : "#e7e9ef" }} />
@@ -210,6 +211,9 @@ export default function RegisterPage() {
                 <Check className="h-4 w-4" />
                 {tx("Verify & create account", "যাচাই করে অ্যাকাউন্ট তৈরি")}
               </Button>
+              <button type="button" disabled={busy} onClick={async () => { const r = await sendOtp(f.identifier, "register"); setSentTo(r.to); setCode(""); setCodeErr(""); toast.info(tx("New code sent", "নতুন কোড পাঠানো হয়েছে"), r.to, true); }} className="w-full text-center text-[13px] font-medium text-brand-600 hover:underline disabled:opacity-50">
+                {tx("Resend code", "আবার কোড পাঠান")}
+              </button>
             </form>
             <SimNotice className="mt-5">
               {tx("DEMO code: ", "ডেমো কোড: ")}

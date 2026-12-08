@@ -10,7 +10,9 @@ import { Field, Input } from "@/components/ui/form";
 import { SimNotice } from "@/components/ui/demo";
 import { OtpInput } from "@/components/shared/otp-input";
 import { DEMO_OTP } from "@/data/seed/people";
-import { demoHash, findUser, sendOtp, verifyOtp } from "@/services/auth";
+import { checkOtp, demoHash, findUser, otpError, sendOtp } from "@/services/auth";
+import { PasswordInput } from "@/components/shared/password-input";
+import { toast } from "@/components/ui/toast";
 import { audit } from "@/services/core";
 
 export default function ResetPassword() {
@@ -41,20 +43,21 @@ export default function ResetPassword() {
           </motion.form>
         )}
         {step === 1 && (
-          <motion.form key="1" {...anim} onSubmit={async (e) => { e.preventDefault(); setBusy(true); const ok = await verifyOtp(code); setBusy(false); if (!ok) return setErr(tx("That code is not correct.", "কোডটি সঠিক নয়।")); setErr(""); setStep(2); }} className="space-y-4">
+          <motion.form key="1" {...anim} onSubmit={async (e) => { e.preventDefault(); setBusy(true); const res = await checkOtp(code, "reset"); setBusy(false); if (res !== "ok") return setErr(otpError(res, tx)); setErr(""); setStep(2); }} className="space-y-4">
             <h1 className="text-[26px] font-semibold tracking-[-0.02em]">{tx("Check your messages", "বার্তা দেখুন")}</h1>
             <p className="text-[14px] text-ink-500">{tx(`If an account exists, a code was sent to ${to}.`, `অ্যাকাউন্ট থাকলে ${to}-এ কোড পাঠানো হয়েছে।`)}</p>
             <OtpInput value={code} onChange={(v) => { setCode(v); setErr(""); }} invalid={!!err} label={tx("Code", "কোড")} />
             {err && <p className="text-[13px] text-danger-600" role="alert">{err}</p>}
             <Button type="submit" size="lg" className="w-full" loading={busy} disabled={code.length !== 6}>{tx("Continue", "এগিয়ে যান")}</Button>
+            <button type="button" disabled={busy} onClick={async () => { const r = await sendOtp(id, "reset"); setTo(r.to); setCode(""); setErr(""); toast.info(tx("New code sent", "নতুন কোড পাঠানো হয়েছে"), r.to, true); }} className="w-full text-center text-[13px] font-medium text-brand-600 hover:underline disabled:opacity-50">{tx("Resend code", "আবার কোড পাঠান")}</button>
             <SimNotice>{tx("DEMO code: ", "ডেমো কোড: ")}<b className="tabular">{DEMO_OTP}</b></SimNotice>
           </motion.form>
         )}
         {step === 2 && (
-          <motion.form key="2" {...anim} onSubmit={(e) => { e.preventDefault(); if (pw.length < 8 || !/\d/.test(pw)) return setErr(tx("Use at least 8 characters including a number.", "সংখ্যাসহ অন্তত ৮ অক্ষর ব্যবহার করুন।")); if (pw !== pw2) return setErr(tx("Passwords don't match.", "পাসওয়ার্ড মেলেনি।")); const u = findUser(id); if (u) { patch("users", u.id, { pw: demoHash(pw), failedLogins: 0, lockedUntil: undefined }); audit("auth.password.reset", "user", u.id, { severity: "notice", detail: "Other sessions revoked (DEMO)" }); } setStep(3); }} className="space-y-4">
+          <motion.form key="2" {...anim} onSubmit={(e) => { e.preventDefault(); if (pw.length < 8 || !/\d/.test(pw) || !/[A-Z]/.test(pw) || !/[a-z]/.test(pw)) return setErr(tx("Use 8+ characters with upper and lower case and a number", "বড় ও ছোট হাতের অক্ষর এবং সংখ্যাসহ ৮+ অক্ষর ব্যবহার করুন")); if (pw !== pw2) return setErr(tx("Passwords don't match.", "পাসওয়ার্ড মেলেনি।")); const u = findUser(id); if (u) { patch("users", u.id, { pw: demoHash(pw), failedLogins: 0, lockedUntil: undefined }); audit("auth.password.reset", "user", u.id, { severity: "notice", detail: "Other sessions revoked (DEMO)" }); } setStep(3); }} className="space-y-4">
             <h1 className="text-[26px] font-semibold tracking-[-0.02em]">{tx("Choose a new password", "নতুন পাসওয়ার্ড দিন")}</h1>
-            <Field label={tx("New password", "নতুন পাসওয়ার্ড")} htmlFor="np"><Input id="np" type="password" value={pw} onChange={(e) => { setPw(e.target.value); setErr(""); }} autoComplete="new-password" /></Field>
-            <Field label={tx("Confirm password", "পাসওয়ার্ড নিশ্চিত করুন")} htmlFor="np2" error={err}><Input id="np2" type="password" value={pw2} onChange={(e) => { setPw2(e.target.value); setErr(""); }} autoComplete="new-password" /></Field>
+            <Field label={tx("New password", "নতুন পাসওয়ার্ড")} htmlFor="np"><PasswordInput id="np" value={pw} onChange={(e) => { setPw(e.target.value); setErr(""); }} autoComplete="new-password" /></Field>
+            <Field label={tx("Confirm password", "পাসওয়ার্ড নিশ্চিত করুন")} htmlFor="np2" error={err}><PasswordInput id="np2" value={pw2} onChange={(e) => { setPw2(e.target.value); setErr(""); }} autoComplete="new-password" /></Field>
             <Button type="submit" size="lg" className="w-full">{tx("Update password", "পাসওয়ার্ড হালনাগাদ")}</Button>
           </motion.form>
         )}

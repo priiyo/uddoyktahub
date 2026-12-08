@@ -35,17 +35,46 @@ export async function passwordLogin(identifier: string, password: string): Promi
   return { ok: true, user: u, next: u.mfaEnabled ? "mfa" : "done" };
 }
 
-export async function sendOtp(identifier: string, purpose: "login" | "register" | "reset") {
+export type OtpPurpose = "login" | "register" | "reset" | "contact";
+/** FR-IAM-002: each issued code expires after 5 minutes and works once. Kept in memory only (DEMO); a resend replaces the previous code. */
+const issued: Partial<Record<OtpPurpose, { identifier: string; expiresAt: number; used: boolean }>> = {};
+export const OTP_TTL_MS = 5 * 60_000;
+
+export async function sendOtp(identifier: string, purpose: OtpPurpose) {
   await latency(400);
+  issued[purpose] = { identifier: identifier.trim().toLowerCase(), expiresAt: Date.now() + OTP_TTL_MS, used: false };
   const isPhone = BD_PHONE.test(identifier.replace(/[\s-]/g, ""));
   const to = isPhone ? maskPhone(identifier) : maskEmail(identifier);
   outbox(isPhone ? "sms" : "email", to, `otp.${purpose}`, isPhone ? "" : "Your UddoyktaHub verification code", renderTemplate("otp", { code: DEMO_OTP, minutes: 5 }).body);
-  return { to, channel: isPhone ? ("sms" as const) : ("email" as const), expiresAt: Date.now() + 5 * 60_000 };
+  return { to, channel: isPhone ? ("sms" as const) : ("email" as const), expiresAt: issued[purpose]!.expiresAt };
 }
 
-export async function verifyOtp(code: string) {
+/** Checks a one-time code. With a purpose, the code must have been issued for it, be unexpired and unused (single-use). Without one (authenticator MFA) only the value is checked. */
+export async function checkOtp(code: string, purpose?: OtpPurpose): Promise<"ok" | "wrong" | "expired" | "used" | "missing"> {
   await latency(350);
-  return code.trim() === DEMO_OTP;
+  if (purpose) {
+    const rec = issued[purpose];
+    if (!rec) return "missing";
+    if (rec.used) return "used";
+    if (Date.now() > rec.expiresAt) return "expired";
+    if (code.trim() !== DEMO_OTP) return "wrong";
+    rec.used = true;
+    return "ok";
+  }
+  return code.trim() === DEMO_OTP ? "ok" : "wrong";
+}
+
+export async function verifyOtp(code: string, purpose?: OtpPurpose) {
+  return (await checkOtp(code, purpose)) === "ok";
+}
+
+/** Bilingual message for a failed code check. */
+export function otpError(r: "wrong" | "expired" | "used" | "missing" | "ok", tx: (en: string, bn: string) => string) {
+  return r === "expired" || r === "missing"
+    ? tx("This code has expired. Send a new code.", "কোডের মেয়াদ শেষ। নতুন কোড পাঠান।")
+    : r === "used"
+      ? tx("This code was already used. Send a new code.", "কোডটি আগেই ব্যবহার হয়েছে। নতুন কোড পাঠান।")
+      : tx("That code is not correct.", "কোডটি সঠিক নয়।");
 }
 
 export function completeLogin(userId: string, mfa: boolean) {
