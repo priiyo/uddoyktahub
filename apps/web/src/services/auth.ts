@@ -144,7 +144,10 @@ export function adoptApiUser(me: import("./api").ApiMe): User {
   if (local) return local;
   const id = `u_api_${me.user.id}`;
   const existing = st.users.find((u) => u.id === id);
-  if (existing) return existing;
+  if (existing) {
+    syncApiMemberships(existing.id, me);
+    return existing;
+  }
   const now = new Date().toISOString();
   const name = me.user.displayName.startsWith("+") ? maskPhone(me.user.phoneNumber ?? "") : me.user.displayName;
   const user: User = {
@@ -163,10 +166,41 @@ export function adoptApiUser(me: import("./api").ApiMe): User {
     persona: { en: "Signed in through the API (DEMO server)", bn: "এপিআই দিয়ে সাইন ইন (ডেমো সার্ভার)" },
     langPref: me.user.preferredLocale,
   };
-  const orgId = `o_api_${me.user.id}`;
-  const roles = [...new Set(me.roles.map((r) => r.role))] as RoleCode[];
   st.add("users", user);
-  st.add("orgs", { id: orgId, name: { en: `${name}'s workspace`, bn: `${name}-এর ওয়ার্কস্পেস` }, type: "personal", district: "Dhaka", verified: "unverified", createdAt: now });
-  st.setDb({ memberships: [...st.memberships, { userId: id, orgId, roles: roles.length ? roles : ["ENT"] }] });
+  syncApiMemberships(id, me);
   return user;
+}
+
+const API_ORG_TYPE: Record<string, import("@/data/types").Org["type"]> = { seller_business: "provider", corporate_buyer: "corporate", sme: "sme", institution: "institution", platform: "platform" };
+
+/**
+ * Mirrors a server account's roles into local workspaces: roles held in a server organization open that
+ * organization (same name, so the API context switch finds it); roles without one use a personal workspace.
+ * Only for accounts that exist on the server alone (DEMO personas keep their seeded workspaces).
+ */
+export function syncApiMemberships(userId: string, me: import("./api").ApiMe, orgTypes: Record<string, string> = {}) {
+  const st = useApp.getState();
+  if (!userId.startsWith("u_api_")) return;
+  const now = new Date().toISOString();
+  const name = st.users.find((u) => u.id === userId)?.name ?? "Member";
+  const byOrg = new Map<string, RoleCode[]>();
+  const orgs = [...st.orgs];
+  for (const r of me.roles.length ? me.roles : [{ role: "ENT" as RoleCode, orgId: null, orgName: null, id: "" }]) {
+    const orgId = r.orgId ? `o_api_org_${r.orgId}` : `o_api_${me.user.id}`;
+    if (!orgs.some((o) => o.id === orgId)) {
+      orgs.push(r.orgId
+        ? { id: orgId, name: { en: r.orgName ?? "Organization", bn: r.orgName ?? "প্রতিষ্ঠান" }, type: API_ORG_TYPE[orgTypes[r.orgId] ?? ""] ?? (r.role === "SEL" ? "provider" : r.role === "BUY" ? "corporate" : "sme"), district: "Dhaka", verified: "unverified", createdAt: now }
+        : { id: orgId, name: { en: `${name}'s workspace`, bn: `${name}-এর ওয়ার্কস্পেস` }, type: "personal", district: "Dhaka", verified: "unverified", createdAt: now });
+    }
+    byOrg.set(orgId, [...new Set([...(byOrg.get(orgId) ?? []), r.role])]);
+  }
+  st.setDb({
+    orgs,
+    memberships: [...st.memberships.filter((m) => m.userId !== userId), ...[...byOrg].map(([orgId, roles]) => ({ userId, orgId, roles }))],
+  });
+  // Open the workspace that matches the server's active role and organization.
+  if (st.session.userId === userId && me.activeRole) {
+    const orgId = me.activeOrgId ? `o_api_org_${me.activeOrgId}` : `o_api_${me.user.id}`;
+    if (byOrg.get(orgId)?.includes(me.activeRole)) st.switchContext(orgId, me.activeRole);
+  }
 }

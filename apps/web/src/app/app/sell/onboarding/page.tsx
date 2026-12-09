@@ -15,6 +15,8 @@ import { ApprovalTracker } from "@/components/shared/approval-tracker";
 import { SimNotice } from "@/components/ui/demo";
 import { toast } from "@/components/ui/toast";
 import { sellerVerification, submitSellerVerification } from "@/services/seller";
+import { apiActive } from "@/services/api";
+import { serverError, serverSubmitSellerVerification, syncSellerVerification, useServerSync } from "@/services/server-sync";
 
 /** M-01 Seller onboarding and verification (FR-MKT-001, BR-004). Documents are simulated; nothing leaves the browser. */
 export default function SellerOnboarding() {
@@ -26,6 +28,7 @@ export default function SellerOnboarding() {
   const [payout, setPayout] = useState({ method: "bkash", account: "" });
   const [agree, setAgree] = useState(false);
   const [busy, setBusy] = useState(false);
+  useServerSync(syncSellerVerification, [user?.id]);
   if (!user) return null;
   const v = sellerVerification(user.id);
   const needed = kind === "business" ? 2 : 1;
@@ -55,7 +58,17 @@ export default function SellerOnboarding() {
       </div>
     );
   }
-  const submit = async () => { setBusy(true); await submitSellerVerification(user.id, files.map((f) => f.name)); setBusy(false); toast.success(tx("Submitted for review", "পর্যালোচনায় জমা হয়েছে")); };
+  const submit = async () => {
+    setBusy(true);
+    try {
+      if (apiActive()) await serverSubmitSellerVerification(files.map((f) => f.name), kind);
+      else await submitSellerVerification(user.id, files.map((f) => f.name));
+      toast.success(tx("Submitted for review", "পর্যালোচনায় জমা হয়েছে"));
+    } catch (e) {
+      toast.error(serverError(e) ?? tx("Could not submit. Try again.", "জমা দেওয়া যায়নি। আবার চেষ্টা করুন।"));
+    }
+    setBusy(false);
+  };
   return (
     <div className="mx-auto max-w-2xl">
       <PageHeader title={tx("Become a verified seller", "যাচাইকৃত বিক্রেতা হোন")} subtitle={tx("Three short steps.", "তিনটি ছোট ধাপ।")} />

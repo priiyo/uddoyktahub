@@ -8,7 +8,8 @@ import { useApp } from "@/store";
 import type { Certificate, Course, Dispute, Enrollment, IncubationApp, Invoice, ModerationItem, Refund, Subscription, Verification, Lesson, Listing, Mentor, MentorRequest, Offer, Order, OrderStatus, Payment, Pkg, StudioWorkspace, Ticket, User } from "@/data/types";
 import { PLAN_SECTIONS } from "@/data/seed/platform";
 import { toast } from "@/components/ui/toast";
-import { apiActive, apiEnsureRole, apiGet, apiPost, apiSession } from "@/services/api";
+import { apiActive, apiCreateOrg, apiEnsureRole, apiGet, apiMe, apiOrg, apiPost, apiSession, rememberApiSession, type ApiOrg } from "@/services/api";
+import { syncApiMemberships } from "@/services/auth";
 
 export const isServerId = (id: string) => id.startsWith("srv_");
 const raw = (id: string) => id.replace(/^srv_/, "");
@@ -110,7 +111,10 @@ type ApiListing = {
   coverage: string[];
   seller: { userId: string; displayName: string | null; orgName: string | null };
   rating: { average: number | null; count: number };
+  /** Web-only listing fields kept with the version (summary, Bangla copy, tags...): see listingContent(). */
+  attributes?: WebAttrs;
 };
+type WebAttrs = { summaryEn?: string; summaryBn?: string; descriptionBn?: string; tags?: string[]; responseHours?: number; revisions?: number[]; cover?: string };
 type ApiOrderStatus = "draft" | "pending_payment" | "paid_confirmed" | "accepted" | "in_progress" | "delivered" | "completed" | "cancelled" | "disputed" | "refunded";
 type ApiIntent = { id: string; amountBdt: number; status: "pending" | "paid" | "failed" | "cancelled" | "refunded"; pspReference: string | null };
 type ApiOrder = {
@@ -166,7 +170,24 @@ function toListing(l: ApiListing, catSlug: string): Listing {
     delivery: online && l.coverage.length > 1 ? "both" : online ? "online" : "onsite",
     createdAt: new Date().toISOString(),
     responseHours: 48,
+    ...webAttrs(l.attributes, l.description),
+    ...(l.attributes?.revisions ? { packages: pkgs.slice(0, 3).map((p, i) => ({ tier: tiers[i], name: { en: p.name, bn: p.name }, price: p.priceBdt, days: p.deliveryDays, revisions: l.attributes?.revisions?.[i] ?? 0, features: p.includes.map((f) => ({ en: f, bn: f })) })) } : {}),
   };
+}
+
+function webAttrs(a: WebAttrs | undefined, description: string): Partial<Listing> {
+  if (!a) return {};
+  const out: Partial<Listing> = {};
+  if (a.summaryEn) {
+    out.summary = { en: a.summaryEn, bn: a.summaryBn || a.summaryEn };
+    // The server keeps summary + description as one text (see listingContent); split it back for the editor.
+    const en = description.startsWith(a.summaryEn) ? description.slice(a.summaryEn.length).trim() : description;
+    out.description = { en, bn: a.descriptionBn || en };
+  }
+  if (a.tags?.length) out.tags = a.tags;
+  if (a.responseHours) out.responseHours = a.responseHours;
+  if (a.cover && /^https:\/\//.test(a.cover)) out.cover = a.cover;
+  return out;
 }
 
 /** Published listings from the server, with packages and terms (detail call per listing; the DEMO catalogue is small). */
@@ -687,6 +708,113 @@ export async function syncRefunds() {
 
 export function serverDecideRefund(id: string, approve: boolean, note: string) {
   return apiPost(`/finance/refunds/${raw(id)}/decision`, { decision: approve ? "approve" : "reject", note }).then(() => syncRefunds()).catch(staffFail);
+}
+
+// ---------- Seller business, verification and own listings (EP-020/021/023, EP-074..076) ----------
+
+const SRV_LISTING_STATUS: Record<string, Listing["status"]> = { draft: "draft", submitted: "pending", in_review: "pending", revision_requested: "changes", approved: "published", published: "published", suspended: "suspended", withdrawn: "suspended", expired: "suspended" };
+const CASE_STATUS: Record<NonNullable<ApiOrg["verification"]>["status"], Verification["status"]> = { pending: "pending", in_review: "pending", approved: "approved", rejected: "rejected", resubmission: "info_requested" };
+
+/** Refreshes the server account (roles may have changed) and returns the seller business it holds, if any. */
+async function sellerOrgId() {
+  const me = await apiMe();
+  rememberApiSession(me);
+  const st = useApp.getState();
+  if (st.session.userId) syncApiMemberships(st.session.userId, me);
+  return me.roles.find((r) => r.role === "SEL" && r.orgId)?.orgId ?? null;
+}
+
+/** The seller's verification case on the server, mirrored as the local seller verification the pages read. */
+export async function syncSellerVerification() {
+  if (!apiActive()) return;
+  const orgId = await sellerOrgId();
+  const st = useApp.getState();
+  const userId = st.session.userId;
+  if (!orgId || !userId) return;
+  const org = await apiOrg(orgId);
+  const c = org.verification;
+  const v: Verification | null = c
+    ? { id: `srv_${c.id}`, subjectType: "seller", subjectId: userId, docs: c.evidence.map((e) => `${e.replace(/_/g, " ")} (DEMO)`), status: CASE_STATUS[c.status], submittedAt: c.submittedAt, decidedAt: c.decidedAt ?? undefined, note: c.reason ?? undefined, reviewer: c.decidedAt ? "Marketplace ops" : undefined }
+    : org.status === "verified"
+      ? { id: `srv_org_${org.id}`, subjectType: "seller", subjectId: userId, docs: [], status: "approved", submittedAt: org.verifiedAt ?? new Date().toISOString(), decidedAt: org.verifiedAt ?? undefined }
+      : null;
+  const localOrgId = `o_api_org_${org.id}`;
+  st.setDb({
+    verifications: [...(v ? [v] : []), ...st.verifications.filter((x) => !(isServerId(x.id) && x.subjectType === "seller" && x.subjectId === userId))],
+    orgs: st.orgs.map((o) => (o.id === localOrgId ? { ...o, verified: org.status === "verified" ? "verified" : org.status === "rejected" ? "rejected" : org.status === "submitted" ? "pending" : "unverified" } : o)),
+  });
+}
+
+/**
+ * EP-020 + EP-023: creates the seller business on the server when the account has none yet, then submits it for
+ * verification. File names stand in for the evidence until file storage exists (DEMO).
+ */
+export async function serverSubmitSellerVerification(files: string[], kind: "individual" | "business") {
+  const st = useApp.getState();
+  const me = st.users.find((u) => u.id === st.session.userId);
+  let orgId = await sellerOrgId();
+  if (!orgId) orgId = (await apiCreateOrg({ type: "seller_business", legalName: me?.name ?? "My seller business", district: me?.district })).id;
+  const evidence = files.slice(0, 10).map((name, i) => ({ evidenceType: i === 0 ? "nid" : kind === "business" && i === 1 ? "trade_licence" : "other", reference: `${name} (DEMO)`.slice(0, 200) }));
+  await apiPost(`/organizations/${orgId}/verification`, { level: kind === "business" ? "business" : "basic", evidence });
+  await syncSellerVerification();
+}
+
+/** The seller's own listings on the server, any status (EP-073 "me/listings"). */
+export async function syncMyListings() {
+  if (!apiActive()) return;
+  const st0 = useApp.getState();
+  if (st0.session.role !== "SEL") return;
+  await ensureRole();
+  const [cats, r] = await Promise.all([apiGet<{ items: { id: string; slug: string }[] }>("/categories"), apiGet<{ items: (Omit<ApiListing, "seller" | "rating"> & { status: string })[] }>("/me/listings")]);
+  const slug = new Map(cats.items.map((c) => [c.id, c.slug]));
+  const st = useApp.getState();
+  const me = st.users.find((u) => u.id === st.session.userId);
+  const mine = r.items.map((l) => ({
+    ...toListing({ ...l, seller: { userId: apiSession()?.userId ?? "", displayName: me?.name ?? null, orgName: null }, rating: { average: null, count: 0 } }, slug.get(l.categoryId) ?? "design"),
+    status: SRV_LISTING_STATUS[l.status] ?? "draft",
+  }));
+  const ids = new Set(mine.map((l) => l.id));
+  st.setDb({ listings: [...mine, ...st.listings.filter((l) => !ids.has(l.id))] });
+}
+
+/** Web listing -> server listing content. Web-only fields travel in attributes so they come back on the next sync. */
+async function listingContent(l: Listing) {
+  const cats = await apiGet<{ items: { id: string; slug: string }[] }>("/categories");
+  const categoryId = (cats.items.find((c) => c.slug === l.category) ?? cats.items[0]).id;
+  const coverage = l.delivery === "online" ? ["Online"] : l.delivery === "onsite" ? [l.district] : ["Online", l.district];
+  const description = [l.summary.en.trim(), l.description.en.trim()].filter(Boolean).join("\n\n") || l.title.en;
+  const content = {
+    titleEn: l.title.en.trim(),
+    titleBn: l.title.bn.trim() || l.title.en.trim(),
+    description,
+    priceModel: "package" as const,
+    packages: l.packages.slice(0, 4).map((p) => ({ name: p.name.en, priceBdt: p.price, deliveryDays: p.days, includes: p.features.map((f) => f.en.trim().slice(0, 200)).filter(Boolean).slice(0, 20) })),
+    deliveryTerms: `Delivery: ${l.delivery === "both" ? "online or on-site" : l.delivery === "onsite" ? "on-site" : "online"}. Usual reply within ${l.responseHours} hours.`,
+    coverage,
+    attributes: { summaryEn: l.summary.en, summaryBn: l.summary.bn, descriptionBn: l.description.bn, tags: l.tags, responseHours: l.responseHours, revisions: l.packages.map((p) => p.revisions), cover: l.cover && /^https:\/\//.test(l.cover) ? l.cover : undefined } satisfies WebAttrs,
+  };
+  return { categoryId, content };
+}
+
+/**
+ * Saves a listing on the server: a local draft becomes a new server listing (EP-074, needs a verified seller
+ * business, BR-003); a server listing gets a new version (EP-075). With submit, it then goes to moderation (EP-076).
+ * Returns the server listing's local id.
+ */
+export async function serverSaveListing(l: Listing, submit: boolean): Promise<string> {
+  await ensureRole();
+  const { categoryId, content } = await listingContent(l);
+  let id: string;
+  if (isServerId(l.id)) {
+    id = raw(l.id);
+    await apiPost(`/listings/${id}/versions`, { content, changeNote: submit ? "Edited and sent for review" : "Draft saved" });
+  } else {
+    id = (await apiPost<{ id: string }>("/listings", { categoryId, kind: "service", content })).id;
+    useApp.getState().remove("listings", l.id);
+  }
+  if (submit) await apiPost(`/listings/${id}/submit`, {});
+  await syncMyListings();
+  return `srv_${id}`;
 }
 
 /** Loads a module's server records when a page opens (no-op without a server session). */
