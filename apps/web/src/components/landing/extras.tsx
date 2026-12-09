@@ -26,12 +26,12 @@ export function LandingCtaBanner() {
           <div className="relative grid grid-cols-1 gap-8 md:grid-cols-[1.4fr_1fr] md:items-center">
             <div>
               <h2 className="text-[32px] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-[48px]">
-                {tx("Ready to", "শুরু করতে")} <span className="font-display font-normal italic">{tx("start learning?", "প্রস্তুত?")}</span>
+                {tx("Your business", "আপনার ব্যবসা")} <span className="font-display font-normal italic">{tx("starts with one skill.", "শুরু হোক একটি দক্ষতা দিয়ে।")}</span>
               </h2>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row md:flex-col md:items-end">
               <Link href="/programmes" className="group inline-flex items-center justify-center gap-2 rounded-full bg-night-900 px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_14px_30px_-12px_rgba(16,48,42,0.7)] transition hover:bg-night-800">
-                {tx("Start learning", "শেখা শুরু করুন")} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                {tx("Start free", "ফ্রিতে শুরু করুন")} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link href="/institutions" className="group inline-flex items-center justify-center gap-2 rounded-full border border-night-900/20 bg-white/50 px-6 py-3.5 text-[15px] font-semibold text-night-900 backdrop-blur transition hover:bg-white/80">
                 {tx("Become a sponsor", "স্পনসর হোন")} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

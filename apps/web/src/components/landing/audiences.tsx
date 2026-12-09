@@ -171,7 +171,7 @@ export function LandingAudiences() {
     <section>
       <div className="mx-auto max-w-[1240px] px-4 py-16 sm:px-6 lg:py-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="max-w-xl text-[32px] leading-[1.08] font-semibold tracking-[-0.03em] text-ink-900 sm:text-[44px]">{tx("You won't learn alone.", "আপনি একা শিখবেন না।")}</h2>
+          <h2 className="max-w-xl text-[32px] leading-[1.08] font-semibold tracking-[-0.03em] text-ink-900 sm:text-[44px]">{tx("Surrounded by the right people.", "পাশে সঠিক মানুষেরা।")}</h2>
           <div className="max-w-sm">
             <Link href="/login" className="inline-flex items-center gap-1.5 rounded-full bg-brand-600 px-4 py-2 text-[14px] font-medium text-white transition-colors hover:bg-brand-700">{tx("Try the demo", "ডেমো দেখুন")}</Link>
           </div>

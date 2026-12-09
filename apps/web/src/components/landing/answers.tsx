@@ -97,15 +97,15 @@ export function LandingAnswers({ h2, pill }: { h2: string; pill: string }) {
   const { tx } = useI18n();
   const reduce = useReducedMotion();
   const qa = [
-    { icon: Coins, c: "#c27a12", q: tx("What does it cost?", "খরচ কত?"), a: tx("One course is free. Others cost ৳1,800 to ৳3,200. Free if a sponsor pays for your batch.", "একটি কোর্স ফ্রি। বাকিগুলো ৳১,৮০০ থেকে ৳৩,২০০। স্পনসর দিলে ফ্রি।") },
-    { icon: CreditCard, c: "#2563a8", q: tx("Do I need experience?", "অভিজ্ঞতা লাগবে?"), a: tx("No. Courses start from the basics.", "না। কোর্স একদম শুরু থেকে।") },
-    { icon: ShieldCheck, c: "#0f5c4d", q: tx("What do I get at the end?", "শেষে কী পাব?"), a: tx("A certificate, and a ready offer you can sell.", "একটি সার্টিফিকেট, আর বিক্রির জন্য তৈরি একটি অফার।") },
+    { icon: Coins, c: "#c27a12", q: tx("Can I start for free?", "ফ্রিতে শুরু করা যায়?"), a: tx("Yes. One course is fully free, and all are free if a sponsor pays for your batch. Others from ৳1,800.", "হ্যাঁ। একটি কোর্স পুরো ফ্রি, স্পনসর থাকলে সবই ফ্রি। বাকিগুলো ৳১,৮০০ থেকে।") },
+    { icon: CreditCard, c: "#2563a8", q: tx("Do I need prior experience?", "আগে অভিজ্ঞতা লাগবে?"), a: tx("No. Every course starts from the fundamentals, in Bangla.", "না। প্রতিটি কোর্স শুরু হয় মৌলিক বিষয় থেকে, বাংলায়।") },
+    { icon: ShieldCheck, c: "#0f5c4d", q: tx("What do I leave with?", "শেষে হাতে কী থাকবে?"), a: tx("A verifiable certificate, a market-ready offer and a mentor's guidance.", "যাচাইযোগ্য সার্টিফিকেট, বাজারে তোলার মতো অফার, আর মেন্টরের পরামর্শ।") },
   ];
   return (
     <section className="bg-[#eaf2ee]">
       <div className="mx-auto grid grid-cols-1 max-w-[1240px] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14 lg:py-20">
         <div className="min-w-0">
-          <h2 className={h2}>{tx("Common questions", "সাধারণ প্রশ্ন")}</h2>
+          <h2 className={h2}>{tx("Before you begin", "শুরুর আগে")}</h2>
           <div className="mt-7"><PaymentFlow /></div>
         </div>
         <dl className="grid content-start gap-3">

@@ -53,7 +53,7 @@ export function LandingJourney() {
         <motion.div className="pointer-events-none absolute inset-0" animate={{ background: `radial-gradient(40% 120% at ${10 + active * 20}% 100%, ${cur.c}14, transparent 70%)` }} transition={{ duration: 0.8 }} aria-hidden />
 
         <div className="relative flex items-center justify-between gap-3">
-          <p className="text-[12.5px] font-medium text-ink-500">{tx("Your path: first class to first sale", "আপনার পথ: প্রথম ক্লাস থেকে প্রথম বিক্রি")}</p>
+          <p className="text-[12.5px] font-medium text-ink-500">{tx("From first lesson to first income", "প্রথম পাঠ থেকে প্রথম আয়")}</p>
           <span className="rounded-full bg-ink-50 px-2 py-0.5 text-[11px] text-ink-500 ring-1 ring-black/[0.05]">{tx("Sample", "নমুনা")}</span>
         </div>
 

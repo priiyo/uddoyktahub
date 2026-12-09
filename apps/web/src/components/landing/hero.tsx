@@ -253,21 +253,21 @@ export function LandingHero() {
           <div className="mt-6">
             <SplitHeadline
               parts={[
-                { text: tx("Learn a skill.", "দক্ষতা শিখুন।") },
-                { text: tx("Start your business.", "নিজের ব্যবসা শুরু করুন।"), accent: true },
+                { text: tx("Learn the skill.", "দক্ষতা গড়ুন।") },
+                { text: tx("Build the business.", "ব্যবসা দাঁড় করান।"), accent: true },
               ]}
             />
           </div>
           <p style={{ animationDelay: "0.55s" }} className="hero-fade mt-6 max-w-[33rem] text-[17px] leading-relaxed text-white/70">
             {tx(
-              "Short courses in Bangla with a trainer, then a place to sell what you make.",
-              "বাংলায় প্রশিক্ষকের সাথে ছোট কোর্স, তারপর নিজের কাজ বিক্রির জায়গা।",
+              "Courses in Bangla, with trainers and mentors beside you until your first paying customer.",
+              "বাংলায় কোর্স, আর প্রথম ক্রেতা পাওয়া পর্যন্ত পাশে প্রশিক্ষক ও মেন্টর।",
             )}
           </p>
           <div style={{ animationDelay: "0.7s" }} className="hero-fade mt-8 flex flex-wrap items-center gap-3">
             <Link href="/register">
               <Button size="lg" variant="lime">
-                {tx("Start learning", "শেখা শুরু করুন")}
+                {tx("Start free", "ফ্রিতে শুরু করুন")}
                 <ArrowRight className="h-4 w-4" />
               </Button>
             </Link>
@@ -279,13 +279,13 @@ export function LandingHero() {
           </div>
             <>
               <p style={{ animationDelay: "0.8s" }} className="hero-fade mt-4 text-[14px] text-white/65">
-                {tx("One course is free. Others from ৳1,800, or free if a sponsor pays for your batch.", "একটি কোর্স ফ্রি। বাকিগুলো ৳১,৮০০ থেকে, স্পনসর দিলে পুরো ফ্রি।")}{" "}
+                {tx("No experience required. One course is fully free, certified on completion.", "অভিজ্ঞতার প্রয়োজন নেই। একটি কোর্স সম্পূর্ণ ফ্রি, শেষে সার্টিফিকেট।")}{" "}
                 <Link href="/plans" className="font-medium text-lime-300 underline-offset-4 hover:underline">{tx("See pricing", "মূল্য দেখুন")}</Link>
               </p>
               <dl style={{ animationDelay: "0.9s" }} className="hero-fade mt-9 max-w-md border-t border-white/10 pt-5">
                 <div className="grid grid-cols-3 gap-4">
                   {[
-                    [`${num(OUTCOME_COHORT.soldPct)}%`, tx("made a first sale in 12 weeks", "১২ সপ্তাহে প্রথম বিক্রি")],
+                    [`${num(OUTCOME_COHORT.soldPct)}%`, tx("made a first sale in 12 weeks", "১২ সপ্তাহে প্রথম বিক্রি করেছেন")],
                     [bdt(OUTCOME_COHORT.typicalFirstOrder), tx("usual first order", "সাধারণ প্রথম অর্ডার")],
                     [`${num(OUTCOME_COHORT.finished)}/${num(OUTCOME_COHORT.funded)}`, tx("finished the course", "কোর্স শেষ করেছেন")],
                   ].map(([v, l]) => (
@@ -315,7 +315,7 @@ export function LandingHero() {
             <div key={k} className="flex shrink-0 gap-10 pr-10">
               {[
                 tx("Bangla and English", "বাংলা ও ইংরেজি"), "bKash", tx("Nagad", "নগদ"), tx("Cards", "কার্ড"), tx("Learn with a batch", "ব্যাচে শেখা"), tx("Trainer feedback", "প্রশিক্ষকের মতামত"),
-                tx("Certificate", "সার্টিফিকেট"), tx("Sell your work", "নিজের কাজ বিক্রি"), tx("Beginner friendly", "নতুনদের জন্য সহজ"), tx("Mentor help", "মেন্টরের সাহায্য"), tx("64 districts", "৬৪ জেলা"),
+                tx("Certificate", "সার্টিফিকেট"), tx("Sell your work", "নিজের কাজ বিক্রি"), tx("Start free", "ফ্রিতে শুরু"), tx("Mentor help", "মেন্টরের সাহায্য"), tx("64 districts", "৬৪ জেলা"),
               ].map((t) => (
                 <span key={t} className="flex shrink-0 items-center gap-10 whitespace-nowrap">
                   {t}
