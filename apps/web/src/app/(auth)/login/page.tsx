@@ -14,7 +14,7 @@ import { toast } from "@/components/ui/toast";
 import { DEMO_OTP, DEMO_PASSWORD } from "@/data/seed/people";
 import { adoptApiUser, checkOtp, completeLogin, findUser, otpError, passwordLogin, sendOtp, otpTtlMs } from "@/services/auth";
 import { API_ENABLED, apiSendOtp, apiVerifyOtp, rememberApiSession, type ApiError } from "@/services/api";
-import { ROLES, ROLE_ORDER } from "@/lib/rbac";
+import { ROLES, ROLE_ORDER, canAccess } from "@/lib/rbac";
 import { OtpInput } from "@/components/shared/otp-input";
 import { BD_PHONE, cn } from "@/lib/utils";
 import type { User } from "@/data/types";
@@ -58,9 +58,15 @@ function LoginInner() {
 
   function finish(u: User, mfa: boolean) {
     completeLogin(u.id, mfa);
-    const role = memberships.find((m) => m.userId === u.id)?.roles[0];
+    const st = useApp.getState();
+    const role = st.session.role ?? memberships.find((m) => m.userId === u.id)?.roles[0] ?? null;
     toast.success(tx(`Welcome, ${u.name.split(" ")[0]}`, `স্বাগতম, ${u.nameBn.split(" ")[0]}`));
-    router.push(params.get("next") || (role ? ROLES[role].home : "/app"));
+    // A stale ?next= (e.g. left over from another persona's session) must never land the user on a lock page:
+    // honour it only when the active role can open it, otherwise go to that role's own dashboard.
+    const next = params.get("next");
+    const safeNext = next && next.startsWith("/") && !next.startsWith("//") && canAccess(next.split(/[?#]/)[0], role) ? next : null;
+    const dest = safeNext ?? (role ? ROLES[role].home : "/app");
+    router.replace(dest);
   }
 
   async function submit(e: React.FormEvent) {
