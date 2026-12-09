@@ -12,7 +12,8 @@ import { Checkbox, Field, Input, Select } from "@/components/ui/form";
 import { SimNotice } from "@/components/ui/demo";
 import { OtpInput } from "@/components/shared/otp-input";
 import { toast } from "@/components/ui/toast";
-import { checkOtp, completeLogin, otpError, registerAccount, sendOtp } from "@/services/auth";
+import { adoptApiUser, checkOtp, completeLogin, otpError, registerAccount, sendOtp } from "@/services/auth";
+import { API_ENABLED, apiCreateOrg, apiMe, apiSendOtp, apiVerifyOtp, rememberApiSession, type ApiError } from "@/services/api";
 import { PasswordInput } from "@/components/shared/password-input";
 import { DISTRICTS, DISTRICTS_BN } from "@/data/seed/people";
 import { BD_PHONE, cn } from "@/lib/utils";
@@ -45,6 +46,10 @@ export default function RegisterPage() {
   const [codeErr, setCodeErr] = useState("");
   const [busy, setBusy] = useState(false);
   const [sentTo, setSentTo] = useState("");
+  const [demoCode, setDemoCode] = useState("");
+  // Real server sign-up (mobile OTP) for the self-service roles. Institutions are set up by platform staff, so that
+  // path stays the in-browser DEMO (FR-ORG-001/002).
+  const viaApi = API_ENABLED && intent !== "institution";
 
   useEffect(() => { setPanel(step >= 1 ? { intent, d, name: f.name.trim() } : null); }, [step, intent, d, f.name, setPanel]);
   useEffect(() => () => setPanel(null), [setPanel]);
@@ -54,12 +59,14 @@ export default function RegisterPage() {
     () =>
       z.object({
         name: z.string().trim().min(2, tx("Enter your full name", "পুরো নাম লিখুন")),
-        identifier: z.string().trim().refine((v) => BD_PHONE.test(v.replace(/[\s-]/g, "")) || z.email().safeParse(v).success, tx("Enter a valid email or Bangladeshi mobile (01XXXXXXXXX)", "সঠিক ইমেইল বা বাংলাদেশি মোবাইল (০১XXXXXXXXX) দিন")),
-        password: z.string().refine((v) => strength(v) >= 3, tx("Use 8+ characters with upper and lower case and a number", "বড় ও ছোট হাতের অক্ষর এবং সংখ্যাসহ ৮+ অক্ষর ব্যবহার করুন")),
+        identifier: viaApi
+          ? z.string().trim().refine((v) => BD_PHONE.test(v.replace(/[\s-]/g, "")), tx("Enter a Bangladeshi mobile number (01XXXXXXXXX)", "বাংলাদেশি মোবাইল নম্বর (০১XXXXXXXXX) দিন"))
+          : z.string().trim().refine((v) => BD_PHONE.test(v.replace(/[\s-]/g, "")) || z.email().safeParse(v).success, tx("Enter a valid email or Bangladeshi mobile (01XXXXXXXXX)", "সঠিক ইমেইল বা বাংলাদেশি মোবাইল (০১XXXXXXXXX) দিন")),
+        password: viaApi ? z.string() : z.string().refine((v) => strength(v) >= 3, tx("Use 8+ characters with upper and lower case and a number", "বড় ও ছোট হাতের অক্ষর এবং সংখ্যাসহ ৮+ অক্ষর ব্যবহার করুন")),
         terms: z.literal(true, tx("You must accept the Terms", "শর্তাবলি গ্রহণ করতে হবে")),
         privacy: z.literal(true, tx("You must accept the Privacy Notice", "গোপনীয়তা নীতি গ্রহণ করতে হবে")),
       }),
-    [tx],
+    [tx, viaApi],
   );
   const parsed = schema.safeParse(f);
   const errors: Record<string, string> = {};
@@ -73,14 +80,60 @@ export default function RegisterPage() {
     setTouched(true);
     if (Object.keys(errors).length) return;
     setBusy(true);
+    if (viaApi) {
+      const ok = await sendApiCode();
+      setBusy(false);
+      if (ok) setStep(3);
+      return;
+    }
     const r = await sendOtp(f.identifier, "register");
     setBusy(false);
     setSentTo(r.to);
     setStep(3);
   }
+  async function sendApiCode() {
+    try {
+      const r = await apiSendOtp(f.identifier.trim());
+      setDemoCode(r.demoCode ?? "");
+      setSentTo(f.identifier.trim());
+      return true;
+    } catch (e) {
+      const er = e as ApiError;
+      toast.error(er.status === 429 ? tx("Too many codes. Wait a minute and try again.", "অনেকবার কোড চাওয়া হয়েছে। এক মিনিট পরে আবার চেষ্টা করুন।") : (er.detail ?? tx("Could not send the code", "কোড পাঠানো যায়নি")));
+      return false;
+    }
+  }
+  /** Server sign-up: the code creates the account with the chosen role, then a seller business / company profile. */
+  async function verifyApi() {
+    const role = intent === "sell" ? "SEL" : intent === "buy" ? "BUY" : "ENT";
+    try {
+      const r = await apiVerifyOtp({ phoneNumber: f.identifier.trim(), code, acceptTerms: true, acceptPrivacy: true, displayName: f.name.trim(), preferredLocale: lang, intent: role });
+      if (r.isNewUser && intent === "sell") await apiCreateOrg({ type: "seller_business", legalName: d.shop.trim() || f.name.trim(), district: f.district });
+      if (r.isNewUser && intent === "buy" && d.buyerType === "corporate" && d.company.trim()) await apiCreateOrg({ type: "corporate_buyer", legalName: d.company.trim(), district: f.district });
+      const me = r.isNewUser && (intent === "sell" || intent === "buy") ? await apiMe() : r.me;
+      rememberApiSession(me);
+      const u = adoptApiUser(me);
+      if (r.isNewUser) useApp.getState().patch("users", u.id, { district: f.district });
+      completeLogin(u.id, false);
+      setLang(lang);
+      setBusy(false);
+      if (!r.isNewUser) {
+        toast.info(tx("This number already has an account", "এই নম্বরে আগেই অ্যাকাউন্ট আছে"), tx("You are signed in to it.", "সেটিতেই সাইন ইন করা হলো।"), true);
+        router.replace("/app");
+        return;
+      }
+      toast.success(tx("Account created", "অ্যাকাউন্ট তৈরি হয়েছে"), intent === "sell" ? tx("Next: get your seller business verified.", "এরপর: বিক্রেতা ব্যবসা যাচাই করান।") : tx("Let's set up your profile.", "চলুন প্রোফাইল সাজাই।"), true);
+      router.replace(intent === "sell" ? "/app/sell/onboarding" : intent === "buy" ? "/app/buy" : "/app/start/onboarding");
+    } catch (e) {
+      setBusy(false);
+      const er = e as ApiError;
+      setCodeErr(er.status === 400 ? tx("That code is wrong or has expired. Send a new code.", "কোডটি ভুল বা মেয়াদোত্তীর্ণ। নতুন কোড পাঠান।") : (er.detail ?? tx("Could not create the account", "অ্যাকাউন্ট তৈরি করা যায়নি")));
+    }
+  }
   async function verify(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
+    if (viaApi) return verifyApi();
     const res = await checkOtp(code, "register");
     if (res !== "ok") {
       setBusy(false);
@@ -164,17 +217,17 @@ export default function RegisterPage() {
               <Field label={tx("Full name", "পুরো নাম")} htmlFor="name" required error={err("name")}>
                 <Input id="name" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} autoComplete="name" aria-invalid={!!err("name")} />
               </Field>
-              <Field label={tx("Mobile number or email", "মোবাইল নম্বর বা ইমেইল")} htmlFor="ident" required error={err("identifier")} hint={tx("We'll send a code to verify it.", "যাচাইয়ের জন্য কোড পাঠানো হবে।")}>
-                <Input id="ident" value={f.identifier} onChange={(e) => setF({ ...f, identifier: e.target.value })} placeholder="01XXX XXXXXX / name@example.com" autoComplete="username" aria-invalid={!!err("identifier")} />
+              <Field label={viaApi ? tx("Mobile number", "মোবাইল নম্বর") : tx("Mobile number or email", "মোবাইল নম্বর বা ইমেইল")} htmlFor="ident" required error={err("identifier")} hint={viaApi ? tx("We'll send a code to this number. You sign in with a code, no password needed.", "এই নম্বরে কোড পাঠানো হবে। কোড দিয়েই সাইন ইন, পাসওয়ার্ড লাগবে না।") : tx("We'll send a code to verify it.", "যাচাইয়ের জন্য কোড পাঠানো হবে।")}>
+                <Input id="ident" value={f.identifier} onChange={(e) => setF({ ...f, identifier: e.target.value })} placeholder={viaApi ? "01XXX XXXXXX" : "01XXX XXXXXX / name@example.com"} autoComplete={viaApi ? "tel" : "username"} inputMode={viaApi ? "tel" : undefined} aria-invalid={!!err("identifier")} />
               </Field>
-              <Field label={tx("Password", "পাসওয়ার্ড")} htmlFor="pw" required error={err("password")}>
+              {!viaApi && <Field label={tx("Password", "পাসওয়ার্ড")} htmlFor="pw" required error={err("password")}>
                 <PasswordInput id="pw" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} autoComplete="new-password" aria-invalid={!!err("password")} />
                 <div className="mt-2 flex gap-1" aria-hidden>
                   {[1, 2, 3, 4].map((i) => (
                     <motion.div key={i} className="h-1 flex-1 rounded-full" animate={{ backgroundColor: pwS >= i ? (pwS <= 1 ? "#b42318" : pwS === 2 ? "#cc8622" : "#16794a") : "#e7e9ef" }} />
                   ))}
                 </div>
-              </Field>
+              </Field>}
               <Field label={tx("District", "জেলা")} htmlFor="district">
                 <Select id="district" value={f.district} onChange={(e) => setF({ ...f, district: e.target.value })}>
                   {DISTRICTS.map((d) => (
@@ -212,15 +265,23 @@ export default function RegisterPage() {
                 <Check className="h-4 w-4" />
                 {tx("Verify & create account", "যাচাই করে অ্যাকাউন্ট তৈরি")}
               </Button>
-              <button type="button" disabled={busy} onClick={async () => { const r = await sendOtp(f.identifier, "register"); setSentTo(r.to); setCode(""); setCodeErr(""); toast.info(tx("New code sent", "নতুন কোড পাঠানো হয়েছে"), r.to, true); }} className="w-full text-center text-[13px] font-medium text-brand-600 hover:underline disabled:opacity-50">
+              <button type="button" disabled={busy} onClick={async () => { if (viaApi) { if (await sendApiCode()) { setCode(""); setCodeErr(""); toast.info(tx("New code sent", "নতুন কোড পাঠানো হয়েছে"), f.identifier, true); } return; } const r = await sendOtp(f.identifier, "register"); setSentTo(r.to); setCode(""); setCodeErr(""); toast.info(tx("New code sent", "নতুন কোড পাঠানো হয়েছে"), r.to, true); }} className="w-full text-center text-[13px] font-medium text-brand-600 hover:underline disabled:opacity-50">
                 {tx("Resend code", "আবার কোড পাঠান")}
               </button>
             </form>
-            <SimNotice className="mt-5">
-              {tx("DEMO code: ", "ডেমো কোড: ")}
-              <b className="tabular">{DEMO_OTP}</b>
-              {tx(". The account is stored only in this browser.", "। অ্যাকাউন্টটি শুধু এই ব্রাউজারে সংরক্ষিত থাকে।")}
-            </SimNotice>
+            {viaApi ? (
+              <SimNotice className="mt-5">
+                {tx("DEMO server: no SMS is sent yet, so the code is shown here: ", "ডেমো সার্ভার: এখনো এসএমএস যায় না, তাই কোড এখানে দেখানো হলো: ")}
+                <b className="tabular" data-testid="api-demo-code">{demoCode || "—"}</b>
+                {tx(". The account is created on the DEMO server.", "। অ্যাকাউন্টটি ডেমো সার্ভারে তৈরি হবে।")}
+              </SimNotice>
+            ) : (
+              <SimNotice className="mt-5">
+                {tx("DEMO code: ", "ডেমো কোড: ")}
+                <b className="tabular">{DEMO_OTP}</b>
+                {tx(". The account is stored only in this browser.", "। অ্যাকাউন্টটি শুধু এই ব্রাউজারে সংরক্ষিত থাকে।")}
+              </SimNotice>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

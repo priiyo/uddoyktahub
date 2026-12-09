@@ -14,6 +14,16 @@ const money = z.number().nonnegative().max(100_000_000).multipleOf(0.01);
 
 // ---------- Seller / organization verification (FR-ORG-004/005, BR-003) ----------
 
+// EP-020 POST /organizations: self-service organization profile (FR-ORG-001/002). Institutions and platform orgs are
+// created by staff, so only seller businesses, corporate buyers and SMEs can be created here (working assumption).
+export const SELF_SERVICE_ORG_TYPES = ['seller_business', 'corporate_buyer', 'sme'] as const;
+export const CreateOrganizationSchema = z.object({
+  type: z.enum(SELF_SERVICE_ORG_TYPES),
+  legalName: text(160),
+  tradingName: text(160).optional(),
+  district: text(60).optional(),
+});
+
 // EP-023 POST /organizations/{orgId}/verification
 export const VerificationSubmitSchema = z.object({
   level: z.enum(['basic', 'business']).default('basic').describe('TBD-05: levels not defined by the SRS; working assumption'),

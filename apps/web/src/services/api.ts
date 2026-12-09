@@ -34,10 +34,23 @@ async function call<T>(path: string, init?: { method?: string; body?: unknown; h
 export const apiSendOtp = (phoneNumber: string) =>
   call<{ phoneNumber: string; expiresInSeconds: number; retryAfterSeconds: number; demoCode?: string }>("/auth/otp/send", { body: { phoneNumber } });
 
-export const apiVerifyOtp = (body: { phoneNumber: string; code: string; acceptTerms?: boolean; acceptPrivacy?: boolean; displayName?: string; preferredLocale?: "bn" | "en" }) =>
+export const apiVerifyOtp = (body: { phoneNumber: string; code: string; acceptTerms?: boolean; acceptPrivacy?: boolean; displayName?: string; preferredLocale?: "bn" | "en"; intent?: "ENT" | "BUY" | "SEL" | "SME" }) =>
   call<{ isNewUser: boolean; me: ApiMe }>("/auth/otp/verify", { body });
 
 export const apiMe = () => call<ApiMe>("/me");
+
+/** EP-020/021: self-service organization (seller business, corporate buyer, SME) and its verification state. */
+export type ApiOrg = {
+  id: string;
+  legalName: string;
+  tradingName: string | null;
+  type: "seller_business" | "corporate_buyer" | "sme" | "institution" | "platform" | "training_partner";
+  status: "draft" | "submitted" | "verified" | "rejected" | "suspended";
+  verifiedAt: string | null;
+  verification: { id: string; status: "pending" | "in_review" | "approved" | "rejected" | "resubmission"; level: string; reason: string | null; submittedAt: string; decidedAt: string | null; evidence: string[] } | null;
+};
+export const apiCreateOrg = (body: { type: "seller_business" | "corporate_buyer" | "sme"; legalName: string; district?: string }) => call<ApiOrg>("/organizations", { body });
+export const apiOrg = (orgId: string) => call<ApiOrg>(`/organizations/${orgId}`);
 export const apiHealth = () => call<{ status: string; checks: { database: string } }>("/health");
 
 /** Remembers that this browser holds a real API session (the cookie itself is httpOnly). */

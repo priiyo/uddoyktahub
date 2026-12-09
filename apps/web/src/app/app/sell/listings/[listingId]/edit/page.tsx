@@ -20,6 +20,8 @@ import { toast } from "@/components/ui/toast";
 import { DISTRICTS, DISTRICTS_BN } from "@/data/seed/people";
 import { saveListing, sellerVerification, submitListing } from "@/services/seller";
 import { latestReview, withdrawReview } from "@/services/ops";
+import { apiActive } from "@/services/api";
+import { isServerId, serverError, serverSaveListing, syncMyListings, useServerSync } from "@/services/server-sync";
 import { ApprovalTracker } from "@/components/shared/approval-tracker";
 import { ArrowUpRight, PencilLine, Undo2 } from "lucide-react";
 import type { Listing, Pkg } from "@/data/types";
@@ -39,6 +41,7 @@ export default function ListingEditor() {
   const [del, setDel] = useState(false);
   const [tag, setTag] = useState("");
   const [editLive, setEditLive] = useState(false);
+  useServerSync(syncMyListings, [user?.id]);
   if (!user) return null;
   if (!d || !orig || orig.sellerId !== user.id) return <EmptyState title={tx("Listing not found", "লিস্টিং পাওয়া যায়নি")} body={tx("It may belong to another seller.", "এটি অন্য বিক্রেতার হতে পারে।")} action={<Link href="/app/sell/listings"><Button size="sm">{tx("Back to listings", "লিস্টিংয়ে ফিরুন")}</Button></Link>} />;
   const set = (p: Partial<Listing>) => setD({ ...d, ...p });
@@ -51,8 +54,38 @@ export default function ListingEditor() {
   };
   const valid = !Object.values(errs).some(Boolean);
   const dirty = JSON.stringify(d) !== JSON.stringify(orig);
-  const save = () => { saveListing(d.id, d); toast.success(tx("Draft saved", "খসড়া সংরক্ষিত")); };
-  const submit = async () => { setBusy(true); saveListing(d.id, d); await submitListing(d.id); setBusy(false); toast.success(tx("Sent for review. Ops usually replies within 1 working day (DEMO).", "পর্যালোচনায় পাঠানো হয়েছে। অপস সাধারণত ১ কর্মদিবসে উত্তর দেয় (ডেমো)।")); router.push("/app/sell/listings"); };
+  // Server mode: drafts of a verified seller and every server listing are saved on the server (BR-003 is checked there).
+  const onServer = apiActive() && (isServerId(d.id) || sellerVerification(user.id)?.status === "approved");
+  const saveServer = async (send: boolean) => {
+    setBusy(true);
+    try {
+      const id = await serverSaveListing(d, send);
+      setBusy(false);
+      return id;
+    } catch (e) {
+      setBusy(false);
+      toast.error(serverError(e) ?? tx("The server did not save this listing", "সার্ভার লিস্টিংটি সংরক্ষণ করেনি"));
+      return null;
+    }
+  };
+  const save = async () => {
+    if (onServer) {
+      const id = await saveServer(false);
+      if (!id) return;
+      setD(useApp.getState().listings.find((l) => l.id === id) ?? d);
+      if (id !== d.id) router.replace(`/app/sell/listings/${id}/edit`);
+    } else saveListing(d.id, d);
+    toast.success(tx("Draft saved", "খসড়া সংরক্ষিত"));
+  };
+  const submit = async () => {
+    if (onServer) {
+      if (!(await saveServer(true))) return;
+    } else {
+      setBusy(true); saveListing(d.id, d); await submitListing(d.id); setBusy(false);
+    }
+    toast.success(tx("Sent for review. Ops usually replies within 1 working day (DEMO).", "পর্যালোচনায় পাঠানো হয়েছে। অপস সাধারণত ১ কর্মদিবসে উত্তর দেয় (ডেমো)।"));
+    router.push("/app/sell/listings");
+  };
   const commission = st.config.commissionPct;
   const locked = orig.status === "pending" || orig.status === "suspended" || (orig.status === "published" && !editLive);
   const rv = latestReview("listing", orig.id);
@@ -60,7 +93,8 @@ export default function ListingEditor() {
   return (
     <div>
       <PageHeader crumbs={[{ label: tx("Listings", "লিস্টিং"), href: "/app/sell/listings" }, { label: L(d.title) }]} title={tx("Edit listing", "লিস্টিং সম্পাদনা")} meta={<StatusBadge status={orig.status} />}
-        actions={orig.status === "pending" ? <Button variant="secondary" onClick={() => { withdrawReview("listing", orig.id); saveListing(orig.id, { status: "draft" }); toast.info(tx("Withdrawn. You can edit again.", "ফিরিয়ে নেওয়া হয়েছে। আবার সম্পাদনা করতে পারবেন।")); }}><Undo2 className="h-4 w-4" />{tx("Withdraw to edit", "ফিরিয়ে নিয়ে সম্পাদনা")}</Button>
+        actions={orig.status === "pending" && !isServerId(orig.id) ? <Button variant="secondary" onClick={() => { withdrawReview("listing", orig.id); saveListing(orig.id, { status: "draft" }); toast.info(tx("Withdrawn. You can edit again.", "ফিরিয়ে নেওয়া হয়েছে। আবার সম্পাদনা করতে পারবেন।")); }}><Undo2 className="h-4 w-4" />{tx("Withdraw to edit", "ফিরিয়ে নিয়ে সম্পাদনা")}</Button>
+          : orig.status === "pending" ? undefined
           : locked ? (orig.status === "published" ? <><Link href={`/marketplace/${orig.slug}`}><Button variant="secondary"><ArrowUpRight className="h-4 w-4" />{tx("View live", "লাইভ দেখুন")}</Button></Link><Button onClick={() => setEditLive(true)}><PencilLine className="h-4 w-4" />{tx("Edit listing", "লিস্টিং সম্পাদনা")}</Button></> : undefined)
           : <><Button variant="secondary" onClick={save} disabled={!dirty}><Save className="h-4 w-4" />{tx("Save draft", "খসড়া সংরক্ষণ")}</Button><Button onClick={submit} loading={busy} disabled={!valid}><Send className="h-4 w-4" />{tx("Submit for review", "পর্যালোচনায় পাঠান")}</Button></>} />
       {orig.status === "pending" && <ApprovalTracker className="mb-5" state="waiting" reviewer={reviewer} submittedAt={rv?.createdAt} title={tx("Waiting for marketplace approval", "মার্কেটপ্লেস অনুমোদনের অপেক্ষায়")} body={tx("Editing is locked while ops reviews it. Usually within 1 working day (DEMO).", "অপস পর্যালোচনার সময় সম্পাদনা বন্ধ। সাধারণত ১ কর্মদিবসে (ডেমো)।")} />}
@@ -122,7 +156,7 @@ export default function ListingEditor() {
               ))}
             </div>
           </Card>
-          {orig.status === "draft" && <div className="flex justify-end"><Button variant="ghost" className="text-danger-600" onClick={() => setDel(true)}><Trash2 className="h-4 w-4" />{tx("Delete draft", "খসড়া মুছুন")}</Button></div>}
+          {orig.status === "draft" && !isServerId(orig.id) && <div className="flex justify-end"><Button variant="ghost" className="text-danger-600" onClick={() => setDel(true)}><Trash2 className="h-4 w-4" />{tx("Delete draft", "খসড়া মুছুন")}</Button></div>}
         </fieldset>
         <div className="lg:sticky lg:top-20 lg:self-start">
           <p className="mb-2 text-[12.5px] font-medium text-ink-500">{tx("Preview in search", "সার্চে যেমন দেখাবে")}</p>

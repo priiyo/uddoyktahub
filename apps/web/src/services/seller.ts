@@ -18,7 +18,10 @@ export async function submitSellerVerification(userId: string, docs: string[]) {
 }
 
 export function sellerVerification(userId: string) {
-  const v = st().verifications.filter((x) => x.subjectType === "seller" && x.subjectId === userId).sort((a, b) => b.submittedAt.localeCompare(a.submittedAt))[0];
+  const all = st().verifications.filter((x) => x.subjectType === "seller" && x.subjectId === userId);
+  // In server mode the server's case is the real one; DEMO cases stay for persona sign-in.
+  const srv = all.filter((x) => x.id.startsWith("srv_"));
+  const v = (srv.length ? srv : all).sort((a, b) => b.submittedAt.localeCompare(a.submittedAt))[0];
   return v;
 }
 
