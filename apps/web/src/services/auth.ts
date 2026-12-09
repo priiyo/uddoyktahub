@@ -10,8 +10,10 @@ export const demoHash = (s: string) => "demo$" + Array.from(s).reduce((h, c) => 
 
 export function findUser(identifier: string): User | undefined {
   const id = identifier.trim().toLowerCase();
-  const phone = normalizeBdPhone(id);
-  return useApp.getState().users.find((u) => u.email.toLowerCase() === id || u.phone === phone);
+  // Match a phone only when the identifier IS a phone: an email has no digits, so it would otherwise "match"
+  // every account without a phone (e.g. server accounts shown in the marketplace) and look like a duplicate.
+  const phone = BD_PHONE.test(id.replace(/[\s-]/g, "")) ? normalizeBdPhone(id) : null;
+  return useApp.getState().users.find((u) => u.email.toLowerCase() === id || (!!phone && u.phone === phone));
 }
 
 export type LoginResult = { ok: true; user: User; next: "mfa" | "otp" | "done" } | { ok: false; error: "not_found" | "bad_password" | "locked" | "suspended" };
@@ -91,7 +93,7 @@ export async function registerAccount(input: { name: string; nameBn?: string; id
   const id = uid("u");
   const orgId = uid("o");
   const now = new Date().toISOString();
-  const roles: RoleCode[] = input.intent === "learn" ? ["ENT", "BUY"] : input.intent === "sell" ? ["SEL", "ENT"] : input.intent === "buy" ? ["BUY"] : ["INS"];
+  const roles: RoleCode[] = input.intent === "learn" ? ["ENT", "BUY"] : input.intent === "sell" ? ["SEL", "ENT"] : input.intent === "buy" ? (input.details?.buyerType === "sme" ? ["SME"] : ["BUY"]) : ["INS"];
   const user: User = {
     id,
     name: input.name,
