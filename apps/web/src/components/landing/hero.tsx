@@ -260,8 +260,8 @@ export function LandingHero() {
           </div>
           <p style={{ animationDelay: "0.55s" }} className="hero-fade mt-6 max-w-[33rem] text-[17px] leading-relaxed text-white/70">
             {tx(
-              "Courses in Bangla, with trainers and mentors beside you until your first paying customer.",
-              "বাংলায় কোর্স, আর প্রথম ক্রেতা পাওয়া পর্যন্ত পাশে প্রশিক্ষক ও মেন্টর।",
+              "Courses in Bangla, guidance from mentors, and a marketplace for your work.",
+              "বাংলায় কোর্স, মেন্টরের দিকনির্দেশনা, আর নিজের কাজ বিক্রির মার্কেটপ্লেস।",
             )}
           </p>
           <div style={{ animationDelay: "0.7s" }} className="hero-fade mt-8 flex flex-wrap items-center gap-3">
