@@ -253,8 +253,8 @@ export function LandingHero() {
           <div className="mt-6">
             <SplitHeadline
               parts={[
-                { text: tx("Learn the skill.", "দক্ষতা গড়ুন।") },
-                { text: tx("Build the business.", "ব্যবসা দাঁড় করান।"), accent: true },
+                { text: tx("From learning to earning,", "শেখা থেকে আয়,") },
+                { text: tx("on one platform.", "এক প্ল্যাটফর্মে।"), accent: true },
               ]}
             />
           </div>

@@ -42,7 +42,7 @@ export function LandingBento() {
       <div className="pointer-events-none absolute top-1/3 left-[-10%] h-[500px] w-[600px] rounded-full bg-[radial-gradient(closest-side,rgba(63,209,161,0.16),transparent)]" aria-hidden />
       <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6">
         <h2 className="max-w-2xl text-[32px] leading-[1.08] font-semibold tracking-[-0.03em] sm:text-[46px]">
-          {tx("One platform,", "একটি প্ল্যাটফর্ম,")} <span className="font-display font-normal text-brand-600 italic">{tx("from learning to earning.", "শেখা থেকে আয় পর্যন্ত।")}</span>
+          {tx("Everything you need,", "যা যা লাগবে,")} <span className="font-display font-normal text-brand-600 italic">{tx("in one place.", "সব এক জায়গায়।")}</span>
         </h2>
 
         <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-12">
