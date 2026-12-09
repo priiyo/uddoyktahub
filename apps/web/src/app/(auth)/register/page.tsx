@@ -105,11 +105,13 @@ export default function RegisterPage() {
   }
   /** Server sign-up: the code creates the account with the chosen role, then a seller business / company profile. */
   async function verifyApi() {
-    const role = intent === "sell" ? "SEL" : intent === "buy" ? "BUY" : "ENT";
+    // "Buy for my business" + "Small business (SME)" signs up an SME client (SRS role SME); corporate stays a buyer.
+    const smeClient = intent === "buy" && d.buyerType === "sme";
+    const role = intent === "sell" ? "SEL" : smeClient ? "SME" : intent === "buy" ? "BUY" : "ENT";
     try {
       const r = await apiVerifyOtp({ phoneNumber: f.identifier.trim(), code, acceptTerms: true, acceptPrivacy: true, displayName: f.name.trim(), preferredLocale: lang, intent: role });
       if (r.isNewUser && intent === "sell") await apiCreateOrg({ type: "seller_business", legalName: d.shop.trim() || f.name.trim(), district: f.district });
-      if (r.isNewUser && intent === "buy" && d.buyerType === "corporate" && d.company.trim()) await apiCreateOrg({ type: "corporate_buyer", legalName: d.company.trim(), district: f.district });
+      if (r.isNewUser && intent === "buy" && d.company.trim()) await apiCreateOrg({ type: smeClient ? "sme" : "corporate_buyer", legalName: d.company.trim(), district: f.district });
       const me = r.isNewUser && (intent === "sell" || intent === "buy") ? await apiMe() : r.me;
       rememberApiSession(me);
       const u = adoptApiUser(me);
@@ -123,7 +125,7 @@ export default function RegisterPage() {
         return;
       }
       toast.success(tx("Account created", "অ্যাকাউন্ট তৈরি হয়েছে"), intent === "sell" ? tx("Next: get your seller business verified.", "এরপর: বিক্রেতা ব্যবসা যাচাই করান।") : tx("Let's set up your profile.", "চলুন প্রোফাইল সাজাই।"), true);
-      router.replace(intent === "sell" ? "/app/sell/onboarding" : intent === "buy" ? "/app/buy" : "/app/start/onboarding");
+      router.replace(intent === "sell" ? "/app/sell/onboarding" : smeClient ? "/app/sme" : intent === "buy" ? "/app/buy" : "/app/start/onboarding");
     } catch (e) {
       setBusy(false);
       const er = e as ApiError;
@@ -150,7 +152,7 @@ export default function RegisterPage() {
     completeLogin(r.user.id, intent === "institution");
     setLang(lang);
     toast.success(tx("Account created", "অ্যাকাউন্ট তৈরি হয়েছে"), tx("Let's set up your profile.", "চলুন প্রোফাইল সাজাই।"), true);
-    router.push(intent === "learn" ? "/app/start/onboarding" : intent === "sell" ? "/app/sell/onboarding" : intent === "buy" ? "/app/buy" : "/app/institution");
+    router.push(intent === "learn" ? "/app/start/onboarding" : intent === "sell" ? "/app/sell/onboarding" : intent === "buy" ? (d.buyerType === "sme" ? "/app/sme" : "/app/buy") : "/app/institution");
   }
 
   const intents = [

@@ -93,7 +93,7 @@ export async function registerAccount(input: { name: string; nameBn?: string; id
   const id = uid("u");
   const orgId = uid("o");
   const now = new Date().toISOString();
-  const roles: RoleCode[] = input.intent === "learn" ? ["ENT", "BUY"] : input.intent === "sell" ? ["SEL", "ENT"] : input.intent === "buy" ? ["BUY"] : ["INS"];
+  const roles: RoleCode[] = input.intent === "learn" ? ["ENT", "BUY"] : input.intent === "sell" ? ["SEL", "ENT"] : input.intent === "buy" ? (input.details?.buyerType === "sme" ? ["SME"] : ["BUY"]) : ["INS"];
   const user: User = {
     id,
     name: input.name,
