@@ -42,7 +42,7 @@ function PaymentFlow() {
     <div ref={ref} className="relative overflow-hidden rounded-[24px] bg-night-900 p-5 text-white sm:p-6">
       <div className="spot-dots pointer-events-none absolute inset-0 opacity-50" aria-hidden />
       <div className="relative flex items-center justify-between">
-        <p className="text-[12px] font-medium text-white/55">{tx("How one payment moves", "একটি পেমেন্ট কীভাবে চলে")}</p>
+        <p className="text-[12px] font-medium text-white/55">{tx("How you get paid", "আপনি কীভাবে টাকা পান")}</p>
         <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10.5px] font-semibold text-white/60">{tx("Sample", "নমুনা")}</span>
       </div>
 
@@ -97,15 +97,15 @@ export function LandingAnswers({ h2, pill }: { h2: string; pill: string }) {
   const { tx } = useI18n();
   const reduce = useReducedMotion();
   const qa = [
-    { icon: Coins, c: "#c27a12", q: tx("What does it cost me?", "আমার খরচ কত?"), a: tx("Nothing if a sponsor funds your batch. Self-paced courses cost ৳1,800 to ৳3,200, and the freelancing course is free. Selling later has a 10% fee on paid orders (sample rate).", "স্পনসর ব্যাচের খরচ দিলে কিছুই না। নিজের গতিতে কোর্স ৳১,৮০০ থেকে ৳৩,২০০, আর ফ্রিল্যান্সিং কোর্স ফ্রি। পরে বিক্রি করলে পরিশোধিত অর্ডারে ১০% ফি (নমুনা হার)।") },
-    { icon: CreditCard, c: "#2563a8", q: tx("How do buyers pay?", "ক্রেতারা কীভাবে পরিশোধ করেন?"), a: tx("With bKash, Nagad or a card, at checkout. The seller sees the order as paid as soon as the provider confirms it.", "চেকআউটে বিকাশ, নগদ বা কার্ডে। প্রোভাইডার নিশ্চিত করলেই বিক্রেতা অর্ডারটি পরিশোধিত দেখেন।") },
-    { icon: ShieldCheck, c: "#0f5c4d", q: tx("Do you hold my money?", "আপনারা কি আমার টাকা রাখেন?"), a: tx("No. There is no wallet. The order is marked paid only when bKash, Nagad or the card gateway confirms it.", "না। কোনো ওয়ালেট নেই। বিকাশ, নগদ বা কার্ড গেটওয়ে নিশ্চিত করলেই অর্ডার পরিশোধিত হয়।") },
+    { icon: Coins, c: "#c27a12", q: tx("What does it cost?", "খরচ কত?"), a: tx("One course is free. Others cost ৳1,800 to ৳3,200. Free if a sponsor pays for your batch.", "একটি কোর্স ফ্রি। বাকিগুলো ৳১,৮০০ থেকে ৳৩,২০০। স্পনসর দিলে ফ্রি।") },
+    { icon: CreditCard, c: "#2563a8", q: tx("Do I need experience?", "অভিজ্ঞতা লাগবে?"), a: tx("No. Courses start from the basics.", "না। কোর্স একদম শুরু থেকে।") },
+    { icon: ShieldCheck, c: "#0f5c4d", q: tx("What do I get at the end?", "শেষে কী পাব?"), a: tx("A certificate, and a ready offer you can sell.", "একটি সার্টিফিকেট, আর বিক্রির জন্য তৈরি একটি অফার।") },
   ];
   return (
     <section className="bg-[#eaf2ee]">
       <div className="mx-auto grid grid-cols-1 max-w-[1240px] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14 lg:py-20">
         <div className="min-w-0">
-          <h2 className={h2}>{tx("Straight answers", "সোজা উত্তর")}</h2>
+          <h2 className={h2}>{tx("Common questions", "সাধারণ প্রশ্ন")}</h2>
           <div className="mt-7"><PaymentFlow /></div>
         </div>
         <dl className="grid content-start gap-3">

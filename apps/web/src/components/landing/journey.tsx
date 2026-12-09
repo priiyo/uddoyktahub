@@ -31,11 +31,11 @@ export function LandingJourney() {
   });
 
   const stages = [
-    { icon: GraduationCap, c: "#3c4aa8", l: tx("Learn", "শিখুন"), e: tx("Cohort joined", "ব্যাচে যোগ") },
-    { icon: Lightbulb, c: "#c2364a", l: tx("Build", "গড়ুন"), e: tx(`Offer priced ${bdt(2200)}`, `অফারের দাম ${bdt(2200)}`) },
-    { icon: Rocket, c: "#1d7340", l: tx("Launch", "চালু"), e: tx("Listing approved", "লিস্টিং অনুমোদিত") },
-    { icon: Banknote, c: "#d98a1c", l: tx("Earn", "আয়"), e: tx("Paid via bKash", "বিকাশে পরিশোধিত") },
-    { icon: LineChart, c: "#7a3670", l: tx("Scale", "বড় হোন"), e: tx("Sponsor report updated", "স্পনসর রিপোর্ট হালনাগাদ") },
+    { icon: GraduationCap, c: "#3c4aa8", l: tx("Learn", "শিখুন"), e: tx("Join a course", "কোর্সে যোগ দিন") },
+    { icon: Lightbulb, c: "#c2364a", l: tx("Build", "গড়ুন"), e: tx("Make your offer", "নিজের অফার বানান") },
+    { icon: Rocket, c: "#1d7340", l: tx("Launch", "চালু"), e: tx("Go live", "বিক্রিতে তুলুন") },
+    { icon: Banknote, c: "#d98a1c", l: tx("Earn", "আয়"), e: tx("Get paid", "টাকা পান") },
+    { icon: LineChart, c: "#7a3670", l: tx("Scale", "বড় হোন"), e: tx("Grow with a mentor", "মেন্টরের সাথে বড় হোন") },
   ];
   const cur = stages[active];
 
@@ -53,7 +53,7 @@ export function LandingJourney() {
         <motion.div className="pointer-events-none absolute inset-0" animate={{ background: `radial-gradient(40% 120% at ${10 + active * 20}% 100%, ${cur.c}14, transparent 70%)` }} transition={{ duration: 0.8 }} aria-hidden />
 
         <div className="relative flex items-center justify-between gap-3">
-          <p className="text-[12.5px] font-medium text-ink-500">{tx("One learner's path, start to first sale", "একজন শিক্ষার্থীর পথ, শুরু থেকে প্রথম বিক্রি")}</p>
+          <p className="text-[12.5px] font-medium text-ink-500">{tx("Your path: first class to first sale", "আপনার পথ: প্রথম ক্লাস থেকে প্রথম বিক্রি")}</p>
           <span className="rounded-full bg-ink-50 px-2 py-0.5 text-[11px] text-ink-500 ring-1 ring-black/[0.05]">{tx("Sample", "নমুনা")}</span>
         </div>
 

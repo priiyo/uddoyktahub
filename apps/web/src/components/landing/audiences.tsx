@@ -171,14 +171,14 @@ export function LandingAudiences() {
     <section>
       <div className="mx-auto max-w-[1240px] px-4 py-16 sm:px-6 lg:py-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="max-w-xl text-[32px] leading-[1.08] font-semibold tracking-[-0.03em] text-ink-900 sm:text-[44px]">{tx("Built for everyone around a new business.", "নতুন ব্যবসার চারপাশের সবার জন্য।")}</h2>
+          <h2 className="max-w-xl text-[32px] leading-[1.08] font-semibold tracking-[-0.03em] text-ink-900 sm:text-[44px]">{tx("You won't learn alone.", "আপনি একা শিখবেন না।")}</h2>
           <div className="max-w-sm">
-            <Link href="/login" className="inline-flex items-center gap-1.5 rounded-full bg-brand-600 px-4 py-2 text-[14px] font-medium text-white transition-colors hover:bg-brand-700">{tx("Try it as one of them", "তাঁদের একজন হিসেবে দেখুন")}</Link>
+            <Link href="/login" className="inline-flex items-center gap-1.5 rounded-full bg-brand-600 px-4 py-2 text-[14px] font-medium text-white transition-colors hover:bg-brand-700">{tx("Try the demo", "ডেমো দেখুন")}</Link>
           </div>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
-          <Card i={0} href="/programmes" title={tx("For learners", "শিক্ষার্থীদের জন্য")} body={tx("Lessons, attendance and capstone in one place.", "পাঠ, উপস্থিতি ও ক্যাপস্টোন এক জায়গায়।")}>
+          <Card i={0} href="/programmes" title={tx("You", "আপনি")} body={tx("Lessons, progress and your project in one place.", "পাঠ, অগ্রগতি আর প্রজেক্ট এক জায়গায়।")}>
             <Bars
               title={tx("This week's learning", "এই সপ্তাহের শেখা")}
               tags={[tx("+18%", "+১৮%"), tx("+9%", "+৯%"), tx("+24%", "+২৪%")]}
@@ -191,7 +191,7 @@ export function LandingAudiences() {
             />
           </Card>
 
-          <Card i={1} href="/login" title={tx("For trainers & mentors", "প্রশিক্ষক ও মেন্টরদের জন্য")} body={tx("See who submitted and who is falling behind.", "কে জমা দিলেন, কে পিছিয়ে, দেখুন।")}>
+          <Card i={1} href="/login" title={tx("Your trainer & mentor", "আপনার প্রশিক্ষক ও মেন্টর")} body={tx("They check your work and help you improve.", "তাঁরা আপনার কাজ দেখে উন্নতিতে সাহায্য করেন।")}>
             <ChipStack
               chips={[
                 { icon: <ClipboardCheck className="h-4 w-4" />, text: tx("Capstone submitted · Rahima", "ক্যাপস্টোন জমা · রহিমা"), color: CORAL },
@@ -201,7 +201,7 @@ export function LandingAudiences() {
             />
           </Card>
 
-          <Card i={2} href="/marketplace" title={tx("For SMEs & buyers", "এসএমই ও ক্রেতাদের জন্য")} body={tx("Post a request, compare quotes, pay by bKash, Nagad or card.", "অনুরোধ দিন, কোটেশন তুলনা করুন, বিকাশ, নগদ বা কার্ডে দিন।")}>
+          <Card i={2} href="/marketplace" title={tx("Businesses that buy", "যে ব্যবসাগুলো কেনে")} body={tx("They post work you can quote for.", "তাঁরা কাজ দেন, আপনি কোটেশন দেন।")}>
             <Docs a={tx("Quote · ৳68,000", "কোটেশন · ৳৬৮,০০০")} b={tx("Quote · ৳72,000", "কোটেশন · ৳৭২,০০০")} badge={tx("Verified sellers", "যাচাইকৃত বিক্রেতা")} />
           </Card>
 
@@ -219,8 +219,8 @@ export function LandingAudiences() {
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl text-white shadow-[0_10px_24px_-10px_rgba(255,106,61,0.8)]" style={{ background: CORAL }}>
                   <BadgeCheck className="h-5 w-5" />
                 </span>
-                <h3 className="mt-auto pt-10 text-[21px] font-semibold tracking-[-0.01em] text-ink-900">{tx("For institutions & sponsors", "প্রতিষ্ঠান ও স্পনসরদের জন্য")}</h3>
-                <p className="mt-1.5 text-[14px] leading-relaxed text-ink-600">{tx("Every learner you fund and whether they got a first paid order.", "আপনার অর্থায়িত প্রতিজন শিক্ষার্থী আর প্রথম পরিশোধিত অর্ডার পেলেন কি না।")}</p>
+                <h3 className="mt-auto pt-10 text-[21px] font-semibold tracking-[-0.01em] text-ink-900">{tx("Sponsors", "স্পনসর")}</h3>
+                <p className="mt-1.5 text-[14px] leading-relaxed text-ink-600">{tx("They can pay for your whole batch.", "তাঁরা আপনার পুরো ব্যাচের খরচ দিতে পারেন।")}</p>
               </div>
               <div ref={instRef} className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="rounded-2xl border border-black/[0.06] p-3.5">
@@ -260,7 +260,7 @@ export function LandingAudiences() {
             </Link>
           </motion.div>
 
-          <Card i={4} href="/programmes" title={tx("For the whole cohort", "পুরো ব্যাচের জন্য")} body={tx("Learners, trainers and mentors in one group.", "শিক্ষার্থী, প্রশিক্ষক ও মেন্টর এক দলে।")}>
+          <Card i={4} href="/programmes" title={tx("Your batch", "আপনার ব্যাচ")} body={tx("Classmates who learn with you.", "যাঁরা আপনার সাথে শেখেন।")}>
             <Orbit names={[{ i: "RA", hue: 160 }, { i: "FA", hue: 220 }, { i: "SD", hue: 20 }, { i: "PS", hue: 280 }, { i: "TH", hue: 40 }, { i: "NK", hue: 340 }, { i: "MI", hue: 190 }, { i: "SB", hue: 100 }]} />
           </Card>
         </div>
