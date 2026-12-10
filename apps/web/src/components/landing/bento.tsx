@@ -47,7 +47,7 @@ export function LandingBento() {
 
         <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-12">
           <Tile i={0} href="/programmes" label={tx("Academy", "একাডেমি")} accent="#3c4aa8" className="md:col-span-6 md:row-span-2">
-            <p className="text-[22px] font-semibold tracking-tight">{tx("Learn in Bangla, at your own pace.", "বাংলায় শিখুন, নিজের গতিতে।")}</p>
+            <p className="text-[22px] font-semibold tracking-tight">{tx("Lessons, quizzes and trainer feedback, all in Bangla.", "পাঠ, কুইজ আর প্রশিক্ষকের মতামত, সবই বাংলায়।")}</p>
             <Cover hue={230} photo={PHOTOS.studentsLaptop} width={720} className="mt-5 min-h-[220px] flex-1 rounded-xl" />
           </Tile>
 
@@ -61,7 +61,7 @@ export function LandingBento() {
           <Tile i={2} href="/marketplace" label={tx("Marketplace", "মার্কেটপ্লেস")} accent="#1d7340" className="md:col-span-6">
             <div className="flex items-center gap-4">
               <Cover hue={150} photo={PHOTOS.onlineSeller} width={320} className="h-20 w-24 shrink-0 rounded-lg" />
-              <p className="text-[19px] font-semibold tracking-tight">{tx("Meet your first customers.", "আপনার প্রথম ক্রেতা এখানে।")}</p>
+              <p className="text-[19px] font-semibold tracking-tight">{tx("Sell your services to verified buyers.", "যাচাইকৃত ক্রেতার কাছে নিজের সেবা বিক্রি করুন।")}</p>
             </div>
           </Tile>
 

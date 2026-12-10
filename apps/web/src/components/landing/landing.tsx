@@ -41,8 +41,8 @@ export function Landing() {
         <div className="mx-auto max-w-[1240px] px-4 pt-6 pb-16 sm:px-6 lg:pb-20">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h2 className={H2}>{tx("Choose your skill", "আপনার দক্ষতা বেছে নিন")}</h2>
-              <p className="mt-2 text-[14.5px] text-ink-500">{tx("Built for beginners. Taught in Bangla.", "নতুনদের জন্য তৈরি, বাংলায় শেখানো।")}</p>
+              <h2 className={H2}>{tx("Which skill will you start with?", "কোন দক্ষতা দিয়ে শুরু করবেন?")}</h2>
+              <p className="mt-2 text-[14.5px] text-ink-500">{tx("Every course in Bangla, starting from the basics.", "সব কোর্স বাংলায়, একদম শুরু থেকে।")}</p>
             </div>
             <Link href="/programmes" className={PILL}>{tx("All courses", "সব কোর্স")}</Link>
           </div>
@@ -63,8 +63,8 @@ export function Landing() {
         <div className="mx-auto max-w-[1240px] px-4 py-16 sm:px-6 lg:py-20">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h2 className={H2}>{tx("From classroom to marketplace", "ক্লাসরুম থেকে মার্কেটপ্লেসে")}</h2>
-              <p className="mt-2 text-[14.5px] text-ink-500">{tx("Sample: what learners sell", "নমুনা: শিক্ষার্থীরা যা বিক্রি করেন")}</p>
+              <h2 className={H2}>{tx("What you build here, you sell here.", "শিখে যা বানাবেন, বিক্রি হবে এখানেই।")}</h2>
+              <p className="mt-2 text-[14.5px] text-ink-500">{tx("Sample: services and products from learners", "নমুনা: শিক্ষার্থীদের সেবা ও পণ্য")}</p>
             </div>
             <Link href="/marketplace" className={PILL}>{tx("Browse the marketplace", "মার্কেটপ্লেস দেখুন")}</Link>
           </div>
