@@ -171,14 +171,14 @@ export function LandingAudiences() {
     <section>
       <div className="mx-auto max-w-[1240px] px-4 py-16 sm:px-6 lg:py-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="max-w-xl text-[32px] leading-[1.08] font-semibold tracking-[-0.03em] text-ink-900 sm:text-[44px]">{tx("Surrounded by the right people.", "পাশে সঠিক মানুষেরা।")}</h2>
+          <h2 className="max-w-xl text-[32px] leading-[1.08] font-semibold tracking-[-0.03em] text-ink-900 sm:text-[44px]">{tx("The right people by your side.", "পাশে সঠিক মানুষেরা।")}</h2>
           <div className="max-w-sm">
             <Link href="/login" className="inline-flex items-center gap-1.5 rounded-full bg-brand-600 px-4 py-2 text-[14px] font-medium text-white transition-colors hover:bg-brand-700">{tx("Try the demo", "ডেমো দেখুন")}</Link>
           </div>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
-          <Card i={0} href="/programmes" title={tx("You", "আপনি")} body={tx("Lessons, progress and your project in one place.", "পাঠ, অগ্রগতি আর প্রজেক্ট এক জায়গায়।")}>
+          <Card i={0} href="/programmes" title={tx("You", "আপনি")} body={tx("Lessons, progress and your project, all in one place.", "পাঠ, অগ্রগতি আর প্রজেক্ট এক জায়গায়।")}>
             <Bars
               title={tx("This week's learning", "এই সপ্তাহের শেখা")}
               tags={[tx("+18%", "+১৮%"), tx("+9%", "+৯%"), tx("+24%", "+২৪%")]}
@@ -191,7 +191,7 @@ export function LandingAudiences() {
             />
           </Card>
 
-          <Card i={1} href="/login" title={tx("Your trainer & mentor", "আপনার প্রশিক্ষক ও মেন্টর")} body={tx("They check your work and help you improve.", "তাঁরা আপনার কাজ দেখে উন্নতিতে সাহায্য করেন।")}>
+          <Card i={1} href="/login" title={tx("Your trainer & mentor", "আপনার প্রশিক্ষক ও মেন্টর")} body={tx("They review your work and help you get better.", "তাঁরা আপনার কাজ দেখে উন্নতিতে সাহায্য করেন।")}>
             <ChipStack
               chips={[
                 { icon: <ClipboardCheck className="h-4 w-4" />, text: tx("Capstone submitted · Rahima", "ক্যাপস্টোন জমা · রহিমা"), color: CORAL },
@@ -201,7 +201,7 @@ export function LandingAudiences() {
             />
           </Card>
 
-          <Card i={2} href="/marketplace" title={tx("Businesses that buy", "যে ব্যবসাগুলো কেনে")} body={tx("They post work you can quote for.", "তাঁরা কাজ দেন, আপনি কোটেশন দেন।")}>
+          <Card i={2} href="/marketplace" title={tx("Businesses that buy", "যে ব্যবসাগুলো কেনে")} body={tx("They post the work, you send the quote.", "তাঁরা কাজ দেন, আপনি কোটেশন দেন।")}>
             <Docs a={tx("Quote · ৳68,000", "কোটেশন · ৳৬৮,০০০")} b={tx("Quote · ৳72,000", "কোটেশন · ৳৭২,০০০")} badge={tx("Verified sellers", "যাচাইকৃত বিক্রেতা")} />
           </Card>
 
@@ -220,7 +220,7 @@ export function LandingAudiences() {
                   <BadgeCheck className="h-5 w-5" />
                 </span>
                 <h3 className="mt-auto pt-10 text-[21px] font-semibold tracking-[-0.01em] text-ink-900">{tx("Sponsors", "স্পনসর")}</h3>
-                <p className="mt-1.5 text-[14px] leading-relaxed text-ink-600">{tx("They can pay for your whole batch.", "তাঁরা আপনার পুরো ব্যাচের খরচ দিতে পারেন।")}</p>
+                <p className="mt-1.5 text-[14px] leading-relaxed text-ink-600">{tx("They can cover the cost of your whole batch.", "তাঁরা আপনার পুরো ব্যাচের খরচ দিতে পারেন।")}</p>
               </div>
               <div ref={instRef} className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="rounded-2xl border border-black/[0.06] p-3.5">
@@ -260,7 +260,7 @@ export function LandingAudiences() {
             </Link>
           </motion.div>
 
-          <Card i={4} href="/programmes" title={tx("Your batch", "আপনার ব্যাচ")} body={tx("Classmates who learn with you.", "যাঁরা আপনার সাথে শেখেন।")}>
+          <Card i={4} href="/programmes" title={tx("Your batch", "আপনার ব্যাচ")} body={tx("The people who learn alongside you.", "যাঁরা আপনার সাথে শেখেন।")}>
             <Orbit names={[{ i: "RA", hue: 160 }, { i: "FA", hue: 220 }, { i: "SD", hue: 20 }, { i: "PS", hue: 280 }, { i: "TH", hue: 40 }, { i: "NK", hue: 340 }, { i: "MI", hue: 190 }, { i: "SB", hue: 100 }]} />
           </Card>
         </div>

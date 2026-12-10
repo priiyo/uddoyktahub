@@ -120,7 +120,7 @@ export const useApp = create<AppState>()(
   persist(
     (set) => ({
       ...seedDb(),
-      lang: "en",
+      lang: "bn",
       session: emptySession,
       sidebarCollapsed: false,
       seededAt: new Date().toISOString(),
@@ -166,7 +166,7 @@ export const useApp = create<AppState>()(
     }),
     {
       name: "uddoyktahub-demo-v1",
-      version: 2,
+      version: 3,
       migrate: (persisted, from) => {
         const p = persisted as Partial<Db>;
         // v2: cohorts carry offRoster headcount + aligned capacity (QA B1–B7).
@@ -178,6 +178,8 @@ export const useApp = create<AppState>()(
           const have = new Set(p.courses.map((c) => c.id));
           p.courses = [...p.courses, ...courses.filter((c) => !have.has(c.id))];
         }
+        // v3: Bangla is the default language (Boss, 10 Dec 2026); visitors switch to English with the toggle.
+        if (from < 3) (p as Partial<AppState>).lang = "bn";
         return p as AppState;
       },
       storage: createJSONStorage(() => localStorage),

@@ -97,9 +97,9 @@ export function LandingAnswers({ h2, pill }: { h2: string; pill: string }) {
   const { tx } = useI18n();
   const reduce = useReducedMotion();
   const qa = [
-    { icon: Coins, c: "#c27a12", q: tx("Can I start for free?", "ফ্রিতে শুরু করা যায়?"), a: tx("Yes. One course is fully free, and all are free if a sponsor pays for your batch. Others from ৳1,800.", "হ্যাঁ। একটি কোর্স পুরো ফ্রি, স্পনসর থাকলে সবই ফ্রি। বাকিগুলো ৳১,৮০০ থেকে।") },
-    { icon: CreditCard, c: "#2563a8", q: tx("Do I need prior experience?", "আগে অভিজ্ঞতা লাগবে?"), a: tx("No. Every course starts from the fundamentals, in Bangla.", "না। প্রতিটি কোর্স শুরু হয় মৌলিক বিষয় থেকে, বাংলায়।") },
-    { icon: ShieldCheck, c: "#0f5c4d", q: tx("What do I leave with?", "শেষে হাতে কী থাকবে?"), a: tx("A verifiable certificate, a market-ready offer and a mentor's guidance.", "যাচাইযোগ্য সার্টিফিকেট, বাজারে তোলার মতো অফার, আর মেন্টরের পরামর্শ।") },
+    { icon: Coins, c: "#c27a12", q: tx("Can I start for free?", "ফ্রিতে শুরু করা যায়?"), a: tx("Yes. One course is completely free, and everything is free if a sponsor backs your batch. Other courses start at ৳1,800.", "হ্যাঁ। একটি কোর্স পুরো ফ্রি, স্পনসর থাকলে সবই ফ্রি। বাকিগুলো ৳১,৮০০ থেকে।") },
+    { icon: CreditCard, c: "#2563a8", q: tx("Do I need any experience?", "আগে অভিজ্ঞতা লাগবে?"), a: tx("No. Every course starts with the basics, in Bangla.", "না। প্রতিটি কোর্স শুরু হয় মৌলিক বিষয় থেকে, বাংলায়।") },
+    { icon: ShieldCheck, c: "#0f5c4d", q: tx("What will I have at the end?", "শেষে হাতে কী থাকবে?"), a: tx("A verifiable certificate, an offer ready for the market, and advice from a mentor.", "যাচাইযোগ্য সার্টিফিকেট, বাজারে তোলার মতো অফার, আর মেন্টরের পরামর্শ।") },
   ];
   return (
     <section className="bg-[#eaf2ee]">
