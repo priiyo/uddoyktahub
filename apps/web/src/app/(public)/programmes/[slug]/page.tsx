@@ -20,7 +20,7 @@ import { PaymentSimulator } from "@/components/shared/payment-simulator";
 import { toast } from "@/components/ui/toast";
 import { enrol, lessonsOf, recordCoursePayment, resumeLesson } from "@/services/academy";
 import { cn } from "@/lib/utils";
-import { cohortHeadcount, openBatchBlock } from "@/lib/cohort";
+import { cohortHeadcount, cohortMode, openBatchBlock } from "@/lib/cohort";
 import { CohortModeTag, useVenue } from "@/components/academy/cohort-mode";
 
 const KIND_ICON = { video: PlayCircle, reading: BookOpen, quiz: FileQuestion, assignment: PenLine, live: Radio };
@@ -44,6 +44,7 @@ function CourseDetailInner() {
   const mins = lessons.reduce((a, l) => a + l.minutes, 0);
   const cohorts = st.cohorts.filter((h) => h.courseId === c.id && h.status !== "completed");
   const myOrgs = memberships.map((m) => m.orgId);
+  const offlineNext = cohorts.find((h) => h.open && cohortMode(h) !== "online");
   const enr = user ? st.enrollments.find((e) => e.userId === user.id && e.courseId === c.id && e.status !== "withdrawn") : undefined;
   const fb = st.courseFeedback.filter((f) => f.courseId === c.id);
 
@@ -87,6 +88,7 @@ function CourseDetailInner() {
             <div className="p-5">
               <p className="text-[26px] font-semibold tabular">{c.price ? bdt(c.price) : tx("Free", "বিনামূল্যে")}</p>
               <p className="text-[12.5px] text-ink-500">{tx("or free through a sponsored cohort", "অথবা স্পনসরকৃত ব্যাচে বিনামূল্যে")}</p>
+              {offlineNext && <a href="#batches" className="mt-2 flex items-center gap-1.5 text-[12.5px] font-semibold text-gold-700 hover:underline"><MapPin className="h-3.5 w-3.5 shrink-0" />{tx("Offline batch", "অফলাইন ব্যাচ")}: {venue(offlineNext)} · {date(offlineNext.startDate)}</a>}
               {enr ? (
                 <Link href={`/app/learn/${c.id}/${resumeLesson(c, enr.completedLessons).id}`}><Button size="lg" className="mt-4 w-full">{enr.status === "waitlist" ? tx("On waitlist", "অপেক্ষা তালিকায়") : tx("Continue learning", "শেখা চালিয়ে যান")}</Button></Link>
               ) : (
@@ -133,7 +135,7 @@ function CourseDetailInner() {
             </div>
           )}
         </div>
-        <div>
+        <div id="batches" className="scroll-mt-24">
           <h2 className="text-[20px] font-semibold">{tx("Cohorts", "ব্যাচ")}</h2>
           <div className="mt-4 space-y-3">
             {cohorts.length === 0 && <p className="text-[13px] text-ink-500">{tx("No cohorts scheduled. You can learn self-paced.", "কোনো ব্যাচ নির্ধারিত নেই। নিজের গতিতে শিখতে পারেন।")}</p>}
