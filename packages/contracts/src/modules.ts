@@ -119,7 +119,7 @@ export const IncubationDecisionSchema = z.object({ decision: z.enum(['shortlist'
 
 export const AI_FEATURES = ['business_description', 'listing_draft', 'learning_explanation', 'task_guidance'] as const;
 // EP-128
-export const AiDraftRequestSchema = z.object({ feature: z.enum(AI_FEATURES), input: text(2000), locale: z.enum(['bn', 'en']).default('en') });
+export const AiDraftRequestSchema = z.object({ feature: z.enum(AI_FEATURES), input: text(2000), locale: z.enum(['bn', 'en']).default('bn') });
 export const AiFeedbackSchema = z.object({ accepted: z.boolean() });
 // EP-129
 export const AiReportRequestSchema = z.object({ reason: z.enum(['unsafe', 'inaccurate', 'offensive', 'other']), details: z.string().trim().max(1000).optional() });

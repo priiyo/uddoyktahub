@@ -50,9 +50,9 @@ export function Pricing() {
         <div className="relative mx-auto max-w-3xl px-4 pt-14 pb-40 text-center sm:px-6 sm:pt-20 sm:pb-44">
           <motion.p initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.05] px-3 py-1 text-[12.5px] text-white/75"><Sparkles className="h-3.5 w-3.5 text-lime-300" />{tx("Pricing", "মূল্য")}</motion.p>
           <motion.h1 initial={reduce ? false : { opacity: 0, y: 14, filter: "blur(6px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.7, ease: EASE }} className="mt-4 text-[34px] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-[52px]">
-            {tx("Start free.", "ফ্রিতে শুরু।")} <span className="font-display font-normal text-lime-300 italic">{tx("Grow when you sell.", "বিক্রি বাড়লে বড় হোন।")}</span>
+            {tx("Start learning for free.", "শেখা শুরু ফ্রিতে,")} <span className="font-display font-normal text-lime-300 italic">{tx("Grow at your own pace.", "বড় হোন নিজের গতিতে।")}</span>
           </motion.h1>
-          <p className="mx-auto mt-4 max-w-lg text-[15.5px] text-white/70">{tx("Upgrade when you are selling regularly.", "নিয়মিত বিক্রি শুরু হলে আপগ্রেড করুন।")}</p>
+          <p className="mx-auto mt-4 max-w-lg text-[15.5px] text-white/70">{tx("Start learning and offer one service on the free plan. Move to a bigger plan as your business grows.", "ফ্রি প্ল্যানে শেখা শুরু করুন আর একটি সেবা দিন। ব্যবসা বাড়লে বড় প্ল্যান নিন।")}</p>
 
           {/* cycle toggle */}
           <div className="mt-7 inline-flex items-center gap-1 rounded-full bg-white/[0.07] p-1 ring-1 ring-white/10" role="radiogroup" aria-label={tx("Billing cycle", "বিলিং চক্র")}>

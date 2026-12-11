@@ -120,7 +120,7 @@ export const useApp = create<AppState>()(
   persist(
     (set) => ({
       ...seedDb(),
-      lang: "en",
+      lang: "bn",
       session: emptySession,
       sidebarCollapsed: false,
       seededAt: new Date().toISOString(),
@@ -166,7 +166,7 @@ export const useApp = create<AppState>()(
     }),
     {
       name: "uddoyktahub-demo-v1",
-      version: 3,
+      version: 4,
       migrate: (persisted, from) => {
         const p = persisted as Partial<Db>;
         // v2: cohorts carry offRoster headcount + aligned capacity (QA B1–B7).
@@ -178,8 +178,10 @@ export const useApp = create<AppState>()(
           const have = new Set(p.courses.map((c) => c.id));
           p.courses = [...p.courses, ...courses.filter((c) => !have.has(c.id))];
         }
-        // v3: batch delivery mode + district, and two sample open offline batches (FR-LMS-003).
-        if (from < 3 && Array.isArray(p.cohorts)) {
+        // v3: Bangla is the default language (Boss, 10 Dec 2026); visitors switch to English with the toggle.
+        if (from < 3) (p as Partial<AppState>).lang = "bn";
+        // v4: batch delivery mode + district, and two sample open offline batches (FR-LMS-003).
+        if (from < 4 && Array.isArray(p.cohorts)) {
           p.cohorts = p.cohorts.map((c) => { const s = cohorts.find((x) => x.id === c.id); return s ? { ...c, venue: s.venue, mode: s.mode, district: s.district, open: s.open } : c; });
           const have = new Set(p.cohorts.map((c) => c.id));
           p.cohorts = [...p.cohorts, ...cohorts.filter((c) => !have.has(c.id))];

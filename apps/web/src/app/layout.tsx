@@ -23,7 +23,7 @@ export const viewport: Viewport = { themeColor: "#123F35", width: "device-width"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={hind.variable} suppressHydrationWarning>
+    <html lang="bn" className={hind.variable} suppressHydrationWarning>
       <body className="min-h-dvh">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-md focus:bg-ink-900 focus:px-3 focus:py-2 focus:text-white">
           Skip to content
