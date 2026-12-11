@@ -5,6 +5,7 @@ import { writeStructure } from '../../lms/structure.js';
 
 const DAY = 86_400_000;
 const COURSE_TITLE_EN = 'Selling online: from first offer to first order (DEMO)';
+const PROGRAMME_NAME = 'Youth Entrepreneurship Programme 2026 (DEMO)';
 
 /**
  * DEMO Academy data: one published course (owned by Padma Skills Institute), an approved programme and an
@@ -12,7 +13,7 @@ const COURSE_TITLE_EN = 'Selling online: from first offer to first order (DEMO)'
  */
 export async function seedDemoAcademy(db: Database, orgIds: Map<string, string>) {
   const [found] = await db.select({ id: courses.id }).from(courses).where(eq(courses.titleEn, COURSE_TITLE_EN));
-  if (found) return;
+  if (found) return seedOfflineBatches(db, orgIds);
   const userId = async (phone: string) => (await db.select({ id: users.id }).from(users).where(eq(users.phoneNumber, phone)))[0].id;
   const tanvir = await userId('+8801810000202');
   const ayesha = await userId('+8801710001010');
@@ -79,7 +80,7 @@ export async function seedDemoAcademy(db: Database, orgIds: Map<string, string>)
     });
     const [programme] = await tx
       .insert(programmes)
-      .values({ orgId: jamuna, name: 'Youth Entrepreneurship Programme 2026 (DEMO)', status: 'approved', budgetNote: 'DEMO sample' })
+      .values({ orgId: jamuna, name: PROGRAMME_NAME, status: 'approved', budgetNote: 'DEMO sample' })
       .returning();
     const now = Date.now();
     const [cohort] = await tx
@@ -99,13 +100,37 @@ export async function seedDemoAcademy(db: Database, orgIds: Map<string, string>)
       })
       .returning();
     await tx.insert(cohortStaff).values({ orgId: jamuna, cohortId: cohort.id, userId: tanvir, role: 'trainer' });
-    // Open offline batches (FR-LMS-003/006/007): anyone books a seat at the batch fee. Venues, dates, seats and fees
-    // are SAMPLE values; venues are partner rooms, not platform-owned centres (SRS 2.6).
-    const offline = [
-      { name: 'Dhaka Offline Batch 1 (DEMO)', venue: 'Partner training room, Dhanmondi', district: 'Dhaka', seats: 40, startIn: 18, fee: '1800.00' },
-      { name: 'Chattogram Offline Batch 1 (DEMO)', venue: 'Partner training room, Agrabad', district: 'Chattogram', seats: 30, startIn: 25, fee: '1800.00' },
-    ];
-    for (const b of offline) {
+    const [exists] = await tx.select({ id: enrolments.id }).from(enrolments).where(and(eq(enrolments.cohortId, cohort.id), eq(enrolments.userId, rahima)));
+    if (!exists) await tx.insert(enrolments).values({ orgId: jamuna, cohortId: cohort.id, userId: rahima, source: 'nomination', status: 'enrolled' });
+  });
+  await seedOfflineBatches(db, orgIds);
+}
+
+/**
+ * Open offline batches (FR-LMS-003/006/007): anyone books a seat at the batch fee. Venues, dates, seats and fees are
+ * SAMPLE values; venues are partner rooms, not platform-owned centres (SRS 2.6). Runs on databases seeded before
+ * batches existed too; each batch is added once (keyed on its name).
+ */
+async function seedOfflineBatches(db: Database, orgIds: Map<string, string>) {
+  const jamuna = orgIds.get('o_jamuna')!;
+  const [version] = await db
+    .select({ id: courseVersions.id })
+    .from(courseVersions)
+    .innerJoin(courses, eq(courses.id, courseVersions.courseId))
+    .where(and(eq(courses.titleEn, COURSE_TITLE_EN), eq(courseVersions.status, 'published')))
+    .limit(1);
+  const [programme] = await db.select({ id: programmes.id }).from(programmes).where(and(eq(programmes.orgId, jamuna), eq(programmes.name, PROGRAMME_NAME)));
+  const [trainer] = await db.select({ id: users.id }).from(users).where(eq(users.phoneNumber, '+8801810000202'));
+  if (!version || !programme || !trainer) return;
+  const now = Date.now();
+  const offline = [
+    { name: 'Dhaka Offline Batch 1 (DEMO)', venue: 'Partner training room, Dhanmondi', district: 'Dhaka', seats: 40, startIn: 18, fee: '1800.00' },
+    { name: 'Chattogram Offline Batch 1 (DEMO)', venue: 'Partner training room, Agrabad', district: 'Chattogram', seats: 30, startIn: 25, fee: '1800.00' },
+  ];
+  for (const b of offline) {
+    const [have] = await db.select({ id: cohorts.id }).from(cohorts).where(and(eq(cohorts.orgId, jamuna), eq(cohorts.name, b.name)));
+    if (have) continue;
+    await db.transaction(async (tx) => {
       const [batch] = await tx
         .insert(cohorts)
         .values({
@@ -126,9 +151,7 @@ export async function seedDemoAcademy(db: Database, orgIds: Map<string, string>)
           status: 'open',
         })
         .returning();
-      await tx.insert(cohortStaff).values({ orgId: jamuna, cohortId: batch.id, userId: tanvir, role: 'trainer' });
-    }
-    const [exists] = await tx.select({ id: enrolments.id }).from(enrolments).where(and(eq(enrolments.cohortId, cohort.id), eq(enrolments.userId, rahima)));
-    if (!exists) await tx.insert(enrolments).values({ orgId: jamuna, cohortId: cohort.id, userId: rahima, source: 'nomination', status: 'enrolled' });
-  });
+      await tx.insert(cohortStaff).values({ orgId: jamuna, cohortId: batch.id, userId: trainer.id, role: 'trainer' });
+    });
+  }
 }
