@@ -123,6 +123,8 @@ export const CreateProgrammeRequestSchema = z.object({
   budgetNote: z.string().trim().max(1000).optional(),
 });
 
+export const COHORT_DELIVERY_MODES = ['online', 'offline', 'hybrid'] as const;
+
 // EP-043 POST /cohorts (FR-LMS-004, 007)
 export const CohortEligibilitySchema = z
   .object({ selfEnrol: z.boolean().default(false) })
@@ -139,9 +141,26 @@ export const CreateCohortRequestSchema = z
     enrolOpensAt: z.string().datetime({ offset: true }),
     enrolClosesAt: z.string().datetime({ offset: true }),
     eligibility: CohortEligibilitySchema.default({ selfEnrol: false }),
+    deliveryMode: z.enum(COHORT_DELIVERY_MODES).default('online').describe('FR-LMS-003: online, in person (offline) or both'),
+    venue: text(200).optional().describe('Institution or partner room; required for offline and hybrid batches'),
+    district: text(60).optional().describe('District of the venue; required for offline and hybrid batches'),
+    feeBdt: z
+      .number()
+      .min(0)
+      .max(1_000_000)
+      .optional()
+      .describe('Learner fee for an open (self-enrol) batch, paid through the gateway before the seat is confirmed. SAMPLE amounts; omit for sponsored batches'),
   })
+  .refine((c) => c.deliveryMode === 'online' || (!!c.venue && !!c.district), { message: 'Give the venue and district for an offline or hybrid batch', path: ['venue'] })
+  .refine((c) => !c.feeBdt || c.eligibility.selfEnrol, { message: 'A learner fee needs self-enrolment turned on', path: ['feeBdt'] })
   .refine((c) => c.endsOn >= c.startsOn, { message: 'endsOn must be on or after startsOn', path: ['endsOn'] })
   .refine((c) => new Date(c.enrolClosesAt) > new Date(c.enrolOpensAt), { message: 'Enrolment must close after it opens', path: ['enrolClosesAt'] });
+
+// GET /batches (FR-LMS-006/007): batches anyone may book now, for the public course page.
+export const OpenBatchesQuerySchema = z.object({
+  courseId: id.optional(),
+  deliveryMode: z.enum(COHORT_DELIVERY_MODES).optional(),
+});
 
 // EP-045 PUT /cohorts/{id}/staff (FR-LMS-005)
 export const CohortStaffRequestSchema = z.object({

@@ -105,6 +105,21 @@ AUTH_OVERRIDES["incubation_applications"] = {
     ],
 }
 
+# Academy batches (FR-LMS-003 delivery formats, FR-LMS-006/007 self-enrolment with capacity and window): a cohort says
+# whether it meets online, in person or both, where (venue + district; partner or institution rooms, never
+# platform-owned centres, SRS 2.6), and the learner fee for an open batch (SAMPLE amount, null = sponsored, no fee).
+# A paid self-enrolment waits as pending_payment until a verified gateway callback (BR-008) for purpose "cohort".
+AUTH_OVERRIDES["cohorts"] = {
+    "add": [
+        ("delivery_mode", "text", "NOT NULL DEFAULT 'online' CHECK (online|offline|hybrid)"),
+        ("venue", "text", ""),
+        ("district", "text", ""),
+        ("fee_bdt", "numeric(12,2)", ""),
+    ],
+}
+AUTH_OVERRIDES["enrolments"] = {"replace": {"status": ("text", "CHECK (invited|pending_payment|enrolled|withdrawn|completed)")}}
+AUTH_OVERRIDES["payment_intents"] = {"replace": {"purpose": ("text", "CHECK (order|subscription|invoice|cohort)")}}
+
 GENERATED = {("cost_worksheets", "margin"): "coalesce(revenue, 0) - coalesce(direct_cost, 0) - coalesce(overhead, 0)"}
 
 

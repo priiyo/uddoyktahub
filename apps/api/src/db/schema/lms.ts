@@ -199,12 +199,20 @@ export const cohorts = pgTable(
     enrolClosesAt: timestamp('enrol_closes_at', { withTimezone: true }),
     eligibility: jsonb('eligibility'),
     status: text('status'),
+    deliveryMode: text('delivery_mode').notNull().default('online'), // not in workbook: see gen-schema.py
+    venue: text('venue'), // not in workbook: see gen-schema.py
+    district: text('district'), // not in workbook: see gen-schema.py
+    feeBdt: numeric('fee_bdt', { precision: 12, scale: 2 }), // not in workbook: see gen-schema.py
   },
   (t) => [
     index('cohorts_org_id_idx').on(t.orgId),
     check(
       'cohorts_status_check',
       sql`${t.status} in ('requested', 'approved', 'open', 'running', 'completed', 'cancelled')`,
+    ),
+    check(
+      'cohorts_delivery_mode_check',
+      sql`${t.deliveryMode} in ('online', 'offline', 'hybrid')`,
     ),
     index('cohorts_programme_id_idx').on(t.programmeId),
   ],
@@ -274,7 +282,7 @@ export const enrolments = pgTable(
     ),
     check(
       'enrolments_status_check',
-      sql`${t.status} in ('invited', 'enrolled', 'withdrawn', 'completed')`,
+      sql`${t.status} in ('invited', 'pending_payment', 'enrolled', 'withdrawn', 'completed')`,
     ),
     uniqueIndex('enrolments_cohort_id_user_id_uq').on(t.cohortId, t.userId),
   ],
