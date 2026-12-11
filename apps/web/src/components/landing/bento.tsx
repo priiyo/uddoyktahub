@@ -42,18 +42,18 @@ export function LandingBento() {
       <div className="pointer-events-none absolute top-1/3 left-[-10%] h-[500px] w-[600px] rounded-full bg-[radial-gradient(closest-side,rgba(63,209,161,0.16),transparent)]" aria-hidden />
       <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6">
         <h2 className="max-w-2xl text-[32px] leading-[1.08] font-semibold tracking-[-0.03em] sm:text-[46px]">
-          {tx("Everything a new business needs,", "নতুন ব্যবসার যা যা লাগে,")} <span className="font-display font-normal text-brand-600 italic">{tx("in one place.", "এক জায়গায়।")}</span>
+          {tx("Everything you need,", "যা যা লাগবে,")} <span className="font-display font-normal text-brand-600 italic">{tx("in one place.", "সব এক জায়গায়।")}</span>
         </h2>
 
         <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-12">
           <Tile i={0} href="/programmes" label={tx("Academy", "একাডেমি")} accent="#3c4aa8" className="md:col-span-6 md:row-span-2">
-            <p className="text-[22px] font-semibold tracking-tight">{tx("Learn in a cohort, in Bangla.", "ব্যাচে শিখুন, বাংলায়।")}</p>
+            <p className="text-[22px] font-semibold tracking-tight">{tx("Lessons, quizzes and trainer feedback, all in Bangla.", "পাঠ, কুইজ আর প্রশিক্ষকের মতামত, সবই বাংলায়।")}</p>
             <Cover hue={230} photo={PHOTOS.studentsLaptop} width={720} className="mt-5 min-h-[220px] flex-1 rounded-xl" />
           </Tile>
 
           <Tile i={1} href="/register" label={tx("Business Studio", "বিজনেস স্টুডিও")} accent="#b04a1e" className="md:col-span-6">
             <div className="flex items-end justify-between gap-4">
-              <p className="text-[19px] font-semibold tracking-tight">{tx("Turn your project into an offer.", "প্রজেক্টকে অফারে রূপ দিন।")}</p>
+              <p className="text-[19px] font-semibold tracking-tight">{tx("Turn your skill into an offer.", "দক্ষতাকে অফারে রূপ দিন।")}</p>
               <span className="shrink-0 rounded-xl bg-studio-50 px-3 py-2 text-[20px] font-semibold text-studio-600 tabular">{bdt(2200)}</span>
             </div>
           </Tile>
@@ -61,12 +61,12 @@ export function LandingBento() {
           <Tile i={2} href="/marketplace" label={tx("Marketplace", "মার্কেটপ্লেস")} accent="#1d7340" className="md:col-span-6">
             <div className="flex items-center gap-4">
               <Cover hue={150} photo={PHOTOS.onlineSeller} width={320} className="h-20 w-24 shrink-0 rounded-lg" />
-              <p className="text-[19px] font-semibold tracking-tight">{tx("Sell to verified buyers.", "যাচাইকৃত ক্রেতার কাছে বিক্রি।")}</p>
+              <p className="text-[19px] font-semibold tracking-tight">{tx("Earn by working for verified buyers.", "যাচাইকৃত ক্রেতার কাজ করে উপার্জন করুন।")}</p>
             </div>
           </Tile>
 
-          <Tile i={3} href="/marketplace" label={tx("Quotes", "কোটেশন")} accent="#1d7340" className="md:col-span-3">
-            <p className="text-[16px] font-semibold">{tx("Compare quotes", "কোটেশন তুলনা")}</p>
+          <Tile i={3} href="/marketplace" label={tx("Buyer requests", "ক্রেতার অনুরোধ")} accent="#1d7340" className="md:col-span-3">
+            <p className="text-[16px] font-semibold">{tx("Quote for real business needs", "ব্যবসার আসল চাহিদায় কোটেশন দিন")}</p>
             <div className="mt-4 flex -space-x-2">
               {["SD", "FA", "PS"].map((x, k) => (
                 <span key={x} className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-white text-[11px] font-semibold text-white" style={{ background: ["#1d7340", "#3c4aa8", "#b04a1e"][k] }}>{x}</span>
@@ -75,7 +75,7 @@ export function LandingBento() {
           </Tile>
 
           <Tile i={4} href="/plans" label={tx("Payments", "পেমেন্ট")} accent="#0f5c4d" className="md:col-span-3">
-            <p className="text-[16px] font-semibold">{tx("No wallet, ever", "কোনো ওয়ালেট নেই")}</p>
+            <p className="text-[16px] font-semibold">{tx("Secure payments", "নিরাপদ পেমেন্ট")}</p>
             <div className="mt-4 flex flex-wrap gap-1.5">
               {["bKash", tx("Nagad", "নগদ"), tx("Card", "কার্ড")].map((m) => (
                 <span key={m} className="rounded-full border border-black/10 px-2.5 py-1 text-[12px] text-ink-700">{m}</span>
@@ -83,8 +83,8 @@ export function LandingBento() {
             </div>
           </Tile>
 
-          <Tile i={5} href="/institutions" label={tx("Sponsor reports", "স্পনসর রিপোর্ট")} accent="#7a3670" className="md:col-span-3">
-            <p className="text-[16px] font-semibold">{tx("Outcomes, not attendance", "উপস্থিতি নয়, ফলাফল")}</p>
+          <Tile i={5} href="/institutions" label={tx("Progress", "অগ্রগতি")} accent="#7a3670" className="md:col-span-3">
+            <p className="text-[16px] font-semibold">{tx("Your progress, at a glance", "এক নজরে আপনার অগ্রগতি")}</p>
             <div className="mt-4 flex h-10 items-end gap-1.5">
               {[30, 44, 38, 62, 70, 84].map((h, k) => (
                 <span key={k} className="flex-1 rounded-t-sm bg-[#7a3670]/75" style={{ height: `${h}%` }} />
@@ -93,7 +93,7 @@ export function LandingBento() {
           </Tile>
 
           <Tile i={6} href="/programmes" label={tx("Mentoring", "মেন্টরিং")} accent="#3c4aa8" className="md:col-span-3">
-            <p className="text-[16px] font-semibold">{tx("A mentor replies", "মেন্টর উত্তর দেন")}</p>
+            <p className="text-[16px] font-semibold">{tx("Advice from a mentor", "মেন্টরের পরামর্শ")}</p>
             <div className="mt-4 flex items-center gap-2">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-academy-600 text-white"><MessageSquareText className="h-4 w-4" /></span>
               <span className="flex gap-1 rounded-full bg-[#f3f5f9] px-3 py-2.5">

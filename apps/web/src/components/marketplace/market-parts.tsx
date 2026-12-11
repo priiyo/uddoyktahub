@@ -39,7 +39,7 @@ export function MarketHero({ q, setQ, listings }: { q: string; setQ: (v: string)
         <div>
           <motion.p initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.05] px-3 py-1 text-[12.5px] text-white/75"><Sparkles className="h-3.5 w-3.5 text-lime-300" />{tx("Made and run by local entrepreneurs", "স্থানীয় উদ্যোক্তাদের তৈরি ও পরিচালিত")}</motion.p>
           <motion.h1 initial={reduce ? false : { opacity: 0, y: 16, filter: "blur(8px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.8, ease: EASE }} className="mt-5 text-[36px] leading-[1.05] font-semibold tracking-[-0.035em] sm:text-[54px]">
-            {tx("Hire verified local", "যাচাইকৃত স্থানীয়")} <span className="font-display font-normal text-lime-300 italic">{tx("entrepreneurs.", "উদ্যোক্তাদের কাজে নিন।")}</span>
+            {tx("Your skills,", "আপনার শেখা দক্ষতা,")} <span className="font-display font-normal text-lime-300 italic">{tx("your own earnings.", "আপনার নিজের উপার্জন।")}</span>
           </motion.h1>
           <p className="mt-4 max-w-lg text-[16px] text-white/70">{tx("Fixed prices in taka. Pay by bKash, Nagad or card.", "টাকায় নির্দিষ্ট দাম। বিকাশ, নগদ বা কার্ডে পরিশোধ।")}</p>
           <motion.form initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15, duration: 0.6, ease: EASE }} onSubmit={(e) => e.preventDefault()} className="mt-7 flex max-w-xl flex-col gap-2 sm:flex-row">
