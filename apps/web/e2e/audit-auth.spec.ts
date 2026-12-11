@@ -7,13 +7,13 @@ async function fresh(page: Page) {
   await page.waitForFunction(() => !!(window as unknown as { __demo?: unknown }).__demo);
   await page.evaluate(() => { const s = (window as any).__demo; s.getState().resetDemo(); s.setState({ session: { userId: null, role: null, orgId: null, mfaVerified: false } }); });
 }
-async function toAccountStep(page: Page, intent: RegExp = /Learn & start/) {
+async function toAccountStep(page: Page, intent: RegExp = /Learn & start/, corporate = false) {
   await page.goto("/register");
   await page.getByText(intent).first().click();
   await page.getByRole("button", { name: "Continue" }).click();
   if (/Learn/.test(String(intent))) await page.getByRole("button", { name: /Service business/ }).click();
   if (/Sell/.test(String(intent))) await page.getByLabel("Shop name").fill("Audit Crafts");
-  if (/Buy/.test(String(intent))) { await page.getByLabel("Company name").fill("Audit Foods Ltd"); await page.locator("button[aria-pressed]").filter({ hasText: /Design|Marketing|Food|Craft|Tech|Account/ }).first().click(); }
+  if (/Buy/.test(String(intent))) { if (corporate) await page.getByRole("button", { name: /Corporate buyer/ }).click(); await page.getByLabel("Company name").fill("Audit Foods Ltd"); await page.locator("button[aria-pressed]").filter({ hasText: /Design|Marketing|Food|Craft|Tech|Account/ }).first().click(); }
   if (/Run programmes/.test(String(intent))) await page.getByLabel("Organisation name").fill("Audit Skills Foundation");
   await page.getByRole("button", { name: "Continue" }).click();
   await expect(page.getByRole("heading", { name: "Create your account" })).toBeVisible();
@@ -129,9 +129,9 @@ test.describe("AUTH-REG registration", () => {
     }
     expect(await db(page, `(s) => s.users.filter((u) => u.phone === "${existing.phone}").length`)).toBe(1);
   });
-  for (const [intent, url, role] of [[/Sell services/, /\/app\/sell\/onboarding/, "SEL"], [/Buy for my business/, /\/app\/buy/, "BUY"], [/Run programmes/, /\/app\/institution/, "INS"]] as const) {
+  for (const [intent, url, role] of [[/Sell services/, /\/app\/sell\/onboarding/, "SEL"], [/Buy for my business/, /\/app\/sme/, "SME"], [/Buy for my business/, /\/app\/buy/, "BUY"], [/Run programmes/, /\/app\/institution/, "INS"]] as const) {
     test(`AUTH-REG-12 ${role} onboarding path creates the right workspace`, async ({ page }) => {
-      const e = collectErrors(page); await fresh(page); await toAccountStep(page, intent);
+      const e = collectErrors(page); await fresh(page); await toAccountStep(page, intent, role === "BUY");
       await fillAccount(page, { id: `new.${role.toLowerCase()}@example.com` });
       if (role === "SEL") await page.getByRole("checkbox", { name: /Seller Terms/ }).check({ force: true });
       await page.getByRole("button", { name: "Send verification code" }).click();
