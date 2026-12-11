@@ -66,7 +66,7 @@ export default function CohortLearners() {
       added.push(inv);
       const vars = { cohort: c!.name.en, date: new Date(c!.startDate).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Dhaka" }) };
       outbox("sms", ph, "cohort_invite", "", `${renderTemplate("cohort_invite", vars, "en").body} (DEMO, not sent)`);
-      if (u) notify(u.id, { en: `Invitation: ${c!.name.en}`, bn: `আমন্ত্রণ: ${c!.name.bn}` }, { en: renderTemplate("cohort_invite", vars, "en").body, bn: renderTemplate("cohort_invite", { ...vars, cohort: c!.name.bn }, "bn").body }, "learning", "/programmes");
+      if (u) notify(u.id, { en: `Invitation: ${c!.name.en}`, bn: `আমন্ত্রণ: ${c!.name.bn}` }, { en: renderTemplate("cohort_invite", vars, "en").body, bn: renderTemplate("cohort_invite", { ...vars, cohort: c!.name.bn }, "bn").body }, "learning", "/app/courses");
       audit("cohort.invite", "cohort", c!.id, { detail: `Invited ${maskPhone(ph)}${u ? ` (${u.name})` : ""}` });
     });
     if (added.length) st.patch("cohorts", c!.id, { invites: [...added, ...cur] });

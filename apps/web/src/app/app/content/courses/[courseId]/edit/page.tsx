@@ -81,7 +81,7 @@ export default function CourseEditor() {
         actions={role !== "AUD" && <>
           <Link href={`/app/content/courses/${c.id}/versions`}><Button variant="ghost"><History className="h-4 w-4" />{tx("Versions", "সংস্করণ")}</Button></Link>
           {live ? <>
-            <Link href={`/programmes/${c.slug}`} target="_blank"><Button variant="secondary"><ArrowUpRight className="h-4 w-4" />{tx("View live page", "লাইভ পেজ দেখুন")}</Button></Link>
+            <Link href={`/app/courses/${c.slug}`} target="_blank"><Button variant="secondary"><ArrowUpRight className="h-4 w-4" />{tx("View live page", "লাইভ পেজ দেখুন")}</Button></Link>
             <Button onClick={() => setEditing(true)}><PencilLine className="h-4 w-4" />{tx("Edit as new version", "নতুন সংস্করণ সম্পাদনা")}</Button>
           </> : waiting ? <Button variant="secondary" onClick={withdraw}><Undo2 className="h-4 w-4" />{tx("Withdraw to edit", "ফিরিয়ে নিয়ে সম্পাদনা")}</Button>
           : reviewing ? <>

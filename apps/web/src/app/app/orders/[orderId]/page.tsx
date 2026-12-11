@@ -121,7 +121,7 @@ function Detail() {
               { k: tx("Amount", "পরিমাণ"), v: bdt(o.amount) },
               ...(isSeller || ["FIN", "ADM", "OPS", "AUD"].includes(role ?? "") ? [{ k: tx(`Platform fee (${o.feePct}%)`, `প্ল্যাটফর্ম ফি (${num(o.feePct)}%)`), v: `− ${bdt(fee)}` }, { k: tx("Seller net (record only)", "বিক্রেতার নিট (শুধু রেকর্ড)"), v: bdt(o.amount - fee) }] : []),
               { k: tx("Due", "নির্ধারিত"), v: date(o.dueAt) },
-              ...(listing ? [{ k: tx("Listing", "লিস্টিং"), v: <Link className="text-brand-700 hover:underline" href={`/marketplace/${listing.slug}`}>{tx("View", "দেখুন")}</Link> }] : []),
+              ...(listing ? [{ k: tx("Listing", "লিস্টিং"), v: <Link className="text-brand-700 hover:underline" href={`/app/marketplace/${listing.slug}`}>{tx("View", "দেখুন")}</Link> }] : []),
             ]} />
           </Card>
           <Card className="p-5">

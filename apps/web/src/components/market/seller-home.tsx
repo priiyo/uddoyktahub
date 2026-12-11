@@ -122,7 +122,7 @@ export function SellerHome() {
                   <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-ink-100"><motion.div initial={reduce ? false : { width: 0 }} whileInView={{ width: `${(l.orders / maxOrders) * 100}%` }} viewport={{ once: true }} transition={{ delay: i * 0.1, duration: 0.9, ease: EASE }} className="h-full rounded-full bg-market-600" /></div>
                   <span className="text-[11.5px] text-ink-500">{tx(`${l.orders} orders`, `${num(l.orders)}টি অর্ডার`)}</span>
                   <Link href={`/app/sell/listings/${l.id}/edit`} className="text-[12px] font-medium text-brand-700">{tx("Edit", "সম্পাদনা")}</Link>
-                  {l.status === "published" && <Link href={`/marketplace/${l.slug}`} className="text-ink-400 hover:text-ink-900" aria-label={tx("View public page", "পাবলিক পেজ দেখুন")}><Eye className="h-4 w-4" /></Link>}
+                  {l.status === "published" && <Link href={`/app/marketplace/${l.slug}`} className="text-ink-400 hover:text-ink-900" aria-label={tx("View public page", "পাবলিক পেজ দেখুন")}><Eye className="h-4 w-4" /></Link>}
                 </div>
               </li>
             ))}

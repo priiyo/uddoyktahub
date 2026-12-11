@@ -91,7 +91,7 @@ function Publish() {
                         ))}
                       </div>
                       {o.status === "changes" && <p className="mt-4 rounded-xl bg-warning-50 px-3 py-2 text-[12.5px] text-warning-700">{tx("Changes requested by marketplace operations. Edit and resubmit.", "মার্কেটপ্লেস অপারেশনস পরিবর্তনের অনুরোধ করেছে। সম্পাদনা করে আবার জমা দিন।")}</p>}
-                      {listing && <Link className="mt-4 inline-flex items-center gap-1 text-[13px] font-medium text-brand-700 underline" href={`/marketplace/${listing.slug}`}>{tx("View listing", "লিস্টিং দেখুন")}<ExternalLink className="h-3 w-3" /></Link>}
+                      {listing && <Link className="mt-4 inline-flex items-center gap-1 text-[13px] font-medium text-brand-700 underline" href={`/app/marketplace/${listing.slug}`}>{tx("View listing", "লিস্টিং দেখুন")}<ExternalLink className="h-3 w-3" /></Link>}
                     </div>
                   );
                 })()}

@@ -44,7 +44,7 @@ export function BuyerHome() {
       <EntHero
         eyebrow={<span className="flex items-center gap-2">{org ? L(org.name) : tx("Buyer dashboard", "ক্রেতা ড্যাশবোর্ড")}</span>}
         title={active.length ? tx(`${active.length} order${active.length === 1 ? "" : "s"} on the way`, `${num(active.length)}টি অর্ডার চলমান`) : tx("Nothing on the way right now", "এখন কোনো অর্ডার চলমান নেই")}
-        actions={<><Link href="/marketplace"><Button variant="lime"><Search className="h-4 w-4" />{tx("Discover suppliers", "সরবরাহকারী খুঁজুন")}</Button></Link><Link href="/app/buy/rfqs/new"><Button variant="ghost" className={ghostOnDark}><ClipboardList className="h-4 w-4" />{tx("New RFQ", "নতুন আরএফকিউ")}</Button></Link></>}
+        actions={<><Link href="/app/marketplace"><Button variant="lime"><Search className="h-4 w-4" />{tx("Discover suppliers", "সরবরাহকারী খুঁজুন")}</Button></Link><Link href="/app/buy/rfqs/new"><Button variant="ghost" className={ghostOnDark}><ClipboardList className="h-4 w-4" />{tx("New RFQ", "নতুন আরএফকিউ")}</Button></Link></>}
         art={
           <div className="ml-auto max-w-[400px] rounded-2xl border border-white/10 bg-white/[0.05] p-4">
             <p className="text-[11.5px] text-white/55">{tx("Spent on paid orders", "পরিশোধিত অর্ডারে ব্যয়")}</p>

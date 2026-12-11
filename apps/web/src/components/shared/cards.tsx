@@ -5,6 +5,7 @@ import { BadgeCheck, Clock, Heart, MapPin, Star, Users } from "lucide-react";
 import type { Course, Listing } from "@/data/types";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
+import { useHub } from "@/hooks/use-hub";
 import { cn } from "@/lib/utils";
 import { DISTRICTS_BN } from "@/data/seed/people";
 import { toast } from "@/components/ui/toast";
@@ -84,13 +85,14 @@ export function WishButton({ listingId, className }: { listingId: string; classN
 }
 
 export function ListingCard({ l, compact }: { l: Listing; compact?: boolean }) {
+  const hub = useHub();
   const { L, bdt, num, dec, tx, lang } = useI18n();
   const users = useApp((s) => s.users);
   const seller = users.find((u) => u.id === l.sellerId);
   const from = Math.min(...l.packages.map((p) => p.price));
   return (
     <motion.div whileHover={{ y: -3 }} transition={{ type: "spring", stiffness: 400, damping: 28 }} className="group h-full">
-      <Link href={`/marketplace/${l.slug}`} className="flex h-full flex-col overflow-hidden rounded-[18px] border border-black/[0.06] bg-surface shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition-shadow duration-300 group-hover:shadow-[0_24px_48px_-24px_rgba(16,24,40,0.25)]">
+      <Link href={`${hub.market}/${l.slug}`} className="flex h-full flex-col overflow-hidden rounded-[18px] border border-black/[0.06] bg-surface shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition-shadow duration-300 group-hover:shadow-[0_24px_48px_-24px_rgba(16,24,40,0.25)]">
         <Cover hue={l.hue} seed={l.id.length + l.hue} photoId={l.id} src={l.cover} width={600} className={compact ? "h-32" : "h-44"}>
           <div className="absolute top-2.5 right-2.5">
             <WishButton listingId={l.id} />
@@ -127,11 +129,12 @@ export function ListingCard({ l, compact }: { l: Listing; compact?: boolean }) {
 }
 
 export function CourseCard({ c, href, progress }: { c: Course; href?: string; progress?: number }) {
+  const hub = useHub();
   const { L, bdt, num, dec, tx } = useI18n();
   const lessons = c.modules.reduce((a, m) => a + m.lessons.length, 0);
   return (
     <motion.div whileHover={{ y: -3 }} transition={{ type: "spring", stiffness: 400, damping: 28 }} className="group h-full">
-      <Link href={href ?? `/programmes/${c.slug}`} className="flex h-full flex-col overflow-hidden rounded-[18px] border border-black/[0.06] bg-surface shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition-shadow duration-300 group-hover:shadow-[0_24px_48px_-24px_rgba(16,24,40,0.25)]">
+      <Link href={href ?? `${hub.courses}/${c.slug}`} className="flex h-full flex-col overflow-hidden rounded-[18px] border border-black/[0.06] bg-surface shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition-shadow duration-300 group-hover:shadow-[0_24px_48px_-24px_rgba(16,24,40,0.25)]">
         <Cover hue={c.hue} seed={c.id.length * 3} photoId={c.id} src={c.cover} width={600} className="h-40">
           <div className="absolute top-2.5 left-2.5 flex gap-1.5">
             <span className="rounded-full bg-academy-50/95 px-2 py-0.5 text-[10.5px] font-semibold text-academy-600 backdrop-blur">

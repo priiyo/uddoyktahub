@@ -191,7 +191,7 @@ export function publishOfferAsListing(offerId: string) {
     s.add("listings", { id, slug: o.id, sellerId: o.ownerId, orgId: w?.orgId ?? "o_platform", kind: "service", title: o.title, summary: o.summary, description: o.summary, category: o.category, district: w?.district ?? "Dhaka", packages: o.packages, rating: 0, reviews: 0, orders: 0, hue: 30, tags: [], status: "published", delivery: "both", createdAt: now(), responseHours: 4, cover: o.cover });
   }
   s.patch("offers", offerId, { status: "published" });
-  notify(o.ownerId, { en: "Your offer is live 🎉", bn: "আপনার অফার প্রকাশিত 🎉" }, o.title, "moderation", `/marketplace/${o.id}`);
+  notify(o.ownerId, { en: "Your offer is live 🎉", bn: "আপনার অফার প্রকাশিত 🎉" }, o.title, "moderation", `/app/marketplace/${o.id}`);
   return id;
 }
 

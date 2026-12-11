@@ -66,7 +66,7 @@ export function FreelancerHome() {
         eyebrow={<span className="flex items-center gap-2">{tx("Freelancer view", "ফ্রিল্যান্সার ভিউ")}</span>}
         title={tx("This is how clients see you", "ক্লায়েন্টরা আপনাকে এভাবে দেখেন")}
         sub={tx(`${done} job${done === 1 ? "" : "s"} completed for ${clients} client${clients === 1 ? "" : "s"}. Keep your skills and samples fresh to win more work.`, `${num(clients)} জন ক্লায়েন্টের ${num(done)}টি কাজ সম্পন্ন। আরও কাজ পেতে দক্ষতা ও নমুনা হালনাগাদ রাখুন।`)}
-        actions={<><Link href={`/sellers/${user.id.replace(/^u_/, "")}`}><Button variant="lime">{tx("Open public profile", "পাবলিক প্রোফাইল খুলুন")}<ArrowRight className="h-4 w-4" /></Button></Link><Link href="/app/portfolio"><Button variant="ghost" className={ghostOnDark}><Plus className="h-4 w-4" />{tx("Add work sample", "কাজের নমুনা যোগ")}</Button></Link></>}
+        actions={<><Link href={`/app/sellers/${user.id.replace(/^u_/, "")}`}><Button variant="lime">{tx("Open public profile", "পাবলিক প্রোফাইল খুলুন")}<ArrowRight className="h-4 w-4" /></Button></Link><Link href="/app/portfolio"><Button variant="ghost" className={ghostOnDark}><Plus className="h-4 w-4" />{tx("Add work sample", "কাজের নমুনা যোগ")}</Button></Link></>}
         art={
           <motion.div initial={reduce ? false : { opacity: 0, y: 14, rotate: -2 }} animate={{ opacity: 1, y: 0, rotate: -1.5 }} transition={{ delay: 0.25, duration: 0.6, ease: EASE }} className="card-bob ml-auto max-w-[340px] rounded-2xl bg-white p-4 text-ink-900 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.7)]">
             <div className="flex items-center gap-3">

@@ -36,7 +36,7 @@ export default function Pathways() {
     const added = opts.filter((o) => sel.includes(o.k) && !(prof?.pathways ?? []).includes(o.k));
     added.forEach((o, i) => {
       const c = st.courses.find((x) => x.id === o.course)!;
-      st.add("tasks", { id: uid("tk"), userId: user!.id, title: { en: `Start “${c.title.en}”`, bn: `“${c.title.bn}” শুরু করুন` }, due: daysFromNow(3 + i * 2), done: false, href: `/programmes/${c.slug}`, source: "plan" });
+      st.add("tasks", { id: uid("tk"), userId: user!.id, title: { en: `Start “${c.title.en}”`, bn: `“${c.title.bn}” শুরু করুন` }, due: daysFromNow(3 + i * 2), done: false, href: `/app/courses/${c.slug}`, source: "plan" });
     });
     audit("pathway.select", "ent_profile", user!.id, { detail: sel.join(",") });
     toast.success(tx("Pathways saved", "পথ সংরক্ষিত"), added.length ? tx(`${added.length} new task(s) added to your action plan`, `কর্মপরিকল্পনায় ${added.length}টি নতুন কাজ যোগ হয়েছে`) : undefined);
