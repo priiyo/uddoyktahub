@@ -136,10 +136,10 @@ export function InstitutionsPage() {
           <div>
             <motion.p initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.05] px-3 py-1 text-[12.5px] text-white/75"><Sparkles className="h-3.5 w-3.5 text-[#d08ac6]" />{tx("For CSR teams, NGOs, universities, companies and development partners", "সিএসআর টিম, এনজিও, বিশ্ববিদ্যালয়, কোম্পানি ও উন্নয়ন সহযোগীদের জন্য")}</motion.p>
             <motion.h1 initial={reduce ? false : { opacity: 0, y: 18, filter: "blur(8px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.8, ease: EASE }} className="mt-5 text-[38px] leading-[1.04] font-semibold tracking-[-0.035em] sm:text-[58px]">
-              {tx("Your funding,", "আপনার অর্থায়ন,")} <span className="font-display font-normal text-lime-300 italic">{tx("their first income.", "তাঁদের প্রথম আয়।")}</span>
+              {tx("Invest in training.", "প্রশিক্ষণে বিনিয়োগ,")} <span className="font-display font-normal text-lime-300 italic">{tx("See the results in real earnings.", "ফলাফল উপার্জনে।")}</span>
             </motion.h1>
             <motion.p initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.7 }} className="mt-5 max-w-xl text-[16.5px] leading-relaxed text-white/70">
-              {tx("You choose the district and who is eligible. We run the cohort, help each graduate list an offer, and report who got their first paid order.", "জেলা ও কারা যোগ্য তা আপনি ঠিক করেন। আমরা ব্যাচ চালাই, প্রত্যেক স্নাতককে অফার লিস্ট করতে সাহায্য করি, আর কে প্রথম পরিশোধিত অর্ডার পেলেন তা জানাই।")}
+              {tx("You choose the district and who qualifies. We run the batch and tell you who earns their first income.", "জেলা ও যোগ্যতা আপনি ঠিক করুন। আমরা ব্যাচ চালাই, আর জানাই কে প্রথম উপার্জন করলেন।")}
             </motion.p>
             <motion.div initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, duration: 0.7 }} className="mt-8 flex flex-wrap items-center gap-3">
               <Link href="/contact?topic=institution"><Button size="lg" variant="lime">{tx("Sponsor a cohort", "ব্যাচ স্পনসর করুন")}<ArrowRight className="h-4 w-4" /></Button></Link>
