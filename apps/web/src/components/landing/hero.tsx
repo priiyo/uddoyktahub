@@ -285,7 +285,7 @@ export function LandingHero() {
               <dl style={{ animationDelay: "0.9s" }} className="hero-fade mt-9 max-w-md border-t border-white/10 pt-5">
                 <div className="grid grid-cols-3 gap-4">
                   {[
-                    [`${num(OUTCOME_COHORT.soldPct)}%`, tx("made their first sale within 12 weeks", "১২ সপ্তাহে প্রথম বিক্রি করেছেন")],
+                    [`${num(OUTCOME_COHORT.soldPct)}%`, tx("earned their first income within 12 weeks", "১২ সপ্তাহে প্রথম উপার্জন করেছেন")],
                     [bdt(OUTCOME_COHORT.typicalFirstOrder), tx("typical first order", "সাধারণ প্রথম অর্ডার")],
                     [`${num(OUTCOME_COHORT.finished)}/${num(OUTCOME_COHORT.funded)}`, tx("finished the course", "কোর্স শেষ করেছেন")],
                   ].map(([v, l]) => (
@@ -315,7 +315,7 @@ export function LandingHero() {
             <div key={k} className="flex shrink-0 gap-10 pr-10">
               {[
                 tx("Bangla and English", "বাংলা ও ইংরেজি"), "bKash", tx("Nagad", "নগদ"), tx("Cards", "কার্ড"), tx("Learn in a batch", "ব্যাচে শেখা"), tx("Trainer feedback", "প্রশিক্ষকের মতামত"),
-                tx("Certificate", "সার্টিফিকেট"), tx("Sell your own work", "নিজের কাজ বিক্রি"), tx("Free to start", "ফ্রিতে শুরু"), tx("Mentor support", "মেন্টরের সাহায্য"), tx("64 districts", "৬৪ জেলা"),
+                tx("Certificate", "সার্টিফিকেট"), tx("Earn from your work", "নিজের কাজে উপার্জন"), tx("Free to start", "ফ্রিতে শুরু"), tx("Mentor support", "মেন্টরের সাহায্য"), tx("64 districts", "৬৪ জেলা"),
               ].map((t) => (
                 <span key={t} className="flex shrink-0 items-center gap-10 whitespace-nowrap">
                   {t}

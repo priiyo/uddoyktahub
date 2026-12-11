@@ -62,7 +62,7 @@ export function AcademyHero({ q, setQ, cat, setCat, counts, total, next, nextCou
           <motion.h1 initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: EASE }} className="mt-4 max-w-[620px] text-[34px] leading-[1.06] font-semibold tracking-[-0.035em] sm:text-[52px]">
             {tx("From zero to entrepreneur,", "শূন্য থেকে উদ্যোক্তা,")} <span className="font-display font-normal text-lime-300 italic">{tx("in Bangla.", "বাংলায়।")}</span>
           </motion.h1>
-          <p className="mt-4 max-w-[520px] text-[15.5px] leading-relaxed text-white/70">{tx("Short lessons, trainer feedback, and an offer ready to sell by the end.", "ছোট পাঠ, প্রশিক্ষকের মতামত, আর শেষে বিক্রির জন্য তৈরি অফার।")}</p>
+          <p className="mt-4 max-w-[520px] text-[15.5px] leading-relaxed text-white/70">{tx("Short lessons, trainer feedback, and an offer ready to earn from by the end.", "ছোট পাঠ, প্রশিক্ষকের মতামত, আর শেষে উপার্জনের জন্য তৈরি অফার।")}</p>
           <form onSubmit={(e) => { e.preventDefault(); onGo(); }} className="mt-7 max-w-xl">
             <label className="group flex h-14 w-full items-center gap-3 rounded-2xl bg-white px-4 text-ink-900 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6)] ring-2 ring-transparent transition focus-within:ring-lime-300">
               <Search className="h-5 w-5 shrink-0 text-ink-400 group-focus-within:text-academy-600" />

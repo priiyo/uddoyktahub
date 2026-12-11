@@ -50,7 +50,7 @@ export function Pricing() {
         <div className="relative mx-auto max-w-3xl px-4 pt-14 pb-40 text-center sm:px-6 sm:pt-20 sm:pb-44">
           <motion.p initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.05] px-3 py-1 text-[12.5px] text-white/75"><Sparkles className="h-3.5 w-3.5 text-lime-300" />{tx("Pricing", "মূল্য")}</motion.p>
           <motion.h1 initial={reduce ? false : { opacity: 0, y: 14, filter: "blur(6px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.7, ease: EASE }} className="mt-4 text-[34px] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-[52px]">
-            {tx("Start at ৳0.", "আজ ৳০ দিয়ে শুরু।")} <span className="font-display font-normal text-lime-300 italic">{tx("Upgrade as you earn.", "আয় বাড়লে আপগ্রেড।")}</span>
+            {tx("Start at ৳0.", "আজ ৳০ দিয়ে শুরু।")} <span className="font-display font-normal text-lime-300 italic">{tx("Upgrade as you earn.", "উপার্জন বাড়লে আপগ্রেড।")}</span>
           </motion.h1>
           <p className="mx-auto mt-4 max-w-lg text-[15.5px] text-white/70">{tx("Learn on the free plan, and add more tools as your business grows.", "ফ্রি প্ল্যানে শিখুন, ব্যবসা বাড়লে আরও টুল নিন।")}</p>
 

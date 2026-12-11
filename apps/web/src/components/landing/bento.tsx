@@ -61,7 +61,7 @@ export function LandingBento() {
           <Tile i={2} href="/marketplace" label={tx("Marketplace", "মার্কেটপ্লেস")} accent="#1d7340" className="md:col-span-6">
             <div className="flex items-center gap-4">
               <Cover hue={150} photo={PHOTOS.onlineSeller} width={320} className="h-20 w-24 shrink-0 rounded-lg" />
-              <p className="text-[19px] font-semibold tracking-tight">{tx("Sell your services to verified buyers.", "যাচাইকৃত ক্রেতার কাছে নিজের সেবা বিক্রি করুন।")}</p>
+              <p className="text-[19px] font-semibold tracking-tight">{tx("Earn by working for verified buyers.", "যাচাইকৃত ক্রেতার কাজ করে উপার্জন করুন।")}</p>
             </div>
           </Tile>
 

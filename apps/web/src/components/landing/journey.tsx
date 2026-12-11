@@ -33,7 +33,7 @@ export function LandingJourney() {
   const stages = [
     { icon: GraduationCap, c: "#3c4aa8", l: tx("Learn", "শিখুন"), e: tx("Join a course", "কোর্সে যোগ দিন") },
     { icon: Lightbulb, c: "#c2364a", l: tx("Build", "গড়ুন"), e: tx("Create your offer", "নিজের অফার বানান") },
-    { icon: Rocket, c: "#1d7340", l: tx("Launch", "চালু"), e: tx("List it for sale", "বিক্রিতে তুলুন") },
+    { icon: Rocket, c: "#1d7340", l: tx("Launch", "চালু"), e: tx("Take it to market", "বাজারে তুলুন") },
     { icon: Banknote, c: "#d98a1c", l: tx("Earn", "আয়"), e: tx("Get paid", "টাকা পান") },
     { icon: LineChart, c: "#7a3670", l: tx("Scale", "বড় হোন"), e: tx("Grow with a mentor", "মেন্টরের সাথে বড় হোন") },
   ];
