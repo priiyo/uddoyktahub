@@ -359,3 +359,16 @@ html[lang="bn"] :is(.tracking-tight, .tracking-tighter, [class*="tracking-[-"]) 
 }
 /* Phones/tablets: the moving spotlight mask and the glow pulse repaint the whole hero every frame. Keep them still. */
 @media (max-width: 1023px) { .spot-dots, .glow-pulse { animation: none !important; } }
+
+/* Course catalogue + marketplace shown inside the workspace (/app/courses, /app/marketplace, /app/sellers).
+   Same components as the public pages; here the app shell already gives width and gutters, and the hero
+   becomes a rounded card (no space reserved for the public floating nav). */
+.hub-in-app .mx-auto.max-w-\[1240px\] { padding-left: 0; padding-right: 0; }
+.hub-in-app .hero-under-nav { padding-top: 0; border-radius: 24px; }
+.hub-in-app .hero-under-nav .mx-auto.max-w-\[1240px\] { padding-left: 1.25rem; padding-right: 1.25rem; }
+.hub-in-app .hero-under-nav > .relative.mx-auto { padding-top: 1.75rem; padding-bottom: 2rem; }
+@media (min-width: 640px) {
+  .hub-in-app .hero-under-nav .mx-auto.max-w-\[1240px\] { padding-left: 2rem; padding-right: 2rem; }
+  .hub-in-app .hero-under-nav > .relative.mx-auto { padding-top: 2.25rem; padding-bottom: 2.5rem; }
+}
+.hub-in-app .hero-under-nav h1 { font-size: clamp(28px, 3.4vw, 42px); }

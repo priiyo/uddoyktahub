@@ -160,7 +160,7 @@ export function Certificates() {
                 </motion.li>
               );
             })}
-            {onTheWay.length === 0 && <li className="text-[13px] text-ink-500">{tx("No course in progress.", "কোনো কোর্স চলছে না।")} <Link href="/programmes" className="font-semibold text-brand-700">{tx("Find one", "কোর্স খুঁজুন")}</Link></li>}
+            {onTheWay.length === 0 && <li className="text-[13px] text-ink-500">{tx("No course in progress.", "কোনো কোর্স চলছে না।")} <Link href="/app/courses" className="font-semibold text-brand-700">{tx("Find one", "কোর্স খুঁজুন")}</Link></li>}
           </ul>
         </Panel>
       </div>

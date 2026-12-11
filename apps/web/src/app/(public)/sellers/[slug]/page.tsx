@@ -7,6 +7,7 @@ import { motion } from "motion/react";
 import { BadgeCheck, Clock, MapPin, Package, Star } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
+import { useHub } from "@/hooks/use-hub";
 import { ListingCard, Cover } from "@/components/shared/cards";
 import { Avatar } from "@/components/ui/avatar";
 import { Card } from "@/components/ui/card";
@@ -16,12 +17,13 @@ import { DISTRICTS_BN } from "@/data/seed/people";
 
 /** P-05 Public seller profile (FR-MKT-001/008). */
 function SellerProfileInner() {
+  const hub = useHub();
   const { slug } = useParams<{ slug: string }>();
   const { tx, L, num, dec, lang, date } = useI18n();
   const st = useApp();
   const u = st.users.find((x) => x.id === `u_${slug}`);
   const ls = st.listings.filter((l) => l.sellerId === u?.id && l.status === "published");
-  if (!u || ls.length === 0) return <div className="mx-auto max-w-xl px-4 py-24"><EmptyState title={tx("Seller not found", "বিক্রেতা পাওয়া যায়নি")} action={<Link href="/marketplace"><Button size="sm">{tx("Marketplace", "মার্কেটপ্লেস")}</Button></Link>} /></div>;
+  if (!u || ls.length === 0) return <div className="mx-auto max-w-xl px-4 py-24"><EmptyState title={tx("Seller not found", "বিক্রেতা পাওয়া যায়নি")} action={<Link href={hub.market}><Button size="sm">{tx("Marketplace", "মার্কেটপ্লেস")}</Button></Link>} /></div>;
   const reviews = st.reviews.filter((r) => r.sellerId === u.id && r.status === "published");
   const rating = ls.reduce((a, l) => a + l.rating * l.reviews, 0) / Math.max(1, ls.reduce((a, l) => a + l.reviews, 0));
   const certs = st.certificates.filter((c) => c.userId === u.id && c.status === "valid");

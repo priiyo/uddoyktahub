@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRight, Search, SlidersHorizontal, Star, X } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
+import { useHub } from "@/hooks/use-hub";
 import { useHydrated, useSession } from "@/hooks/use-session";
 import { coursePct, resumeLesson, isLive } from "@/services/academy";
 import { Cover } from "@/components/shared/cards";
@@ -148,6 +149,7 @@ function Chip({ children, onClear }: { children: React.ReactNode; onClear: () =>
 /* ───────────────────────── Learning path ───────────────────────── */
 
 function LearningPath({ courses }: { courses: Course[] }) {
+  const hub = useHub();
   const { tx, L, num } = useI18n();
   const reduce = useReducedMotion();
   const level = useLevel();
@@ -177,7 +179,7 @@ function LearningPath({ courses }: { courses: Course[] }) {
                 <p className="mx-auto mt-1 max-w-[300px] text-[13.5px] text-ink-600 md:mx-auto">{s.line}</p>
                 <div className="mt-4 grid gap-2 text-left">
                   {s.list.map((c) => (
-                    <Link key={c.id} href={`/programmes/${c.slug}`} className="group flex items-center gap-3 rounded-xl bg-surface p-2 pr-3 ring-1 ring-black/[0.05] transition hover:ring-academy-600/40">
+                    <Link key={c.id} href={`${hub.courses}/${c.slug}`} className="group flex items-center gap-3 rounded-xl bg-surface p-2 pr-3 ring-1 ring-black/[0.05] transition hover:ring-academy-600/40">
                       <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg"><Cover hue={c.hue} photoId={c.id} src={c.cover} width={120} className="h-full w-full" /></span>
                       <span className="min-w-0 flex-1">
                         <span className="line-clamp-1 text-[13.5px] font-semibold text-ink-900">{L(c.title)}</span>
@@ -199,6 +201,7 @@ function LearningPath({ courses }: { courses: Course[] }) {
 /* ───────────────────────── Trainers ───────────────────────── */
 
 function Trainers({ courses, users, cohortsLed }: { courses: Course[]; users: User[]; cohortsLed: (id: string) => number }) {
+  const hub = useHub();
   const { tx, L, num, dec, lang } = useI18n();
   const reduce = useReducedMotion();
   const ids = [...new Set(courses.map((c) => c.trainerId))];
@@ -227,7 +230,7 @@ function Trainers({ courses, users, cohortsLed }: { courses: Course[]; users: Us
                 <div><p className="flex items-center justify-center gap-1 text-[17px] font-semibold text-ink-900 tabular">{avg ? dec(avg) : "–"}<Star className="h-3.5 w-3.5 fill-gold-400 text-gold-400" /></p><p className="text-[11.5px] text-ink-500">{tx("rating", "রেটিং")}</p></div>
               </div>
               <div className="mt-3 flex flex-wrap gap-1.5">
-                {theirs.slice(0, 3).map((c) => <Link key={c.id} href={`/programmes/${c.slug}`} className="line-clamp-1 max-w-full rounded-full bg-academy-50 px-2.5 py-1 text-[11.5px] font-medium text-academy-600 hover:bg-academy-600 hover:text-white">{L(c.title)}</Link>)}
+                {theirs.slice(0, 3).map((c) => <Link key={c.id} href={`${hub.courses}/${c.slug}`} className="line-clamp-1 max-w-full rounded-full bg-academy-50 px-2.5 py-1 text-[11.5px] font-medium text-academy-600 hover:bg-academy-600 hover:text-white">{L(c.title)}</Link>)}
                 {theirs.length > 3 && <span className="rounded-full bg-ink-50 px-2.5 py-1 text-[11.5px] text-ink-500">+{num(theirs.length - 3)}</span>}
               </div>
             </motion.div>

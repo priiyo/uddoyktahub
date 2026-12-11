@@ -9,9 +9,9 @@ export const MODULE_ACCENT: Record<ModuleKey, { text: string; bg: string; bar: s
 };
 
 const PREFIXES: [string, ModuleKey][] = [
-  ["/app/learn", "academy"], ["/app/train", "academy"], ["/app/mentoring", "academy"], ["/app/mentors", "academy"], ["/app/content", "academy"], ["/programmes", "academy"],
+  ["/app/learn", "academy"], ["/app/train", "academy"], ["/app/mentoring", "academy"], ["/app/mentors", "academy"], ["/app/content", "academy"], ["/programmes", "academy"], ["/app/courses", "academy"],
   ["/app/studio", "studio"], ["/app/start", "studio"], ["/app/portfolio", "studio"], ["/app/milestones", "studio"], ["/app/incubation", "studio"],
-  ["/app/sell", "market"], ["/app/buy", "market"], ["/app/orders", "market"], ["/app/sme", "market"], ["/app/checkout", "market"], ["/marketplace", "market"], ["/sellers", "market"],
+  ["/app/sell", "market"], ["/app/buy", "market"], ["/app/orders", "market"], ["/app/sme", "market"], ["/app/checkout", "market"], ["/marketplace", "market"], ["/app/marketplace", "market"], ["/app/sellers", "market"], ["/sellers", "market"],
   ["/app/institution", "inst"], ["/institutions", "inst"],
 ];
 
