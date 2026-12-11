@@ -60,7 +60,7 @@ export function AcademyHero({ q, setQ, cat, setCat, counts, total, next, nextCou
         <div className="min-w-0">
           <p className="text-[13px] font-medium text-white/60">{tx("Academy", "একাডেমি")} <span className="mx-1.5 text-white/25">/</span> {tx(`${total} courses, taught in Bangla first`, `${total}টি কোর্স, বাংলা আগে`)}</p>
           <motion.h1 initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: EASE }} className="mt-4 max-w-[620px] text-[34px] leading-[1.06] font-semibold tracking-[-0.035em] sm:text-[52px]">
-            {tx("From zero to entrepreneur,", "শূন্য থেকে উদ্যোক্তা,")} <span className="font-display font-normal text-lime-300 italic">{tx("in Bangla.", "বাংলায়।")}</span>
+            {tx("From zero to entrepreneur,", "শূন্য থেকে উদ্যোক্তা,")} <span className="font-display font-normal text-lime-300 italic">{tx("all the way to your first income.", "প্রথম উপার্জন পর্যন্ত।")}</span>
           </motion.h1>
           <p className="mt-4 max-w-[520px] text-[15.5px] leading-relaxed text-white/70">{tx("Short lessons, trainer feedback, and an offer ready to earn from by the end.", "ছোট পাঠ, প্রশিক্ষকের মতামত, আর শেষে উপার্জনের জন্য তৈরি অফার।")}</p>
           <form onSubmit={(e) => { e.preventDefault(); onGo(); }} className="mt-7 max-w-xl">
