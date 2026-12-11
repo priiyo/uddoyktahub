@@ -50,7 +50,7 @@ export const paymentIntents = pgTable(
     index('payment_intents_org_id_idx').on(t.orgId),
     check(
       'payment_intents_purpose_check',
-      sql`${t.purpose} in ('order', 'subscription', 'invoice')`,
+      sql`${t.purpose} in ('order', 'subscription', 'invoice', 'cohort')`,
     ),
     check(
       'payment_intents_status_check',

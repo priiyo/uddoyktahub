@@ -22,12 +22,12 @@ import {
 } from '@nestjs/common';
 import { ApiBody, ApiHeader, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { PaymentIntentRequestSchema, PspCallbackSchema, RefundDecisionSchema, SimulatePaymentSchema } from '@uddoyktahub/contracts';
-import { and, asc, desc, eq, inArray, ne } from 'drizzle-orm';
+import { and, asc, count, desc, eq, inArray, ne } from 'drizzle-orm';
 import type { z } from 'zod';
 import { openapi, ZodPipe } from '../common/zod.pipe.js';
 import { loadEnv } from '../config/env.js';
 import { DB, type Database } from '../db/database.module.js';
-import { disputes, entrepreneurProfiles, feeSchedules, ledgerEntries, milestoneEvents, orderStatusHistory, orders, paymentIntents, pspCallbackEvents, refunds, subscriptions } from '../db/schema/index.js';
+import { cohorts, disputes, enrolments, entrepreneurProfiles, feeSchedules, ledgerEntries, milestoneEvents, orderStatusHistory, orders, paymentIntents, pspCallbackEvents, refunds, subscriptions } from '../db/schema/index.js';
 import { AuthGuard, RequireRoles, type AuthContext, type AuthedRequest } from '../iam/auth.guard.js';
 import { MarketPolicy, money, responseDue, toNum } from './policy.js';
 
@@ -85,12 +85,22 @@ export class PaymentsService {
     return this.intentView(row);
   }
 
+  /** Payment intent for a paid open batch (FR-LMS-006); the amount is the cohort's fee, read on the server. */
+  async cohortIntent(enrolment: typeof enrolments.$inferSelect, cohort: typeof cohorts.$inferSelect, feeBdt: number) {
+    const [row] = await this.db
+      .insert(paymentIntents)
+      .values({ orgId: cohort.orgId, payerUserId: enrolment.userId, purpose: 'cohort', purposeId: enrolment.id, amountBdt: money(feeBdt), psp: this.env.PSP_PROVIDER, status: 'pending', idempotencyKey: `coh_${enrolment.id}_${randomUUID()}` })
+      .returning();
+    return this.intentView(row);
+  }
+
   intentView(p: typeof paymentIntents.$inferSelect) {
     return {
       id: p.id,
       purpose: p.purpose,
       orderId: p.purpose === 'order' ? p.purposeId : undefined,
       subscriptionId: p.purpose === 'subscription' ? p.purposeId : undefined,
+      enrolmentId: p.purpose === 'cohort' ? p.purposeId : undefined,
       amountBdt: toNum(p.amountBdt),
       currency: p.currency,
       psp: p.psp,
@@ -165,6 +175,7 @@ export class PaymentsService {
     const result = await this.db.transaction(async (tx) => {
       await tx.update(paymentIntents).set({ status: 'paid', pspReference: parsed.pspReference }).where(eq(paymentIntents.id, p.id));
       if (p.purpose === 'subscription') return this.activateSubscription(tx, p, parsed.pspReference);
+      if (p.purpose === 'cohort') return this.confirmBatchSeat(tx, p, parsed.pspReference);
       const [order] = await tx.select().from(orders).where(eq(orders.id, p.purposeId!));
       if (!order || order.status !== 'pending_payment') {
         // Paid after the order was cancelled: money came in but the order cannot go ahead, so Finance gets a refund request.
@@ -208,6 +219,36 @@ export class PaymentsService {
       .update(subscriptions)
       .set({ status: 'cancelled', cancelAt: new Date() })
       .where(and(eq(subscriptions.subscriberUserId, sub.subscriberUserId!), ne(subscriptions.id, sub.id), inArray(subscriptions.status, ['active', 'grace'])));
+    return 'paid';
+  }
+
+  /**
+   * Batch fee paid (FR-LMS-006/007, BR-008): the seat is confirmed only now. Capacity is checked again under a row
+   * lock; if the batch filled up or closed meanwhile, the learner is not enrolled and Finance gets a refund request.
+   * Who keeps the fee (platform vs venue partner) is not decided, so it is recorded as one platform line (SAMPLE).
+   */
+  private async confirmBatchSeat(tx: Tx, p: typeof paymentIntents.$inferSelect, ref: string) {
+    await tx.insert(ledgerEntries).values([
+      { orgId: p.orgId, entryType: 'payment_captured', paymentIntentId: p.id, amountBdt: p.amountBdt, direction: 'debit', reference: ref },
+      { orgId: p.orgId, entryType: 'platform_fee', paymentIntentId: p.id, amountBdt: p.amountBdt, direction: 'credit', reference: 'batch fee (split with venue partner not decided)' },
+    ]);
+    const [enr] = await tx.select().from(enrolments).where(eq(enrolments.id, p.purposeId!));
+    const [cohort] = enr?.cohortId ? await tx.select().from(cohorts).where(eq(cohorts.id, enr.cohortId)).for('update') : [];
+    const refund = async (why: string, result: string) => {
+      await this.requestRefund(tx, p, Number(p.amountBdt), why, null);
+      return result;
+    };
+    if (!enr || !cohort || enr.status !== 'pending_payment') return refund('Payment arrived for an enrolment that is no longer waiting for payment', 'paid_enrolment_closed_refund_requested');
+    const [{ taken }] = await tx
+      .select({ taken: count() })
+      .from(enrolments)
+      .where(and(eq(enrolments.cohortId, cohort.id), inArray(enrolments.status, ['invited', 'enrolled', 'completed'])));
+    const closed = !['open', 'running'].includes(cohort.status ?? '') || (cohort.enrolClosesAt && new Date() > cohort.enrolClosesAt);
+    if (closed || taken >= (cohort.seats ?? 0)) {
+      await tx.update(enrolments).set({ status: 'withdrawn', updatedAt: new Date() }).where(eq(enrolments.id, enr.id));
+      return refund('The batch filled up or closed before the payment arrived', 'paid_batch_full_refund_requested');
+    }
+    await tx.update(enrolments).set({ status: 'enrolled', updatedAt: new Date() }).where(eq(enrolments.id, enr.id));
     return 'paid';
   }
 

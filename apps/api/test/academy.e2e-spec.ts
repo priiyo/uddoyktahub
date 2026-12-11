@@ -7,7 +7,7 @@ import { AppModule } from '../src/app.module.js';
 import { loadEnv } from '../src/config/env.js';
 import { DB, type Database } from '../src/db/database.module.js';
 import { runMigrations } from '../src/db/migrate.js';
-import { auditEvents } from '../src/db/schema/index.js';
+import { auditEvents, enrolments } from '../src/db/schema/index.js';
 import { seedDemo, seedReference } from '../src/db/seed/seed.js';
 import { DevSmsSender, SMS_SENDER } from '../src/iam/sms.js';
 import { configureApp } from '../src/setup.js';
@@ -200,6 +200,52 @@ describe.skipIf(!env.DATABASE_URL)('Academy: courses, cohorts, enrolment, progre
       .orderBy(desc(auditEvents.createdAt))
       .limit(1);
     expect(JSON.stringify(override.after)).toContain('Sponsor added one seat');
+  });
+
+  it('offline batch: venue required, public list shows it, seat confirmed only by the verified payment callback (FR-LMS-003/006/007, BR-008)', async () => {
+    await use(nusrat, 'INS', 'Jamuna');
+    const prog = await http().post('/api/v1/programmes').set('Cookie', nusrat.cookie).send({ name: 'Offline programme' }).expect(201);
+    await http().post(`/api/v1/programmes/${prog.body.id}/approve`).set('Cookie', admin.cookie).expect(200);
+    const base = { programmeId: prog.body.id, courseId, name: 'Test offline batch', seats: 1, startsOn: day(5), endsOn: day(30), enrolOpensAt: iso(-1), enrolClosesAt: iso(4), eligibility: { selfEnrol: true } };
+    await http().post('/api/v1/cohorts').set('Cookie', nusrat.cookie).send({ ...base, deliveryMode: 'offline' }).expect(400); // no venue
+    await http().post('/api/v1/cohorts').set('Cookie', nusrat.cookie).send({ ...base, eligibility: { selfEnrol: false }, feeBdt: 500 }).expect(400); // fee needs self-enrol
+    const made = await http()
+      .post('/api/v1/cohorts')
+      .set('Cookie', nusrat.cookie)
+      .send({ ...base, deliveryMode: 'offline', venue: 'Partner room, Dhanmondi', district: 'Dhaka', feeBdt: 1800 })
+      .expect(201);
+    expect(made.body).toMatchObject({ deliveryMode: 'offline', venue: 'Partner room, Dhanmondi', district: 'Dhaka', feeBdt: 1800 });
+    const batchId = made.body.id;
+
+    const open = await http().get(`/api/v1/batches?courseId=${courseId}&deliveryMode=offline`).expect(200);
+    expect(open.body.items.find((b: { id: string }) => b.id === batchId)).toMatchObject({ seatsLeft: 1, feeBdt: 1800, district: 'Dhaka' });
+
+    // Self-enrolment waits for payment; the seat is not taken yet.
+    const l1 = await newLearner();
+    const e1 = await http().post(`/api/v1/cohorts/${batchId}/enrolments`).set('Cookie', l1.cookie).send({ source: 'self' }).expect(201);
+    expect(e1.body).toMatchObject({ status: 'pending_payment', payment: { purpose: 'cohort', amountBdt: 1800, enrolmentId: e1.body.id } });
+    const l2 = await newLearner();
+    const e2 = await http().post(`/api/v1/cohorts/${batchId}/enrolments`).set('Cookie', l2.cookie).send({ source: 'self' }).expect(201);
+
+    // A failed payment does not enrol; a verified paid callback does.
+    await http().post(`/api/v1/payments/intents/${e1.body.payment.id}/simulate`).set('Cookie', l1.cookie).send({ outcome: 'failed' }).expect(200);
+    const [still] = await db.select().from(enrolments).where(eq(enrolments.id, e1.body.id));
+    expect(still.status).toBe('pending_payment');
+    const retry = await http().post(`/api/v1/cohorts/${batchId}/enrolments`).set('Cookie', l1.cookie).send({ source: 'self' }).expect(201);
+    expect(retry.body.payment.id).not.toBe(e1.body.payment.id);
+    const paid = await http().post(`/api/v1/payments/intents/${retry.body.payment.id}/simulate`).set('Cookie', l1.cookie).send({ outcome: 'paid' }).expect(200);
+    expect(paid.body.result).toBe('paid');
+    const [ok] = await db.select().from(enrolments).where(eq(enrolments.id, e1.body.id));
+    expect(ok.status).toBe('enrolled');
+
+    // The batch is now full: the second learner's late payment is refunded, not enrolled.
+    const late = await http().post(`/api/v1/payments/intents/${e2.body.payment.id}/simulate`).set('Cookie', l2.cookie).send({ outcome: 'paid' }).expect(200);
+    expect(late.body.result).toBe('paid_batch_full_refund_requested');
+    const [out] = await db.select().from(enrolments).where(eq(enrolments.id, e2.body.id));
+    expect(out.status).toBe('withdrawn');
+    const after = await http().get(`/api/v1/batches?courseId=${courseId}`).expect(200);
+    expect(after.body.items.find((b: { id: string }) => b.id === batchId).seatsLeft).toBe(0);
+    await http().post(`/api/v1/cohorts/${batchId}/enrolments`).set('Cookie', (await newLearner()).cookie).send({ source: 'self' }).expect(422); // full
   });
 
   it('attendance: assigned trainer records; changing a record needs a reason and keeps the old value (EP-049, FR-LMS-008)', async () => {

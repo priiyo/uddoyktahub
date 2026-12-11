@@ -99,6 +99,35 @@ export async function seedDemoAcademy(db: Database, orgIds: Map<string, string>)
       })
       .returning();
     await tx.insert(cohortStaff).values({ orgId: jamuna, cohortId: cohort.id, userId: tanvir, role: 'trainer' });
+    // Open offline batches (FR-LMS-003/006/007): anyone books a seat at the batch fee. Venues, dates, seats and fees
+    // are SAMPLE values; venues are partner rooms, not platform-owned centres (SRS 2.6).
+    const offline = [
+      { name: 'Dhaka Offline Batch 1 (DEMO)', venue: 'Partner training room, Dhanmondi', district: 'Dhaka', seats: 40, startIn: 18, fee: '1800.00' },
+      { name: 'Chattogram Offline Batch 1 (DEMO)', venue: 'Partner training room, Agrabad', district: 'Chattogram', seats: 30, startIn: 25, fee: '1800.00' },
+    ];
+    for (const b of offline) {
+      const [batch] = await tx
+        .insert(cohorts)
+        .values({
+          orgId: jamuna,
+          programmeId: programme.id,
+          courseVersionId: version.id,
+          name: b.name,
+          seats: b.seats,
+          startsOn: new Date(now + b.startIn * DAY).toISOString().slice(0, 10),
+          endsOn: new Date(now + (b.startIn + 45) * DAY).toISOString().slice(0, 10),
+          enrolOpensAt: new Date(now - 7 * DAY),
+          enrolClosesAt: new Date(now + (b.startIn - 1) * DAY),
+          eligibility: { selfEnrol: true },
+          deliveryMode: 'offline',
+          venue: b.venue,
+          district: b.district,
+          feeBdt: b.fee,
+          status: 'open',
+        })
+        .returning();
+      await tx.insert(cohortStaff).values({ orgId: jamuna, cohortId: batch.id, userId: tanvir, role: 'trainer' });
+    }
     const [exists] = await tx.select({ id: enrolments.id }).from(enrolments).where(and(eq(enrolments.cohortId, cohort.id), eq(enrolments.userId, rahima)));
     if (!exists) await tx.insert(enrolments).values({ orgId: jamuna, cohortId: cohort.id, userId: rahima, source: 'nomination', status: 'enrolled' });
   });

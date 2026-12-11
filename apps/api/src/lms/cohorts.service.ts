@@ -1,6 +1,6 @@
 import { ConflictException, ForbiddenException, Inject, Injectable, NotFoundException, UnprocessableEntityException } from '@nestjs/common';
-import type { AttendanceRequestSchema, CohortStaffRequestSchema, CreateCohortRequestSchema, EnrolRequestSchema } from '@uddoyktahub/contracts';
-import { and, asc, count, desc, eq, inArray } from 'drizzle-orm';
+import type { AttendanceRequestSchema, CohortStaffRequestSchema, CreateCohortRequestSchema, EnrolRequestSchema, OpenBatchesQuerySchema } from '@uddoyktahub/contracts';
+import { and, asc, count, desc, eq, gt, inArray, isNull, or, sql } from 'drizzle-orm';
 import type { z } from 'zod';
 import { DB, type Database } from '../db/database.module.js';
 import {
@@ -21,6 +21,7 @@ import { AccessService } from '../iam/access.service.js';
 import { AuditService } from '../iam/audit.service.js';
 import type { AuthContext } from '../iam/auth.guard.js';
 import { maskPhone, normalizeBdMobile } from '../iam/phone.js';
+import { PaymentsService } from '../market/payments.js';
 import { lessonIds } from './structure.js';
 
 type Cohort = typeof cohorts.$inferSelect;
@@ -35,6 +36,7 @@ export class CohortsService {
     @Inject(DB) private readonly db: Database,
     private readonly access: AccessService,
     private readonly audit: AuditService,
+    private readonly payments: PaymentsService,
   ) {}
 
   /** EP-043: against an approved programme of the institution, on a published course version. */
@@ -70,11 +72,64 @@ export class CohortsService {
         enrolOpensAt: new Date(body.enrolOpensAt),
         enrolClosesAt: new Date(body.enrolClosesAt),
         eligibility: body.eligibility,
+        deliveryMode: body.deliveryMode,
+        venue: body.deliveryMode === 'online' ? null : body.venue,
+        district: body.deliveryMode === 'online' ? null : body.district,
+        feeBdt: body.feeBdt ? body.feeBdt.toFixed(2) : null,
         status: 'open',
       })
       .returning();
     await this.log(auth, 'cohort.created', row.id, orgId, { ...body, courseVersion: version.version }, ip);
     return this.view(row);
+  }
+
+  /**
+   * Public list of batches anyone can book now (FR-LMS-006/007): self-enrolment on, cohort open or running and the
+   * enrolment window not closed. Seats left count invited, enrolled and completed learners.
+   */
+  async openBatches(q: z.infer<typeof OpenBatchesQuerySchema>) {
+    const now = new Date();
+    const rows = await this.db
+      .select({ c: cohorts, courseId: courses.id, titleEn: courses.titleEn, titleBn: courses.titleBn })
+      .from(cohorts)
+      .innerJoin(courseVersions, eq(courseVersions.id, cohorts.courseVersionId))
+      .innerJoin(courses, eq(courses.id, courseVersions.courseId))
+      .where(
+        and(
+          inArray(cohorts.status, ENROLLABLE),
+          sql`(${cohorts.eligibility} ->> 'selfEnrol')::boolean is true`,
+          or(isNull(cohorts.enrolClosesAt), gt(cohorts.enrolClosesAt, now)),
+          q.courseId ? eq(courses.id, q.courseId) : undefined,
+          q.deliveryMode ? eq(cohorts.deliveryMode, q.deliveryMode) : undefined,
+        ),
+      )
+      .orderBy(asc(cohorts.startsOn));
+    const ids = rows.map((r) => r.c.id);
+    const taken = ids.length
+      ? await this.db
+          .select({ cohortId: enrolments.cohortId, n: count() })
+          .from(enrolments)
+          .where(and(inArray(enrolments.cohortId, ids), inArray(enrolments.status, SEAT_STATUSES)))
+          .groupBy(enrolments.cohortId)
+      : [];
+    return {
+      items: rows.map(({ c, courseId, titleEn, titleBn }) => {
+        const n = taken.find((t) => t.cohortId === c.id)?.n ?? 0;
+        return {
+          id: c.id,
+          name: c.name,
+          course: { id: courseId, titleEn, titleBn },
+          deliveryMode: c.deliveryMode,
+          venue: c.venue,
+          district: c.district,
+          startsOn: c.startsOn,
+          endsOn: c.endsOn,
+          seats: c.seats,
+          seatsLeft: Math.max(0, (c.seats ?? 0) - n),
+          feeBdt: c.feeBdt === null ? null : Number(c.feeBdt),
+        };
+      }),
+    };
   }
 
   /** EP-044 (FR-LMS-014): totals are computed from the cohort's own records, so they reconcile. */
@@ -217,11 +272,16 @@ export class CohortsService {
       const now = new Date();
       const inWindow = (!cohort.enrolOpensAt || now >= cohort.enrolOpensAt) && (!cohort.enrolClosesAt || now <= cohort.enrolClosesAt);
 
+      const fee = Number(cohort.feeBdt ?? 0);
       if (existing) {
+        if (isSelf && existing.status === 'pending_payment') {
+          if (cohort.enrolClosesAt && now > cohort.enrolClosesAt) throw new UnprocessableEntityException('The enrolment window has closed');
+          return { row: existing, action: 'enrolment.payment_retried', overrides: [] as string[], fee };
+        }
         if (isSelf && existing.status === 'invited') {
           if (cohort.enrolClosesAt && now > cohort.enrolClosesAt) throw new UnprocessableEntityException('The enrolment window has closed; ask the institution');
           const [row] = await tx.update(enrolments).set({ status: 'enrolled', updatedAt: now }).where(eq(enrolments.id, existing.id)).returning();
-          return { row, action: 'enrolment.invitation_accepted', overrides: [] as string[] };
+          return { row, action: 'enrolment.invitation_accepted', overrides: [] as string[], fee: 0 };
         }
         throw new ConflictException('Already in this cohort');
       }
@@ -241,14 +301,17 @@ export class CohortsService {
           `Blocked by ${blocks.join(' and ')}. ${isSelf ? 'Ask the institution to enrol you.' : 'An institution admin can override with a reason.'}`,
         );
       }
+      // A paid open batch (FR-LMS-006): the seat is confirmed only by a verified gateway callback (BR-008).
+      const paid = isSelf && fee > 0;
       const [row] = await tx
         .insert(enrolments)
-        .values({ orgId: cohort.orgId, cohortId: id, userId: learnerId, source: body.source, status: body.source === 'invitation' ? 'invited' : 'enrolled' })
+        .values({ orgId: cohort.orgId, cohortId: id, userId: learnerId, source: body.source, status: paid ? 'pending_payment' : body.source === 'invitation' ? 'invited' : 'enrolled' })
         .returning();
-      return { row, action: `enrolment.${body.source}`, overrides: blocks };
+      return { row, action: paid ? 'enrolment.payment_pending' : `enrolment.${body.source}`, overrides: blocks, fee: paid ? fee : 0 };
     });
+    const payment = outcome.row.status === 'pending_payment' ? await this.payments.cohortIntent(outcome.row, cohortRow, outcome.fee) : undefined;
     await this.log(auth, outcome.action, id, cohortRow.orgId, { enrolmentId: outcome.row.id, learnerId, status: outcome.row.status, overrides: outcome.overrides, overrideReason: body.overrideReason ?? null }, ip);
-    return { id: outcome.row.id, cohortId: id, userId: learnerId, source: outcome.row.source, status: outcome.row.status, overridden: outcome.overrides };
+    return { id: outcome.row.id, cohortId: id, userId: learnerId, source: outcome.row.source, status: outcome.row.status, overridden: outcome.overrides, payment };
   }
 
   /** EP-049 (FR-LMS-008): assigned staff or the institution; changes keep the old value, actor, time and reason. */
@@ -346,6 +409,10 @@ export class CohortsService {
       enrolOpensAt: c.enrolOpensAt?.toISOString() ?? null,
       enrolClosesAt: c.enrolClosesAt?.toISOString() ?? null,
       eligibility: c.eligibility,
+      deliveryMode: c.deliveryMode,
+      venue: c.venue,
+      district: c.district,
+      feeBdt: c.feeBdt === null ? null : Number(c.feeBdt),
       status: c.status,
     };
   }

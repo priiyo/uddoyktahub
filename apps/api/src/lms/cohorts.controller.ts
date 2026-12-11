@@ -1,10 +1,23 @@
-import { Body, Controller, Get, Param, ParseUUIDPipe, Post, Put, Req, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Param, ParseUUIDPipe, Post, Put, Query, Req, UseGuards } from '@nestjs/common';
 import { ApiBody, ApiOperation, ApiTags } from '@nestjs/swagger';
-import { AttendanceRequestSchema, CohortStaffRequestSchema, CreateCohortRequestSchema, EnrolRequestSchema } from '@uddoyktahub/contracts';
+import { AttendanceRequestSchema, CohortStaffRequestSchema, CreateCohortRequestSchema, EnrolRequestSchema, OpenBatchesQuerySchema } from '@uddoyktahub/contracts';
 import type { z } from 'zod';
 import { openapi, ZodPipe } from '../common/zod.pipe.js';
 import { AuthGuard, RequireRoles, type AuthedRequest } from '../iam/auth.guard.js';
 import { CohortsService } from './cohorts.service.js';
+
+/** Public: batches anyone can book now, with delivery mode, venue, district, seats left and fee (FR-LMS-003/006/007). */
+@ApiTags('academy: cohorts')
+@Controller('batches')
+export class BatchesController {
+  constructor(private readonly cohorts: CohortsService) {}
+
+  @Get()
+  @ApiOperation({ summary: 'Open batches (online, offline, hybrid) that take self-enrolment now' })
+  list(@Query(new ZodPipe(OpenBatchesQuerySchema)) q: z.infer<typeof OpenBatchesQuerySchema>) {
+    return this.cohorts.openBatches(q);
+  }
+}
 
 /** EP-043..046, EP-049: cohorts, staff, enrolment and attendance. */
 @ApiTags('academy: cohorts')
@@ -38,7 +51,7 @@ export class CohortsController {
 
   @Post(':id/enrolments')
   @RequireRoles('INS', 'ENT')
-  @ApiOperation({ summary: 'Nominate / invite (institution) or self-enrol / accept invitation (learner) (EP-046, FR-LMS-006/007)' })
+  @ApiOperation({ summary: 'Nominate / invite (institution) or self-enrol / accept invitation (learner) (EP-046, FR-LMS-006/007). A paid open batch returns a payment intent; the seat is confirmed by the verified gateway callback' })
   @ApiBody({ schema: openapi(EnrolRequestSchema) })
   enrol(@Req() req: AuthedRequest, @Param('id', new ParseUUIDPipe()) id: string, @Body(new ZodPipe(EnrolRequestSchema)) body: z.infer<typeof EnrolRequestSchema>) {
     return this.cohorts.enrol(req.auth, id, body, req.ip);

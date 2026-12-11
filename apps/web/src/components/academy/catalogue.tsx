@@ -17,7 +17,8 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { Course, User } from "@/data/types";
 import { AcademyHero, CatalogueCard, ContinueCard, EASE, RunningCohortCard, useCats, useLevel } from "./catalogue-parts";
-import { cohortHeadcount } from "@/lib/cohort";
+import { cohortHeadcount, cohortMode, openBatchBlock } from "@/lib/cohort";
+import { OfflineBatchCard } from "./cohort-mode";
 
 /** P-02 public course & programme catalogue (FR-LMS-001/002). */
 export function Catalogue() {
@@ -59,6 +60,7 @@ export function Catalogue() {
   const nextCourse = next && st.courses.find((c) => c.id === next.courseId);
   const seatsOf = (id: string) => { const h = st.cohorts.find((x) => x.id === id); return h ? cohortHeadcount(h, st.enrollments) : 0; };
   const running = byStart.filter((h) => h.status === "running").slice(0, 3);
+  const offline = byStart.filter((h) => h.open && cohortMode(h) !== "online" && !openBatchBlock(h, st.enrollments));
 
   const mine = hydrated && user ? st.enrollments.filter((e) => e.userId === user.id && e.status === "active").slice(0, 3) : [];
 
@@ -78,6 +80,15 @@ export function Catalogue() {
               const next = resumeLesson(c, e.completedLessons);
               return <ContinueCard key={e.id} c={c} i={i} pct={coursePct(c, e.completedLessons)} nextTitle={L(next.title)} href={`/app/learn/${c.id}/${next.id}`} />;
             })}
+          </div>
+        </section>
+      )}
+
+      {offline.length > 0 && (
+        <section className="mx-auto mt-14 max-w-[1240px] px-4 sm:px-6">
+          <h2 className="text-[26px] font-semibold tracking-[-0.02em] text-ink-900 sm:text-[34px]">{tx("Offline batches", "অফলাইন ব্যাচ")}</h2>
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {offline.map((h) => <OfflineBatchCard key={h.id} c={h} course={st.courses.find((c) => c.id === h.courseId)!} seats={seatsOf(h.id)} />)}
           </div>
         </section>
       )}
