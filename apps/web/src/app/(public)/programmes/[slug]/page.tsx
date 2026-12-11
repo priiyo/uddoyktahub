@@ -20,7 +20,8 @@ import { PaymentSimulator } from "@/components/shared/payment-simulator";
 import { toast } from "@/components/ui/toast";
 import { enrol, lessonsOf, recordCoursePayment, resumeLesson } from "@/services/academy";
 import { cn } from "@/lib/utils";
-import { cohortHeadcount } from "@/lib/cohort";
+import { cohortHeadcount, openBatchBlock } from "@/lib/cohort";
+import { CohortModeTag, useVenue } from "@/components/academy/cohort-mode";
 
 const KIND_ICON = { video: PlayCircle, reading: BookOpen, quiz: FileQuestion, assignment: PenLine, live: Radio };
 
@@ -36,6 +37,7 @@ function CourseDetailInner() {
   const [mode, setMode] = useState<string>("self");
   const [paying, setPaying] = useState(false);
   const [busy, setBusy] = useState(false);
+  const venue = useVenue();
   if (!c) return <div className="mx-auto max-w-3xl px-4 py-20"><EmptyState kind="search" title={tx("Course not found", "কোর্স পাওয়া যায়নি")} action={<Link href="/programmes"><Button>{tx("Back to catalogue", "ক্যাটালগে ফিরুন")}</Button></Link>} /></div>;
   const trainer = st.users.find((u) => u.id === c.trainerId);
   const lessons = lessonsOf(c);
@@ -48,7 +50,8 @@ function CourseDetailInner() {
   async function go() {
     if (!user) return router.push(`/login?next=/programmes/${c!.slug}`);
     if (role !== "ENT") return toast.info(tx("Switch to your Entrepreneur / learner workspace to enrol", "ভর্তি হতে উদ্যোক্তা / শিক্ষার্থী ওয়ার্কস্পেসে যান"));
-    if (mode === "self" && c!.price > 0) return setPaying(true);
+    const picked = st.cohorts.find((h) => h.id === mode);
+    if ((mode === "self" || picked?.open) && c!.price > 0) return setPaying(true);
     setBusy(true);
     const e = await enrol(user.id, c!.id, mode === "self" ? undefined : mode);
     setBusy(false);
@@ -139,11 +142,11 @@ function CourseDetailInner() {
               const seats = cohortHeadcount(h, st.enrollments);
               return (
                 <Card key={h.id} className="p-4">
-                  <div className="flex items-start justify-between gap-3"><p className="text-[14px] font-semibold">{L(h.name)}</p><span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-700">{h.status === "running" ? tx("Running now", "এখন চলছে") : tx("Upcoming", "আসন্ন")}</span></div>
-                  <p className="mt-1 text-[12.5px] text-ink-500">{L(org.name)}</p>
+                  <div className="flex items-start justify-between gap-3"><p className="text-[14px] font-semibold">{L(h.name)}</p><CohortModeTag c={h} className="shrink-0" /></div>
+                  <p className="mt-1 text-[12.5px] text-ink-500">{h.status === "running" ? tx("Running now", "এখন চলছে") : tx("Upcoming", "আসন্ন")} · {h.open ? tx("Open to all", "সবার জন্য খোলা") : L(org.name)}</p>
                   <div className="mt-3 space-y-1.5 text-[12.5px] text-ink-600">
                     <p className="flex items-center gap-2"><CalendarDays className="h-3.5 w-3.5" />{date(h.startDate)} – {date(h.endDate)} · {L(h.schedule)}</p>
-                    <p className="flex items-center gap-2"><MapPin className="h-3.5 w-3.5" />{L(h.venue)}</p>
+                    <p className="flex items-center gap-2"><MapPin className="h-3.5 w-3.5 shrink-0" />{venue(h)}</p>
                     <p className="flex items-center gap-2"><Users className="h-3.5 w-3.5" />{num(seats)}/{num(h.capacity)} {tx("seats taken", "আসন পূর্ণ")}</p>
                   </div>
                 </Card>
@@ -156,7 +159,7 @@ function CourseDetailInner() {
       <Dialog open={dlg} onOpenChange={(v) => { setDlg(v); if (!v) setPaying(false); }} title={paying ? tx("Pay for course", "কোর্সের ফি পরিশোধ") : tx("How would you like to join?", "কীভাবে যোগ দিতে চান?")} description={L(c.title)}>
         {paying ? (
           <PaymentSimulator amount={c.price} onCancel={() => setPaying(false)} onResult={async (m, o) => {
-            await recordCoursePayment(user!.id, c.id, m, o);
+            await recordCoursePayment(user!.id, c.id, m, o, mode === "self" ? undefined : mode);
             if (o === "succeeded") { toast.success(tx("Enrolled after verified payment", "যাচাইকৃত পেমেন্টের পর ভর্তি সম্পন্ন"), undefined, true); setTimeout(() => router.push(`/app/learn/${c.id}/${lessons[0].id}`), 900); }
           }} />
         ) : (
@@ -164,11 +167,15 @@ function CourseDetailInner() {
             <RadioCards name="mode" value={mode} onChange={setMode} columns={1} options={[
               { value: "self", label: tx("Self-paced", "নিজের গতিতে"), description: c.price ? `${bdt(c.price)} · ${tx("pay once, learn any time", "একবার পরিশোধ, যেকোনো সময় শিখুন")}` : tx("Free", "বিনামূল্যে") },
               ...cohorts.map((h) => {
+                if (h.open) {
+                  const block = openBatchBlock(h, st.enrollments);
+                  return { value: h.id, label: <span className="inline-flex flex-wrap items-center gap-1.5">{L(h.name)}<CohortModeTag c={h} /></span>, description: block === "full" ? tx("Batch full", "ব্যাচ পূর্ণ") : block === "closed" ? tx("Enrolment closed", "ভর্তি বন্ধ") : `${c.price ? bdt(c.price) : tx("Free", "বিনামূল্যে")} · ${date(h.startDate)} · ${venue(h)}`, disabled: !!block };
+                }
                 const eligible = myOrgs.includes(h.orgId);
                 return { value: h.id, label: `${L(h.name)} · ${tx("sponsored", "স্পনসরকৃত")}`, description: eligible ? tx(`No charge · ${L(st.orgs.find((o) => o.id === h.orgId)!.name)} programme member`, `কোনো ফি নেই · ${L(st.orgs.find((o) => o.id === h.orgId)!.name)} কর্মসূচির সদস্য`) : tx("Only for members of the sponsoring organization", "শুধু স্পনসর প্রতিষ্ঠানের সদস্যদের জন্য"), disabled: !eligible };
               }),
             ]} />
-            <Button size="lg" className="w-full" loading={busy} onClick={go}>{mode === "self" && c.price ? tx("Continue to payment", "পেমেন্টে যান") : tx("Confirm enrolment", "ভর্তি নিশ্চিত করুন")}</Button>
+            <Button size="lg" className="w-full" loading={busy} onClick={go}>{(mode === "self" || cohorts.find((h) => h.id === mode)?.open) && c.price ? tx("Continue to payment", "পেমেন্টে যান") : tx("Confirm enrolment", "ভর্তি নিশ্চিত করুন")}</Button>
           </div>
         )}
       </Dialog>

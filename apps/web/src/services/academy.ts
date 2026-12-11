@@ -108,16 +108,17 @@ export function gradeSubmission(id: string, score: number, feedback: string, ret
 }
 
 /** Paid self-paced enrolment: a payment record is created and becomes "succeeded" only through the simulated verified callback. */
-export async function recordCoursePayment(userId: string, courseId: string, method: "bkash" | "nagad" | "card" | "bank" | "rocket", outcome: "succeeded" | "failed" | "cancelled") {
+export async function recordCoursePayment(userId: string, courseId: string, method: "bkash" | "nagad" | "card" | "bank" | "rocket", outcome: "succeeded" | "failed" | "cancelled", cohortId?: string) {
   const st = useApp.getState();
   const c = st.courses.find((x) => x.id === courseId)!;
+  const cohort = cohortId ? st.cohorts.find((x) => x.id === cohortId) : undefined;
   const orgId = st.memberships.find((m) => m.userId === userId)?.orgId ?? "o_platform";
   const invId = uid("inv");
   const invCode = nextCode("INV", st.invoices);
-  st.add("invoices", { id: invId, code: invCode, orgId, userId, kind: "cohort", description: { en: `Course: ${c.title.en}`, bn: `কোর্স: ${c.title.bn}` }, amount: c.price, vat: Math.round(c.price * 0.15), status: outcome === "succeeded" ? "paid" : "issued", issuedAt: new Date().toISOString(), dueAt: new Date(Date.now() + 7 * 864e5).toISOString() });
+  st.add("invoices", { id: invId, code: invCode, orgId, userId, kind: "cohort", description: cohort ? { en: `Course: ${c.title.en} · ${cohort.name.en}`, bn: `কোর্স: ${c.title.bn} · ${cohort.name.bn}` } : { en: `Course: ${c.title.en}`, bn: `কোর্স: ${c.title.bn}` }, amount: c.price, vat: Math.round(c.price * 0.15), status: outcome === "succeeded" ? "paid" : "issued", issuedAt: new Date().toISOString(), dueAt: new Date(Date.now() + 7 * 864e5).toISOString() });
   st.add("payments", { id: uid("pay"), code: nextCode("PAY", st.payments), invoiceId: invId, payerId: userId, amount: c.price, fee: 0, method, status: outcome === "cancelled" ? "cancelled" : outcome, createdAt: new Date().toISOString(), callbacks: [{ at: new Date().toISOString(), event: `payment.${outcome}`, verified: true }], pspRef: `DEMO-PSP-${Math.floor(Math.random() * 1e6)}`, reconciled: false });
   audit(`payment.${outcome}`, "invoice", invCode, { detail: `course ${courseId} via ${method}` });
-  if (outcome === "succeeded") await enrol(userId, courseId);
+  if (outcome === "succeeded") await enrol(userId, courseId, cohortId);
 }
 
 export function attendanceRate(att: Record<string, string>) {

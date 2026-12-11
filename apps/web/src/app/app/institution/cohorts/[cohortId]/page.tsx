@@ -4,6 +4,7 @@ import { useParams } from "next/navigation";
 import { Award, BadgeCheck, CalendarCheck, Store, Users } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
+import { CohortModeTag, useVenue } from "@/components/academy/cohort-mode";
 import { PageHeader, KeyValue } from "@/components/shared/page-header";
 import { StatCard } from "@/components/shared/stat";
 import { Stagger } from "@/components/shared/motion";
@@ -23,6 +24,7 @@ import { cohortHeadcount } from "@/lib/cohort";
 export default function CohortOverview() {
   const { cohortId } = useParams<{ cohortId: string }>();
   const { tx, L, num, pct, date } = useI18n();
+  const venue = useVenue();
   const st = useApp();
   const { user, role, session } = useSession();
   const who = { userId: user?.id, role, orgId: session.orgId };
@@ -50,7 +52,7 @@ export default function CohortOverview() {
       </Stagger>
       <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-3">
         <Card className="p-5 lg:col-span-2"><p className="mb-3 text-[14px] font-semibold">{tx("Progress distribution", "অগ্রগতির বণ্টন")}</p><BarChart labels={["0–24%", "25–49%", "50–74%", "75–100%"]} series={[{ name: tx("Learners", "শিক্ষার্থী"), values: dist, color: "#0f5c4d" }]} height={190} format={num} /></Card>
-        <Card><CardHeader title={tx("Details", "বিবরণ")} /><div className="px-5 pb-5"><KeyValue cols={1} items={[{ k: tx("Course", "কোর্স"), v: L(course.title) }, { k: tx("Trainer", "প্রশিক্ষক"), v: trainer?.name }, { k: tx("Dates", "তারিখ"), v: `${date(c.startDate)} – ${date(c.endDate)}` }, { k: tx("Schedule", "সময়সূচি"), v: L(c.schedule) }, { k: tx("Venue", "স্থান"), v: L(c.venue) }, { k: tx("Certificates", "সনদ"), v: <span className="inline-flex items-center gap-1"><Award className="h-3.5 w-3.5 text-gold-500" />{num(st.certificates.filter((x) => ens.some((e) => e.userId === x.userId) && x.courseId === c.courseId).length)}</span> }]} /></div></Card>
+        <Card><CardHeader title={tx("Details", "বিবরণ")} /><div className="px-5 pb-5"><KeyValue cols={1} items={[{ k: tx("Course", "কোর্স"), v: L(course.title) }, { k: tx("Trainer", "প্রশিক্ষক"), v: trainer?.name }, { k: tx("Dates", "তারিখ"), v: `${date(c.startDate)} – ${date(c.endDate)}` }, { k: tx("Schedule", "সময়সূচি"), v: L(c.schedule) }, { k: tx("Venue", "স্থান"), v: <span className="inline-flex flex-wrap items-center gap-1.5">{venue(c)}<CohortModeTag c={c} /></span> }, { k: tx("Certificates", "সনদ"), v: <span className="inline-flex items-center gap-1"><Award className="h-3.5 w-3.5 text-gold-500" />{num(st.certificates.filter((x) => ens.some((e) => e.userId === x.userId) && x.courseId === c.courseId).length)}</span> }]} /></div></Card>
       </div>
     </div>
   );

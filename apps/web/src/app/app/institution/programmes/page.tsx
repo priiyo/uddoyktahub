@@ -18,15 +18,16 @@ import { EmptyState } from "@/components/ui/empty";
 import { toast } from "@/components/ui/toast";
 import { audit } from "@/services/core";
 import { programmeMetrics } from "@/services/outcomes";
-import { DISTRICTS } from "@/data/seed/people";
+import { DISTRICTS, DISTRICTS_BN } from "@/data/seed/people";
 import { uid, daysFromNow } from "@/lib/utils";
-import type { Programme } from "@/data/types";
+import type { CohortMode, Programme } from "@/data/types";
 import { CoverPicker } from "@/components/academy/lesson-media";
 import { Cover } from "@/components/shared/cards";
 import { cohortHeadcount } from "@/lib/cohort";
+import { CohortModeTag } from "@/components/academy/cohort-mode";
 
 function Programmes() {
-  const { tx, L, num, bdt, date } = useI18n();
+  const { tx, L, num, bdt, date, lang } = useI18n();
   const { org, role } = useSession();
   const st = useApp();
   const sp = useSearchParams();
@@ -35,7 +36,7 @@ function Programmes() {
   const [creating, setCreating] = useState(sp.get("new") === "1");
   const [cohortFor, setCohortFor] = useState<string | null>(null);
   const [f, setF] = useState<{ name: string; nameBn: string; sponsor: string; budget: string; target: string; district: string; cover?: string }>({ name: "", nameBn: "", sponsor: "", budget: "500000", target: "50", district: "Dhaka" });
-  const [cf, setCf] = useState({ name: "", courseId: st.courses[0]?.id ?? "", trainerId: "u_tanvir", capacity: "40", start: "14" });
+  const [cf, setCf] = useState<{ name: string; courseId: string; trainerId: string; capacity: string; start: string; mode: CohortMode; venue: string; district: string }>({ name: "", courseId: st.courses[0]?.id ?? "", trainerId: "u_tanvir", capacity: "40", start: "14", mode: "online", venue: "", district: "Dhaka" });
   const [err, setErr] = useState<Record<string, string>>({});
   const open = progs.find((p) => p.id === openId);
   useEffect(() => { if (sp.get("new") === "1") setCreating(true); }, [sp]);
@@ -57,9 +58,12 @@ function Programmes() {
     const cap = Number(cf.capacity), start = Number(cf.start);
     if (!Number.isInteger(cap) || cap < 1 || cap > 1000) return setErr({ cap: tx("Capacity must be a whole number from 1 to 1000", "আসন ১ থেকে ১০০০-এর মধ্যে পূর্ণসংখ্যা হতে হবে") });
     if (!Number.isInteger(start) || start < 0 || start > 365) return setErr({ start: tx("Start must be 0 to 365 days from today", "শুরু আজ থেকে ০ থেকে ৩৬৫ দিনের মধ্যে হতে হবে") });
+    const inPerson = cf.mode !== "online";
+    if (inPerson && cf.venue.trim().length < 3) return setErr({ venue: tx("Enter the venue", "স্থান লিখুন") });
     const p = progs.find((x) => x.id === cohortFor)!;
     const id = uid("ch");
-    st.add("cohorts", { id, programmeId: p.id, orgId: p.orgId, courseId: cf.courseId, name: { en: cf.name.trim(), bn: cf.name.trim() }, trainerId: cf.trainerId, startDate: daysFromNow(Number(cf.start)), endDate: daysFromNow(Number(cf.start) + 60), capacity: cap, status: "planned", schedule: { en: "To be scheduled", bn: "সময়সূচি নির্ধারিত হবে" }, venue: { en: "To be confirmed", bn: "নিশ্চিত করা হবে" } });
+    const venue = inPerson ? { en: cf.venue.trim(), bn: cf.venue.trim() } : { en: "Online", bn: "অনলাইন" };
+    st.add("cohorts", { id, programmeId: p.id, orgId: p.orgId, courseId: cf.courseId, name: { en: cf.name.trim(), bn: cf.name.trim() }, trainerId: cf.trainerId, startDate: daysFromNow(Number(cf.start)), endDate: daysFromNow(Number(cf.start) + 60), capacity: cap, status: "planned", schedule: { en: "To be scheduled", bn: "সময়সূচি নির্ধারিত হবে" }, venue, mode: cf.mode, district: inPerson ? cf.district : undefined });
     audit("cohort.create", "cohort", id);
     toast.success(tx("Cohort added", "ব্যাচ যোগ হয়েছে"));
     setCohortFor(null); setErr({});
@@ -95,7 +99,7 @@ function Programmes() {
               <KeyValue items={[{ k: tx("Dates", "তারিখ"), v: `${date(open.startDate)} – ${date(open.endDate)}` }, { k: tx("Districts", "জেলা"), v: open.districts.join(", ") }, { k: tx("Budget (sample)", "বাজেট (নমুনা)"), v: bdt(open.budget) }, { k: tx("Target", "লক্ষ্য"), v: num(open.target) }]} />
               {open.status === "draft" && role === "INS" && <Button onClick={() => { st.patch("programmes", open.id, { status: "active" }); audit("programme.activate", "programme", open.id); toast.success(tx("Programme activated", "কর্মসূচি সক্রিয়")); }}>{tx("Activate programme", "কর্মসূচি সক্রিয় করুন")}</Button>}
               <div>
-                <div className="mb-2 flex items-center justify-between"><p className="text-[14px] font-semibold text-ink-900">{tx("Cohorts", "ব্যাচ")}</p>{role === "INS" && <Button size="sm" variant="secondary" onClick={() => { setCohortFor(open.id); setCf({ ...cf, name: "" }); }}><Plus className="h-3.5 w-3.5" />{tx("Add cohort", "ব্যাচ যোগ")}</Button>}</div>
+                <div className="mb-2 flex items-center justify-between"><p className="text-[14px] font-semibold text-ink-900">{tx("Cohorts", "ব্যাচ")}</p>{role === "INS" && <Button size="sm" variant="secondary" onClick={() => { setCohortFor(open.id); setCf({ ...cf, name: "", venue: "" }); }}><Plus className="h-3.5 w-3.5" />{tx("Add cohort", "ব্যাচ যোগ")}</Button>}</div>
                 <ul className="space-y-2">
                   <AnimatePresence initial={false}>
                     {m.cohorts.map((c) => {
@@ -103,7 +107,7 @@ function Programmes() {
                       return (
                         <motion.li key={c.id} layout initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
                           <Link href={`/app/institution/cohorts/${c.id}`} className="flex items-center gap-3 rounded-lg border border-line p-3 hover:bg-ink-50">
-                            <div className="flex-1"><p className="text-[13.5px] font-medium text-ink-900">{L(c.name)}</p><p className="flex items-center gap-3 text-[12px] text-ink-500"><span className="flex items-center gap-1"><CalendarDays className="h-3 w-3" />{date(c.startDate)}</span><span className="flex items-center gap-1"><Users className="h-3 w-3" />{num(n)}/{num(c.capacity)}</span></p></div>
+                            <div className="min-w-0 flex-1"><p className="flex flex-wrap items-center gap-1.5 text-[13.5px] font-medium text-ink-900">{L(c.name)}<CohortModeTag c={c} /></p><p className="flex items-center gap-3 text-[12px] text-ink-500"><span className="flex items-center gap-1"><CalendarDays className="h-3 w-3" />{date(c.startDate)}</span><span className="flex items-center gap-1"><Users className="h-3 w-3" />{num(n)}/{num(c.capacity)}</span></p></div>
                             <StatusBadge status={c.status} /><ChevronRight className="h-4 w-4 text-ink-300" />
                           </Link>
                         </motion.li>
@@ -136,6 +140,11 @@ function Programmes() {
           <Field label={tx("Trainer", "প্রশিক্ষক")}><Select value={cf.trainerId} onChange={(e) => setCf({ ...cf, trainerId: e.target.value })}>{trainers.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}</Select></Field>
           <Field label={tx("Capacity", "আসন")} error={err.cap}><Input inputMode="numeric" value={cf.capacity} onChange={(e) => setCf({ ...cf, capacity: e.target.value })} /></Field>
           <Field label={tx("Starts in (days)", "শুরু (দিন পর)")} error={err.start}><Input inputMode="numeric" value={cf.start} onChange={(e) => setCf({ ...cf, start: e.target.value })} /></Field>
+          <Field label={tx("Class type", "ক্লাসের ধরন")} className="sm:col-span-2"><Select value={cf.mode} onChange={(e) => setCf({ ...cf, mode: e.target.value as CohortMode })}><option value="online">{tx("Online", "অনলাইন")}</option><option value="offline">{tx("Offline (in person)", "অফলাইন (সরাসরি)")}</option><option value="hybrid">{tx("Hybrid", "হাইব্রিড")}</option></Select></Field>
+          {cf.mode !== "online" && <>
+            <Field label={tx("Venue", "স্থান")} required error={err.venue}><Input value={cf.venue} onChange={(e) => setCf({ ...cf, venue: e.target.value })} placeholder={tx("e.g. Business School room 304", "যেমন বিজনেস স্কুল কক্ষ ৩০৪")} /></Field>
+            <Field label={tx("District", "জেলা")}><Select value={cf.district} onChange={(e) => setCf({ ...cf, district: e.target.value })}>{DISTRICTS.map((d) => <option key={d} value={d}>{lang === "bn" ? DISTRICTS_BN[d] ?? d : d}</option>)}</Select></Field>
+          </>}
         </div>
       </Dialog>
     </div>

@@ -106,6 +106,8 @@ export type Programme = {
   cover?: string;
 };
 
+export type CohortMode = "online" | "offline" | "hybrid";
+
 export type Cohort = {
   id: string;
   programmeId: string;
@@ -119,6 +121,12 @@ export type Cohort = {
   status: "planned" | "running" | "completed";
   schedule: Bi;
   venue: Bi;
+  /** Delivery mode (FR-LMS-003: instructor-led / blended). Venues are institution or partner sites, never platform-owned centres (SRS 2.6). */
+  mode?: CohortMode;
+  /** District key from DISTRICTS, for offline and hybrid batches. */
+  district?: string;
+  /** Open to any learner by self-enrolment at the course fee (FR-LMS-006/007); otherwise sponsor members only. */
+  open?: boolean;
   /** Learners in the cohort who are not modelled as demo accounts (sample headcount). DEMO. */
   offRoster?: number;
   /** People invited by the institution who have not joined yet (status "Invited"). */
