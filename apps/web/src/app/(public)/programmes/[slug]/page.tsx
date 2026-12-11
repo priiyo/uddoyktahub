@@ -8,6 +8,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { BookOpen, CalendarDays, CheckCircle2, ChevronDown, Clock, FileQuestion, Globe2, MapPin, PenLine, PlayCircle, Radio, Star, Users } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
+import { useHub } from "@/hooks/use-hub";
 import { useSession } from "@/hooks/use-session";
 import { Cover } from "@/components/shared/cards";
 import { Button } from "@/components/ui/button";
@@ -26,6 +27,7 @@ import { CohortModeTag, useVenue } from "@/components/academy/cohort-mode";
 const KIND_ICON = { video: PlayCircle, reading: BookOpen, quiz: FileQuestion, assignment: PenLine, live: Radio };
 
 function CourseDetailInner() {
+  const hub = useHub();
   const { slug } = useParams<{ slug: string }>();
   const { tx, L, bdt, num, dec, date, lang } = useI18n();
   const router = useRouter();
@@ -38,7 +40,7 @@ function CourseDetailInner() {
   const [paying, setPaying] = useState(false);
   const [busy, setBusy] = useState(false);
   const venue = useVenue();
-  if (!c) return <div className="mx-auto max-w-3xl px-4 py-20"><EmptyState kind="search" title={tx("Course not found", "কোর্স পাওয়া যায়নি")} action={<Link href="/programmes"><Button>{tx("Back to catalogue", "ক্যাটালগে ফিরুন")}</Button></Link>} /></div>;
+  if (!c) return <div className="mx-auto max-w-3xl px-4 py-20"><EmptyState kind="search" title={tx("Course not found", "কোর্স পাওয়া যায়নি")} action={<Link href={hub.courses}><Button>{tx("Back to catalogue", "ক্যাটালগে ফিরুন")}</Button></Link>} /></div>;
   const trainer = st.users.find((u) => u.id === c.trainerId);
   const lessons = lessonsOf(c);
   const mins = lessons.reduce((a, l) => a + l.minutes, 0);
@@ -66,7 +68,7 @@ function CourseDetailInner() {
       <section className="border-b border-line">
         <div className="mx-auto grid grid-cols-1 max-w-[1240px] gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1.4fr_1fr]">
           <div>
-            <nav className="mb-4 text-[12.5px] text-ink-500"><Link href="/programmes" className="hover:text-ink-900">{tx("Academy", "একাডেমি")}</Link> / <span className="text-ink-700">{L(c.title)}</span></nav>
+            <nav className="mb-4 text-[12.5px] text-ink-500"><Link href={hub.courses} className="hover:text-ink-900">{tx("Academy", "একাডেমি")}</Link> / <span className="text-ink-700">{L(c.title)}</span></nav>
             <h1 className="text-[30px] leading-tight font-semibold tracking-[-0.03em] sm:text-[36px]">{L(c.title)}</h1>
             <p className="mt-3 text-[16px] text-ink-600">{L(c.summary)}</p>
             <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[13.5px] text-ink-600">

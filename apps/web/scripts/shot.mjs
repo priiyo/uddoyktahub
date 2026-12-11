@@ -6,6 +6,7 @@ const page = await browser.newPage({ viewport: { width: Number(width), height: 9
 const errors = [];
 page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
 page.on("pageerror", (e) => errors.push(String(e)));
+await page.route(/images\.unsplash\.com/, (r) => r.abort());
 await page.goto("http://localhost:3000/");
 await page.waitForTimeout(800);
 if (userId) {

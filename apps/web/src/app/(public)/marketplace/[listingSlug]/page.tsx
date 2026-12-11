@@ -8,6 +8,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { BadgeCheck, Check, Clock, Flag, MapPin, MessageCircle, RefreshCw, ShieldCheck, Star, Truck } from "lucide-react";
 import { useApp } from "@/store";
 import { useI18n } from "@/i18n";
+import { useHub } from "@/hooks/use-hub";
 import { useSession } from "@/hooks/use-session";
 import { Cover, ListingCard, WishButton } from "@/components/shared/cards";
 import { Card } from "@/components/ui/card";
@@ -28,6 +29,7 @@ const BUYER_ROLES = ["BUY", "SME", "INS", "ENT"];
 
 /** P-04 Listing detail with packages and order start (FR-MKT-004/008, FR-ORD-005); M-05 report dialog (FR-MKT-009). */
 function ListingDetailInner() {
+  const hub = useHub();
   const { listingSlug } = useParams<{ listingSlug: string }>();
   const { tx, L, bdt, num, dec, date, lang } = useI18n();
   const router = useRouter();
@@ -41,7 +43,7 @@ function ListingDetailInner() {
   const [report, setReport] = useState(false);
   const [reason, setReason] = useState("misleading");
   useServerSync(syncListings, []);
-  if (!l || (l.status !== "published" && l.sellerId !== user?.id && role !== "OPS" && role !== "ADM")) return <div className="mx-auto max-w-xl px-4 py-24"><EmptyState kind="search" title={tx("This listing isn't available", "এই লিস্টিং পাওয়া যাচ্ছে না")} action={<Link href="/marketplace"><Button size="sm">{tx("Back to marketplace", "মার্কেটপ্লেসে ফিরুন")}</Button></Link>} /></div>;
+  if (!l || (l.status !== "published" && l.sellerId !== user?.id && role !== "OPS" && role !== "ADM")) return <div className="mx-auto max-w-xl px-4 py-24"><EmptyState kind="search" title={tx("This listing isn't available", "এই লিস্টিং পাওয়া যাচ্ছে না")} action={<Link href={hub.market}><Button size="sm">{tx("Back to marketplace", "মার্কেটপ্লেসে ফিরুন")}</Button></Link>} /></div>;
   const seller = st.users.find((u) => u.id === l.sellerId)!;
   const sellerOrg = st.orgs.find((o) => o.id === l.orgId);
   const p = l.packages.find((x) => x.tier === tier) ?? l.packages[0];
@@ -64,14 +66,14 @@ function ListingDetailInner() {
   }
   return (
     <div className="mx-auto max-w-[1240px] px-4 py-8 sm:px-6">
-      <nav className="mb-4 text-[12.5px] text-ink-500"><Link href="/marketplace" className="hover:text-ink-900">{tx("Marketplace", "মার্কেটপ্লেস")}</Link> / <Link href={`/marketplace?cat=${l.category}`} className="hover:text-ink-900">{L(st.categories.find((c) => c.id === l.category)?.name ?? { en: l.category, bn: l.category })}</Link></nav>
+      <nav className="mb-4 text-[12.5px] text-ink-500"><Link href={hub.market} className="hover:text-ink-900">{tx("Marketplace", "মার্কেটপ্লেস")}</Link> / <Link href={`/marketplace?cat=${l.category}`} className="hover:text-ink-900">{L(st.categories.find((c) => c.id === l.category)?.name ?? { en: l.category, bn: l.category })}</Link></nav>
       {l.status !== "published" && <SimNotice className="mb-4">{tx(`Status: ${l.status}. Only you and marketplace operations can see this.`, `অবস্থা: ${l.status}। শুধু আপনি ও মার্কেটপ্লেস অপারেশনস দেখতে পারেন।`)}</SimNotice>}
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
         <div className="min-w-0 space-y-6">
           <div>
             <h1 className="text-[26px] leading-tight font-semibold tracking-[-0.03em] text-ink-900 sm:text-[30px]">{L(l.title)}</h1>
             <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-ink-600">
-              <Link href={`/sellers/${seller.id.replace("u_", "")}`} className="flex items-center gap-2 font-medium text-ink-900 hover:underline"><Avatar src={seller.photo} name={seller.name} hue={seller.avatarHue} size={26} />{lang === "bn" ? seller.nameBn : seller.name}<BadgeCheck className="h-4 w-4 text-brand-600" /></Link>
+              <Link href={hub.seller(seller.id.replace("u_", ""))} className="flex items-center gap-2 font-medium text-ink-900 hover:underline"><Avatar src={seller.photo} name={seller.name} hue={seller.avatarHue} size={26} />{lang === "bn" ? seller.nameBn : seller.name}<BadgeCheck className="h-4 w-4 text-brand-600" /></Link>
               <span className="flex items-center gap-1"><Star className="h-4 w-4 fill-gold-400 text-gold-400" /><b>{l.reviews ? dec(l.rating) : tx("New", "নতুন")}</b>{l.reviews > 0 && <span className="text-ink-400">({num(l.reviews)})</span>}</span>
               <span className="flex items-center gap-1"><MapPin className="h-4 w-4 text-ink-400" />{lang === "bn" ? DISTRICTS_BN[l.district] ?? l.district : l.district}</span>
               <span>{tx(`${l.orders} orders`, `${num(l.orders)}টি অর্ডার`)}</span>

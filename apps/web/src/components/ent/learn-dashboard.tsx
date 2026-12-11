@@ -67,7 +67,7 @@ export function LearnDashboard() {
         eyebrow={<>{tx("Learning dashboard", "শিক্ষা ড্যাশবোর্ড")}</>}
         title={tx("Your learning", "আপনার শেখা")}
         actions={<>
-          {cc && nxt ? <Link href={`/app/learn/${cc.id}/${nxt.id}`}><Button variant="lime">{tx("Continue", "চালিয়ে যান")}<ArrowRight className="h-4 w-4" /></Button></Link> : <Link href="/programmes"><Button variant="lime">{tx("Find a course", "কোর্স খুঁজুন")}</Button></Link>}
+          {cc && nxt ? <Link href={`/app/learn/${cc.id}/${nxt.id}`}><Button variant="lime">{tx("Continue", "চালিয়ে যান")}<ArrowRight className="h-4 w-4" /></Button></Link> : <Link href="/app/courses"><Button variant="lime">{tx("Find a course", "কোর্স খুঁজুন")}</Button></Link>}
           <Link href="/app/learn"><Button variant="ghost" className={ghostOnDark}><BookOpen className="h-4 w-4" />{tx("My courses", "আমার কোর্স")}</Button></Link>
         </>}
         art={<ProgressArt done={lessonsDone} total={totalLessons} courses={enr.length} />}
@@ -101,7 +101,7 @@ export function LearnDashboard() {
                 </motion.li>
               );
             })}
-            {enr.length === 0 && <li className="py-6 text-center text-[13px] text-ink-500">{tx("You haven't joined a course yet.", "এখনো কোনো কোর্সে যোগ দেননি।")} <Link href="/programmes" className="font-semibold text-brand-700">{tx("Browse courses", "কোর্স দেখুন")}</Link></li>}
+            {enr.length === 0 && <li className="py-6 text-center text-[13px] text-ink-500">{tx("You haven't joined a course yet.", "এখনো কোনো কোর্সে যোগ দেননি।")} <Link href="/app/courses" className="font-semibold text-brand-700">{tx("Browse courses", "কোর্স দেখুন")}</Link></li>}
           </ul>
         </Panel>
 

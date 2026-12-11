@@ -101,7 +101,7 @@ export default function LessonPlayer() {
           <motion.div key={l.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }} className="space-y-4">
             <Celebrate show={!!party} label={party ?? ""} />
             {!e && (
-              <SimNotice tone="info">{tx("You're previewing this lesson. Enrol to track progress and earn the certificate.", "আপনি পাঠটির প্রিভিউ দেখছেন। অগ্রগতি ও সনদের জন্য ভর্তি হন।")} <Link className="font-semibold underline" href={`/programmes/${c.slug}`}>{tx("Go to course page", "কোর্স পাতায় যান")}</Link></SimNotice>
+              <SimNotice tone="info">{tx("You're previewing this lesson. Enrol to track progress and earn the certificate.", "আপনি পাঠটির প্রিভিউ দেখছেন। অগ্রগতি ও সনদের জন্য ভর্তি হন।")} <Link className="font-semibold underline" href={`/app/courses/${c.slug}`}>{tx("Go to course page", "কোর্স পাতায় যান")}</Link></SimNotice>
             )}
 
             {/* player area */}

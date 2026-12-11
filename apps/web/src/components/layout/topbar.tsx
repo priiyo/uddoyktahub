@@ -167,8 +167,8 @@ function CommandPalette() {
   const showFlag = useFlagFilter();
   const results = useMemo(() => {
     const pages = role && role !== "VIS" ? [...NAV[role].flatMap((s) => s.items), ...SHARED_NAV].filter((p) => showFlag(p.href)).map((p) => ({ group: tx("Pages", "পাতা"), label: L(p.label), href: p.href })) : [];
-    const ls = listings.filter((l) => l.status === "published").map((l) => ({ group: tx("Marketplace", "মার্কেটপ্লেস"), label: L(l.title), href: `/marketplace/${l.slug}` }));
-    const cs = courses.filter(isLive).map((c) => ({ group: tx("Courses", "কোর্স"), label: L(c.title), href: `/programmes/${c.slug}` }));
+    const ls = listings.filter((l) => l.status === "published").map((l) => ({ group: tx("Marketplace", "মার্কেটপ্লেস"), label: L(l.title), href: `/app/marketplace/${l.slug}` }));
+    const cs = courses.filter(isLive).map((c) => ({ group: tx("Courses", "কোর্স"), label: L(c.title), href: `/app/courses/${c.slug}` }));
     const os = orders.map((o) => ({ group: tx("Orders", "অর্ডার"), label: `${o.code} · ${L(o.title)}`, href: `/app/orders/${o.id}` }));
     const all = [...pages, ...ls, ...cs, ...os];
     const s = q.trim().toLowerCase();

@@ -2,6 +2,7 @@
 import { useI18n } from "@/i18n";
 import { cn } from "@/lib/utils";
 import { cohortMode } from "@/lib/cohort";
+import { useHub } from "@/hooks/use-hub";
 import { DISTRICTS_BN } from "@/data/seed/people";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
@@ -31,9 +32,10 @@ export function useVenue() {
 export function OfflineBatchCard({ c, course, seats }: { c: Cohort; course: Course; seats: number }) {
   const { tx, L, num, date } = useI18n();
   const venue = useVenue();
+  const hub = useHub();
   const left = Math.max(0, c.capacity - seats);
   return (
-    <Link href={`/programmes/${course.slug}#batches`} className="group flex min-w-0 flex-col rounded-2xl border border-line bg-surface p-4 transition hover:border-brand-400 hover:shadow-sm">
+    <Link href={`${hub.course(course.slug)}#batches`} className="group flex min-w-0 flex-col rounded-2xl border border-line bg-surface p-4 transition hover:border-brand-400 hover:shadow-sm">
       <div className="flex items-start justify-between gap-3"><p className="text-[15px] font-semibold text-ink-900">{L(c.name)}</p><CohortModeTag c={c} className="shrink-0" /></div>
       <p className="mt-0.5 line-clamp-1 text-[12.5px] text-ink-500">{L(course.title)}</p>
       <div className="mt-3 space-y-1.5 text-[12.5px] text-ink-600">

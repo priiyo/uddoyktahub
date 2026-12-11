@@ -73,7 +73,7 @@ function GettingStarted({ hasProfile, hasCourse, hasStudio }: { hasProfile: bool
   const course = useApp((s) => s.courses.find((c) => c.id === "c_found"));
   const steps = [
     { ok: hasProfile, icon: UserRound, t: tx("Tell us about your business idea", "আপনার ব্যবসার ধারণা জানান"), s: tx("2 minutes. Helps us suggest the right course.", "২ মিনিট। সঠিক কোর্স বেছে দিতে সাহায্য করে।"), href: "/app/start/onboarding" },
-    { ok: hasCourse, icon: GraduationCap, t: tx("Join your first course", "প্রথম কোর্সে যোগ দিন"), s: tx("Start free, or join a sponsored cohort.", "ফ্রি শুরু করুন, বা স্পনসরকৃত ব্যাচে যোগ দিন।"), href: "/programmes" },
+    { ok: hasCourse, icon: GraduationCap, t: tx("Join your first course", "প্রথম কোর্সে যোগ দিন"), s: tx("Start free, or join a sponsored cohort.", "ফ্রি শুরু করুন, বা স্পনসরকৃত ব্যাচে যোগ দিন।"), href: "/app/courses" },
     { ok: hasStudio, icon: Lightbulb, t: tx("Open your Business Studio", "বিজনেস স্টুডিও খুলুন"), s: tx("Where your idea becomes a priced offer.", "যেখানে আপনার ধারণা দামসহ অফারে রূপ নেয়।"), href: "/app/studio" },
   ];
   const done = steps.filter((s) => s.ok).length;
@@ -97,7 +97,7 @@ function GettingStarted({ hasProfile, hasCourse, hasStudio }: { hasProfile: bool
       </Panel>
       {course && (
         <Panel delay={0.1} className="overflow-hidden p-0">
-          <Link href={`/programmes/${course.slug}`} className="group block">
+          <Link href={`/app/courses/${course.slug}`} className="group block">
             <div className="relative h-40 overflow-hidden">
               <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.05]"><Cover hue={course.hue} photoId={course.id} src={course.cover} width={600} className="h-full w-full" /></div>
               <span className="absolute top-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-[11.5px] font-semibold text-night-900">{tx("Suggested first course", "প্রথম কোর্স হিসেবে প্রস্তাবিত")}</span>
@@ -176,7 +176,7 @@ export function EntHome() {
             {cc && nextLesson ? (
               <Link href={`/app/learn/${cc.id}/${nextLesson.id}`}><Button variant="lime">{tx("Continue learning", "শেখা চালিয়ে যান")}<ArrowRight className="h-4 w-4" /></Button></Link>
             ) : (
-              <Link href="/programmes"><Button variant="lime"><Compass className="h-4 w-4" />{tx("Find a course", "কোর্স খুঁজুন")}</Button></Link>
+              <Link href="/app/courses"><Button variant="lime"><Compass className="h-4 w-4" />{tx("Find a course", "কোর্স খুঁজুন")}</Button></Link>
             )}
             <Link href="/app/studio/dashboard"><Button variant="ghost" className={ghostOnDark}><Lightbulb className="h-4 w-4" />{tx("Business Studio", "বিজনেস স্টুডিও")}</Button></Link>
           </>
@@ -205,7 +205,7 @@ export function EntHome() {
               </div>
             </Panel>
           ) : (
-            <Panel icon="book" tone="#3c4aa8" title={tx("Learning", "শেখা")}><p className="text-[13px] text-ink-500">{tx("No course in progress.", "কোনো কোর্স চলছে না।")}</p><Link href="/programmes"><Button size="sm" className="mt-3">{tx("Find a course", "কোর্স খুঁজুন")}</Button></Link></Panel>
+            <Panel icon="book" tone="#3c4aa8" title={tx("Learning", "শেখা")}><p className="text-[13px] text-ink-500">{tx("No course in progress.", "কোনো কোর্স চলছে না।")}</p><Link href="/app/courses"><Button size="sm" className="mt-3">{tx("Find a course", "কোর্স খুঁজুন")}</Button></Link></Panel>
           )}
 
           {/* Readiness */}

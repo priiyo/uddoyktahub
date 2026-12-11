@@ -16,10 +16,10 @@ const s = (en: string | null, bn: string | null, items: NavItem[]): NavSection =
 export const NAV: Record<Exclude<RoleCode, "VIS">, NavSection[]> = {
   ENT: [
     s(null, null, [i("/app/start", "Home", "হোম", LayoutDashboard, "D06", true), i("/app/learn/dashboard", "Learning dashboard", "শিক্ষা ড্যাশবোর্ড", Gauge, "D05"), i("/app/assistant", "Ask the assistant", "সহকারীকে জিজ্ঞেস", AiMark)]),
-    s("Learn", "শিখুন", [i("/app/learn", "My courses", "আমার কোর্স", BookOpen, undefined, true), i("/programmes", "Course catalogue", "কোর্স ক্যাটালগ", Compass), i("/app/learn/certificates", "Certificates", "সনদপত্র", Award)]),
+    s("Learn", "শিখুন", [i("/app/learn", "My courses", "আমার কোর্স", BookOpen, undefined, true), i("/app/courses", "Course catalogue", "কোর্স ক্যাটালগ", Compass), i("/app/learn/certificates", "Certificates", "সনদপত্র", Award)]),
     s("Build", "গড়ুন", [i("/app/studio/dashboard", "Business Studio", "বিজনেস স্টুডিও", Lightbulb, "D09"), i("/app/start/readiness", "Readiness", "প্রস্তুতি", ClipboardCheck), i("/app/portfolio", "Portfolio", "পোর্টফোলিও", FolderKanban), i("/app/milestones", "Milestones", "মাইলফলক", Target)]),
     s("Grow", "এগিয়ে যান", [i("/app/mentors", "Mentors", "মেন্টর", UsersRound), i("/app/incubation/dashboard", "Incubation", "ইনকিউবেশন", Sprout, "D12")]),
-    s("Buy", "কিনুন", [i("/marketplace", "Marketplace", "মার্কেটপ্লেস", Store), i("/app/buy/saved", "Saved", "সংরক্ষিত", Heart), i("/app/orders", "Orders", "অর্ডার", Package)]),
+    s("Buy", "কিনুন", [i("/app/marketplace", "Marketplace", "মার্কেটপ্লেস", Store), i("/app/buy/saved", "Saved", "সংরক্ষিত", Heart), i("/app/orders", "Orders", "অর্ডার", Package)]),
     s("Account", "অ্যাকাউন্ট", [i("/app/billing/subscription", "Subscription", "সাবস্ক্রিপশন", CreditCard), i("/app/billing/invoices", "Invoices", "ইনভয়েস", Receipt)]),
   ],
   TRN: [
@@ -36,7 +36,7 @@ export const NAV: Record<Exclude<RoleCode, "VIS">, NavSection[]> = {
   SME: [
     s(null, null, [i("/app/sme", "SME dashboard", "এসএমই ড্যাশবোর্ড", LayoutDashboard, "D08", true)]),
     s("Grow", "এগিয়ে যান", [i("/app/studio/dashboard", "Business Studio", "বিজনেস স্টুডিও", Lightbulb, "D09"), i("/app/studio/sme-readiness", "SME readiness", "এসএমই প্রস্তুতি", ClipboardCheck), i("/app/mentors", "Advisors & mentors", "উপদেষ্টা ও মেন্টর", UsersRound)]),
-    s("Purchasing", "ক্রয়", [i("/marketplace", "Find providers", "সেবাদাতা খুঁজুন", Store), i("/app/buy/rfqs", "RFQs", "আরএফকিউ", ClipboardList), i("/app/orders", "Orders", "অর্ডার", Package), i("/app/buy/saved", "Saved", "সংরক্ষিত", Heart)]),
+    s("Purchasing", "ক্রয়", [i("/app/marketplace", "Find providers", "সেবাদাতা খুঁজুন", Store), i("/app/buy/rfqs", "RFQs", "আরএফকিউ", ClipboardList), i("/app/orders", "Orders", "অর্ডার", Package), i("/app/buy/saved", "Saved", "সংরক্ষিত", Heart)]),
     s("Account", "অ্যাকাউন্ট", [i("/app/billing/subscription", "Subscription", "সাবস্ক্রিপশন", CreditCard), i("/app/billing/invoices", "Invoices", "ইনভয়েস", Receipt), i("/app/org/profile", "Business profile", "ব্যবসার প্রোফাইল", Building2), i("/app/org/members", "Team", "টিম", Users)]),
   ],
   SEL: [
@@ -46,7 +46,7 @@ export const NAV: Record<Exclude<RoleCode, "VIS">, NavSection[]> = {
   ],
   BUY: [
     s(null, null, [i("/app/buy", "Buyer dashboard", "ক্রেতা ড্যাশবোর্ড", LayoutDashboard, "D11", true)]),
-    s("Sourcing", "সোর্সিং", [i("/marketplace", "Discover suppliers", "সরবরাহকারী খুঁজুন", Store), i("/app/buy/rfqs", "RFQs & quotations", "আরএফকিউ ও কোটেশন", ClipboardList), i("/app/buy/saved", "Saved", "সংরক্ষিত", Heart)]),
+    s("Sourcing", "সোর্সিং", [i("/app/marketplace", "Discover suppliers", "সরবরাহকারী খুঁজুন", Store), i("/app/buy/rfqs", "RFQs & quotations", "আরএফকিউ ও কোটেশন", ClipboardList), i("/app/buy/saved", "Saved", "সংরক্ষিত", Heart)]),
     s("Orders", "অর্ডার", [i("/app/orders", "Order tracking", "অর্ডার ট্র্যাকিং", Package), i("/app/billing/invoices", "Invoices & receipts", "ইনভয়েস ও রসিদ", Receipt)]),
     s("Organization", "প্রতিষ্ঠান", [i("/app/org/profile", "Company profile", "কোম্পানি প্রোফাইল", Building2), i("/app/org/members", "Team", "টিম", Users)]),
   ],

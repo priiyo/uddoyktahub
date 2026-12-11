@@ -32,7 +32,7 @@ export function SmeHome() {
       <EntHero
         eyebrow={<span className="flex items-center gap-2">{tx("SME dashboard", "এসএমই ড্যাশবোর্ড")}</span>}
         title={tx(`Hello ${first}, here is your business today`, `হ্যালো ${first}, আজ আপনার ব্যবসা`)}
-        actions={<><Link href="/marketplace"><Button variant="lime"><Store className="h-4 w-4" />{tx("Find providers", "সেবাদাতা খুঁজুন")}</Button></Link><Link href="/app/buy/rfqs/new"><Button variant="ghost" className={ghostOnDark}><ClipboardList className="h-4 w-4" />{tx("Request quotes", "কোটেশন চান")}</Button></Link></>}
+        actions={<><Link href="/app/marketplace"><Button variant="lime"><Store className="h-4 w-4" />{tx("Find providers", "সেবাদাতা খুঁজুন")}</Button></Link><Link href="/app/buy/rfqs/new"><Button variant="ghost" className={ghostOnDark}><ClipboardList className="h-4 w-4" />{tx("Request quotes", "কোটেশন চান")}</Button></Link></>}
         art={<HeroStats items={[{ l: tx("Active orders", "সক্রিয় অর্ডার"), v: num(active.length), accent: true }, { l: tx("Spend on services", "সেবায় ব্যয়"), v: bdt(spend) }, { l: tx("Open RFQs", "খোলা আরএফকিউ"), v: num(rfqs.length) }]} />}
       />
       {sub?.status === "past_due" && <Link href="/app/billing/subscription" className="mb-5 flex items-center gap-3 rounded-2xl border border-warning-600/30 bg-warning-50 px-4 py-3 text-[13px] text-warning-700"><Wallet className="h-4 w-4" />{tx("Your Growth plan payment is overdue. Update payment to keep premium tools.", "গ্রোথ প্ল্যানের পেমেন্ট বকেয়া। প্রিমিয়াম টুল রাখতে পেমেন্ট হালনাগাদ করুন।")}<ArrowRight className="ml-auto h-4 w-4" /></Link>}

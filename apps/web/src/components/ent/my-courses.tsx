@@ -67,7 +67,7 @@ export function MyCourses() {
         eyebrow={tx("Learn", "শিখুন")}
         title={tx("My courses", "আমার কোর্স")}
         actions={<>
-          <Link href="/programmes"><Button variant="ghost" className={ghostOnDark}><Compass className="h-4 w-4" />{tx("Browse courses", "কোর্স দেখুন")}</Button></Link>
+          <Link href="/app/courses"><Button variant="ghost" className={ghostOnDark}><Compass className="h-4 w-4" />{tx("Browse courses", "কোর্স দেখুন")}</Button></Link>
         </>}
         art={(() => {
           const act = mine.filter((e) => e.status === "active");
@@ -104,7 +104,7 @@ export function MyCourses() {
       {view.length === 0 && (
         <div className="rounded-[20px] border border-dashed border-line-strong bg-surface/60 p-10 text-center">
           <p className="text-[15px] font-semibold text-ink-900">{tab === "completed" ? tx("Nothing finished yet", "এখনো কিছু শেষ হয়নি") : tab === "waitlist" ? tx("You're not on any waitlist", "কোনো অপেক্ষা তালিকায় নেই") : tx("No course in progress", "কোনো কোর্স চলছে না")}</p>
-          <Link href="/programmes"><Button size="sm" className="mt-4">{tx("Find a course", "কোর্স খুঁজুন")}<ArrowRight className="h-4 w-4" /></Button></Link>
+          <Link href="/app/courses"><Button size="sm" className="mt-4">{tx("Find a course", "কোর্স খুঁজুন")}<ArrowRight className="h-4 w-4" /></Button></Link>
         </div>
       )}
     </div>
