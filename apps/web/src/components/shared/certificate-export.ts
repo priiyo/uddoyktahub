@@ -10,7 +10,6 @@ export const CERT_H = 1414;
 type Face = { family: string; file: string; weight: string; style?: string; range?: string };
 
 const BN = "U+0951-0952, U+0964-0965, U+0980-09FE, U+200C-200D, U+25CC";
-const LATIN = "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD";
 
 const CERT_FACES: Face[] = [
   { family: "UH Cert Cinzel", file: "cinzel-latin.woff2", weight: "400 900" },
@@ -19,10 +18,8 @@ const CERT_FACES: Face[] = [
   { family: "UH Cert Serif", file: "cormorant-latin.woff2", weight: "300 700" },
   { family: "UH Cert Serif", file: "cormorant-italic-latin.woff2", weight: "300 700", style: "italic" },
   { family: "UH Cert Sans", file: "inter-latin.woff2", weight: "100 900" },
-  { family: "UH Cert Bangla", file: "hind-500-bengali.woff2", weight: "500", range: BN },
-  { family: "UH Cert Bangla", file: "hind-500-latin.woff2", weight: "500", range: LATIN },
-  { family: "UH Cert Bangla", file: "hind-600-bengali.woff2", weight: "600", range: BN },
-  { family: "UH Cert Bangla", file: "hind-600-latin.woff2", weight: "600", range: LATIN },
+  // Tiro Bangla ships one weight; heavier text on the certificate is synthesised. Latin falls through to UH Cert Sans.
+  { family: "UH Cert Bangla", file: "tiro-bangla-400-bengali.woff2", weight: "400", range: BN },
 ];
 const LOGO_FACE: Face = { family: "Outfit Logo", file: "../outfit-700.woff2", weight: "700" };
 

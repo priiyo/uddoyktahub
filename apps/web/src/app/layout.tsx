@@ -1,15 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Hind_Siliguri } from "next/font/google";
+import { Tiro_Bangla } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 
-/** Site-wide Bangla face. Self-hosted by next/font at build; not preloaded so EN visitors don't pay for it. */
-const hind = Hind_Siliguri({
-  subsets: ["bengali", "latin"],
-  weight: ["400", "500", "600", "700"],
+/**
+ * Site-wide Bangla face. Self-hosted by next/font at build; not preloaded so EN visitors don't pay for it.
+ * Only the Bengali subset is preloaded; globals.css lists Inter first so Latin text keeps Inter. Tiro Bangla ships one weight (400 + italic); bold is synthesised.
+ */
+const bangla = Tiro_Bangla({
+  subsets: ["bengali"],
+  weight: "400",
+  style: ["normal", "italic"],
   display: "swap",
   preload: false,
-  variable: "--font-hind",
+  variable: "--font-bn",
 });
 
 export const metadata: Metadata = {
@@ -23,7 +27,7 @@ export const viewport: Viewport = { themeColor: "#123F35", width: "device-width"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="bn" className={hind.variable} suppressHydrationWarning>
+    <html lang="bn" className={bangla.variable} suppressHydrationWarning>
       <body className="min-h-dvh">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-md focus:bg-ink-900 focus:px-3 focus:py-2 focus:text-white">
           Skip to content

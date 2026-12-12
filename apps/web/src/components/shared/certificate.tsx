@@ -13,7 +13,7 @@ const F = {
   sign: "'UH Cert Sign', Allura, cursive",
   serif: "'UH Cert Serif', 'Cormorant Garamond', Georgia, serif",
   sans: "'UH Cert Sans', 'Inter Variable', Inter, sans-serif",
-  bn: "'UH Cert Bangla', 'UH Cert Sans', 'Hind Siliguri', sans-serif",
+  bn: "'UH Cert Bangla', 'UH Cert Sans', 'Tiro Bangla', serif",
   logo: "'Outfit Logo', 'UH Cert Sans', sans-serif",
 };
 
